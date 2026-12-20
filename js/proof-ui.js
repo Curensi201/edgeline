@@ -161,7 +161,7 @@
         const active = isSel && ui.pfSport === k && (ui.pfMarket || "all") === "all";
         const dCls = (x.units || 0) > 0 ? "up" : (x.units || 0) < 0 ? "down" : "muted";
         return '<button type="button" class="pf-chip' + (active ? " on" : "") + '" data-pf-tier="' + tierKey + '" data-pf-sport="' + k + '" data-pf-market="all">'
-          + '<span class="pf-ck">' + esc(label) + "</span>"
+          + '<span class="pf-ck">' + esc(label) + '<span class="pf-chev" aria-hidden="true">›</span></span>'
           + '<span class="pf-cv"><b>' + x.w + "W-" + x.l + "L" + (x.p ? "-" + x.p + "P" : "") + "</b>"
           + (dec ? ' <small>' + pct + ' · <span class="' + dCls + '">' + dollars(x.units) + "</span></small>" : ' <small>' + x.pending + " waiting</small>")
           + "</span></button>";
@@ -174,7 +174,7 @@
         const active = isSel && ui.pfMarket === k && (ui.pfSport || "all") === "all";
         const dCls = (x.units || 0) > 0 ? "up" : (x.units || 0) < 0 ? "down" : "muted";
         return '<button type="button" class="pf-chip' + (active ? " on" : "") + '" data-pf-tier="' + tierKey + '" data-pf-sport="all" data-pf-market="' + k + '">'
-          + '<span class="pf-ck">' + esc(label) + "</span>"
+          + '<span class="pf-ck">' + esc(label) + '<span class="pf-chev" aria-hidden="true">›</span></span>'
           + '<span class="pf-cv"><b>' + x.w + "W-" + x.l + "L" + (x.p ? "-" + x.p + "P" : "") + "</b>"
           + (dec ? ' <small>' + pct + ' · <span class="' + dCls + '">' + dollars(x.units) + "</span></small>" : ' <small>' + x.pending + " waiting</small>")
           + "</span></button>";
@@ -184,7 +184,7 @@
     return '<section class="pf-tier' + (isSel ? " on" : "") + '">'
       + '<div class="pf-tier-head">'
       + '<button type="button" class="pf-tier-btn" data-pf-tier="' + tierKey + '" data-pf-sport="all" data-pf-market="all">'
-      + '<div class="pf-tier-top"><span class="pf-tier-name">' + esc(meta.name) + '</span><span class="pf-tier-see">' + (isSel ? "Viewing games ↓" : "See " + o.total + (o.total === 1 ? " pick ›" : " picks ›")) + "</span></div>"
+      + '<div class="pf-tier-top"><span class="pf-tier-name">' + esc(meta.name) + '</span><span class="pf-tier-see">' + (isSel ? "Viewing games ›" : "View games ›") + "</span></div>"
       + '<p class="pf-tier-desc">' + esc(meta.desc) + "</p>"
       + '<div class="pf-big">' + bigRecord(o) + "</div>"
       + '<div class="pf-dec">' + esc(decidedLine(o)) + "</div>"

@@ -127,7 +127,7 @@
     $("#leagueNav").querySelectorAll("button").forEach((b) => b.onclick = () => { go("#/" + b.dataset.l + "/" + (route.view === "team" ? "standings" : route.view === "game" ? "odds" : route.view)); });
     $("#tabNav").innerHTML = SECTIONS.map(([n, , first]) => `<a href="#/${route.L}/${first}" class="${n === sec[0] ? "on" : ""}">${n}</a>`).join("");
     $("#dataStatus").innerHTML = `<button class="demochip" data-about title="Picks come from a simple demo model, and some data is sample (orange dashed underline). Click to learn more.">Demo model</button><span id="autoStatus" class="status">Loading…</span><button class="btn" id="refreshBtn" title="Fetch the latest data now (free, no key)">↻ Refresh</button>`;
-    $("#refreshBtn").onclick = () => { if (window.AutoUpdate) window.AutoUpdate.refreshNow(route.L); };
+    $("#refreshBtn").onclick = () => { if (window.EdgeLineVersion) window.EdgeLineVersion.onRefresh(route.L); else if (window.AutoUpdate) window.AutoUpdate.refreshNow(route.L); };
     renderStrip();
     document.querySelectorAll("[data-about]").forEach((ab) => ab.onclick = () => { const d = document.getElementById("about"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
@@ -1590,8 +1590,13 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       ui.pfMarket = b.dataset.pfMarket || "all";
       ui.pfLimit = 25;
       render();
+      // v17c: bring the "Games behind this record" list itself into view (below the sticky header).
       const gl = document.getElementById("pfGamesList");
-      if (gl) gl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (gl) {
+        const top = document.querySelector("header.top");
+        const off = (top ? top.getBoundingClientRect().height : 0) + 8;
+        window.scrollTo({ top: Math.max(0, gl.getBoundingClientRect().top + window.scrollY - off), behavior: "smooth" });
+      }
     });
     document.querySelectorAll("[data-pf-split]").forEach((b) => b.onclick = () => {
       const [tk, mode] = b.dataset.pfSplit.split(":");
