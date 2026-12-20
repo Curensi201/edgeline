@@ -1,0 +1,987 @@
+#!/usr/bin/env node
+// ============================================================================
+// EDGELINE SPORTS — HEADLESS DAILY PICK TRACKER
+// Commands:
+//   node tracker.mjs snapshot [--days=2]
+//   node tracker.mjs grade
+//   node tracker.mjs summary
+//
+// Reuses /workspace/sport-app-v9/js/model.js, js/espn-normalize.js,
+// js/data-layer.js, js/tracker.js, data/real/nflverse-nfl.js, and
+// data/sample/sample-data.js via vm sandbox so picks match the app exactly.
+// ============================================================================
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { DEFAULT_APP_DIR, LEAGUES, loadAppSandbox } from "./lib/app-bridge.mjs";
+import { fetchPublicBets } from "./lib/fetch-public-bets.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.join(__dirname, "data");
+const BACKUP_DIR = path.join(DATA_DIR, "backups");
+const PICKS_FILE = path.join(DATA_DIR, "picks.json");
+const RECORD_JSON = path.join(DATA_DIR, "record.json");
+const RECORD_JS = path.join(DATA_DIR, "record.js");
+const PICKS_CSV = path.join(DATA_DIR, "picks.csv");
+
+const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports";
+
+// Local YYYY-MM-DD (matches app.js dkey(), using box local timezone America/Los_Angeles)
+function localDateKey(dateInput) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  return (
+    d.getFullYear() +
+    "-" +
+    String(d.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(d.getDate()).padStart(2, "0")
+  );
+}
+
+function addDaysLocal(baseDate, offsetDays) {
+  const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offsetDays, 12, 0, 0);
+  return localDateKey(d);
+}
+
+async function fetchJSON(url) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      if (res.ok) return await res.json();
+      if (res.status === 429) await new Promise((s) => setTimeout(s, 4000));
+    } catch {
+      // retry
+    }
+    await new Promise((s) => setTimeout(s, 700));
+  }
+  return null;
+}
+
+function ensureDirs() {
+  mkdirSync(DATA_DIR, { recursive: true });
+  mkdirSync(BACKUP_DIR, { recursive: true });
+}
+
+function loadStore() {
+  if (!existsSync(PICKS_FILE)) {
+    return {
+      schemaVersion: 1,
+      source: "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
+      createdAt: new Date().toISOString(),
+      lastSnapshotAt: null,
+      lastGradeAt: null,
+      picks: {},
+      runs: [],
+    };
+  }
+  return JSON.parse(readFileSync(PICKS_FILE, "utf8"));
+}
+
+function atomicWrite(filePath, content) {
+  const tmp = filePath + ".tmp";
+  writeFileSync(tmp, content, "utf8");
+  renameSync(tmp, filePath);
+}
+
+function saveStore(store) {
+  ensureDirs();
+  const payload = JSON.stringify(store, null, 2) + "\n";
+  atomicWrite(PICKS_FILE, payload);
+  const todayKey = localDateKey(new Date());
+  const backupPath = path.join(BACKUP_DIR, `picks-${todayKey}.json`);
+  atomicWrite(backupPath, payload);
+  return backupPath;
+}
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+// ---------------------------------------------------------------------------
+// LOCK TIER (R5) — a filter on top of the model's existing output. Model math is untouched.
+// A pick is a Lock only when ALL hold:
+//   1. recommended (3+ stars with positive value at the price)
+//   2. spread or moneyline (never a total)
+//   3. modelEdge > 0 (our projected score agrees with the pick)
+//   4. the picked team has at least 1 more day of rest than its opponent
+// Rest = calendar days between the team's previous completed game this season and this game,
+// from live ESPN team schedules, using the same Eastern game-day convention (UTC-5) as the
+// Lock backtest in /workspace/edgeline-locks. If rest can't be determined, isLock = false.
+// ---------------------------------------------------------------------------
+const LOCK_RULE = "R5+PD+PB: recommended (3+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative";
+const PUBLIC_BETS_RULE = "Public betting layer (js/public-bets.js): plus = money % on our side is at least 10 points above bets % and money % is over 50 (+1 star when the price has value); minus = our side has 35% or less of both bets and money, and money is not above bets (-1 star, min 1, blocks Lock). Player depth and public betting together can move stars by at most 2. Source: DraftKings Sportsbook splits (DK Network), fallback Action Network.";
+const PUBLIC_SPLITS_FILE = path.join(DATA_DIR, "public-splits.json");
+
+// Append a dated copy of every split seen this run, so history builds up for later testing.
+function storeSplitsHistory(data) {
+  if (!data) return;
+  let hist = { note: "Public betting splits captured at each tracker snapshot. Key: LEAGUE|away|home|startISO", snapshots: [] };
+  if (existsSync(PUBLIC_SPLITS_FILE)) { try { hist = JSON.parse(readFileSync(PUBLIC_SPLITS_FILE, "utf8")); } catch {} }
+  hist.snapshots.push({ fetchedAt: data.fetchedAt, leagues: data.leagues });
+  if (hist.snapshots.length > 2000) hist.snapshots = hist.snapshots.slice(-2000);
+  atomicWrite(PUBLIC_SPLITS_FILE, JSON.stringify(hist) + "\n");
+}
+
+function publicBetsRecord(p, a) {
+  const q = p.publicBets || null;
+  const pb = a && a.pb;
+  const mk = pb && pb.markets ? pb.markets[p.market] : null;
+  return {
+    available: !!(q && q.available),
+    direction: q ? q.direction : "neutral",
+    ratingDelta: q ? q.ratingDelta : 0,
+    depthDelta: q ? q.depthDelta : (p.playerDepth ? p.playerDepth.ratingDelta || 0 : 0),
+    netDelta: q ? q.netDelta : null,
+    starsBeforePublic: q ? q.starsBeforePublic : null,
+    betsPct: q ? q.betsPct : null,
+    moneyPct: q ? q.moneyPct : null,
+    sides: mk || null,
+    blocksLock: !!(q && q.blocksLock),
+    source: pb ? pb.sourceName : null,
+    sourceUpdatedAt: pb ? pb.updatedAt : null,
+    summary: q ? q.summary : "",
+    note: q ? q.note : "",
+  };
+}
+const schedCache = new Map();
+
+function etGameDay(iso) {
+  return new Date(new Date(iso).getTime() - 5 * 3600e3).toISOString().slice(0, 10);
+}
+function daysBetweenDays(d1, d2) {
+  return Math.max(0, Math.round((new Date(d2 + "T12:00:00Z") - new Date(d1 + "T12:00:00Z")) / 864e5));
+}
+
+async function teamSchedule(L, app, tid) {
+  const k = L + "|" + tid;
+  if (!schedCache.has(k)) {
+    schedCache.set(k, fetchJSON(ESPN_BASE + "/" + app.N.PATHS[L] + "/teams/" + tid + "/schedule"));
+  }
+  return schedCache.get(k);
+}
+
+// Returns { days, prevDate } or { days: null, reason }
+async function restDaysFor(L, app, tid, abbr, game) {
+  if (!tid) return { days: null, reason: "no ESPN team id for " + abbr };
+  const s = await teamSchedule(L, app, tid);
+  if (!s || !Array.isArray(s.events)) return { days: null, reason: "ESPN schedule unavailable for " + abbr };
+  const gMs = new Date(game.date).getTime();
+  const prev = s.events
+    .filter((e) => e.id !== String(game.id) && e.competitions?.[0]?.status?.type?.completed && new Date(e.date).getTime() < gMs)
+    .map((e) => e.date)
+    .sort()
+    .pop();
+  if (!prev) return { days: null, reason: "no earlier completed game this season for " + abbr };
+  return { days: daysBetweenDays(etGameDay(prev), etGameDay(game.date)), prevDate: prev };
+}
+
+// modelEdge from the pick's own factor list (score is already relative to the picked side).
+function modelEdgeFromPick(p) {
+  const f = (p.factors || []).find((x) => x.key === "modelEdge");
+  return f && f.available && typeof f.score === "number" ? Math.round(f.score * 1000) / 1000 : null;
+}
+
+// modelEdge rebuilt from the values stored with a recorded pick (projection, line, side),
+// using the same formula as js/model.js. Used only to backfill picks recorded before the Lock tier.
+function modelEdgeFromStored(r, app) {
+  const c = app.M.CFG[r.L];
+  if (!c || !r.proj) return null;
+  const clamp = (x) => Math.max(-1, Math.min(1, x));
+  const sign = r.side === "home" || r.side === "over" ? 1 : -1;
+  const rd = (x) => Math.round(x * 1000) / 1000;
+  if (r.market === "moneyline") return rd(clamp((app.M.phi(r.proj.margin / c.sigmaM) - 0.5) * 0.4 * 10) * sign);
+  if (r.line == null) return null;
+  if (r.market === "spread") {
+    const sh = r.side === "home" ? r.line : -r.line;
+    return rd(clamp((app.M.phi((r.proj.margin + sh) / c.sigmaM) - 0.5) * 0.4 * 10) * sign);
+  }
+  return rd(clamp((app.M.phi((r.proj.total - r.line) / c.sigmaT) - 0.5) * 0.4 * 10) * sign);
+}
+
+async function computeLock(L, app, game, rec, modelEdge, modelEdgeSrc) {
+  const [rh, ra] = await Promise.all([
+    restDaysFor(L, app, game.home?.id, rec.home, game),
+    restDaysFor(L, app, game.away?.id, rec.away, game),
+  ]);
+  const sideTeam = rec.side === "home" || rec.side === "away" ? rec.side : null;
+  const restPicked = sideTeam === "home" ? rh.days : sideTeam === "away" ? ra.days : null;
+  const restOpp = sideTeam === "home" ? ra.days : sideTeam === "away" ? rh.days : null;
+  const restAdv = restPicked != null && restOpp != null ? restPicked - restOpp : null;
+  const inputs = {
+    rule: "R5",
+    recommended: !!rec.recommended,
+    market: rec.market,
+    side: rec.side,
+    modelEdge,
+    modelEdgeSrc,
+    restHome: rh.days,
+    restAway: ra.days,
+    restPicked,
+    restOpp,
+    restAdv,
+    prevGameHome: rh.prevDate || null,
+    prevGameAway: ra.prevDate || null,
+    restSrc: "ESPN team schedule, calendar days between games (Eastern game day)",
+  };
+  const fails = [];
+  if (!rec.recommended) fails.push("not a recommended pick (needs 3+ stars and positive value)");
+  if (rec.playerDepth && rec.playerDepth.direction === "minus") fails.push("player depth works against this pick (" + rec.playerDepth.summary + ")");
+  if (rec.publicBets && rec.publicBets.direction === "minus") fails.push("public betting works against this pick (" + (rec.publicBets.summary || "public clearly against our side") + ")");
+  if (rec.market === "total") fails.push("totals are never Locks");
+  if (rec.market !== "total") {
+    if (modelEdge == null) fails.push("modelEdge unavailable");
+    else if (!(modelEdge > 0)) fails.push("our projected score does not agree with the pick (modelEdge " + modelEdge + ")");
+    if (restAdv == null) fails.push("rest unknown: " + [rh.reason, ra.reason].filter(Boolean).join("; "));
+    else if (restAdv < 1) fails.push("picked team does not have at least 1 more day of rest (" + restPicked + " vs " + restOpp + ")");
+  }
+  return {
+    isLock: fails.length === 0,
+    lockReason: fails.length ? fails.join("; ") : "Lock: recommended side pick, projected score agrees, rest advantage " + restAdv + " day(s)",
+    lockInputs: inputs,
+  };
+}
+
+function summarizeGroup(recs, app) {
+  const valid = recs.filter((r) => r.result !== "V" && !app.isVoid(r));
+  const voided = recs.filter((r) => r.result === "V" || app.isVoid(r));
+  const graded = valid.filter((r) => r.result === "W" || r.result === "L" || r.result === "P");
+  const pending = valid.filter((r) => !r.result);
+  const w = graded.filter((r) => r.result === "W").length;
+  const l = graded.filter((r) => r.result === "L").length;
+  const p = graded.filter((r) => r.result === "P").length;
+  const units = round2(graded.reduce((s, r) => s + (r.units || 0), 0));
+  const decided = w + l;
+  const winPct = decided > 0 ? round2((w / decided) * 100) : null;
+  const roiPct = graded.length > 0 ? round2((units / graded.length) * 100) : null;
+  const withClv = graded.map((r) => ({ r, c: app.clv(r) })).filter((x) => x.c);
+  const clv = {
+    n: withClv.length,
+    beat: withClv.filter((x) => x.c.beat).length,
+    same: withClv.filter((x) => x.c.same).length,
+    missing: graded.filter((r) => r.closeChecked && !r.close).length,
+    waiting: graded.filter((r) => !r.closeChecked).length,
+  };
+  return {
+    total: recs.length,
+    graded: graded.length,
+    pending: pending.length,
+    voided: voided.length,
+    w,
+    l,
+    p,
+    units,
+    winPct,
+    roiPct,
+    clv,
+  };
+}
+
+function lockGroup(recs, app) {
+  const s = summarizeGroup(recs, app);
+  const graded = recs.filter((r) => r.result === "W" || r.result === "L" || r.result === "P");
+  const withImp = graded.filter((r) => r.implied != null);
+  s.breakEvenPct = withImp.length ? round2((withImp.reduce((a, r) => a + r.implied, 0) / withImp.length) * 100) : null;
+  s.standardBreakEvenPct = 52.4;
+  s.winPctVsBreakEven = s.winPct != null && s.breakEvenPct != null ? round2(s.winPct - s.breakEvenPct) : null;
+  return s;
+}
+
+function buildLockBreakdown(locks, app, all) {
+  const byLeague = {};
+  for (const L of LEAGUES) byLeague[L] = lockGroup(locks.filter((r) => r.L === L), app);
+  const byMarket = {};
+  for (const m of ["spread", "moneyline"]) byMarket[m] = lockGroup(locks.filter((r) => r.market === m), app);
+  return {
+    rule: LOCK_RULE,
+    flagged: all.filter((r) => r.isLock !== undefined).length,
+    notFlagged: all.filter((r) => r.isLock === undefined).length,
+    overall: lockGroup(locks, app),
+    byLeague,
+    byMarket,
+    picks: locks.map((r) => ({
+      id: r.id, L: r.L, localDate: r.localDate, date: r.date, game: r.away + " @ " + r.home, label: r.label,
+      line: r.line, odds: r.odds, stars: r.stars,
+      modelEdge: r.lockInputs?.modelEdge ?? null, restPicked: r.lockInputs?.restPicked ?? null, restOpp: r.lockInputs?.restOpp ?? null,
+      result: r.result || null, units: r.result ? r.units : null,
+    })),
+  };
+}
+
+function buildBreakdowns(recs, app) {
+  const byLeague = {};
+  for (const L of LEAGUES) {
+    byLeague[L] = summarizeGroup(recs.filter((r) => r.L === L), app);
+  }
+  const byMarket = {};
+  for (const m of ["spread", "moneyline", "total"]) {
+    byMarket[m] = summarizeGroup(recs.filter((r) => r.market === m), app);
+  }
+  const byStars = {};
+  for (const s of [5, 4, 3, 2, 1]) {
+    byStars[s + "★"] = summarizeGroup(recs.filter((r) => r.stars === s), app);
+  }
+  const byRating = {};
+  for (const rt of ["Strong", "Solid", "Lean", "No value"]) {
+    byRating[rt] = summarizeGroup(recs.filter((r) => r.rating === rt), app);
+  }
+  const byVerdict = {};
+  for (const vd of ["Good value", "Small value", "Fair price", "No value"]) {
+    byVerdict[vd] = summarizeGroup(recs.filter((r) => r.verdict === vd), app);
+  }
+  const byPlayerDepth = {};
+  for (const dir of ["plus", "neutral", "minus"]) {
+    byPlayerDepth[dir] = summarizeGroup(recs.filter((r) => r.playerDepth && r.playerDepth.direction === dir), app);
+  }
+  const byPublicBets = {};
+  for (const dir of ["plus", "neutral", "minus"]) {
+    byPublicBets[dir] = summarizeGroup(recs.filter((r) => r.publicBets && r.publicBets.available && r.publicBets.direction === dir), app);
+  }
+  byPublicBets.noData = summarizeGroup(recs.filter((r) => r.publicBets && !r.publicBets.available), app);
+  byPublicBets.notTracked = recs.filter((r) => !r.publicBets).length;
+  return {
+    overall: summarizeGroup(recs, app),
+    byLeague,
+    byMarket,
+    byStars,
+    byRating,
+    byVerdict,
+    byPlayerDepth,
+    byPublicBets,
+  };
+}
+
+function buildExports(store, app) {
+  ensureDirs();
+  const all = Object.values(store.picks).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const recommended = all.filter((r) => r.recommended);
+  const bestOnly = all.filter((r) => r.isBestPick);
+
+  const generatedAt = new Date().toISOString();
+  const firstSavedAt = all.length ? all.reduce((m, r) => (r.savedAt < m ? r.savedAt : m), all[0].savedAt) : null;
+
+  // Browser Proof-page compatible map (same shape as localStorage "edgeline.picks.v1")
+  const proofPicksMap = {};
+  for (const r of recommended) {
+    proofPicksMap[r.id] = {
+      id: r.id,
+      L: r.L,
+      gid: r.gid,
+      date: r.date,
+      away: r.away,
+      home: r.home,
+      market: r.market,
+      side: r.side,
+      line: r.line,
+      odds: r.odds,
+      conf: r.conf,
+      stars: r.stars,
+      label: r.label,
+      prob: r.prob,
+      implied: r.implied,
+      reasons: r.reasons,
+      first: r.first,
+      savedAt: r.savedAt,
+      updatedAt: r.savedAt,
+      ...(r.result ? { result: r.result, units: r.units, final: r.final, gradedAt: r.gradedAt } : {}),
+      ...(r.closeChecked ? { close: r.close, closeChecked: true, closeAt: r.closeAt } : {}),
+    };
+  }
+
+  const record = {
+    schemaVersion: 1,
+    generatedAt,
+    firstSavedAt,
+    lastSnapshotAt: store.lastSnapshotAt,
+    lastGradeAt: store.lastGradeAt,
+    source: store.source,
+    notes: {
+      lockRule: LOCK_RULE,
+      publicBetsRule: PUBLIC_BETS_RULE,
+      recommendedRule: "3+ stars with positive expected value (matches the web app Proof page).",
+      allPicksRule: "Every pre-game spread, moneyline, and total pick produced by EdgeLine's model at snapshot time, never overwritten.",
+    },
+    recommended: buildBreakdowns(recommended, app),
+    allPicks: buildBreakdowns(all, app),
+    locks: buildLockBreakdown(all.filter((r) => r.isLock === true), app, all),
+    bestPicksOnly: buildBreakdowns(bestOnly, app),
+    picks: all,
+    proofPicksMap,
+  };
+
+  atomicWrite(RECORD_JSON, JSON.stringify(record, null, 2) + "\n");
+  atomicWrite(
+    RECORD_JS,
+    `// EdgeLine Sports live track record export. Generated ${generatedAt}\nwindow.EDGELINE_LIVE_RECORD = ${JSON.stringify(record)};\n`
+  );
+
+  // CSV export
+  const cols = [
+    "id",
+    "local_date",
+    "date",
+    "league",
+    "game",
+    "pick",
+    "market",
+    "side",
+    "line",
+    "odds",
+    "provider",
+    "base_stars",
+    "stars",
+    "player_depth_dir",
+    "player_depth_delta",
+    "player_depth_summary",
+    "public_bets_dir",
+    "public_bets_delta",
+    "public_bets_pct",
+    "public_money_pct",
+    "public_bets_source",
+    "rating",
+    "verdict",
+    "recommended",
+    "is_best_pick",
+    "isLock",
+    "lock_reason",
+    "lock_model_edge",
+    "lock_rest_home",
+    "lock_rest_away",
+    "lock_flagged_at",
+    "prob",
+    "implied",
+    "ev",
+    "confidence",
+    "saved_at",
+    "close_line",
+    "close_odds",
+    "clv",
+    "result",
+    "units",
+    "final_score",
+    "void_reason",
+    "reasons",
+  ];
+  const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = all.map((r) => {
+    const c = app.clv(r);
+    const obj = {
+      id: r.id,
+      local_date: r.localDate,
+      date: r.date,
+      league: r.L,
+      game: r.away + " @ " + r.home,
+      pick: r.label,
+      market: r.market,
+      side: r.side,
+      line: r.line ?? "",
+      odds: r.odds ?? "",
+      provider: r.provider || "",
+      base_stars: r.baseStars ?? r.stars,
+      stars: r.stars,
+      player_depth_dir: r.playerDepth ? r.playerDepth.direction : "",
+      player_depth_delta: r.playerDepth ? r.playerDepth.ratingDelta : "",
+      player_depth_summary: r.playerDepth ? r.playerDepth.summary : "",
+      public_bets_dir: r.publicBets ? (r.publicBets.available ? r.publicBets.direction : "no data") : "",
+      public_bets_delta: r.publicBets ? r.publicBets.ratingDelta : "",
+      public_bets_pct: r.publicBets && r.publicBets.betsPct != null ? r.publicBets.betsPct : "",
+      public_money_pct: r.publicBets && r.publicBets.moneyPct != null ? r.publicBets.moneyPct : "",
+      public_bets_source: r.publicBets && r.publicBets.source ? r.publicBets.source : "",
+      rating: r.rating,
+      verdict: r.verdict || "",
+      recommended: r.recommended ? "yes" : "no",
+      is_best_pick: r.isBestPick ? "yes" : "no",
+      isLock: r.isLock === undefined ? "" : r.isLock ? "yes" : "no",
+      lock_reason: r.lockReason || "",
+      lock_model_edge: r.lockInputs && r.lockInputs.modelEdge != null ? r.lockInputs.modelEdge : "",
+      lock_rest_home: r.lockInputs && r.lockInputs.restHome != null ? r.lockInputs.restHome : "",
+      lock_rest_away: r.lockInputs && r.lockInputs.restAway != null ? r.lockInputs.restAway : "",
+      lock_flagged_at: r.lockFlaggedAt || "",
+      prob: r.prob != null ? (r.prob * 100).toFixed(1) + "%" : "",
+      implied: r.implied != null ? (r.implied * 100).toFixed(1) + "%" : "",
+      ev: r.ev != null ? round2(r.ev * 100) + "%" : "",
+      confidence: r.conf,
+      saved_at: r.savedAt,
+      close_line: r.close && r.close.line != null ? r.close.line : "",
+      close_odds: r.close && r.close.odds != null ? r.close.odds : "",
+      clv: c ? c.pts + (c.kind === "price" ? " price pts" : " pts") : r.closeChecked ? "close not available" : "",
+      result: r.result || "pending",
+      units: r.result ? r.units : "",
+      final_score: r.final || "",
+      void_reason: r.voidReason || "",
+      reasons: (r.reasons || []).map((x) => x.l).join("; "),
+    };
+    return cols.map((col) => q(obj[col])).join(",");
+  });
+  atomicWrite(PICKS_CSV, [cols.join(","), ...rows].join("\r\n") + "\r\n");
+
+  return record;
+}
+
+async function runSnapshot(app, opts) {
+  const now = new Date();
+  const days = opts.days || 2; // today + tomorrow
+  const targetDates = new Set();
+  for (let d = 0; d < days; d++) targetDates.add(addDaysLocal(now, d));
+  const sortedDates = [...targetDates].sort();
+
+  console.log(`[snapshot] Starting at ${now.toISOString()} (local dates: ${sortedDates.join(", ")})`);
+  let pbData = null;
+  try {
+    pbData = await fetchPublicBets();
+    if (app.setPublicBets) app.setPublicBets(pbData);
+    storeSplitsHistory(pbData);
+    for (const L of LEAGUES) { const lg = pbData.leagues[L]; console.log(`  [public bets] ${L}: ${lg ? lg.games.length + " game(s) from " + (lg.source === "dk" ? "DraftKings splits" : "Action Network fallback") : "unavailable"}`); }
+  } catch (e) {
+    console.log(`  [public bets] fetch failed (${e.message}); using the last saved splits file if it is fresh enough`);
+  }
+  const store = loadStore();
+
+  const report = {
+    at: now.toISOString(),
+    targetDates: sortedDates,
+    leagues: {},
+    totalNew: 0,
+    totalExisting: 0,
+    totalRecommendedNew: 0,
+  };
+
+  for (const L of LEAGUES) {
+    const lRep = {
+      status: "in-season",
+      gamesInWindow: 0,
+      upcomingInWindow: 0,
+      startedOrFinalInWindow: 0,
+      gamesWithOdds: 0,
+      gamesMissingOdds: [],
+      partialMarkets: [],
+      newPicks: 0,
+      existingPicks: 0,
+      recommendedNew: 0,
+      error: null,
+    };
+
+    try {
+      const data = await app.N.fetchLeague(L, fetchJSON, { concurrency: 6, now });
+      app.D.applyUpdate(L, data, "live");
+      const lg = app.D.getLeague(L);
+      lRep.status = lg.status;
+
+      if (!lg.games.length) {
+        console.log(`  ${L}: offseason / no scheduled games`);
+        report.leagues[L] = lRep;
+        continue;
+      }
+
+      if (L === "MLB" && app.PD && lg.games.length) {
+        for (const dk of sortedDates) {
+          try {
+            const md = await app.PD.fetchMlbScheduleDepth(dk, fetchJSON);
+            if (md && !md.offseason) app.PD.attachMlbDepth(lg.games, md);
+          } catch {}
+        }
+      }
+      const inWindow = lg.games.filter((g) => targetDates.has(localDateKey(g.date)));
+      lRep.gamesInWindow = inWindow.length;
+
+      for (const g of inWindow) {
+        const startMs = new Date(g.date).getTime();
+        if (g.state !== "pre" || startMs <= now.getTime()) {
+          lRep.startedOrFinalInWindow++;
+          continue;
+        }
+        lRep.upcomingInWindow++;
+
+        if (!g.odds) {
+          lRep.gamesMissingOdds.push(`${g.away.abbr} @ ${g.home.abbr} (${localDateKey(g.date)}, id ${g.id})`);
+          continue;
+        }
+        lRep.gamesWithOdds++;
+
+        const a = app.analyze(L, g);
+        if (!a || !a.pr) {
+          lRep.gamesMissingOdds.push(`${g.away.abbr} @ ${g.home.abbr} (missing team stats)`);
+          continue;
+        }
+
+        const expectedMarkets = ["spread", "moneyline", "total"];
+        const gotMarkets = new Set(a.picks.map((p) => p.market));
+        const missingMarkets = expectedMarkets.filter((m) => !gotMarkets.has(m));
+        if (missingMarkets.length) {
+          lRep.partialMarkets.push(
+            `${g.away.abbr} @ ${g.home.abbr} (${localDateKey(g.date)}): missing ${missingMarkets.join(", ")}`
+          );
+        }
+
+        const best = app.bestPick(a);
+
+        for (const p of a.picks) {
+          if (p.line === undefined) continue;
+          if (app.isVoid({ market: p.market, line: p.line, L })) continue;
+
+          const id = `${L}|${g.id}|${p.market}`;
+          if (store.picks[id]) {
+            lRep.existingPicks++;
+            report.totalExisting++;
+            continue; // append-only: NEVER overwrite a recorded pick
+          }
+
+          const nowIso = new Date().toISOString();
+          const label = app.pickLabel(L, g, p, a);
+          const rating = app.RATING(p);
+          const verdict = app.VERDICT(p);
+          const recommended = p.stars >= 3 && !p.noEdge;
+          const isBestPick = !!(best && best.market === p.market && best.side === p.side);
+          const reasons = (p.pros || []).slice(0, 6).map((f) => ({ k: f.key, l: f.label }));
+          const oddsVal = p.odds ?? -110;
+
+          store.picks[id] = {
+            id,
+            L,
+            gid: g.id,
+            date: g.date,
+            localDate: localDateKey(g.date),
+            away: g.away.abbr,
+            home: g.home.abbr,
+            awayName: g.away.name,
+            homeName: g.home.name,
+            market: p.market,
+            side: p.side,
+            line: p.line,
+            odds: oddsVal,
+            provider: g.odds.provider || "ESPN",
+            label,
+            baseStars: p.baseStars ?? p.stars,
+            stars: p.stars,
+            playerDepth: p.playerDepth || null,
+            publicBets: publicBetsRecord(p, a),
+            leanStars: p.leanStars,
+            valueCap: p.valueCap,
+            rating,
+            verdict,
+            recommended,
+            isBestPick,
+            noEdge: !!p.noEdge,
+            conf: p.confidence,
+            score: round2(p.score * 1000) / 1000,
+            prob: p.prob != null ? Math.round(p.prob * 10000) / 10000 : null,
+            modelProb: p.modelProb != null ? Math.round(p.modelProb * 10000) / 10000 : null,
+            implied: p.implied != null ? Math.round(p.implied * 10000) / 10000 : null,
+            ev: p.ev != null ? Math.round(p.ev * 10000) / 10000 : null,
+            coverage: p.coverage != null ? round2(p.coverage) : null,
+            proj: {
+              away: round2(a.pr.projAway),
+              home: round2(a.pr.projHome),
+              margin: round2(a.pr.margin),
+              total: round2(a.pr.total),
+            },
+            reasons,
+            first: { line: p.line, odds: oddsVal, at: nowIso },
+            savedAt: nowIso,
+            result: null,
+            units: null,
+            final: null,
+            homeScore: null,
+            awayScore: null,
+            gradedAt: null,
+            voidReason: null,
+            close: null,
+            closeChecked: false,
+            closeAt: null,
+          };
+
+          const lock = await computeLock(L, app, g, store.picks[id], modelEdgeFromPick(p), "model factor at snapshot");
+          Object.assign(store.picks[id], lock);
+
+          lRep.newPicks++;
+          report.totalNew++;
+          if (recommended) {
+            lRep.recommendedNew++;
+            report.totalRecommendedNew++;
+          }
+        }
+      }
+
+      console.log(
+        `  ${L}: ${lRep.upcomingInWindow} upcoming game(s) in window (${lRep.gamesWithOdds} with odds, ${lRep.gamesMissingOdds.length} missing odds) -> ${lRep.newPicks} new pick(s) (${lRep.recommendedNew} recommended 3★+), ${lRep.existingPicks} already recorded`
+      );
+      if (lRep.gamesMissingOdds.length) {
+        console.log(`    Missing odds: ${lRep.gamesMissingOdds.join("; ")}`);
+      }
+      if (lRep.partialMarkets.length) {
+        console.log(`    Partial markets: ${lRep.partialMarkets.join("; ")}`);
+      }
+    } catch (err) {
+      lRep.error = err.message;
+      console.error(`  ${L}: FAILED — ${err.message}`);
+    }
+
+    report.leagues[L] = lRep;
+  }
+
+  // Backfill the Lock flag onto picks recorded before the Lock tier existed.
+  // Only games that have not started; only Lock fields are added; nothing else changes.
+  const backfill = { checked: 0, flagged: 0, locks: 0, skippedStarted: 0, skippedNoGameData: 0 };
+  const needBackfill = Object.values(store.picks).filter((r) => r.isLock === undefined);
+  if (needBackfill.length) {
+    const gameLookup = {};
+    for (const L of LEAGUES) {
+      try {
+        const lg = app.D.getLeague(L);
+        for (const g of lg.games || []) gameLookup[L + "|" + g.id] = g;
+      } catch {}
+    }
+    for (const r of needBackfill) {
+      backfill.checked++;
+      if (new Date(r.date).getTime() <= Date.now()) { backfill.skippedStarted++; continue; }
+      const g = gameLookup[r.L + "|" + r.gid];
+      if (!g) { backfill.skippedNoGameData++; continue; }
+      const lock = await computeLock(r.L, app, g, r, modelEdgeFromStored(r, app), "rebuilt from stored projection, line and side");
+      Object.assign(r, lock, { lockFlaggedAt: new Date().toISOString() });
+      backfill.flagged++;
+      if (lock.isLock) backfill.locks++;
+    }
+    console.log(`  [locks] Backfill: ${backfill.flagged} unstarted pick(s) flagged (${backfill.locks} Lock), ${backfill.skippedStarted} already started (left alone), ${backfill.skippedNoGameData} without current game data.`);
+  }
+  report.lockBackfill = backfill;
+  const newLocks = Object.values(store.picks).filter((r) => r.isLock && r.savedAt >= now.toISOString());
+  console.log(`  [locks] New Lock(s) this snapshot: ${newLocks.length}` + (newLocks.length ? " — " + newLocks.map((r) => `${r.L} ${r.away} @ ${r.home} ${r.label}`).join("; ") : ""));
+
+  store.lastSnapshotAt = new Date().toISOString();
+  store.runs.push({ type: "snapshot", ...report });
+  if (store.runs.length > 200) store.runs = store.runs.slice(-200);
+
+  const backupPath = saveStore(store);
+  buildExports(store, app);
+
+  console.log(
+    `[snapshot] Done. Recorded ${report.totalNew} new pick(s) (${report.totalRecommendedNew} recommended 3★+ with value). Total stored: ${Object.keys(store.picks).length}.`
+  );
+  console.log(`[snapshot] Saved: ${PICKS_FILE} (backup: ${backupPath})`);
+  return report;
+}
+
+async function runGrade(app) {
+  const now = new Date();
+  console.log(`[grade] Starting at ${now.toISOString()}`);
+  const store = loadStore();
+  const picks = Object.values(store.picks);
+
+  if (!picks.length) {
+    console.log("[grade] No picks in store yet.");
+    buildExports(store, app);
+    return;
+  }
+
+  const byGame = new Map();
+  let voidedImmediate = 0;
+
+  for (const r of picks) {
+    if (!r.result && app.isVoid(r)) {
+      r.result = "V";
+      r.units = 0;
+      r.voidReason = "invalid line";
+      r.gradedAt = now.toISOString();
+      voidedImmediate++;
+      continue;
+    }
+    if (r.result && r.closeChecked) continue;
+    const key = `${r.L}|${r.gid}`;
+    if (!byGame.has(key)) byGame.set(key, []);
+    byGame.get(key).push(r);
+  }
+
+  let checkedGames = 0;
+  let skippedFuture = 0;
+  let newlyGraded = 0;
+  let newlyVoided = voidedImmediate;
+  let closesCaptured = 0;
+  let stillPending = 0;
+
+  const VOID_STATUS = /CANCEL|POSTPONE|ABANDON|FORFEIT|NO[_ ]CONTEST/i;
+
+  for (const [key, recs] of byGame.entries()) {
+    const [L, gid] = key.split("|");
+    const gameTime = new Date(recs[0].date).getTime();
+    if (gameTime > now.getTime()) {
+      skippedFuture++;
+      stillPending += recs.filter((r) => !r.result).length;
+      continue;
+    }
+
+    checkedGames++;
+    const leaguePath = app.N.PATHS[L];
+    const j = await fetchJSON(`${ESPN_BASE}/${leaguePath}/summary?event=${gid}`);
+    const comp = j && j.header && j.header.competitions && j.header.competitions[0];
+    if (!comp || !comp.status || !comp.status.type) {
+      stillPending += recs.filter((r) => !r.result).length;
+      continue;
+    }
+
+    const st = comp.status.type;
+    const statusLabel = `${st.name || ""} ${st.description || ""} ${st.detail || ""}`;
+
+    if (VOID_STATUS.test(statusLabel)) {
+      for (const r of recs) {
+        if (!r.result) {
+          r.result = "V";
+          r.units = 0;
+          r.voidReason = st.description || st.name || "canceled/postponed";
+          r.gradedAt = new Date().toISOString();
+          newlyVoided++;
+        }
+        if (!r.closeChecked) {
+          r.closeChecked = true;
+          r.closeAt = new Date().toISOString();
+        }
+      }
+      continue;
+    }
+
+    if (!st.completed) {
+      stillPending += recs.filter((r) => !r.result).length;
+      continue;
+    }
+
+    const h = (comp.competitors || []).find((x) => x.homeAway === "home");
+    const a = (comp.competitors || []).find((x) => x.homeAway === "away");
+    const hs = h && h.score != null ? Number(h.score) : NaN;
+    const as = a && a.score != null ? Number(a.score) : NaN;
+
+    for (const r of recs) {
+      if (!r.result && !isNaN(hs) && !isNaN(as)) {
+        const g = app.gradeOne(r, hs, as);
+        Object.assign(r, g);
+        newlyGraded++;
+      }
+      if (!r.closeChecked) {
+        r.close = app.closeFor(r, j.pickcenter);
+        r.closeChecked = true;
+        r.closeAt = new Date().toISOString();
+        if (r.close) closesCaptured++;
+      }
+    }
+  }
+
+  store.lastGradeAt = new Date().toISOString();
+  store.runs.push({
+    type: "grade",
+    at: store.lastGradeAt,
+    checkedGames,
+    skippedFuture,
+    newlyGraded,
+    newlyVoided,
+    closesCaptured,
+    stillPending,
+  });
+  if (store.runs.length > 200) store.runs = store.runs.slice(-200);
+
+  const backupPath = saveStore(store);
+  buildExports(store, app);
+
+  console.log(
+    `[grade] Checked ${checkedGames} started game(s), skipped ${skippedFuture} not-yet-started game(s).`
+  );
+  console.log(
+    `[grade] Newly graded: ${newlyGraded}, voided: ${newlyVoided}, closing lines captured: ${closesCaptured}, still pending: ${stillPending}.`
+  );
+  console.log(`[grade] Saved: ${PICKS_FILE} (backup: ${backupPath})`);
+}
+
+function fmtRow(label, s) {
+  const recStr = `${s.w}-${s.l}-${s.p}`;
+  const pctStr = s.winPct != null ? `${s.winPct.toFixed(1)}%` : "—";
+  const uStr = (s.units >= 0 ? "+" : "") + s.units.toFixed(2) + "u";
+  const roiStr = s.roiPct != null ? (s.roiPct >= 0 ? "+" : "") + s.roiPct.toFixed(1) + "%" : "—";
+  return `  ${label.padEnd(14)} | ${String(s.total).padStart(4)} total | ${String(s.pending).padStart(4)} pend | ${recStr.padStart(9)} | ${pctStr.padStart(6)} | ${uStr.padStart(8)} | ROI ${roiStr.padStart(7)}`;
+}
+
+function printSection(title, blk) {
+  console.log("\n" + title);
+  console.log("=".repeat(title.length));
+  console.log(fmtRow("OVERALL", blk.overall));
+  console.log("  -- By league --");
+  for (const [k, v] of Object.entries(blk.byLeague)) console.log(fmtRow(k, v));
+  console.log("  -- By bet type --");
+  for (const [k, v] of Object.entries(blk.byMarket)) console.log(fmtRow(k, v));
+  console.log("  -- By star tier --");
+  for (const [k, v] of Object.entries(blk.byStars)) console.log(fmtRow(k, v));
+  console.log("  -- By rating --");
+  for (const [k, v] of Object.entries(blk.byRating)) console.log(fmtRow(k, v));
+  console.log("  -- By value tier --");
+  for (const [k, v] of Object.entries(blk.byVerdict)) console.log(fmtRow(k, v));
+}
+
+function runSummary(app) {
+  const store = loadStore();
+  const record = buildExports(store, app);
+
+  console.log("EdgeLine Sports — Headless Model Track Record");
+  console.log(`Generated:     ${record.generatedAt}`);
+  console.log(`First pick:    ${record.firstSavedAt || "none yet"}`);
+  console.log(`Last snapshot: ${record.lastSnapshotAt || "never"}`);
+  console.log(`Last grade:    ${record.lastGradeAt || "never"}`);
+
+  printSection("RECOMMENDED PICKS (3★+ with positive value — matches web app Proof page)", record.recommended);
+  printSection("ALL MODEL PICKS (every spread, moneyline & total recorded)", record.allPicks);
+
+  const lk = record.locks;
+  const lkTitle = "LOCKS (recommended side pick + projected score agrees + picked team has 1+ more day of rest + player depth not against + public betting not against)";
+  console.log("\n" + lkTitle);
+  console.log("=".repeat(lkTitle.length));
+  const lkRow = (label, s) =>
+    fmtRow(label, s) +
+    " | break-even " + (s.breakEvenPct != null ? s.breakEvenPct.toFixed(1) + "%" : "—") +
+    " (std 52.4%)" +
+    (s.winPctVsBreakEven != null ? " | vs break-even " + (s.winPctVsBreakEven >= 0 ? "+" : "") + s.winPctVsBreakEven.toFixed(1) + " pts" : "");
+  console.log(lkRow("OVERALL", lk.overall));
+  console.log("  -- By league --");
+  for (const [k, v] of Object.entries(lk.byLeague)) console.log(lkRow(k, v));
+  console.log("  -- By bet type --");
+  for (const [k, v] of Object.entries(lk.byMarket)) console.log(lkRow(k, v));
+  console.log(`  Picks flagged for Locks: ${lk.flagged}` + (lk.notFlagged ? ` (${lk.notFlagged} recorded before the Lock tier, not flagged)` : ""));
+  if (lk.picks.length) {
+    console.log("  -- Lock picks --");
+    for (const p of lk.picks) console.log(`  ${p.localDate} ${p.L.padEnd(3)} ${p.game} | ${p.label} (${p.odds}) | rest ${p.restPicked} vs ${p.restOpp} | ${p.result || "pending"}`);
+  }
+
+  const pbTitle = "PUBLIC BETTING LAYER (byPublicBets: plus = bigger bettors lean our side, minus = public clearly against our side)";
+  console.log("\n" + pbTitle);
+  console.log("=".repeat(pbTitle.length));
+  console.log("  -- Recommended picks --");
+  for (const k of ["plus", "neutral", "minus", "noData"]) console.log(fmtRow(k, record.recommended.byPublicBets[k]));
+  console.log("  -- All model picks --");
+  for (const k of ["plus", "neutral", "minus", "noData"]) console.log(fmtRow(k, record.allPicks.byPublicBets[k]));
+  console.log(`  Picks recorded before public betting tracking: ${record.allPicks.byPublicBets.notTracked}`);
+
+  console.log("\nExports updated:");
+  console.log("  " + RECORD_JSON);
+  console.log("  " + RECORD_JS);
+  console.log("  " + PICKS_CSV);
+}
+
+function parseArgs(argv) {
+  const cmd = argv[2];
+  const opts = { days: 2, appDir: DEFAULT_APP_DIR };
+  for (const arg of argv.slice(3)) {
+    if (arg.startsWith("--days=")) opts.days = Math.max(1, parseInt(arg.slice(7), 10) || 2);
+    if (arg.startsWith("--app-dir=")) opts.appDir = arg.slice(10);
+  }
+  return { cmd, opts };
+}
+
+async function main() {
+  const { cmd, opts } = parseArgs(process.argv);
+  if (!["snapshot", "grade", "summary"].includes(cmd)) {
+    console.log("Usage: node tracker.mjs <snapshot|grade|summary> [--days=2] [--app-dir=/workspace/sport-app-v9]");
+    process.exit(1);
+  }
+  const app = loadAppSandbox(opts.appDir);
+  if (cmd === "snapshot") await runSnapshot(app, opts);
+  else if (cmd === "grade") await runGrade(app);
+  else if (cmd === "summary") runSummary(app);
+}
+
+main().catch((err) => {
+  console.error("Fatal error:", err);
+  process.exit(1);
+});

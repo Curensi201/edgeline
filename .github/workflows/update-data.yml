@@ -1,0 +1,97 @@
+name: Update EdgeLine data
+
+on:
+  schedule:
+    # Every 2 hours at :17 past, UTC. In Pacific time (UTC-8) that is 12:17, 2:17, 4:17 ... AM/PM.
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      trends:
+        description: "Also rebuild trends now"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: edgeline-update-data
+  cancel-in-progress: false
+
+env:
+  TZ: America/Los_Angeles   # tracker date windows use Pacific calendar days, same as the box
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch ESPN snapshot
+        continue-on-error: true
+        run: node automation/keep-good.mjs espn
+
+      - name: Fetch public betting splits
+        id: pb
+        continue-on-error: true
+        run: node automation/keep-good.mjs public-bets
+
+      - name: Fetch player props
+        continue-on-error: true
+        run: node automation/keep-good.mjs player-props
+
+      - name: Refresh NFL and MLB season extras
+        if: github.event.schedule == '17 10 * * *' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: node automation/keep-good.mjs extras
+
+      - name: Tracker grade
+        run: node automation/tracker/tracker.mjs grade
+
+      - name: Tracker snapshot
+        run: node automation/tracker/tracker.mjs snapshot
+
+      - name: Tracker summary
+        run: node automation/tracker/tracker.mjs summary
+
+      - name: Copy record to site
+        run: |
+          test -s automation/tracker/data/record.js
+          cp automation/tracker/data/record.js data/real/live-record.js
+
+      - name: Rebuild trends (daily, scheduled run nearest 10:17 UTC, or when asked)
+        if: github.event.schedule == '17 10 * * *' || inputs.trends
+        continue-on-error: true
+        run: |
+          cp data/real/trends.js /tmp/trends.prev.js
+          cd automation/trends
+          if node fetch-current.mjs && node fill-weather.mjs fill && node scan.mjs; then
+            node -e 'const vm=require("vm"),fs=require("fs");const c={window:{}};vm.runInNewContext(fs.readFileSync("../../data/real/trends.js","utf8"),c);const t=c.window.EDGELINE_TRENDS;const n=Object.values(t.leagues||{}).reduce((s,l)=>s+(l.trends||[]).length,0);if(!n)throw new Error("trends output empty");console.log("trends kept",n,"dataThrough",t.dataThrough);'
+          else
+            cp /tmp/trends.prev.js ../../data/real/trends.js
+            echo "::warning::trends rebuild failed; kept the previous trends.js"
+          fi
+          if ! node -e 'const vm=require("vm"),fs=require("fs");const c={window:{}};vm.runInNewContext(fs.readFileSync("../../data/real/trends.js","utf8"),c);if(!c.window.EDGELINE_TRENDS)process.exit(1)' 2>/dev/null; then cp /tmp/trends.prev.js ../../data/real/trends.js; fi
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf .keep-good
+          git add -A -- data automation
+          if git diff --cached --quiet; then echo "no changes; nothing to commit"; exit 0; fi
+          git diff --cached --stat
+          git commit -m "Automated data update $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "push attempt $i failed; retrying"; sleep 10
+          done
+          exit 1
