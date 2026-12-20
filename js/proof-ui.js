@@ -1,5 +1,5 @@
 // ============================================================================
-// PROOF PAGE UI (v16: pick-first rows)
+// PROOF PAGE UI (v15)
 // Official tracker record only (window.EDGELINE_LIVE_RECORD).
 // Plain-English record display, By sport / By bet type breakdowns, and
 // clickable pick-by-pick game drill-down.
@@ -123,13 +123,7 @@
       .filter((r) => meta.filter(r))
       .filter((r) => !sport || sport === "all" || r.L === sport)
       .filter((r) => !market || market === "all" || r.market === market)
-      // v16: finished (graded) picks first, newest first, so results are easy to find; waiting picks follow, soonest first.
-      .sort((a, b) => {
-        const ga = a.result ? 0 : 1, gb = b.result ? 0 : 1;
-        if (ga !== gb) return ga - gb;
-        const c = String(a.date || "").localeCompare(String(b.date || ""));
-        return (ga === 0 ? -c : c) || String(b.savedAt || "").localeCompare(String(a.savedAt || ""));
-      });
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.savedAt || "").localeCompare(String(a.savedAt || "")));
   }
 
   function tallyPicks(list) {
@@ -211,30 +205,23 @@
     const mktName = market === "all" ? "All bet types" : (MARKETS.find((x) => x[0] === market)?.[1] || market);
     const sportName = sport === "all" ? "All sports" : sport;
 
-    const mktWord = { spread: "Spread", moneyline: "Moneyline", total: "Over/Under" };
     const rows = list.slice(0, lim).map((r) => {
       const resCls = r.result === "W" ? "win" : r.result === "L" ? "loss" : r.result === "P" ? "push" : "wait";
       const resTxt = r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "Waiting";
       const st = r.stars ? "★".repeat(Math.max(1, Math.min(5, r.stars))) : "";
       const score = r.final ? esc(r.final) : (r.awayScore != null && r.homeScore != null ? esc(r.away + " " + r.awayScore + " – " + r.home + " " + r.homeScore) : "");
-      // v16: the pick is the headline of each row; date, matchup and score are secondary.
-      const odds = fmtOdds(r.odds);
-      return '<div class="pf-row pf-row16">'
-        + '<div class="pf-pk">'
-        + '<span class="pf-pk-main"><span class="pf-pk-k">Our pick</span><b class="pf-pk-v">' + esc(plainPick(r)) + '</b>'
-        + (odds ? '<span class="pf-pk-o">' + esc(odds) + '</span>' : '') + '</span>'
-        + '<span class="pf-res pf-res-big ' + resCls + '">' + resTxt + '</span>'
-        + '</div>'
-        + '<div class="pf-meta">'
-        + '<span>' + esc(fmtDatePT(r.date)) + '</span>'
-        + '<span class="pf-rlg">' + esc(r.L) + '</span>'
-        + '<span class="pf-mmatch">' + esc(r.away + ' @ ' + r.home) + '</span>'
-        + '<span class="pf-mmkt">' + esc(mktWord[r.market] || '') + '</span>'
-        + (st ? '<span class="pf-rstars" aria-label="' + r.stars + ' stars" data-tip="' + r.stars + ' star' + (r.stars === 1 ? '' : 's') + '" tabindex="0">' + st + '</span>' : '')
-        + (r.recommended ? '<span class="pf-mrec">Recommended</span>' : '')
-        + (r.isLock ? '<span class="pf-mrec lock">Lock</span>' : '')
-        + (score ? '<span class="pf-rscore">Final: ' + score + '</span>' : '')
-        + '</div></div>';
+      return '<div class="pf-row">'
+        + '<div class="pf-r1">'
+        + '<span class="pf-rdate">' + esc(fmtDatePT(r.date)) + "</span>"
+        + '<span class="pf-rlg">' + esc(r.L) + "</span>"
+        + '<span class="pf-rmatch">' + esc(r.away + " @ " + r.home) + "</span>"
+        + '<span class="pf-res ' + resCls + '">' + resTxt + "</span>"
+        + "</div>"
+        + '<div class="pf-r2">'
+        + '<span class="pf-rpick"><b>' + esc(plainPick(r)) + '</b> <span class="muted">' + esc(fmtOdds(r.odds)) + "</span></span>"
+        + (st ? '<span class="pf-rstars" aria-label="' + r.stars + ' stars">' + st + "</span>" : "")
+        + (score ? '<span class="pf-rscore">' + score + "</span>" : "")
+        + "</div></div>";
     }).join("");
 
     return '<section class="panel pf-games" id="pfGamesList">'
@@ -289,10 +276,8 @@
     }).filter(Boolean).join("");
     return '<section class="rcard"><div class="rc-h"><h2>Track record</h2><a href="#/' + L + '/proof">Proof ›</a></div>'
       + '<div class="rl-main"><div class="rl-k">Official · Recommended picks · all sports</div>'
-      + '<div class="rl-compact"><span class="rl-cv">' + (o.w || 0) + "-" + (o.l || 0) + "-" + (o.p || 0) + '</span>'
-      + '<span class="rl-cl"><abbr class="gl" tabindex="0" data-tip="Wins">W</abbr>-<abbr class="gl" tabindex="0" data-tip="Losses">L</abbr>-<abbr class="gl" tabindex="0" data-tip="Pushes (ties, bet refunded)">P</abbr></span>'
-      + (dec ? '<span class="rl-cd ' + dCls + '">' + dollars(o.units) + '<small> on $100/pick</small></span>' : "") + "</div>"
-      + '<div class="rl-s">' + (dec ? "Won " + o.w + " of " + dec + " (" + pct + ")" : "None graded yet") + (o.pending ? " · " + o.pending + " waiting" : "") + "</div></div>"
+      + '<div class="rl-v">' + bigRecord(o) + "</div>"
+      + '<div class="rl-s">' + (dec ? '<span class="' + dCls + '">' + dollars(o.units) + "</span> on $100/pick · " + pct + " won" : "None graded yet") + (o.pending ? " · " + o.pending + " waiting" : "") + "</div></div>"
       + '<div class="rl-per">' + per + "</div>"
       + '<p class="rp-note">Updated ' + esc(fmtUpdatedPT(R)) + ". Saved before start, graded from real final scores.</p></section>";
   }

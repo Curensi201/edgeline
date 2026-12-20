@@ -228,76 +228,6 @@
     }
   }
 
-  // ---------- v16: FINAL GAMES (bottom of the homepage, per league) ----------
-  // Finished games from the same scoreboard data the rest of the app uses (live refresh, browser cache or
-  // saved snapshot). Only games the data marks final, with both scores. Pick results come only from the
-  // official tracker record.
-  const FIN_ORDER = { spread: 0, moneyline: 1, total: 2 };
-  function finalPicksFor(L, gid) {
-    const R = window.ProofUI ? window.ProofUI.getRecord() : null;
-    if (!R || !R.picks) return [];
-    return R.picks.filter((r) => r.L === L && String(r.gid) === String(gid) && r.result !== "V")
-      .sort((x, y) => (y.recommended ? 1 : 0) - (x.recommended ? 1 : 0) || (FIN_ORDER[x.market] ?? 9) - (FIN_ORDER[y.market] ?? 9));
-  }
-  function finalsSection(L) {
-    const lg = D.getLeague(L); if (!lg) return "";
-    const hasScore = (v) => v != null && v !== "" && isFinite(Number(v));
-    const fin = (lg.games || []).filter((g) => srcState(g) === "post" && hasScore(g.home.score) && hasScore(g.away.score) && !/CANCEL|POSTPONE/i.test(g.statusText || ""));
-    // Saved-data fallback: a game the saved data hasn't marked final yet, but that the official tracker has
-    // already graded from the real final score, is shown with the tracker's final score.
-    const R0 = window.ProofUI ? window.ProofUI.getRecord() : null;
-    const gradedByGid = {};
-    for (const r of ((R0 && R0.picks) || [])) if (r.L === L && r.result && r.result !== "V" && r.homeScore != null && r.awayScore != null) gradedByGid[String(r.gid)] = r;
-    const seenIds = new Set(fin.map((g) => String(g.id)));
-    for (const g of (lg.games || [])) {
-      const r = gradedByGid[String(g.id)];
-      if (!r || seenIds.has(String(g.id)) || /CANCEL|POSTPONE/i.test(g.statusText || "")) continue;
-      const o = Object.assign({}, g, { home: Object.assign({}, g.home), away: Object.assign({}, g.away), fromTracker: true });
-      o.home.score = r.homeScore; o.away.score = r.awayScore;
-      o.home.winner = r.homeScore > r.awayScore; o.away.winner = r.awayScore > r.homeScore;
-      fin.push(o); seenIds.add(String(g.id));
-    }
-    if (!fin.length) return "";
-    const todayK = dkey(new Date().toISOString());
-    const yK = dkey(new Date(Date.now() - 864e5).toISOString());
-    let list = fin.filter((g) => { const k = dkey(g.date); return k === todayK || k === yK; });
-    let note = "Today and yesterday";
-    if (!list.length) {
-      const lastK = fin.map((g) => dkey(g.date)).sort().pop();
-      list = fin.filter((g) => dkey(g.date) === lastK);
-      note = "Most recent finished games";
-    }
-    list.sort((x, y) => y.date.localeCompare(x.date));
-    const days = byDay(list);
-    // A game added from the tracker fallback still carries the saved data's pre-game record, so its record is left out.
-    const recTxt = (g, sd) => { if (g.fromTracker) return ""; const rc = g[sd].records && (g[sd].records.total || g[sd].records.ytd); return rc ? recWL(rc) : ""; };
-    const resWord = (r) => r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "Waiting";
-    const resCls = (r) => r.result === "W" ? "win" : r.result === "L" ? "loss" : r.result === "P" ? "push" : "wait";
-    const teamRow = (g, sd) => {
-      const t = g[sd], lgT = lg.teams[t.id] || t, rc = recTxt(g, sd);
-      const lost = t.winner === false && (g.home.winner || g.away.winner);
-      return '<div class="fin-t' + (lost ? " lost" : "") + '"' + tcStyle(L, lgT) + '>' + logo(lgT)
-        + '<span class="fin-name">' + esc(t.short || lgT.short || t.name || t.abbr) + '</span>'
-        + '<span class="fin-abbr">' + esc(t.abbr) + '</span>'
-        + (rc ? '<span class="fin-rec">' + esc(rc) + '</span>' : '<span class="fin-rec"></span>')
-        + '<b class="fin-sc">' + esc(String(t.score)) + '</b></div>';
-    };
-    const row = (g) => {
-      const picks = finalPicksFor(L, g.id);
-      const ot = /OT|Shootout|SO\b/i.test(g.statusText || "") ? " OT" : "";
-      const pk = picks.length ? '<div class="fin-picks"><span class="fin-pk-k">Our pick' + (picks.length > 1 ? "s" : "") + '</span>'
-        + picks.map((r) => '<span class="fin-pk' + (r.recommended ? " rec" : "") + '">'
-          + (r.recommended ? '<span class="fin-pk-star" data-tip="Recommended pick: 3+ stars with positive value" tabindex="0">★</span>' : "")
-          + '<b>' + esc(window.ProofUI.plainPick(r)) + '</b>'
-          + '<span class="pf-res ' + resCls(r) + '">' + resWord(r) + '</span></span>').join("") + "</div>" : "";
-      return '<a class="fin-row" href="#/' + L + '/game/' + g.id + '/plays"><div class="fin-st"><span class="fin-final">Final' + ot + '</span><span class="fin-time">' + tlabel(g.date) + '</span></div>'
-        + '<div class="fin-teams">' + teamRow(g, "away") + teamRow(g, "home") + '</div>' + pk + '</a>';
-    };
-    return '<section class="finals" id="finalGames"><div class="fin-h"><h2>Final games</h2><span class="fin-note">' + note + ' · ' + list.length + ' game' + (list.length === 1 ? '' : 's') + '</span></div>'
-      + days.map((d) => '<div class="fin-day">' + dshort(d.k + "T12:00:00") + ' <span>' + d.games.length + ' game' + (d.games.length === 1 ? '' : 's') + '</span></div><div class="fin-grid">' + d.games.map(row).join("") + '</div>').join("")
-      + '<p class="fin-foot">★ marks a recommended pick (3+ stars with positive value). Results come from our official track record. <a href="#/' + L + '/proof">See the Proof page ›</a></p></section>';
-  }
-
   // ---------- ODDS BOARD ----------
   function bookCell(L, g, b, mkt, isReal) {
     if (!b || b.unavailable) return NA("No line posted");
@@ -380,11 +310,11 @@
   }
   function viewOdds() {
     const L = route.L, lg = D.getLeague(L);
-    if (!lg.games.length) return offseason(L) + finalsSection(L);
+    if (!lg.games.length) return offseason(L);
     // v13: only live and upcoming games on the homepage / odds board
     const open = lg.games.filter((g) => !isPast(L, g));
     const head0 = '<div class="pagebar"><div class="pb-title"><h1>' + L + ' <span>Games</span></h1><p class="sub"></p></div></div>';
-    if (!open.length) return head0 + NO_UPCOMING + finalsSection(L);
+    if (!open.length) return head0 + NO_UPCOMING;
     const keys = [...new Set(open.map((g) => dkey(g.date)))];
     const todayK = dkey(new Date().toISOString());
     ui.date = ui.dates[L];
@@ -418,9 +348,8 @@
       const ng = nk ? open.filter((g) => dkey(g.date) === nk) : [];
       if (ng.length) slate += '<section class="nextup"><div class="nu-h"><h2>Next up · ' + dlabel(nk) + ' <span>' + ng.length + " game" + (ng.length === 1 ? "" : "s") + '</span></h2><button class="btn sm" data-d="' + nk + '">Open day ›</button></div>' + ng.slice(0, 10).map((g) => { const a = analyze(L, g); const b = a ? bestPick(a) : null; const t = (sd) => { const tt = sd === "home" ? (a ? a.th : g.home) : (a ? a.ta : g.away); return '<span class="nu-t"' + tcStyle(L, tt) + ">" + logo(tt) + "<b>" + esc(tt.abbr) + '</b><span class="muted">' + esc(gRec(g, sd, tt)) + "</span></span>"; }; return '<a class="nu-row" href="#/' + L + "/game/" + g.id + '/matchup"><span class="nu-time">' + dshort(g.date) + "<br>" + tlabel(g.date) + '</span><span class="nu-m">' + t("away") + '<i>@</i>' + t("home") + '</span><span class="nu-p">' + (b ? (b.noEdge ? '<span class="muted">No value</span>' : "<b>" + esc(pickLabel(L, g, b, a)) + "</b> " + stars(b.stars)) : '<span class="muted">No line yet</span>') + "</span></a>"; }).join("") + (ng.length > 10 ? '<p class="note">+' + (ng.length - 10) + " more</p>" : "") + "</section>";
     }
-    const fin = finalsSection(L); // v16: finished games at the bottom
-    if (ui.gview === "signals") return h + '<div class="slate">' + slate + "</div>" + fin; // v9: Signals uses the full width
-    return h + '<div class="home"><div class="slate">' + slate + '</div><aside class="rail">' + railPicks(L, games) + railProof(L) + railTeams() + "</aside></div>" + fin;
+    if (ui.gview === "signals") return h + '<div class="slate">' + slate + "</div>"; // v9: Signals uses the full width
+    return h + '<div class="home"><div class="slate">' + slate + '</div><aside class="rail">' + railPicks(L, games) + railProof(L) + railTeams() + "</aside></div>";
   }
   const byDay = (games) => { const out = []; for (const g of games) { const k = dkey(g.date); let grp = out.find((x) => x.k === k); if (!grp) out.push(grp = { k, games: [] }); grp.games.push(g); } return out; };
   const two = (x, y) => `<span class="line">${x}</span><span class="line">${y}</span>`;
