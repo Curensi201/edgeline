@@ -212,7 +212,7 @@
     const sportName = sport === "all" ? "All sports" : sport;
 
     const mktWord = { spread: "Spread", moneyline: "Moneyline", total: "Over/Under" };
-    const rows = list.slice(0, lim).map((r) => {
+    const rowHtml = (r) => {
       const resCls = r.result === "W" ? "win" : r.result === "L" ? "loss" : r.result === "P" ? "push" : "wait";
       const resTxt = r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "Waiting";
       const st = r.stars ? "★".repeat(Math.max(1, Math.min(5, r.stars))) : "";
@@ -235,7 +235,15 @@
         + (r.isLock ? '<span class="pf-mrec lock">Lock</span>' : '')
         + (score ? '<span class="pf-rscore">Final: ' + score + '</span>' : '')
         + '</div></div>';
-    }).join("");
+    };
+    // v17b: two labeled sections. Settled (Win/Loss/Push, newest first), then Pending (not graded yet, soonest first).
+    const settled = list.filter((r) => r.result);
+    const pending = list.filter((r) => !r.result);
+    const shownSettled = settled.slice(0, lim);
+    const shownPending = pending.slice(0, Math.max(0, lim - shownSettled.length));
+    const secHead = (label, count) => '<div class="pf-sec">' + label + ' <span class="muted">· ' + count + '</span></div>';
+    const rows = (shownSettled.length ? secHead("Settled", settled.length) + shownSettled.map(rowHtml).join("") : "")
+      + (shownPending.length ? secHead("Pending", pending.length + " waiting") + shownPending.map(rowHtml).join("") : "");
 
     return '<section class="panel pf-games" id="pfGamesList">'
       + '<div class="pf-ghead"><div>'
