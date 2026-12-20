@@ -910,6 +910,7 @@ details.pf-past h2{font-size:20px}details.pf-past[open] .pf-tag{visibility:hidde
 .tr-tag.streak{border-color:rgba(163,230,53,.45);color:var(--accent);background:rgba(163,230,53,.09)}
 .tr-rec{padding:2px 7px;border-radius:999px;font-size:11.5px;border:1px solid var(--line)}
 .tr-rec.held{color:var(--green,#4ade80);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+.tr-rec.last{color:var(--text,#e5e7eb);background:var(--card2)}
 .tr-rec.cool{color:var(--muted);background:var(--card2)}
 .tr-span{margin-left:auto;color:var(--muted);font-family:var(--num);font-size:12px}
 .tr-txt{margin:0;font-size:14.5px;line-height:1.38;color:var(--ink)}

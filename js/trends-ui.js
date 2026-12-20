@@ -234,11 +234,17 @@
     return dedup;
   }
 
-  function recentPill(t) {
-    if (!t.recent || t.recent.held == null) return "";
-    const cls = t.recent.held ? "tr-rec held" : "tr-rec cool";
-    const word = t.recent.held ? "Held" : "Cooled";
-    return '<span class="' + cls + '" data-tip="How this trend performed in the most recent season it came up">' + word + " in " + t.recent.season + " (" + esc(t.recent.rec) + ")</span>";
+  // v17: plain-words markers for current trends: this season's record and the last 5 times it came up.
+  const SEASON_WORD = { NFL: "This season", NBA: "This season", NHL: "This season", MLB: "2026 season" };
+  function recentPill(L, t) {
+    let h = "";
+    if (t.current && t.current.rec) {
+      h += '<span class="tr-rec held" data-tip="' + (L === "MLB" ? "Record in the 2026 season, in this situation" : "Record this season, in this situation") + '">' + SEASON_WORD[L] + " " + esc(t.current.rec) + "</span>";
+    }
+    if (t.last5 && t.last5.rec && t.last5.n) {
+      h += '<span class="tr-rec last" data-tip="Record the last ' + t.last5.n + ' times this situation came up">Last ' + t.last5.n + ": " + esc(t.last5.rec) + "</span>";
+    }
+    return h;
   }
 
   function trendCardHtml(L, t, teamLinkFn) {
@@ -248,7 +254,7 @@
     const tag = t.streak ? '<span class="tr-tag streak">Streak</span>' : '<span class="tr-tag">' + esc(dim) + "</span>";
     const spanTxt = t.since === t.through ? String(t.since) : (t.since + "–" + t.through);
     return '<article class="tr-card">'
-      + '<div class="tr-top"><span class="tr-mkt">' + esc(mkt) + "</span>" + tag + recentPill(t) + '<span class="tr-span">' + esc(spanTxt) + "</span></div>"
+      + '<div class="tr-top"><span class="tr-mkt">' + esc(mkt) + "</span>" + tag + recentPill(L, t) + '<span class="tr-span">' + esc(spanTxt) + "</span></div>"
       + '<p class="tr-txt">' + esc(t.text) + "</p>"
       + '<div class="tr-meta"><b class="tr-recnum ' + (isPos ? "up" : "down") + '">' + esc(t.rec) + "</b>"
       + '<span class="muted">' + t.n + " decided games</span>"
@@ -274,14 +280,14 @@
     const ms = matchGame(L, g, a);
     if (!ms.length) return "";
     const list = ms.slice(0, limit || 3);
-    return '<section class="panel mxp tr-match-panel"><h3>Trends that apply to this game <span class="h3s">' + ms.length + ' real historical match' + (ms.length === 1 ? "" : "es") + ' · informational only</span></h3>'
+    return '<section class="panel mxp tr-match-panel"><h3>Trends that apply to this game <span class="h3s">' + ms.length + ' current trend' + (ms.length === 1 ? "" : "s") + ' · informational only</span></h3>'
       + '<div class="tr-list compact">' + list.map((t) => trendCardHtml(L, t, null)).join("") + "</div>"
       + '<p class="tr-foot"><a href="#/' + L + '/trends">Browse all ' + L + ' trends ›</a></p></section>';
   }
 
   function renderView(L, ui, helpers) {
     const ld = getLeagueData(L);
-    if (!ld || !ld.trends) return '<div class="empty">Historical trends have not been built yet for ' + esc(L) + ".</div>";
+    if (!ld || !ld.trends) return '<div class="empty">Trends have not been built yet for ' + esc(L) + ".</div>";
 
     const fTeam = ui.trTeam || "all";
     const fMkt = ui.trMkt || "all";
@@ -294,7 +300,6 @@
     if (fMkt === "streak") list = list.filter((t) => t.streak);
     else if (fMkt !== "all") list = list.filter((t) => t.market === fMkt);
     if (fDim !== "all") list = list.filter((t) => t.dim === fDim);
-    if (fHeld) list = list.filter((t) => t.recent && t.recent.held === true);
 
     const teams = Array.from(new Map(ld.trends.map((t) => [t.team, t.teamName])).entries()).sort((a, b) => a[1].localeCompare(b[1]));
     const dims = Array.from(new Set(ld.trends.map((t) => t.dim))).sort();
@@ -305,7 +310,7 @@
     const teamLinkFn = helpers && helpers.teamLinkByAbbr ? helpers.teamLinkByAbbr : null;
 
     let h = '<div class="pagehead"><div><h1>' + L + ' Trends</h1>'
-      + '<p class="sub">Unusual real historical splits scanned across ' + ld.gamesScanned.toLocaleString() + ' games (' + ld.seasons.su[0] + '–' + ld.seasons.su[1] + ' straight up' + oddsNote + '). Ranked by strength and sample size.</p></div></div>'
+      + '<p class="sub">Current trends only: patterns still holding this season, from ' + ld.gamesScanned.toLocaleString() + ' games (' + ld.seasons.su[0] + '–' + ld.seasons.su[1] + ' straight up' + oddsNote + '). Ranked by strength and sample size.</p></div></div>'
       + '<div class="tr-controls">'
       + '<div class="seg" id="trMktSeg" role="group" aria-label="Trend type">'
       + [["all", "All"], ["streak", "Streaks"], ["SU", "Straight up"], ["ATS", MKT_LABEL(L, "ATS")], ["OU", "Over / Under"]]
@@ -318,14 +323,13 @@
       + '<select id="trDimSel" aria-label="Filter by situation"><option value="all">All situations</option>'
       + dims.map((d) => '<option value="' + esc(d) + '"' + (fDim === d ? " selected" : "") + ">" + esc(DIM_LABEL[d] || d) + "</option>").join("")
       + "</select>"
-      + '<label class="tr-chk"><input type="checkbox" id="trHeldChk"' + (fHeld ? " checked" : "") + '><span>Held last season</span></label>'
       + "</div></div>"
-      + '<p class="note">Informational only — historical patterns do not feed into our model or star ratings, and past streaks do not guarantee future results.</p>';
+      + '<p class="note">Only trends that are still holding this season (the 2026 season for MLB) are shown. Informational only — trends do not feed into our model or star ratings, and past streaks do not guarantee future results.</p>';
 
     if (!list.length) {
-      h += '<div class="empty">No historical trends match these filters. Try widening the team or situation filter.</div>';
+      h += '<div class="empty">No current trends match these filters. Try widening the team or situation filter.</div>';
     } else {
-      h += '<div class="tr-count muted">Showing ' + Math.min(list.length, lim) + ' of ' + list.length + ' strongest trends</div>'
+      h += '<div class="tr-count muted">Showing ' + Math.min(list.length, lim) + ' of ' + list.length + ' current trends</div>'
         + '<div class="tr-grid">' + list.slice(0, lim).map((t) => trendCardHtml(L, t, teamLinkFn)).join("") + "</div>";
       if (list.length > lim) h += '<button class="morebtn" data-lim="trLimit">Show more trends (' + (list.length - lim) + ' left)</button>';
     }
