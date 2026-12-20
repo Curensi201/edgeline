@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeLine Sports</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#/NFL/odds"><span class="logo-mark">EL</span><span class="brand-name">EdgeLine</span></a>
+    <nav class="tabs" id="tabNav" aria-label="Main sections"></nav>
+    <nav class="leagues" id="leagueNav" aria-label="League"></nav>
+    <div class="data-status" id="dataStatus"></div>
+  </div>
+</header>
+<div class="strip" id="scoreStrip" aria-label="Scores" hidden></div>
+<main id="app"></main>
+<footer class="foot">
+  <details id="about"><summary>About this data &amp; the demo model</summary>
+    <div class="aboutbody">
+      <p><b>Picks come from a simple, transparent demo model.</b> They are not guarantees. The Proof page shows our official live track record across all four leagues (every pick saved before the game starts and graded from real final scores). Historical trends are informational only and do not feed into the model. For entertainment and research; bet responsibly.</p>
+      <p><b>How data is marked:</b> plain values are real. Where they come from is listed on the <a href="#/sources">Sources</a> page. <span class="badge derived">derived</span> is computed from real data. <span class="badge model">model</span> is a model estimate. <span class="smp">Orange dashed underline</span> and <span class="badge sample">sample</span> mean mock data used only to show the layout, not real. A light dotted underline (like <abbr class="gl" tabindex="0" data-g="ATS">ATS</abbr>) means you can hover or tap the term to see what it stands for. When the free sources do not have a value, it is left out.</p>
+    </div>
+  </details>
+  <div class="footline"><span>EdgeLine Sports · demo model · some data is sample</span><button class="linkbtn" data-about>What does that mean?</button><a class="srclink" href="#/sources">Sources</a></div>
+</footer>
+<script src="data/real/espn-snapshot.js"></script>
+<script src="data/real/nflverse-nfl.js"></script>
+<script src="data/real/mlb-statsapi.js"></script>
+<script src="data/real/player-props.js"></script>
+<script src="data/real/public-bets.js"></script>
+<script src="data/sample/sample-data.js"></script>
+<script src="data/reference/unbroken-records.js"></script>
+<script src="data/reference/team-colors.js"></script>
+<script src="js/espn-normalize.js"></script>
+<script src="js/model.js"></script>
+<script src="js/player-depth.js"></script>
+<script src="js/public-bets.js"></script>
+<script src="js/data-layer.js"></script>
+<script src="js/glossary.js"></script>
+<script src="data/real/live-record.js"></script>
+<script src="data/real/trends.js"></script>
+<script src="js/trends-ui.js"></script>
+<script src="js/proof-ui.js"></script>
+<script src="js/pbp.js"></script>
+<script src="js/history.js"></script>
+<script src="js/auto-update.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

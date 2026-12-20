@@ -1,0 +1,300 @@
+// ============================================================================
+// PROOF PAGE UI (v15)
+// Official tracker record only (window.EDGELINE_LIVE_RECORD).
+// Plain-English record display, By sport / By bet type breakdowns, and
+// clickable pick-by-pick game drill-down.
+// ============================================================================
+(function (global) {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const LEAGUES = ["NFL", "NBA", "NHL", "MLB"];
+  const MARKETS = [["spread", "Spread"], ["moneyline", "Moneyline"], ["total", "Over/Under"]];
+  const TIER_META = {
+    recommended: {
+      name: "Recommended",
+      desc: "Our 3+ star picks with positive value at the price.",
+      filter: (r) => !!r.recommended,
+    },
+    locks: {
+      name: "Locks",
+      desc: "Recommended spread or moneyline pick where our projected score agrees, our team has a rest edge, and neither player depth nor public betting is against it.",
+      filter: (r) => r.isLock === true,
+    },
+    allPicks: {
+      name: "All picks",
+      desc: "Every spread, moneyline, and over/under pick graded by our model.",
+      filter: () => true,
+    },
+  };
+
+  function isVoid(r) {
+    if (r.result === "V") return true;
+    return r.market === "spread" && r.line != null && Math.abs(r.line) > ((r.L === "NHL" || r.L === "MLB") ? 4 : 40);
+  }
+
+  function getRecord() {
+    const R = global.EDGELINE_LIVE_RECORD;
+    return R && R.recommended ? R : null;
+  }
+
+  function dollars(units) {
+    if (units == null || isNaN(units)) return "$0";
+    const d = Math.round(Number(units) * 100);
+    if (d === 0) return "$0";
+    return (d > 0 ? "+$" : "-$") + Math.abs(d).toLocaleString();
+  }
+
+  function profitLine(o) {
+    if (!o || !o.graded) return '<span class="muted">No graded picks yet</span>';
+    const d = Math.round((o.units || 0) * 100);
+    const cls = d > 0 ? "up" : d < 0 ? "down" : "muted";
+    return '<b class="' + cls + '">' + dollars(o.units) + '</b> if you bet $100 on every pick';
+  }
+
+  function bigRecord(o) {
+    const w = o.w || 0, l = o.l || 0, p = o.p || 0;
+    const parts = [
+      '<span class="pf-w">' + w + " " + (w === 1 ? "Win" : "Wins") + "</span>",
+      '<span class="pf-l">' + l + " " + (l === 1 ? "Loss" : "Losses") + "</span>",
+    ];
+    if (p > 0) parts.push('<span class="pf-p">' + p + ' <abbr class="gl" tabindex="0" data-tip="Tie — your bet is refunded">' + (p === 1 ? "Push" : "Pushes") + "</abbr></span>");
+    return parts.join('<span class="pf-dot">·</span>');
+  }
+
+  function decidedLine(o) {
+    const dec = (o.w || 0) + (o.l || 0);
+    if (!dec) return o.pending ? o.pending + " waiting on final scores" : "No decided picks yet";
+    const pct = Math.round((o.w / dec) * 100);
+    return "Won " + o.w + " of " + dec + " decided picks (" + pct + "%)" + (o.pending ? " · " + o.pending + " waiting" : "");
+  }
+
+  function fmtDatePT(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      const wd = d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" });
+      const md = d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" });
+      return wd + " " + md;
+    } catch {
+      return d.toLocaleDateString();
+    }
+  }
+
+  function fmtUpdatedPT(R) {
+    const iso = R.lastGradeAt || R.generatedAt;
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      const wd = d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" });
+      const md = d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" });
+      const tm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" });
+      return wd + " " + md + " " + tm + " PT";
+    } catch {
+      return d.toLocaleString();
+    }
+  }
+
+  function plainPick(r) {
+    if (r.market === "moneyline") {
+      const tm = r.side === "home" ? r.home : r.away;
+      return tm + " to win";
+    }
+    if (r.market === "total") {
+      return (r.side === "over" ? "Over " : "Under ") + r.line;
+    }
+    if (r.market === "spread") {
+      const tm = r.side === "home" ? r.home : r.away;
+      const ln = r.line > 0 ? "+" + r.line : (r.line === 0 ? "PK" : String(r.line));
+      return tm + " " + ln;
+    }
+    return r.label || "";
+  }
+
+  function fmtOdds(n) {
+    if (n == null || isNaN(n)) return "";
+    return n > 0 ? "+" + n : String(n);
+  }
+
+  function filterPicks(R, tier, sport, market) {
+    const all = (R.picks || []).filter((r) => !isVoid(r));
+    const meta = TIER_META[tier] || TIER_META.recommended;
+    return all
+      .filter((r) => meta.filter(r))
+      .filter((r) => !sport || sport === "all" || r.L === sport)
+      .filter((r) => !market || market === "all" || r.market === market)
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.savedAt || "").localeCompare(String(a.savedAt || "")));
+  }
+
+  function tallyPicks(list) {
+    let w = 0, l = 0, p = 0, pending = 0, units = 0;
+    for (const r of list) {
+      if (r.result === "W") { w++; units += r.units || 0; }
+      else if (r.result === "L") { l++; units += r.units || 0; }
+      else if (r.result === "P") { p++; }
+      else pending++;
+    }
+    return { total: list.length, graded: w + l + p, pending, w, l, p, units: Math.round(units * 100) / 100 };
+  }
+
+  function renderTierCard(R, tierKey, ui) {
+    const data = R[tierKey];
+    if (!data || !data.overall) return "";
+    const meta = TIER_META[tierKey];
+    const o = data.overall;
+    const isSel = (ui.pfTier || "recommended") === tierKey;
+    const splitMode = (ui.pfSplit && ui.pfSplit[tierKey]) || "sport";
+
+    // Build breakdown rows (hide 0 graded AND 0 pending)
+    let rowsHtml = "";
+    if (splitMode === "sport") {
+      const items = LEAGUES.map((L) => [L, L, data.byLeague && data.byLeague[L]]).filter(([, , x]) => x && (x.graded > 0 || x.pending > 0));
+      rowsHtml = items.length ? items.map(([k, label, x]) => {
+        const dec = (x.w || 0) + (x.l || 0);
+        const pct = dec ? Math.round((x.w / dec) * 100) + "%" : "—";
+        const active = isSel && ui.pfSport === k && (ui.pfMarket || "all") === "all";
+        const dCls = (x.units || 0) > 0 ? "up" : (x.units || 0) < 0 ? "down" : "muted";
+        return '<button type="button" class="pf-chip' + (active ? " on" : "") + '" data-pf-tier="' + tierKey + '" data-pf-sport="' + k + '" data-pf-market="all">'
+          + '<span class="pf-ck">' + esc(label) + "</span>"
+          + '<span class="pf-cv"><b>' + x.w + "W-" + x.l + "L" + (x.p ? "-" + x.p + "P" : "") + "</b>"
+          + (dec ? ' <small>' + pct + ' · <span class="' + dCls + '">' + dollars(x.units) + "</span></small>" : ' <small>' + x.pending + " waiting</small>")
+          + "</span></button>";
+      }).join("") : '<span class="muted">No picks yet.</span>';
+    } else {
+      const items = MARKETS.map(([k, label]) => [k, label, data.byMarket && data.byMarket[k]]).filter(([, , x]) => x && (x.graded > 0 || x.pending > 0));
+      rowsHtml = items.length ? items.map(([k, label, x]) => {
+        const dec = (x.w || 0) + (x.l || 0);
+        const pct = dec ? Math.round((x.w / dec) * 100) + "%" : "—";
+        const active = isSel && ui.pfMarket === k && (ui.pfSport || "all") === "all";
+        const dCls = (x.units || 0) > 0 ? "up" : (x.units || 0) < 0 ? "down" : "muted";
+        return '<button type="button" class="pf-chip' + (active ? " on" : "") + '" data-pf-tier="' + tierKey + '" data-pf-sport="all" data-pf-market="' + k + '">'
+          + '<span class="pf-ck">' + esc(label) + "</span>"
+          + '<span class="pf-cv"><b>' + x.w + "W-" + x.l + "L" + (x.p ? "-" + x.p + "P" : "") + "</b>"
+          + (dec ? ' <small>' + pct + ' · <span class="' + dCls + '">' + dollars(x.units) + "</span></small>" : ' <small>' + x.pending + " waiting</small>")
+          + "</span></button>";
+      }).join("") : '<span class="muted">No picks yet.</span>';
+    }
+
+    return '<section class="pf-tier' + (isSel ? " on" : "") + '">'
+      + '<div class="pf-tier-head">'
+      + '<button type="button" class="pf-tier-btn" data-pf-tier="' + tierKey + '" data-pf-sport="all" data-pf-market="all">'
+      + '<div class="pf-tier-top"><span class="pf-tier-name">' + esc(meta.name) + '</span><span class="pf-tier-see">' + (isSel ? "Viewing games ↓" : "See " + o.total + (o.total === 1 ? " pick ›" : " picks ›")) + "</span></div>"
+      + '<p class="pf-tier-desc">' + esc(meta.desc) + "</p>"
+      + '<div class="pf-big">' + bigRecord(o) + "</div>"
+      + '<div class="pf-dec">' + esc(decidedLine(o)) + "</div>"
+      + '<div class="pf-prof">' + profitLine(o) + "</div>"
+      + "</button>"
+      + "</div>"
+      + '<div class="pf-splitbar">'
+      + '<div class="seg pf-seg" role="group" aria-label="Breakdown for ' + esc(meta.name) + '">'
+      + '<button type="button" class="' + (splitMode === "sport" ? "on" : "") + '" data-pf-split="' + tierKey + ':sport">By sport</button>'
+      + '<button type="button" class="' + (splitMode === "market" ? "on" : "") + '" data-pf-split="' + tierKey + ':market">By bet type</button>'
+      + "</div></div>"
+      + '<div class="pf-chips">' + rowsHtml + "</div>"
+      + "</section>";
+  }
+
+  function renderPicksList(R, ui) {
+    const tier = ui.pfTier || "recommended";
+    const sport = ui.pfSport || "all";
+    const market = ui.pfMarket || "all";
+    const lim = ui.pfLimit || 25;
+
+    const list = filterPicks(R, tier, sport, market);
+    const t = tallyPicks(list);
+    const mktName = market === "all" ? "All bet types" : (MARKETS.find((x) => x[0] === market)?.[1] || market);
+    const sportName = sport === "all" ? "All sports" : sport;
+
+    const rows = list.slice(0, lim).map((r) => {
+      const resCls = r.result === "W" ? "win" : r.result === "L" ? "loss" : r.result === "P" ? "push" : "wait";
+      const resTxt = r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "Waiting";
+      const st = r.stars ? "★".repeat(Math.max(1, Math.min(5, r.stars))) : "";
+      const score = r.final ? esc(r.final) : (r.awayScore != null && r.homeScore != null ? esc(r.away + " " + r.awayScore + " – " + r.home + " " + r.homeScore) : "");
+      return '<div class="pf-row">'
+        + '<div class="pf-r1">'
+        + '<span class="pf-rdate">' + esc(fmtDatePT(r.date)) + "</span>"
+        + '<span class="pf-rlg">' + esc(r.L) + "</span>"
+        + '<span class="pf-rmatch">' + esc(r.away + " @ " + r.home) + "</span>"
+        + '<span class="pf-res ' + resCls + '">' + resTxt + "</span>"
+        + "</div>"
+        + '<div class="pf-r2">'
+        + '<span class="pf-rpick"><b>' + esc(plainPick(r)) + '</b> <span class="muted">' + esc(fmtOdds(r.odds)) + "</span></span>"
+        + (st ? '<span class="pf-rstars" aria-label="' + r.stars + ' stars">' + st + "</span>" : "")
+        + (score ? '<span class="pf-rscore">' + score + "</span>" : "")
+        + "</div></div>";
+    }).join("");
+
+    return '<section class="panel pf-games" id="pfGamesList">'
+      + '<div class="pf-ghead"><div>'
+      + '<h3>Games behind this record</h3>'
+      + '<p class="pf-gsub">' + esc(TIER_META[tier].name + " · " + sportName + " · " + mktName) + " — " + bigRecord(t) + (t.pending ? ' · <span class="muted">' + t.pending + " waiting</span>" : "") + "</p>"
+      + "</div></div>"
+      + '<div class="pf-filters">'
+      + '<select id="pfTierSel" aria-label="Tier">'
+      + [["recommended", "Recommended"], ["locks", "Locks"], ["allPicks", "All picks"]].map(([k, n]) => '<option value="' + k + '"' + (tier === k ? " selected" : "") + ">" + n + "</option>").join("")
+      + "</select>"
+      + '<select id="pfSportSel" aria-label="Sport"><option value="all">All sports</option>'
+      + LEAGUES.map((L) => '<option value="' + L + '"' + (sport === L ? " selected" : "") + ">" + L + "</option>").join("")
+      + "</select>"
+      + '<select id="pfMktSel" aria-label="Bet type"><option value="all">All bet types</option>'
+      + MARKETS.map(([k, n]) => '<option value="' + k + '"' + (market === k ? " selected" : "") + ">" + n + "</option>").join("")
+      + "</select>"
+      + "</div>"
+      + (list.length
+          ? '<div class="pf-rows">' + rows + "</div>"
+            + (list.length > lim ? '<button type="button" class="morebtn" id="pfShowMore">Show more (' + (list.length - lim) + " left)</button>" : "")
+          : '<div class="empty sm">No picks match this filter.</div>')
+      + "</section>";
+  }
+
+  function renderView(ui) {
+    const R = getRecord();
+    if (!R) return '<div class="pagehead"><div><h1>Proof</h1></div></div><section class="panel"><div class="empty">Official record file is not loaded.</div></section>';
+
+    const upd = fmtUpdatedPT(R);
+    return '<div class="pagehead"><div><h1>Proof</h1>'
+      + '<p class="sub">Official live track record across all four sports. Every pick is saved before the game starts and graded from the real final score.' + (upd ? " Updated " + esc(upd) + "." : "") + "</p></div></div>"
+      + '<div class="pf-tiers">'
+      + renderTierCard(R, "recommended", ui)
+      + renderTierCard(R, "locks", ui)
+      + renderTierCard(R, "allPicks", ui)
+      + "</div>"
+      + renderPicksList(R, ui);
+  }
+
+  function renderRailSummary(L) {
+    const R = getRecord();
+    if (!R) return "";
+    const o = R.recommended.overall;
+    const dec = (o.w || 0) + (o.l || 0);
+    const pct = dec ? Math.round((o.w / dec) * 100) + "%" : "—";
+    const dCls = (o.units || 0) > 0 ? "up" : (o.units || 0) < 0 ? "down" : "muted";
+    const per = LEAGUES.map((LL) => {
+      const x = R.recommended.byLeague && R.recommended.byLeague[LL];
+      if (!x || (!x.graded && !x.pending)) return "";
+      return '<span class="rl-l' + (LL === L ? " on" : "") + '"><b>' + LL + "</b> " + x.w + "-" + x.l + (x.p ? "-" + x.p : "") + (x.pending ? ' <small>' + x.pending + " waiting</small>" : "") + "</span>";
+    }).filter(Boolean).join("");
+    return '<section class="rcard"><div class="rc-h"><h2>Track record</h2><a href="#/' + L + '/proof">Proof ›</a></div>'
+      + '<div class="rl-main"><div class="rl-k">Official · Recommended picks · all sports</div>'
+      + '<div class="rl-v">' + bigRecord(o) + "</div>"
+      + '<div class="rl-s">' + (dec ? '<span class="' + dCls + '">' + dollars(o.units) + "</span> on $100/pick · " + pct + " won" : "None graded yet") + (o.pending ? " · " + o.pending + " waiting" : "") + "</div></div>"
+      + '<div class="rl-per">' + per + "</div>"
+      + '<p class="rp-note">Updated ' + esc(fmtUpdatedPT(R)) + ". Saved before start, graded from real final scores.</p></section>";
+  }
+
+  function renderPicksBar(L) {
+    const R = getRecord();
+    if (!R) return "";
+    const o = R.recommended.overall;
+    const dec = (o.w || 0) + (o.l || 0);
+    const dCls = (o.units || 0) > 0 ? "up" : (o.units || 0) < 0 ? "down" : "muted";
+    return '<a class="proofbar" href="#/' + L + '/proof">'
+      + '<span class="tr-k">Official track record · Recommended</span> '
+      + '<b>' + o.w + " Wins · " + o.l + " Losses" + (o.p ? " · " + o.p + " Push" : "") + '</b>'
+      + (dec ? ' <span class="' + dCls + '">' + dollars(o.units) + " on $100/pick</span>" : "")
+      + '<span class="muted">' + (o.pending ? o.pending + " waiting" : "") + '</span>'
+      + '<span class="pb-go">See the proof ›</span></a>';
+  }
+
+  global.ProofUI = { renderView, renderRailSummary, renderPicksBar, filterPicks, tallyPicks, plainPick, dollars, getRecord };
+})(window);
