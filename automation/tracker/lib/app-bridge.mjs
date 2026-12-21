@@ -124,8 +124,9 @@ export function loadAppSandbox(appDir = DEFAULT_APP_DIR) {
     if (!th || !ta) return null;
     const tbH = D.getTeamBetting(L, th);
     const tbA = D.getTeamBetting(L, ta);
+    const NB = { ats: {}, ou: {} };
     const mk = D.getGameMarket(L, g);
-    const pub = mk.public;
+    const pub = mk.public || { spread: {}, ml: {}, total: {} };
     const gap = (a, b) => a - b;
     const sideBy = (money, tix, hi, lo) => (gap(money, tix) >= 10 ? hi : gap(money, tix) <= -10 ? lo : "");
     const wx = D.getWeather(L, g);
@@ -138,22 +139,22 @@ export function loadAppSandbox(appDir = DEFAULT_APP_DIR) {
       injuries: g.injuries ? { home: g.injuries.home.length, away: g.injuries.away.length } : null,
       rest: { home: D.getRest(L, g, "home")?.days ?? null, away: D.getRest(L, g, "away")?.days ?? null },
       sample: {
-        atsHomePct: rpct(tbH.ats.overall),
-        atsAwayPct: rpct(tbA.ats.overall),
-        ouHomeOverPct: rpct(tbH.ou.overall),
-        ouAwayOverPct: rpct(tbA.ou.overall),
-        situationalHomePct: rpct(tbH.ats.home),
-        situationalAwayPct: rpct(tbA.ats.road),
-        situationalHomeRec: tbH.ats.home ? rec(tbH.ats.home) : null,
-        atsHomeRec: tbH.ats.overall ? rec(tbH.ats.overall) : null,
-        atsAwayRec: tbA.ats.overall ? rec(tbA.ats.overall) : null,
-        situationalAwayRec: tbA.ats.road ? rec(tbA.ats.road) : null,
+        atsHomePct: rpct((tbH.ats ? tbH : NB).ats.overall),
+        atsAwayPct: rpct((tbA.ats ? tbA : NB).ats.overall),
+        ouHomeOverPct: rpct((tbH.ats ? tbH : NB).ou.overall),
+        ouAwayOverPct: rpct((tbA.ats ? tbA : NB).ou.overall),
+        situationalHomePct: rpct((tbH.ats ? tbH : NB).ats.home),
+        situationalAwayPct: rpct((tbA.ats ? tbA : NB).ats.road),
+        situationalHomeRec: (tbH.ats ? tbH : NB).ats.home ? rec((tbH.ats ? tbH : NB).ats.home) : null,
+        atsHomeRec: (tbH.ats ? tbH : NB).ats.overall ? rec((tbH.ats ? tbH : NB).ats.overall) : null,
+        atsAwayRec: (tbA.ats ? tbA : NB).ats.overall ? rec((tbA.ats ? tbA : NB).ats.overall) : null,
+        situationalAwayRec: (tbA.ats ? tbA : NB).ats.road ? rec((tbA.ats ? tbA : NB).ats.road) : null,
         sharpSpreadSide: sideBy(pub.spread.homeMoney, pub.spread.homeTickets, "home", "away"),
         sharpMlSide: sideBy(pub.ml.homeMoney, pub.ml.homeTickets, "home", "away"),
         sharpTotalSide: sideBy(pub.total.overMoney, pub.total.overTickets, "over", "under"),
       },
     };
-    inp.src = { atsTrend: tbH.src, situational: tbH.src, ouTrend: tbH.src };
+    inp.src = { atsTrend: D.betModelSrc(L), situational: D.betModelSrc(L), ouTrend: D.betModelSrc(L) }; // v23.2: same as app; NBA/NHL/MLB betting inputs stay unscored
     if (L === "NFL") {
       const kn = D.getKeyNumbers();
       if (kn && kn.src === "real" && kn.NFLmargin) inp.keyPct = kn.NFLmargin;

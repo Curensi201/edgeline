@@ -105,9 +105,16 @@
   const getTeamBetting = (L, team) => memo("tb" + L + team.id, () => {
     const real = L === "NFL" && NV() && NV().teams[team.abbr];
     if (real) return Object.assign({ src: "real", source: "nflverse" }, real, { situational: Object.assign({}, real.situational) });
-    return global.SampleData.teamBetting(L, team);
+    // v23.2: NBA, NHL, MLB use real records computed from closing lines (data/real/team-betting.js).
+    const tb = TB() && TB().leagues[L] && TB().leagues[L].teams[team.abbr];
+    if (tb) return Object.assign({ src: "real", source: "closing lines" }, tb, { situational: Object.assign({}, tb.situational) });
+    return { src: "unavailable", ats: {}, ou: {}, situational: {} };
   });
-  const betSrc = (L) => (L === "NFL" && NV() ? "real" : "sample");
+  const TB = () => global.TEAM_BETTING || null;
+  const betSrc = (L) => (L === "NFL" && NV() ? "real" : TB() && TB().leagues[L] && Object.keys(TB().leagues[L].teams || {}).length ? "real" : "unavailable");
+  // v23.2: betting-record source label for the model input. Only NFL records were ever scored; NBA/NHL/MLB
+  // ATS inputs stay marked "sample" so the model keeps ignoring them exactly as before (model math unchanged).
+  const betModelSrc = (L) => (L === "NFL" && NV() ? "real" : "sample");
   // Head-to-head with closing lines (NFL, nflverse 1999+). Returns null when not available.
   function getH2H(L, game) {
     if (L !== "NFL" || !NV()) return null;
@@ -121,17 +128,16 @@
     return ts.find((t) => t.name === team.name) || ts.find((t) => last(t.name) === last(team.name)) || null;
   }
   const getTeamEfficiency = (L, team) => memo("te" + L + team.id, () => {
-    const s = global.SampleData.teamEfficiency(L, team);
     if (L === "MLB") { const m = mlbReal(team); if (m && m.pitching && m.hitting) return { src: "real", source: "MLB Stats API", teamERA: m.pitching.era, teamOPS: m.hitting.ops, whip: m.pitching.whip, k9: m.pitching.strikeoutsPer9, pitchesPerGame: m.pitching.numberOfPitches && m.pitching.gamesPlayed ? Math.round(m.pitching.numberOfPitches / m.pitching.gamesPlayed) : null, homeRuns: m.hitting.homeRuns, avg: m.hitting.avg }; }
-    return s;
+    return { src: "unavailable" };
   });
-  const getGameMarket = (L, game) => memo("gm" + L + game.id, () => global.SampleData.gameMarket(L, game));
-  const getPropLine = (key, proj, kind) => memo("pl" + key + kind, () => global.SampleData.propLine(key, proj, kind));
+  const getGameMarket = (L, game) => memo("gm" + L + game.id, () => ({ src: "unavailable", books: [], public: null })); // v23.2: no sample books
+  const getPropLine = (key, proj, kind) => memo("pl" + key + kind, () => ({ src: "unavailable" })); // v23.2: only real prop lines are shown
   const getKeyNumbers = () => {
     if (NV()) { const k = NV().keyNumbers; const out = { src: "real", source: "nflverse " + NV().histMeta.from + "-" + NV().histMeta.to, NFL: {}, NFLmargin: {} }; for (const [n, v] of Object.entries(k)) { out.NFL[n] = v.pushPct; out.NFLmargin[n] = v.marginPct; } return out; }
-    return global.SampleData.keyNumbers;
+    return { src: "unavailable" };
   };
-  const getTrackRecord = () => global.SampleData.trackRecord; // null = not graded on real results yet
+  const getTrackRecord = () => null; // null = not graded on real results yet
   // REAL player game logs (ESPN athlete gamelog) + REAL DraftKings player prop lines (ESPN core odds API).
   // File: data/real/player-props.js, built by tools/fetch-player-props.mjs. Prices: the free feed lists the two
   // sides without naming them; first listed = Over (inferred, see README). NFL lines come without prices.
@@ -140,5 +146,5 @@
   const getRealPropLines = (L, gid) => (PP() && PP().leagues[L] && PP().leagues[L].lines[gid]) || [];
   const propsMeta = () => PP() ? { fetchedAt: PP().fetchedAt, source: PP().source } : null;
 
-  global.DataLayer = { load, state, getLeague, getGame, getTeam, getRest, getWeather, getTeamBetting, getTeamEfficiency, getGameMarket, getPropLine, getKeyNumbers, getTrackRecord, getPlayerLog, getRealPropLines, propsMeta, getH2H, betSrc, recParse, pctOf, applyUpdate, rawLeague, readCache };
+  global.DataLayer = { betModelSrc, load, state, getLeague, getGame, getTeam, getRest, getWeather, getTeamBetting, getTeamEfficiency, getGameMarket, getPropLine, getKeyNumbers, getTrackRecord, getPlayerLog, getRealPropLines, propsMeta, getH2H, betSrc, recParse, pctOf, applyUpdate, rawLeague, readCache };
 })(window);

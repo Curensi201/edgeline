@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Runs one data fetch script and keeps the last good file if the fetch fails or comes back empty.
-// Usage (from the repo root): node automation/keep-good.mjs <espn|public-bets|player-props|extras>
+// Usage (from the repo root): node automation/keep-good.mjs <espn|public-bets|player-props|extras|team-betting>
 // Exit code is always 0 unless the guard itself breaks, so one failed source never stops the run.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, copyFileSync, rmSync, mkdirSync } from "node:fs";
@@ -56,6 +56,15 @@ const CHECKS = {
       if (logs === 0 && oLogs > 0) return "player logs went from " + oLogs + " to 0";
       if (lines === 0 && logs === 0) return "empty";
       console.log("  player props: players with logs", logs, "(was", oLogs + "), games with lines", lines, "(was", oLines + ")");
+      return null;
+    },
+  },
+  "team-betting": {
+    script: "automation/tools/fetch-team-betting.mjs",
+    files: [["data/real/team-betting.js", "TEAM_BETTING"]],
+    bad(nw) {
+      const d = nw[0]; if (!d || !d.leagues) return "unreadable";
+      for (const L of ["NBA", "NHL", "MLB"]) { const x = d.leagues[L]; if (!x || n(x.teams) < 25) return L + " teams missing"; }
       return null;
     },
   },

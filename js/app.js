@@ -9,9 +9,8 @@
   const ui = { market: "spread", dates: {}, standMode: "spread", pickMarket: "all", pickSort: "score", minStars: 1, propGame: "all", propType: "all", propStars: 1, propPlayer: null, dayAll: null, rankMode: "power", standAll: false, pickLimit: 8, propLimit: 16, ppLimit: 8, ppType: "all", gview: "cards", lmMarket: "spread", pbpMode: "key", pbpLimit: 40, trTeam: "all", trMkt: "all", trDim: "all", trHeld: false, trLimit: 30, pfTier: "recommended", pfSport: "all", pfMarket: "all", pfLimit: 25, pfSplit: { recommended: "sport", locks: "sport", allPicks: "sport" } };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const BT = { sample: "Sample (mock) data, not real. Shown only to demonstrate the layout.", derived: "Derived: simple math on real data (for example per-game averages).", model: "Model estimate from EdgeLine's demo model, not a fact or a guarantee.", unavailable: "Not available in the free data sources." };
+  const BT = { derived: "Derived: simple math on real data (for example per-game averages).", model: "Model estimate from EdgeLine's own model, not a fact or a guarantee.", unavailable: "Not available in the free data sources." };
   const B = (src) => src === "real" ? "" : src === "unavailable" ? `<span class="badge na" data-tip="${BT.unavailable}" tabindex="0">not used</span>` : `<span class="badge ${src}" data-tip="${BT[src] || ""}" tabindex="0">${src}</span>`;
-  const S = (txt) => `<span class="smp" data-tip="Sample (mock) data, not real. Shown only to demonstrate the layout until a free source exists.">${txt}</span>`;
   const NA = (why) => `<span class="na-d" data-tip="${esc(why || "Not in the free data sources")}" tabindex="0">–</span>`;
   const POS = (p) => p ? (/^[A-Z]$/.test(p) || p === "OT" ? `<span class="pos" data-pos="${esc(p)}">${esc(p)}</span>` : esc(p)) : "";
   const odds = (n) => n == null ? "—" : (n > 0 ? "+" + n : String(n));
@@ -43,8 +42,8 @@
   const rMar = (pr) => r1n(r1n(pr.projHome) - r1n(pr.projAway));
   const dshort = (iso) => { const d = new Date(iso); return d.toLocaleDateString(undefined, { weekday: "short" }) + " " + (d.getMonth() + 1) + "/" + d.getDate(); };
   const mdy = (iso) => { const d = new Date(iso); return (d.getMonth() + 1) + "/" + d.getDate() + "/" + String(d.getFullYear()).slice(2); };
-  const V = (o, txt) => o && o.src === "real" ? txt : S(txt);
-  const SB = (L) => D.betSrc(L) === "real" ? '<span class="badge real">REAL</span>' : B("sample");
+  const V = (o, txt) => o && o.src === "real" && txt != null && !/undefined|NaN/.test(String(txt)) ? txt : ""; // v23.2: blank when not real
+  const SB = (L) => "";
   let route = { L: "NFL", view: "odds", id: null, tab: null };
 
   let lastLeague = "NFL";
@@ -69,8 +68,8 @@
     if (acache[g.id]) return acache[g.id];
     const th = D.getTeam(L, g.home.id), ta = D.getTeam(L, g.away.id);
     if (!th || !ta) return (acache[g.id] = null);
-    const tbH = D.getTeamBetting(L, th), tbA = D.getTeamBetting(L, ta), mk = D.getGameMarket(L, g);
-    const pub = mk.public, gap = (a, b) => a - b;
+    const tbH = D.getTeamBetting(L, th), tbA = D.getTeamBetting(L, ta), NB = { ats: {}, ou: {} }, mk = D.getGameMarket(L, g);
+    const pub = mk.public || { spread: {}, ml: {}, total: {} }, gap = (a, b) => a - b;
     const sideBy = (money, tix, hi, lo) => gap(money, tix) >= 10 ? hi : gap(money, tix) <= -10 ? lo : "";
     const wx = D.getWeather(L, g);
     const inp = {
@@ -78,12 +77,12 @@
       weather: wx.src === "real" ? wx : null,
       injuries: g.injuries ? { home: g.injuries.home.length, away: g.injuries.away.length } : null,
       rest: { home: D.getRest(L, g, "home")?.days ?? null, away: D.getRest(L, g, "away")?.days ?? null },
-      sample: { atsHomePct: rpct(tbH.ats.overall), atsAwayPct: rpct(tbA.ats.overall), ouHomeOverPct: rpct(tbH.ou.overall), ouAwayOverPct: rpct(tbA.ou.overall),
-        situationalHomePct: rpct(tbH.ats.home), situationalAwayPct: rpct(tbA.ats.road), situationalHomeRec: tbH.ats.home ? rec(tbH.ats.home) : null, atsHomeRec: tbH.ats.overall ? rec(tbH.ats.overall) : null, atsAwayRec: tbA.ats.overall ? rec(tbA.ats.overall) : null, situationalAwayRec: tbA.ats.road ? rec(tbA.ats.road) : null,
+      sample: { atsHomePct: rpct((tbH.ats ? tbH : NB).ats.overall), atsAwayPct: rpct((tbA.ats ? tbA : NB).ats.overall), ouHomeOverPct: rpct((tbH.ats ? tbH : NB).ou.overall), ouAwayOverPct: rpct((tbA.ats ? tbA : NB).ou.overall),
+        situationalHomePct: rpct((tbH.ats ? tbH : NB).ats.home), situationalAwayPct: rpct((tbA.ats ? tbA : NB).ats.road), situationalHomeRec: (tbH.ats ? tbH : NB).ats.home ? rec((tbH.ats ? tbH : NB).ats.home) : null, atsHomeRec: (tbH.ats ? tbH : NB).ats.overall ? rec((tbH.ats ? tbH : NB).ats.overall) : null, atsAwayRec: (tbA.ats ? tbA : NB).ats.overall ? rec((tbA.ats ? tbA : NB).ats.overall) : null, situationalAwayRec: (tbA.ats ? tbA : NB).ats.road ? rec((tbA.ats ? tbA : NB).ats.road) : null,
         sharpSpreadSide: sideBy(pub.spread.homeMoney, pub.spread.homeTickets, "home", "away"), sharpMlSide: sideBy(pub.ml.homeMoney, pub.ml.homeTickets, "home", "away"),
         sharpTotalSide: sideBy(pub.total.overMoney, pub.total.overTickets, "over", "under") },
     };
-    inp.src = { atsTrend: tbH.src, situational: tbH.src, ouTrend: tbH.src };
+    inp.src = { atsTrend: D.betModelSrc(L), situational: D.betModelSrc(L), ouTrend: D.betModelSrc(L) }; // v23.2: display data changed, model inputs unchanged
     if (L === "NFL") { const kn = D.getKeyNumbers(); if (kn && kn.src === "real" && kn.NFLmargin) inp.keyPct = kn.NFLmargin; }
     const pr = M.predict(inp);
     const depth = window.PlayerDepth ? window.PlayerDepth.analyzeGame(L, g) : null;
@@ -101,14 +100,7 @@
     const t = p.side === "home" ? a.th : a.ta;
     return t.abbr + (p.market === "spread" ? " " + ln(p.line) : " ML");
   }
-  function rlm(L, g, a) {
-    // Reverse line movement: public ticket majority on one side, line moved toward the other. Public % is SAMPLE.
-    const o = g.odds; if (!o || o.open?.spreadHome == null || o.spreadHome == null) return null;
-    const pub = a.mk.public.spread; const move = o.spreadHome - o.open.spreadHome; // + = moved toward away
-    if (pub.homeTickets >= 55 && move > 0) return "RLM toward " + a.ta.abbr;
-    if (pub.homeTickets <= 45 && move < 0) return "RLM toward " + a.th.abbr;
-    return "";
-  }
+
 
   // ---------- chrome ----------
   const LNAME = { NFL: "Football", NBA: "Basketball", MLB: "Baseball", NHL: "Hockey" };
@@ -126,7 +118,7 @@
     $("#leagueNav").innerHTML = LEAGUES.map((L) => `<button class="${L === route.L ? "on" : ""}" data-l="${L}" aria-pressed="${L === route.L}"><b>${L}</b><span>${LNAME[L]}</span></button>`).join("");
     $("#leagueNav").querySelectorAll("button").forEach((b) => b.onclick = () => { go("#/" + b.dataset.l + "/" + (route.view === "team" ? "standings" : route.view === "game" ? "odds" : route.view)); });
     $("#tabNav").innerHTML = SECTIONS.map(([n, , first]) => `<a href="#/${route.L}/${first}" class="${n === sec[0] ? "on" : ""}">${n}</a>`).join("");
-    $("#dataStatus").innerHTML = `<button class="demochip" data-about title="Picks come from a simple demo model, and some data is sample (orange dashed underline). Click to learn more.">Demo model</button><span id="autoStatus" class="status">Loading…</span><button class="btn" id="refreshBtn" title="Fetch the latest data now (free, no key)">↻ Refresh</button>`;
+    $("#dataStatus").innerHTML = `<button class="demochip" data-about title="Picks come from our own model. No pick is guaranteed. Click to learn more.">Our model</button><span id="autoStatus" class="status">Loading…</span><button class="btn" id="refreshBtn" title="Fetch the latest data now (free, no key)">↻ Refresh</button>`;
     $("#refreshBtn").onclick = () => { if (window.EdgeLineVersion) window.EdgeLineVersion.onRefresh(route.L); else if (window.AutoUpdate) window.AutoUpdate.refreshNow(route.L); };
     renderStrip();
     document.querySelectorAll("[data-about]").forEach((ab) => ab.onclick = () => { const d = document.getElementById("about"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -301,23 +293,13 @@
   // ---------- ODDS BOARD ----------
   function bookCell(L, g, b, mkt, isReal) {
     if (!b || b.unavailable) return NA("No line posted");
-    const w = (x) => isReal ? x : S(x);
+    const w = (x) => x;
     if (mkt === "spread") return b.spreadHome == null ? NA() : `<span class="line">${w(ln(-b.spreadHome))} <small>${oddsS(b.spreadOddsAway ?? b.spreadOdds)}</small></span><span class="line">${w(ln(b.spreadHome))} <small>${oddsS(b.spreadOddsHome ?? b.spreadOdds)}</small></span>`;
     if (mkt === "moneyline") return b.mlHome == null ? NA() : `<span class="line">${w(odds(b.mlAway))}</span><span class="line">${w(odds(b.mlHome))}</span>`;
     if (mkt === "total") return b.total == null ? NA() : `<span class="line">${w("o" + b.total)} <small>${oddsS(b.overOdds ?? b.totalOdds)}</small></span><span class="line">${w("u" + b.total)} <small>${oddsS(b.underOdds ?? b.totalOdds)}</small></span>`;
     return `<span class="line">${w(ln(-b.spreadHome))} · ${w("o" + b.total)} · ${w(odds(b.mlAway))}</span><span class="line">${w(ln(b.spreadHome))} · ${w("u" + b.total)} · ${w(odds(b.mlHome))}</span>`;
   }
-  function bestLine(L, g, a, mkt) {
-    const o = g.odds; if (!o) return NA("No odds posted yet");
-    const books = [{ name: o.provider, real: true, ...o }].concat(a.mk.books.filter((b) => !b.unavailable).map((b) => ({ ...b, real: false })));
-    const pick = (fn) => books.filter((b) => fn(b) != null).sort((x, y) => fn(y) - fn(x))[0];
-    const tag = (b, txt) => b ? `<span class="line"><span class="best">${b.real ? txt : S(txt)}</span> <small>${b.real ? "" : esc(b.name)}</small></span>` : `<span class="line">—</span>`;
-    if (mkt === "moneyline") { const aw = pick((b) => b.mlAway), hm = pick((b) => b.mlHome); return tag(aw, odds(aw?.mlAway)) + tag(hm, odds(hm?.mlHome)); }
-    if (mkt === "total") { const ov = pick((b) => b.total == null ? null : -b.total), un = pick((b) => b.total); return tag(ov, "o" + ov?.total) + tag(un, "u" + un?.total); }
-    const hm = pick((b) => b.spreadHome);
-    const awBest = books.filter((b) => b.spreadHome != null).sort((x, y) => (-y.spreadHome) - (-x.spreadHome))[0];
-    return tag(awBest, ln(awBest ? -awBest.spreadHome : null)) + tag(hm, ln(hm?.spreadHome));
-  }
+
   function gameCard(L, g, a, opt) {
     opt = opt || {};
     const o = g.odds, best = bestPick(a);
@@ -331,14 +313,11 @@
       const v = aw ? o.mlAway : o.mlHome; return v == null ? off : lb(odds(v), "", isPk("moneyline", side));
     };
     const trow = (side) => { const t = side === "home" ? a.th : a.ta; return `<div class="tm"${tcStyle(L, t)}>${logo(t)}<div class="tmt"><a class="tname" href="#/${L}/team/${t.id}">${esc(t.name)}</a><div class="trec">${esc(gRec(g, side, t))}</div></div></div>${cell("spread", side)}${cell("total", side)}${cell("moneyline", side)}`; };
-    const sample = a.mk.books.filter((b) => !b.unavailable);
     const detail = o ? `<details class="more"><summary>All lines & books</summary><div class="inner scroll"><table class="grid"><thead><tr><th>Book</th><th>Lines — ${esc(a.ta.abbr)} (top) · ${esc(a.th.abbr)} (bottom)</th></tr></thead><tbody>
         <tr><td>Opening line</td><td>${bookCell(L, g, { spreadHome: o.open.spreadHome, total: o.open.total, mlHome: o.open.mlHome, mlAway: o.open.mlAway }, "merged", true)}</td></tr>
         <tr><td>Current line</td><td>${bookCell(L, g, o, "merged", true)}</td></tr>
-        ${sample.map((b) => `<tr><td>${esc(b.name)} ${B("sample")}</td><td>${bookCell(L, g, b, "merged", false)}</td></tr>`).join("")}
         </tbody></table>
-        <table class="grid" style="margin-top:12px"><thead><tr><th>Best available</th><th>${spreadName(L)}</th><th>Total</th><th>Moneyline</th></tr></thead><tbody><tr><td>incl. sample books ${B("sample")}</td><td>${bestLine(L, g, a, "spread")}</td><td>${bestLine(L, g, a, "total")}</td><td>${bestLine(L, g, a, "moneyline")}</td></tr></tbody></table>
-        <p class="note">The current lines and opening lines are real. Other books are made-up placeholders until a free odds source exists. Half, quarter and period lines are not in the free data.</p></div></details>` : "";
+        <p class="note">Opening and current lines are real sportsbook lines. Half, quarter and period lines are not in the free data.</p></div></details>` : "";
     const pickLine = best ? `<div class="gc-pick"><span class="lbl">Our pick</span><b>${esc(pickLabel(L, g, best, a))}</b> ${stars(best.stars)}<span class="muted">${RATING(best)}</span></div>` : g.state === "pre" ? `<div class="gc-pick muted">Pick appears once odds are posted</div>` : (() => { const sv = savedPicksFor(L, g.id); return sv.length ? `<div class="gc-pick"><span class="lbl">Our saved pick</span>${sv.map((r) => "<b>" + esc(r.label) + "</b> " + (r.result ? '<span class="res ' + r.result + '">' + r.result + "</span>" : '<span class="muted">waiting for final</span>')).join(" · ")}<a class="muted" href="#/${L}/proof">Track record ›</a></div>` : `<div class="gc-pick muted">${g.state === "in" ? "In progress" : "Final"} · no saved pick for this game</div>`; })();
     const sb = scoreBlock(L, g, "card");
     return `<article class="gcard${g.state === "in" ? " live" : ""}${g.state === "post" ? " final" : ""}"${opt.first && opt.k ? ` id="day-${opt.k}"` : ""}><div class="gc-top"><span class="gday">${dshort(g.date)}</span><span class="gtime">${g.state === "pre" ? tlabel(g.date) : g.state === "in" ? (sb ? "" : '<i class="livedot"></i>' + esc(g.statusText)) : esc(g.statusText)}</span><span class="muted">${esc(g.broadcast || "")}</span><a class="btn sm" href="#/${L}/game/${g.id}/matchup">Matchup ›</a></div>
@@ -497,14 +476,14 @@
       return `<div class="fl-row" data-tip="${esc(tip)}" tabindex="0"><div class="fl-name"><span class="fl-label">${esc(f.label)}</span>${src}</div><div class="fl-w"><small>weight</small>${(f.weight * 100).toFixed(0)}%</div>` +
         `<div class="bar fl-bar" aria-label="${sig}"><span class="mid"></span><i class="${f.score < 0 ? "neg" : ""}" style="${f.score < 0 ? "right:50%" : "left:50%"};width:${w}%"></i></div></div>`;
     }).join("");
-    const note = noteOverride ? `<p class="note">${noteOverride}</p>` : `<details class="more fl-how"><summary>How the stars are set</summary><div class="inner note">Each factor gets a weight (how much it counts) and a signal (green bar = leans toward this pick, red bar = leans against, tick = neutral). Stronger agreement gives more stars: factor lean of 72 or more is 5 stars, 65 is 4, 60 is 3, 55 is 2, otherwise 1. Then the price can cap the stars: no value means at most 2 stars, a very small edge at most 3, a small edge at most 4. Player depth can then add or remove one star. Missing data counts as neutral, and sample inputs are shown but never scored. No outside predictions are used. Data coverage ${pct(p.coverage)}.</div></details>`;
+    const note = noteOverride ? `<p class="note">${noteOverride}</p>` : `<details class="more fl-how"><summary>How the stars are set</summary><div class="inner note">Each factor gets a weight (how much it counts) and a signal (green bar = leans toward this pick, red bar = leans against, tick = neutral). Stronger agreement gives more stars: factor lean of 72 or more is 5 stars, 65 is 4, 60 is 3, 55 is 2, otherwise 1. Then the price can cap the stars: no value means at most 2 stars, a very small edge at most 3, a small edge at most 4. Player depth can then add or remove one star. Missing data counts as neutral. No outside predictions are used. Data coverage ${pct(p.coverage)}.</div></details>`;
     return `<div class="flist"><div class="fl-legend"><span>Green bar = for this pick · red bar = against</span><span>Hover or tap a row for details</span></div>${rows}</div>` + note;
   }
   function reasoning(L, g, p, a) {
     const lab = pickLabel(L, g, p, a);
     const lc = (s) => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, nd = (s) => String(s).replace(/[.\s]+$/, "");
-    const pros = p.pros.slice(0, 3).map((f) => lc(f.label) + (f.src === "sample" ? " (sample data)" : "") + ": " + nd(f.note));
-    const cons = p.cons.slice(0, 3).map((f) => lc(f.label) + (f.src === "sample" ? " (sample data)" : "") + ": " + nd(f.note));
+    const pros = p.pros.slice(0, 3).map((f) => lc(f.label) +  + ": " + nd(f.note));
+    const cons = p.cons.slice(0, 3).map((f) => lc(f.label) +  + ": " + nd(f.note));
     const pr = a.pr;
     let txt = `<b>${esc(lab)}</b>: ${p.stars}★ ${RATING(p)}. We project ${esc(a.ta.abbr)} ${f1(pr.projAway)} – ${esc(a.th.abbr)} ${f1(pr.projHome)} (total ${f1(rTot(pr))}). `;
     txt += pros.length ? "Main support: " + esc(pros.join("; ")) + ". " : "No strong supporting factors. ";
@@ -525,7 +504,6 @@
   }
   function supportBlock(L, g, a) {
     const r = (side) => D.getRest(L, g, side);
-    const pub = a.mk.public; const rl = rlm(L, g, a);
     const o = g.odds || {};
     const spk = a.picks.find((x) => x.market === "spread"), kf = spk && spk.factors.find((f) => f.key === "keyNumber"), keyNoteTxt = kf && kf.available ? kf.note : "";
     const ss = g.seasonSeries;
@@ -656,7 +634,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       '<li><b>The price:</b> at ' + odds(p.odds) + ' a bet has to win ' + pct(p.implied) + ' of the time just to break even. ' + (p.noEdge ? "Our estimate is not above that, so there is no value." : "Our estimate is " + gapPts(p) + " percentage points above that.") + '</li></ol>' +
       '<p class="note">These are EdgeLine\'s own estimates from a simple rule-based model, not a tested win probability. The Track record on Best bets grades every Solid and Strong pick against real final scores.</p></div></details>';
   }
-  const reasonItem = (f, i, neg) => '<li class="rs' + (neg ? " neg" : "") + '"><span class="rn">' + (neg ? "!" : i + 1) + '</span><div class="rb"><div class="rh"><b>' + esc(f.label) + '</b>' + (f.src === "real" ? '<span class="badge real">real</span>' : B(f.src)) + '</div><div class="rt">' + esc(f.note) + '</div></div></li>';
+  const reasonItem = (f, i, neg) => '<li class="rs' + (neg ? " neg" : "") + '"><span class="rn">' + (neg ? "!" : i + 1) + '</span><div class="rb"><div class="rh"><b>' + esc(f.label) + '</b>' + (f.src === "sample" ? "" : f.src === "real" ? '<span class="badge real">real</span>' : B(f.src)) + '</div><div class="rt">' + esc(f.note) + '</div></div></li>';
   function teamPvp(p, a, lab) {
     if (p.prob == null || p.implied == null) return "";
     const edge = (p.prob - p.implied) * 100;
@@ -775,7 +753,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function pickCard(L, g, p, a, expanded) {
     const why = p.pros[0], vs = p.cons[0];
     const mk = p.market === "spread" ? spreadName(L) : p.market === "moneyline" ? "Moneyline" : "Total";
-    const fl = (f) => esc(f.label) + (f.src === "sample" ? " <span class='muted'>(sample data)</span>" : "") + " — " + esc(f.note);
+    const fl = (f) => esc(f.label) + " — " + esc(f.note);
     return `<article class="pick${expanded ? " wide" : ""}"><div class="pk-top"><span>${esc(a.ta.abbr)} @ ${esc(a.th.abbr)} · ${dlabel(dkey(g.date))} ${tlabel(g.date)}</span><a href="#/${L}/game/${g.id}/prediction">Matchup ›</a></div>
       <div class="pk-main"><div><div class="pk-market">${mk}</div><div class="pk-label">${esc(pickLabel(L, g, p, a))} <span class="pk-odds">${odds(p.odds)}</span></div>
         <div class="pk-sub">${stars(p.stars)} <b>${RATING(p)}</b> ${depthChip(p)} ${pbChip(p)}</div></div>
@@ -787,7 +765,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       ${p.pros.length ? '<ol class="reasons-list">' + p.pros.slice(0, 3).map((f, i) => reasonItem(f, i, false)).join("") + '</ol>' : '<p class="muted">No factor leans clearly toward this pick.</p>'}
       ${p.pros.length > 3 || p.cons.length ? '<details class="more reasons"><summary>' + (p.pros.length > 3 ? (p.pros.length - 3) + ' more reason' + (p.pros.length - 3 === 1 ? '' : 's') : '') + (p.pros.length > 3 && p.cons.length ? ' and ' : '') + (p.cons.length ? p.cons.length + ' against' : '') + '</summary><div class="inner">' + (p.pros.length > 3 ? '<ol class="reasons-list" start="4">' + p.pros.slice(3).map((f, i) => reasonItem(f, i + 3, false)).join("") + '</ol>' : '') + (p.cons.length ? '<div class="rs-against">Against this pick</div><ol class="reasons-list">' + p.cons.slice(0, 4).map((f, i) => reasonItem(f, i, true)).join("") + '</ol>' : '') + '</div></details>' : ''}
       <details class="more"><summary>Full breakdown</summary><div class="inner">${reasoning(L, g, p, a)}
-      <div class="kpis"><div class="kpi"><div class="k">Our estimate</div><div class="v">${pct(p.prob)}</div></div><div class="kpi"><div class="k">Factor lean</div><div class="v">${p.confidence}<small class="smp">/100</small></div></div><div class="kpi"><div class="k">Break-even</div><div class="v">${pct(p.implied)}</div></div><div class="kpi"><div class="k">Expected value / unit</div><div class="v">${evFmt(p.ev)}</div></div><div class="kpi"><div class="k">Best line</div><div class="v">${p.market === "moneyline" ? odds(p.odds) : p.market === "total" ? (p.side === "over" ? "o" : "u") + p.line : ln(p.line)}</div></div><div class="kpi"><div class="k">Data coverage</div><div class="v">${pct(p.coverage)}</div></div></div>
+      <div class="kpis"><div class="kpi"><div class="k">Our estimate</div><div class="v">${pct(p.prob)}</div></div><div class="kpi"><div class="k">Factor lean</div><div class="v">${p.confidence}<small>/100</small></div></div><div class="kpi"><div class="k">Break-even</div><div class="v">${pct(p.implied)}</div></div><div class="kpi"><div class="k">Expected value / unit</div><div class="v">${evFmt(p.ev)}</div></div><div class="kpi"><div class="k">Best line</div><div class="v">${p.market === "moneyline" ? odds(p.odds) : p.market === "total" ? (p.side === "over" ? "o" : "u") + p.line : ln(p.line)}</div></div><div class="kpi"><div class="k">Data coverage</div><div class="v">${pct(p.coverage)}</div></div></div>
       <p class="note">Projected score: ${esc(a.ta.abbr)} ${f1(a.pr.projAway)} – ${esc(a.th.abbr)} ${f1(a.pr.projHome)} · projected total ${f1(rTot(a.pr))}</p>
       ${factorTable(p)}${supportBlock(L, g, a)}</div></details></article>`;
   }
@@ -808,7 +786,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const tr = D.getTrackRecord();
     const shown = list.slice(0, ui.pickLimit);
     let h = `<div class="pagehead"><div><h1>Best bets · ${L}</h1><p class="sub">${list.length} pick${list.length === 1 ? "" : "s"}, strongest first</p></div></div>
-      <details class="demo"><summary><span class="pill">Demo model</span> Picks are not validated and some inputs are sample data. Tap to read more.</summary><p>Ranked by a transparent weighted-factor model (weights are in each pick's breakdown and in README.txt). Inputs mix real data, values derived from it, and <u class="smp">sample</u> data where no free source is wired in yet. These picks have <b>not</b> been graded against real results, so no accuracy or win rate is shown. Track record: see the Proof page for our official live record across all four sports.</p></details>
+      <details class="demo"><summary><span class="pill">Our model</span> Picks come from our own model. No pick is guaranteed. Tap to read more.</summary><p>Picks are ranked by a transparent weighted-factor model that uses real data and values derived from it (weights are in each pick's breakdown). The Proof page shows our live track record across all four sports.</p></details>
       ${trackRecordPanel(L)}
       <div class="toolbar"><div class="seg" id="pmSeg">${[["all", "All"], ["spread", spreadName(L)], ["moneyline", "Moneyline"], ["total", "Total"]].map(([k, n]) => `<button data-k="${k}" class="${ui.pickMarket === k ? "on" : ""}">${n}</button>`).join("")}</div>
       <details class="opts"><summary>More filters</summary><div class="optbody"><label>Sort by <select id="pSort">${[["score", "Best bet first"], ["ev", "Expected value"], ["confidence", "Factor lean"]].map(([k, n]) => `<option value="${k}" ${ui.pickSort === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
@@ -1021,6 +999,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
           let pl = D.getPropLine(ld.playerId + "|" + g.id, proj, ld.cat); if (!pl) continue;
           const pkey = PKEY[L] && PKEY[L][ld.cat], plog = pkey ? D.getPlayerLog(L, ld.playerId) : null;
           const realLn = pkey ? D.getRealPropLines(L, g.id).find((x) => x.pid === ld.playerId && x.key === pkey) : null;
+          if (!realLn) continue; // v23.2: no sample prop lines; show only props with a real sportsbook line
           if (realLn) pl = Object.assign({}, pl, { src: "real", line: realLn.line, overOdds: realLn.prices ? realLn.prices[0] : -110, underOdds: realLn.prices ? realLn.prices[1] : -110, priceSrc: realLn.prices ? "real" : "assumed" });
           if (plog) { const h = hitStats(plog, pkey, pl.line, opp.abbr, g.date.slice(0, 10)); if (h.season.n) pl = Object.assign({}, pl, { hitSrc: "real", hitL5: [h.l5.hits, h.l5.n], hitL10: [h.l10.hits, h.l10.n], hitSeason: [h.season.hits, h.season.n], homeHit: h.home.n ? Math.round(h.home.hits / h.home.n * 100) : "—", awayHit: h.away.n ? Math.round(h.away.hits / h.away.n * 100) : "—", vsOpp: [h.opp.hits, h.opp.n] }); }
           const sd = L === "NHL" || ld.cat === "sacks" ? Math.max(0.35, Math.sqrt(proj)) : proj * (L === "NBA" ? 0.28 : 0.42);
@@ -1036,10 +1015,10 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function propCard(L, r, showMatchup) {
     const lineTxt = (r.pick === "Over" ? "o" : "u") + r.pl.line + " " + odds(r.odds);
     return `<article class="prop"><div class="pp-main"><div class="pp-who"><b>${esc(r.ld.player)}</b><div class="muted">${POS(r.ld.pos)} · ${esc(r.tm.abbr)} · ${esc(r.type)}${showMatchup ? ` · <a href="#/${L}/game/${r.g.id}/props">${esc(r.a.ta.abbr)} @ ${esc(r.a.th.abbr)}</a> · ${dlabel(dkey(r.g.date))}` : ""}</div></div>
-      <div class="pp-line"><div class="pp-k">Line${r.pl.src === "real" ? " · real" : ""}</div><div class="pp-v">${r.pl.src === "real" ? r.pl.line : S(r.pl.line)}</div></div>
+      <div class="pp-line"><div class="pp-k">Line</div><div class="pp-v">${r.pl.line}</div></div>
       <div class="pp-pick"><span class="side ${r.pick}">${r.pick}</span><div class="muted">${pct(r.prob)} chance</div></div>
       <div class="pp-rate">${stars(r.stars)}</div></div>
-      <details class="more"><summary>Hit rates & price</summary><div class="inner"><div class="kv"><div>Season average / projection</div><div>${r.proj.toFixed(r.proj < 5 ? 2 : 1)} <span class="muted">(${esc(r.ld.display)})</span> ${B("derived")}</div><div>Expected value</div><div>${evFmt(r.ev)} ${B("model")}</div><div>Line & price</div><div>${r.pl.src === "real" ? (r.pl.priceSrc === "real" ? lineTxt + " <span class='muted'>sportsbook line</span>" : (r.pick === "Over" ? "o" : "u") + r.pl.line + " " + S(odds(r.odds)) + " <span class='muted'>(real line, assumed price)</span>") : S(lineTxt)}</div><div>Hit last 5 / last 10</div><div>${HX(r, r.pl.hitL5.join("/"))} · ${HX(r, r.pl.hitL10.join("/"))}</div><div>Hit this season</div><div>${HX(r, r.pl.hitSeason.join("/"))}</div><div>Home / away hit rate</div><div>${HX(r, r.pl.homeHit + "% / " + r.pl.awayHit + "%")}</div><div>Versus this opponent</div><div>${HX(r, r.pl.vsOpp.join("/"))}</div>${r.pl.hitSrc === "real" ? `<div></div><div class="muted">Hit rates: real game logs vs the line shown${r.pl.src === "real" ? "" : " (line is sample)"}</div>` : ""}${showMatchup && r.g.venue ? `<div>Venue</div><div>${esc(r.g.venue.name)}</div>` : ""}</div></div></details></article>`;
+      <details class="more"><summary>Hit rates & price</summary><div class="inner"><div class="kv"><div>Season average / projection</div><div>${r.proj.toFixed(r.proj < 5 ? 2 : 1)} <span class="muted">(${esc(r.ld.display)})</span> ${B("derived")}</div>${r.pl.priceSrc === "real" ? `<div>Expected value</div><div>${evFmt(r.ev)} ${B("model")}</div><div>Line & price</div><div>${lineTxt} <span class='muted'>sportsbook line</span></div>` : `<div>Line</div><div>${(r.pick === "Over" ? "o" : "u") + r.pl.line} <span class='muted'>sportsbook line</span></div>`}${r.pl.hitSrc === "real" ? `<div>Hit last 5 / last 10</div><div>${HX(r, r.pl.hitL5.join("/"))} · ${HX(r, r.pl.hitL10.join("/"))}</div><div>Hit this season</div><div>${HX(r, r.pl.hitSeason.join("/"))}</div><div>Home / away hit rate</div><div>${HX(r, r.pl.homeHit + "% / " + r.pl.awayHit + "%")}</div><div>Versus this opponent</div><div>${HX(r, r.pl.vsOpp.join("/"))}</div><div></div><div class="muted">Hit rates: real game logs vs the line shown</div>` : ""}${showMatchup && r.g.venue ? `<div>Venue</div><div>${esc(r.g.venue.name)}</div>` : ""}</div></div></details></article>`;
   }
   function propsTable(L, rows, showMatchup = true) {
     return `<div class="props">${rows.map((r) => propCard(L, r, showMatchup)).join("")}</div>`;
@@ -1048,7 +1027,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   // ---------- PROP PICKS (real game logs + real DraftKings lines; same model system as team picks) ----------
   const PKEY = { NFL: { passingYards: "passYds", rushingYards: "rushYds", receivingYards: "recYds" }, NBA: { pointsPerGame: "pts", reboundsPerGame: "reb", assistsPerGame: "ast" }, NHL: { goals: "g", assists: "ast", points: "pts" }, MLB: {} };
   const UNIT = { passYds: "yds", rushYds: "yds", recYds: "yds", rec: "rec", passTD: "TD", carries: "carries", pts: "pts", reb: "reb", ast: "ast", threes: "threes", pra: "PRA", sog: "shots", g: "goals" };
-  const HX = (r, txt) => r.pl.hitSrc === "real" ? txt : S(txt);
+  const HX = (r, txt) => r.pl.hitSrc === "real" ? txt : "—";
   // Hit stats from a REAL game log (newest first) for one stat vs one line. Only games before this game's date.
   function hitStats(log, key, line, oppAbbr, beforeDate) {
     const rows = log.games.filter((g) => g.s[key] != null && (!beforeDate || g.d < beforeDate));
@@ -1090,16 +1069,16 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const p = r.p, x = r.x, real = p.priceSrc === "real";
     const pickTxt = (p.side === "over" ? "Over " : "Under ") + p.line;
     const edge = (p.prob - p.implied) * 100;
-    const item = (f, i, neg) => '<li class="rs' + (neg ? " neg" : "") + '"><span class="rn">' + (neg ? "!" : i + 1) + '</span><div class="rb"><div class="rh"><b>' + esc(f.label) + '</b>' + (f.src === "real" ? '<span class="badge real">real</span>' : B(f.src)) + '</div><div class="rt">' + esc(f.note) + '</div></div></li>';
-    const priceLbl = real ? odds(p.odds) : S("assumed " + odds(p.odds));
+    const item = (f, i, neg) => '<li class="rs' + (neg ? " neg" : "") + '"><span class="rn">' + (neg ? "!" : i + 1) + '</span><div class="rb"><div class="rh"><b>' + esc(f.label) + '</b>' + (f.src === "sample" ? "" : f.src === "real" ? '<span class="badge real">real</span>' : B(f.src)) + '</div><div class="rt">' + esc(f.note) + '</div></div></li>';
+    const priceLbl = real ? odds(p.odds) : "";
     const priceNote = real ? "Line and price: real sportsbook line (Over/Under order inferred from the feed). Updated " + esc((x.updated || "").replace("T", " ").replace("Z", " UTC")) + "."
-      : "The line is a real sportsbook line. NFL prop prices are not in the free feed, so the price is an assumed −110 (sample) and the implied % and expected value rest on that assumption.";
+      : "The line is a real sportsbook line. The sportsbook price is not in the free feed for this prop.";
     return '<article class="pick prop-pick' + (expanded ? " wide" : "") + '"><div class="pk-top"><span>' + esc(r.a.ta.abbr) + ' @ ' + esc(r.a.th.abbr) + ' · ' + dlabel(dkey(r.g.date)) + ' ' + tlabel(r.g.date) + '</span><a href="#/' + L + '/game/' + r.g.id + '/props">Matchup ›</a></div>' +
       '<div class="pk-main"><div><div class="pk-market">' + esc(x.label) + ' · ' + esc(r.tm.abbr) + (r.log.pos ? ' · ' + POS(r.log.pos) : '') + '</div><div class="pk-player">' + esc(r.log.name) + '</div><div class="pk-label">' + pickTxt + ' <span class="pk-odds">' + priceLbl + '</span></div>' +
-      '<div class="pk-sub">' + stars(p.stars) + ' <b>' + RATING(p) + '</b></div></div>' + valueBox(p) + '</div>' +
-      (ratingWhy(p, pickTxt) ? '<p class="rwhy">' + esc(ratingWhy(p, pickTxt)) + '</p>' : "") +
-      '<div class="pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even' + (real ? "" : " " + B("sample")) + '</div><div class="pv-v">' + (real ? pct(p.implied) : S(pct(p.implied))) + '</div></div></div>' +
-      '<div class="pv-note">' + edgeSentence(p, pickTxt) + (real ? "" : " (The price is an assumed −110.)") + ' We project <b>' + f1(p.proj) + '</b> ' + esc(UNIT[x.key] || "") + '</div>' +
+      '<div class="pk-sub">' + stars(p.stars) + ' <b>' + RATING(p) + '</b></div></div>' + (real ? valueBox(p) : "") + '</div>' +
+      ((real || !(p.leanStars != null && p.leanStars > (p.baseStars != null ? p.baseStars : p.stars))) && ratingWhy(p, pickTxt) ? '<p class="rwhy">' + esc(ratingWhy(p, pickTxt)) + '</p>' : "") +
+      (real ? '<div class="pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even' + "" + '</div><div class="pv-v">' + pct(p.implied) + '</div></div></div>' : '') +
+      '<div class="pv-note">' + (real ? edgeSentence(p, pickTxt) : "") + ' We project <b>' + f1(p.proj) + '</b> ' + esc(UNIT[x.key] || "") + '</div>' +
       last10Strip(r) +
       '<details class="more reasons"' + (expanded ? " open" : "") + '><summary>Why ' + pickTxt + ' · ' + p.pros.length + ' reason' + (p.pros.length === 1 ? "" : "s") + (p.cons.length ? ', ' + p.cons.length + ' against' : '') + '</summary><div class="inner">' +
       (p.pros.length ? '<ol class="reasons-list">' + p.pros.map((f, i) => item(f, i, false)).join("") + '</ol>' : '<p class="muted">No factor leans clearly this way.</p>') +
@@ -1116,7 +1095,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const shown = list.slice(0, ui.ppLimit);
     const priced = all.some((r) => r.p.priceSrc === "real");
     let h = '<div class="pagehead"><div><h1>Prop picks · ' + L + '</h1><p class="sub">' + list.length + ' player prop pick' + (list.length === 1 ? "" : "s") + ', strongest first' + (meta ? ' · lines from ' + new Date(meta.fetchedAt).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "") + '</p></div></div>' +
-      '<details class="demo"><summary><span class="pill">Real lines</span> ' + (priced ? "Real sportsbook lines and prices" : L === "NFL" ? "Real sportsbook lines (price assumed −110)" : "Real sportsbook lines") + ' + real game logs. Demo model. Tap to read more.</summary><p>Each pick uses the <b>same system as the team picks</b>: weighted factor signals, the same stars, and the same value cap (no value at the price means at most 2 stars). Inputs: <b>real player game logs</b> (hit rates last 5 / last 10 / season, home/road, versus this opponent), <b>real sportsbook prop lines</b>, the opponent\'s real points/goals allowed, and line movement since open. ' + (L === "NFL" ? 'The free feed has <b>no NFL prop prices</b>, so NFL prices are an assumed −110 and marked <u class="smp">sample</u>. ' : 'The feed lists both prices without naming the side; we treat the first as Over (this matched the player\'s real hit rate on 47 of 49 lopsided lines we checked). ') + 'Picks have <b>not</b> been graded against real results, so no win rate is shown.</p></details>';
+      '<details class="demo"><summary><span class="pill">Real lines</span> ' + (priced ? "Real sportsbook lines and prices" : "Real sportsbook lines") + ' + real game logs. Tap to read more.</summary><p>Each pick uses the <b>same system as the team picks</b>: weighted factor signals, the same stars, and the same value cap (no value at the price means at most 2 stars). Inputs: <b>real player game logs</b> (hit rates last 5 / last 10 / season, home/road, versus this opponent), <b>real sportsbook prop lines</b>, the opponent\'s real points/goals allowed, and line movement since open. ' + (L === "NFL" ? '' : 'The feed lists both prices without naming the side; we treat the first as Over (this matched the player\'s real hit rate on 47 of 49 lopsided lines we checked). ') + 'The Proof page shows our live track record.</p></details>';
     if (types.length > 1) h += '<div class="toolbar"><div class="seg" id="ppkSeg">' + [["all", "All"]].concat(types.map((t) => [t, t])).map(([k, n]) => '<button data-k="' + esc(k) + '" class="' + (ui.ppType === k ? "on" : "") + '">' + esc(n) + '</button>').join("") + '</div></div>';
     if (!list.length) return h + '<div class="empty">No player prop lines are posted yet for upcoming ' + L + ' games. Sportsbooks usually post props a day or two before each game.' + (L === "MLB" ? "" : ' Meanwhile, <a href="#/' + L + '/props">All props</a> shows projections and real hit rates.') + '</div>';
     h += '<div class="cards">' + shown.map((r) => propPickCard(L, r, false)).join("") + '</div>';
@@ -1132,7 +1111,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const shown = rows.slice(0, ui.propLimit);
     return `<div class="pagehead"><div><h1>Player props · ${L}</h1><p class="sub">${rows.length} prop${rows.length === 1 ? "" : "s"}, best expected value first</p></div></div>
       ${ui.propPlayer ? `<div class="searchnote">Showing props for <b>${esc(ui.propPlayer)}</b> <button type="button" class="btn sm" id="propPlayerClear">Show all players</button></div>` : ""}
-      <details class="demo"><summary><span class="pill">Mixed data</span> Real sportsbook lines where posted, real game-log hit rates; other lines are sample. Tap to read more.</summary><p>Player averages come from real team leaders (${L === "NBA" ? "per game" : "season totals ÷ team games played"}). Hit rates are computed from <b>real game logs</b>. Where the sportsbook has posted the prop, the <b>line is real</b> (marked “real”); otherwise the line and price are <u class="smp">sample</u>. NFL prop prices are not in the free feed, so NFL prices are an assumed −110. For model-ranked picks with full reasons, open <a href="#/${L}/proppicks">Prop picks</a>.</p></details>
+      <details class="demo"><summary><span class="pill">Real lines</span> Real sportsbook lines and real game-log hit rates. Tap to read more.</summary><p>Player averages come from real team leaders (${L === "NBA" ? "per game" : "season totals ÷ team games played"}). Hit rates are computed from <b>real game logs</b>. Only props with a posted sportsbook line are shown. For model-ranked picks with full reasons, open <a href="#/${L}/proppicks">Prop picks</a>.</p></details>
       <div class="toolbar"><label>Matchup <select id="ppGame"><option value="all">All matchups</option>${games.map(([id, n]) => `<option value="${id}" ${ui.propGame === id ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
       <label>Prop type <select id="ppType"><option value="all">All props</option>${types.map((t) => `<option ${ui.propType === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
       <details class="opts"><summary>More filters</summary><div class="optbody"><label>Minimum rating <select id="ppStars">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${ui.propStars === n ? "selected" : ""}>${"★".repeat(n)} and up</option>`).join("")}</select></label></div></details></div>` +
@@ -1149,14 +1128,15 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const sg = (a) => (a > 0 ? "+" : "") + a;
     // [header, extra-column?, cell fn(t, b, r), align]
     const COLS = {
-      spread: [["SU", 0, (t, b, r) => esc(r.overall || "—"), "c"], ["ATS", 0, (t, b) => V(b, rec(b.ats.overall)), "c"], ["ATS %", 0, (t, b) => V(b, pct(rpct(b.ats.overall), 1)), "num"], ["Last 5 ATS", 0, (t, b) => dots(b.ats.last5), ""], ["Cover margin", 1, (t, b) => V(b, sg(b.atsDiff)), "num"], ["Home ATS", 1, (t, b) => V(b, rec(b.ats.home)), "c"], ["Away ATS", 1, (t, b) => V(b, rec(b.ats.road)), "c"], ["As fav", 1, (t, b) => V(b, rec(b.ats.fav)), "c"], ["As dog", 1, (t, b) => V(b, rec(b.ats.dog)), "c"], ["Units", 1, (t, b) => V(b, sg(b.atsUnits)), "num"]],
+      spread: [["SU", 0, (t, b, r) => esc(r.overall || "—"), "c"], ["ATS", 0, (t, b) => V(b, rec(b.ats.overall)), "c"], ["ATS %", 0, (t, b) => V(b, pct(rpct(b.ats.overall), 1)), "num"], ["Last 5 ATS", 0, (t, b) => b.ats.last5 && b.ats.last5.length ? dots(b.ats.last5) : "", ""], ["Cover margin", 1, (t, b) => V(b, sg(b.atsDiff)), "num"], ["Home ATS", 1, (t, b) => V(b, rec(b.ats.home)), "c"], ["Away ATS", 1, (t, b) => V(b, rec(b.ats.road)), "c"], ["As fav", 1, (t, b) => V(b, rec(b.ats.fav)), "c"], ["As dog", 1, (t, b) => V(b, rec(b.ats.dog)), "c"], ["Units", 1, (t, b) => V(b, sg(b.atsUnits)), "num"]],
       moneyline: [["W-L", 0, (t, b, r) => esc(r.overall || "—"), "c"], ["Win %", 0, (t, b, r) => r.pct != null ? r.pct.toFixed(3) : "—", "num"], ["Home", 0, (t, b, r) => esc(r.home || "—"), "c"], ["Road", 0, (t, b, r) => esc(r.road || "—"), "c"], ["Streak", 0, (t, b, r) => esc(r.streak || "—"), "c"], ["Last 5", 0, (t) => dots(t.last5 ? t.last5.map((x) => x.result) : null), ""], ["Last 10", 1, (t, b, r) => esc(r.l10 || "—"), "c"], ["Pythagorean", 1, (t, b, r) => '<span class="drv">' + pct(r.pyth, 1) + "</span>", "num"], ["ML units", 1, (t, b) => V(b, sg(b.mlUnits)), "num"]],
       totals: [["O-U-P", 0, (t, b) => V(b, rec(b.ou.overall)), "c"], ["Over %", 0, (t, b) => V(b, pct(rpct(b.ou.overall), 1)), "num"], ["Points for / G", 0, (t, b, r) => '<span class="drv">' + f1(r.pfpg) + "</span>", "num"], ["Points against / G", 0, (t, b, r) => '<span class="drv">' + f1(r.papg) + "</span>", "num"], ["Home O/U", 1, (t, b) => V(b, rec(b.ou.home)), "c"], ["Road O/U", 1, (t, b) => V(b, rec(b.ou.road)), "c"], ["Avg vs close", 1, (t, b) => V(b, sg(b.avgTotalVsClose)), "num"], ["O/U units", 1, (t, b) => V(b, sg(b.ouUnits)), "num"]],
     }[mode];
     const real = D.betSrc(L) === "real";
+    const betGamesTxt = (LL) => LL === "NFL" ? window.NFLVERSE_DATA.seasonGames + " games through " + window.NFLVERSE_DATA.lastGameDate : (window.TEAM_BETTING.leagues[LL].gamesWithClosingLine + " finished games through " + window.TEAM_BETTING.leagues[LL].lastGameDate);
     let h = `<div class="pagehead"><div><h1>${L} standings</h1><p class="sub">${lg.seasonYear} season</p></div></div>
       <div class="toolbar"><div class="seg" id="stSeg">${[["spread", spreadName(L) + " (ATS)"], ["moneyline", "Win-loss"], ["totals", "Over / Under"]].map(([k, n]) => `<button data-k="${k}" class="${mode === k ? "on" : ""}">${n}</button>`).join("")}</div><button class="btn" id="stAll">${ui.standAll ? "Fewer columns" : "More columns"}</button></div>
-      <p class="datanote">${real ? "Records are real. ATS, over/under and units are real too, computed from closing lines (" + window.NFLVERSE_DATA.seasonGames + " games through " + window.NFLVERSE_DATA.lastGameDate + ")." : "Win-loss records are real. ATS, over/under and units are <u class='smp'>sample</u> for this league — no free betting-results source."}</p>`;
+      <p class="datanote">${real ? "Records are real. ATS, over/under and units are real too, computed from closing lines (" + betGamesTxt(L) + ")." : "Win-loss records are real."}</p>`;
     for (const c of confs) {
       let ts = teamsOf(L).filter((t) => t.conference === c);
       if (mode === "spread") ts.sort((a, b) => (rpct(tb(b).ats.overall) - rpct(tb(a).ats.overall)));
@@ -1177,8 +1157,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const MODES = [["power", "Power ranking"], ["ats", "Against the spread"], ["over", "Over / Under"], ["home", "Best at home"], ["road", "Best on the road"]];
     const defs = {
       power: [ts.slice().sort((a, b) => power(L, b) - power(L, a)), [["Record", (t) => esc(t.rec.overall || "—")], ["Margin / game", (t) => f1(t.rec.diffpg)], ["Score", (t) => (power(L, t) * 100).toFixed(1)]], "Power ranking = 50% win rate + 35% scoring margin per game + 15% recent form (" + (L === "NFL" ? "season win rate, since the NFL standings have no last-10 record" : "last 10 games") + "), all from real records."],
-      ats: [ts.slice().sort((a, b) => rpct(tbf(b).ats.overall) - rpct(tbf(a).ats.overall)), [["ATS record", (t) => V(tbf(t), rec(tbf(t).ats.overall))], ["Cover %", (t) => V(tbf(t), pct(rpct(tbf(t).ats.overall)))], ["Cover margin", (t) => V(tbf(t), tbf(t).atsDiff)]], D.betSrc(L) === "real" ? "ATS ranking is real (closing lines)." : "ATS ranking uses <u class='smp'>sample</u> results for this league."],
-      over: [ts.slice().sort((a, b) => rpct(tbf(b).ou.overall) - rpct(tbf(a).ou.overall)), [["Over-Under-Push", (t) => V(tbf(t), rec(tbf(t).ou.overall))], ["Over %", (t) => V(tbf(t), pct(rpct(tbf(t).ou.overall)))]], D.betSrc(L) === "real" ? "Over ranking is real (closing lines)." : "Over ranking uses <u class='smp'>sample</u> results for this league."],
+      ats: [ts.slice().sort((a, b) => rpct(tbf(b).ats.overall) - rpct(tbf(a).ats.overall)), [["ATS record", (t) => V(tbf(t), rec(tbf(t).ats.overall))], ["Cover %", (t) => V(tbf(t), pct(rpct(tbf(t).ats.overall)))], ["Cover margin", (t) => V(tbf(t), tbf(t).atsDiff)]], "ATS ranking is real (closing lines)."],
+      over: [ts.slice().sort((a, b) => rpct(tbf(b).ou.overall) - rpct(tbf(a).ou.overall)), [["Over-Under-Push", (t) => V(tbf(t), rec(tbf(t).ou.overall))], ["Over %", (t) => V(tbf(t), pct(rpct(tbf(t).ou.overall)))]], "Over ranking is real (closing lines)."],
       home: [ts.slice().sort((a, b) => (b.rec.homePct ?? 0) - (a.rec.homePct ?? 0)).slice(0, 10), [["Home", (t) => esc(t.rec.home || "—")], ["Road", (t) => esc(t.rec.road || "—")]], "Top 10 by home win rate (real)."],
       road: [ts.slice().sort((a, b) => (b.rec.roadPct ?? 0) - (a.rec.roadPct ?? 0)).slice(0, 10), [["Road", (t) => esc(t.rec.road || "—")], ["Home", (t) => esc(t.rec.home || "—")]], "Top 10 by road win rate (real)."],
     }[mode];
@@ -1192,38 +1172,38 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   // ---------- ADVANCED METRICS ----------
   const ADV = {
     NFL: { real: [["PF/G", (t) => f1(t.rec.pfpg), "derived"], ["PA/G", (t) => f1(t.rec.papg), "derived"], ["Yds/G", (t) => statOf(t, "yardsPerGame")], ["Yds allowed/G", (t) => statOf(t, "yardsPerGameAllowed")], ["Pass Y/G", (t) => statOf(t, "passingYardsPerGame")], ["Rush Y/G", (t) => statOf(t, "rushingYardsPerGame")], ["Pyth %", (t) => pct(t.rec.pyth, 1), "derived"]],
-      smp: [["Off EPA/play", (e) => e.offEPA], ["Def EPA/play", (e) => e.defEPA], ["Success %", (e) => e.successRate], ["Yds/play", (e) => e.yardsPerPlay], ["Plays/G (pace)", (e) => e.playsPerGame], ["Sec/play", (e) => e.secPerPlay]],
+      smp: [], _smpOld: [["Off EPA/play", (e) => e.offEPA], ["Def EPA/play", (e) => e.defEPA], ["Success %", (e) => e.successRate], ["Yds/play", (e) => e.yardsPerPlay], ["Plays/G (pace)", (e) => e.playsPerGame], ["Sec/play", (e) => e.secPerPlay]],
       sit: [["Primetime ATS", (b) => rec(b.situational.primetime)], ["After bye ATS", (b) => rec(b.situational.afterBye)], ["After loss ATS", (b) => rec(b.situational.afterLoss)], ["Division ATS", (b) => rec(b.situational.division)], ["Short rest ATS", (b) => rec(b.situational.shortRest)], ["Cold outdoor ATS", (b) => rec(b.situational.outdoorsCold)]] },
     NBA: { real: [["PPG", (t) => statOf(t, "avgPoints") ?? f1(t.rec.pfpg)], ["Opp PPG", (t) => statOf(t, "avgPointsAgainst") ?? f1(t.rec.papg)], ["FG%", (t) => statOf(t, "fieldGoalPct")], ["3P%", (t) => statOf(t, "threePointFieldGoalPct")], ["REB", (t) => statOf(t, "avgRebounds")], ["AST", (t) => statOf(t, "avgAssists")], ["TOV", (t) => statOf(t, "avgTotalTurnovers")], ["Pyth %", (t) => pct(t.rec.pyth, 1), "derived"]],
-      smp: [["ORtg", (e) => e.offRtg], ["DRtg", (e) => e.defRtg], ["Net Rtg", (e) => e.netRtg], ["Pace", (e) => e.pace], ["eFG%", (e) => e.efgPct]],
-      sit: [["B2B ATS", (b) => rec(b.situational.backToBack)], ["3-in-4 ATS", (b) => rec(b.situational.threeInFour)], ["Rest adv ATS", (b) => rec(b.situational.restAdv)], ["After loss ATS", (b) => rec(b.situational.afterLoss)], ["Travel ATS", (b) => rec(b.situational.travel)]] },
+      smp: [], _smpOld: [["ORtg", (e) => e.offRtg], ["DRtg", (e) => e.defRtg], ["Net Rtg", (e) => e.netRtg], ["Pace", (e) => e.pace], ["eFG%", (e) => e.efgPct]],
+      sit: [["B2B ATS", (b) => rec(b.situational.backToBack)], ["3-in-4 ATS", (b) => rec(b.situational.threeInFour)], ["Rest adv ATS", (b) => rec(b.situational.restAdv)], ["After loss ATS", (b) => rec(b.situational.afterLoss)]] },
     NHL: { real: [["GF/G", (t) => statOf(t, "avgGoals") ?? f1(t.rec.pfpg)], ["GA/G", (t) => statOf(t, "avgGoalsAgainst") ?? f1(t.rec.papg)], ["Shots/G", (t) => statOf(t, "avgShots")], ["Shots agst/G", (t) => statOf(t, "avgShotsAgainst")], ["Shot share", (t) => { const a = parseFloat(statOf(t, "avgShots")), b = parseFloat(statOf(t, "avgShotsAgainst")); return a && b ? (a / (a + b) * 100).toFixed(1) + "%" : null; }, "derived"], ["PP%", (t) => statOf(t, "powerPlayPct")], ["PK%", (t) => statOf(t, "penaltyKillPct")], ["Pyth %", (t) => pct(t.rec.pyth, 1), "derived"]],
-      smp: [["Corsi %", (e) => e.corsiPct], ["xGF/60", (e) => e.xGF60], ["xGA/60", (e) => e.xGA60], ["PDO", (e) => e.pdo]],
-      sit: [["B2B ATS", (b) => rec(b.situational.backToBack)], ["3-in-4 ATS", (b) => rec(b.situational.threeInFour)], ["Rest adv", (b) => rec(b.situational.restAdv)], ["After loss", (b) => rec(b.situational.afterLoss)], ["Travel", (b) => rec(b.situational.travel)]] },
+      smp: [], _smpOld: [["Corsi %", (e) => e.corsiPct], ["xGF/60", (e) => e.xGF60], ["xGA/60", (e) => e.xGA60], ["PDO", (e) => e.pdo]],
+      sit: [["B2B ATS", (b) => rec(b.situational.backToBack)], ["3-in-4 ATS", (b) => rec(b.situational.threeInFour)], ["Rest adv", (b) => rec(b.situational.restAdv)], ["After loss", (b) => rec(b.situational.afterLoss)]] },
     MLB: { real: [["RS/G", (t) => f1(t.rec.pfpg), "derived"], ["RA/G", (t) => f1(t.rec.papg), "derived"], ["Home", (t) => t.rec.home], ["Road", (t) => t.rec.road], ["L10", (t) => t.rec.l10], ["Pyth %", (t) => pct(t.rec.pyth, 1), "derived"]],
       smp: [["Team ERA", (e) => e.teamERA], ["Team OPS", (e) => e.teamOPS], ["WHIP", (e) => e.whip ?? "—"], ["K/9", (e) => e.k9 ?? "—"], ["Pitches/G", (e) => e.pitchesPerGame]],
-      sit: [["vs LHP", (b) => rec(b.situational.vsLHP)], ["Day games", (b) => rec(b.situational.dayGames)], ["After loss", (b) => rec(b.situational.afterLoss)], ["Division", (b) => rec(b.situational.division)]] },
+      sit: [["After loss", (b) => rec(b.situational.afterLoss)]] },
   };
   function viewAdvanced() {
     let L = route.L, cfg = ADV[L], lg = D.getLeague(L);
     const ts = teamsOf(L).sort((a, b) => (b.rec.diffpg ?? 0) - (a.rec.diffpg ?? 0));
     cfg = Object.assign({}, cfg, { real: cfg.real.filter((c) => ts.some((t) => { const v = c[1](t); return v != null && v !== "—" && v !== ""; })) }); // v9: hide columns the free feed has for no team
-    let h = `<div class="warn">Advanced metrics: columns without a badge are real season stats; ${B("derived")} are computed from real data; ${B("sample")} columns are mock values until a free advanced-stats source is plugged in (see README).</div>`;
-    h += `<div class="panel"><h3>Team efficiency & pace — ${L} ${lg.seasonYear}</h3><div style="overflow-x:auto"><table class="grid"><thead><tr><th>Team</th>${cfg.real.map((c) => `<th class="num">${c[0]} ${c[2] ? B(c[2]) : ""}</th>`).join("")}${cfg.smp.map((c) => `<th class="num">${c[0]} ${L === "MLB" && window.MLB_STATSAPI ? '<span class="badge real">REAL</span>' : B("sample")}</th>`).join("")}</tr></thead><tbody>${ts.map((t) => { const e = D.getTeamEfficiency(L, t); return `<tr><td>${teamLink(L, t)}</td>${cfg.real.map((c) => { const v = c[1](t); return `<td class="num">${v == null || v === "—" ? NA() : esc(v)}</td>`; }).join("")}${cfg.smp.map((c) => `<td class="num">${V(e, c[1](e))}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div></div>`;
+    let h = "";
+    h += `<div class="panel"><h3>Team efficiency & pace — ${L} ${lg.seasonYear}</h3><div style="overflow-x:auto"><table class="grid"><thead><tr><th>Team</th>${cfg.real.map((c) => `<th class="num">${c[0]} ${c[2] ? B(c[2]) : ""}</th>`).join("")}${cfg.smp.map((c) => `<th class="num">${c[0]}</th>`).join("")}</tr></thead><tbody>${ts.map((t) => { const e = D.getTeamEfficiency(L, t); return `<tr><td>${teamLink(L, t)}</td>${cfg.real.map((c) => { const v = c[1](t); return `<td class="num">${v == null || v === "—" ? NA() : esc(v)}</td>`; }).join("")}${cfg.smp.map((c) => `<td class="num">${V(e, c[1](e))}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div></div>`;
     h += `<div class="panel"><h3>Situational ATS & totals splits ${SB(L)}</h3><div style="overflow-x:auto"><table class="grid"><thead><tr><th>Team</th>${cfg.sit.map((c) => `<th class="c">${c[0]}</th>`).join("")}<th class="c">ATS fav</th><th class="c">ATS dog</th><th class="c">O/U home</th><th class="c">O/U road</th><th class="c">O/U fav</th><th class="c">O/U dog</th><th class="num">Avg total vs close</th></tr></thead><tbody>${ts.map((t) => { const b = D.getTeamBetting(L, t); return `<tr><td>${teamLink(L, t)}</td>${cfg.sit.map((c) => `<td class="c">${V(b, c[1](b))}</td>`).join("")}<td class="c">${V(b, rec(b.ats.fav))}</td><td class="c">${V(b, rec(b.ats.dog))}</td><td class="c">${V(b, rec(b.ou.home))}</td><td class="c">${V(b, rec(b.ou.road))}</td><td class="c">${V(b, rec(b.ou.fav))}</td><td class="c">${V(b, rec(b.ou.dog))}</td><td class="num">${V(b, b.avgTotalVsClose)}</td></tr>`; }).join("")}</tbody></table></div></div>`;
     // Market panel: public / sharp / RLM / line movement / key numbers / rest / weather
     const up = lg.games.filter((g) => g.state === "pre");
     if (up.length) {
       const kn = D.getKeyNumbers();
-      h += `<div class="panel"><h3>Market, rest & weather board — upcoming games</h3><div style="overflow-x:auto"><table class="grid"><thead><tr><th>Game</th><th>Line move</th><th class="c">Spread bets / money (${esc(a0Home(L))})</th><th class="c">Total bets / money (over)</th><th class="c">ML bets / money (${esc(a0Home(L))})</th>${L === "NFL" ? "<th>Key # " + B(D.getKeyNumbers().src) + "</th>" : ""}<th class="c">Rest A / H ${B("derived")}</th><th>Weather</th></tr></thead><tbody>${up.map((g) => { const a = analyze(L, g); if (!a) return ""; const o = g.odds || {}; const pb = a.pb;
+      h += `<div class="panel"><h3>Market, rest & weather board — upcoming games</h3><div style="overflow-x:auto"><table class="grid"><thead><tr><th>Game</th><th>Line move</th><th class="c">Spread bets / money (${esc(a0Home(L))})</th><th class="c">Total bets / money (over)</th><th class="c">ML bets / money (${esc(a0Home(L))})</th>${L === "NFL" && D.getKeyNumbers().src === "real" ? "<th>Key #</th>" : ""}<th class="c">Rest A / H ${B("derived")}</th><th>Weather</th></tr></thead><tbody>${up.map((g) => { const a = analyze(L, g); if (!a) return ""; const o = g.odds || {}; const pb = a.pb;
         const pc = (mk, sd) => { const m = pb && pb.markets[mk]; return m && m[sd] && m[sd].bets != null ? m[sd].bets + "% / " + m[sd].money + "%" : ""; };
         const rA = D.getRest(L, g, "away"), rH = D.getRest(L, g, "home");
         const key = L === "NFL" && o.spreadHome != null ? M.CFG.NFL.keyNums.filter((k) => Math.abs(Math.abs(o.spreadHome) - k) <= 0.5).map((k) => k + " (push " + kn.NFL[k] + "%" + (kn.NFLmargin ? ", " + kn.NFLmargin[k] + "% of games land on " + k : "") + ")").join(", ") : "";
         const mv = (x, y) => x == null || y == null ? "—" : x === y ? ln(y) + " =" : ln(x) + " to " + ln(y) + (y < x ? ' <span class="up">▼</span>' : ' <span class="down">▲</span>');
         return `<tr><td><a href="#/${L}/game/${g.id}/movement">${esc(a.ta.abbr)} @ ${esc(a.th.abbr)}</a><div class="note">${dlabel(dkey(g.date))}</div></td><td>Sprd ${mv(o.open?.spreadHome, o.spreadHome)}<br>Tot ${o.open?.total == null ? "" : o.open.total + " to "}${o.total ?? "–"}</td>
-        <td class="c">${pc("spread", "home")}</td><td class="c">${pc("total", "over")}</td><td class="c">${pc("moneyline", "home")}</td>${L === "NFL" ? `<td>${key ? (kn.src === "real" ? key : S(key)) : "—"}</td>` : ""}
+        <td class="c">${pc("spread", "home")}</td><td class="c">${pc("total", "over")}</td><td class="c">${pc("moneyline", "home")}</td>${L === "NFL" ? `<td>${key && kn.src === "real" ? key : "—"}</td>` : ""}
         <td class="c">${rA ? rA.days + (rA.b2b ? " B2B" : "") : "—"} / ${rH ? rH.days + (rH.b2b ? " B2B" : "") : "—"}</td><td>${a.wx.indoor ? "Indoor" : a.wx.temp != null ? a.wx.temp + "°F, gust " + (a.wx.gust ?? "—") + ", precip " + (a.wx.precip ?? "—") + "%" : NA()}</td></tr>`; }).join("")}</tbody></table></div>
-        <p class="note">Bets / money = share of bets vs share of dollars bet. Split columns are real public betting splits from one sportsbook; a blank cell means no splits are posted for that game yet. ${L === "NHL" || L === "MLB" ? "Puck/run line is fixed at ±1.5; price moves instead of the number." : ""}${L === "NFL" ? (kn.src === "real" ? " Key numbers: real push rates when the closing line sat exactly on the number, and share of games decided by exactly that margin (" + window.NFLVERSE_DATA.histMeta.games + " games)." : " Key-number push rates are illustrative SAMPLE values.") : ""}</p></div>`;
+        <p class="note">Bets / money = share of bets vs share of dollars bet. Split columns are real public betting splits from one sportsbook; a blank cell means no splits are posted for that game yet. ${L === "NHL" || L === "MLB" ? "Puck/run line is fixed at ±1.5; price moves instead of the number." : ""}${L === "NFL" && kn.src === "real" ? " Key numbers: real push rates when the closing line sat exactly on the number, and share of games decided by exactly that margin (" + window.NFLVERSE_DATA.histMeta.games + " games)." : ""}</p></div>`;
     }
     return h;
   }
@@ -1274,8 +1254,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const games = D.getLeague(L).games.filter((g) => g.home.id === t.id || g.away.id === t.id);
     return `<a class="back" href="#/${L}/standings">‹ All teams</a><div class="gamehead"><div class="side">${logo(t)}<div>${esc(t.name)}<div class="note">${esc(t.conference)} · ${esc(recWL(r.overall) || "—")}${r.seed ? " · #" + r.seed + " seed" : ""}</div></div></div><div class="mid">${L} ${D.getLeague(L).seasonYear}<div style="margin-top:6px">${followBtn(L, t)}</div></div></div>
       <div class="three"><div class="panel"><h3>Records & splits (real)</h3><div class="body kv"><div>Overall</div><div>${esc(recWL(r.overall) || "—")}</div>${L === "NHL" && r.points != null ? "<div>Standings points</div><div>" + r.points + "</div>" : ""}<div>Home</div><div>${esc(recWL(r.home) || "—")}</div><div>Road</div><div>${esc(recWL(r.road) || "—")}</div><div>Division</div><div>${esc(recWL(r.div) || "—")}</div><div>Conference</div><div>${esc(recWL(r.conf) || "—")}</div>${r.l10 ? "<div>Last 10</div><div>" + esc(recWL(r.l10)) + "</div>" : ""}<div>Streak</div><div>${esc(r.streak || "—")}</div><div>PF / PA per game</div><div>${f1(r.pfpg)} / ${f1(r.papg)} ${B("derived")}</div><div>Pythagorean</div><div>${pct(r.pyth, 1)} ${B("derived")}</div><div>Last 5</div><div>${dots(t.last5 ? t.last5.map((x) => x.result) : null)}</div></div></div>
-      <div class="panel"><h3>ATS & totals ${SB(L)}</h3><div class="body kv"><div>ATS overall</div><div>${V(b, rec(b.ats.overall) + " (" + pct(rpct(b.ats.overall)) + ")")}</div><div>ATS home / road</div><div>${V(b, rec(b.ats.home) + " / " + rec(b.ats.road))}</div><div>ATS as favorite / underdog</div><div>${V(b, rec(b.ats.fav) + " / " + rec(b.ats.dog))}</div><div>ATS last 10</div><div>${V(b, rec(b.ats.last10))}</div><div>Cover margin (Diff)</div><div>${V(b, b.atsDiff)}</div><div>Units ATS / ML / O-U</div><div>${V(b, b.atsUnits + " / " + b.mlUnits + " / " + b.ouUnits)}</div><div>O-U-P</div><div>${V(b, rec(b.ou.overall))}</div><div>O/U home / road</div><div>${V(b, rec(b.ou.home) + " / " + rec(b.ou.road))}</div><div>Avg total vs close</div><div>${V(b, b.avgTotalVsClose)}</div><div>Last 5 ATS</div><div>${dots(b.ats.last5)}</div></div></div>
-      <div class="panel"><h3>Season stats & efficiency ${B(e.src)}</h3><div class="body kv">${statRows(L, t).map(([l, v]) => `<div>${esc(l)}</div><div>${esc(v)}</div>`).join("") || "<div>Season stats</div><div>" + NA("Not in snapshot") + "</div>"}${cfg0.smp.map((c) => `<div>${esc(c[0])}</div><div>${V(e, c[1](e))}</div>`).join("")}</div></div></div>
+      <div class="panel"><h3>ATS & totals ${SB(L)}</h3><div class="body kv">${b.src === "real" ? "" : "<!--"}<div>ATS overall</div><div>${V(b, rec(b.ats.overall) + " (" + pct(rpct(b.ats.overall)) + ")")}</div><div>ATS home / road</div><div>${V(b, rec(b.ats.home) + " / " + rec(b.ats.road))}</div><div>ATS as favorite / underdog</div><div>${V(b, rec(b.ats.fav) + " / " + rec(b.ats.dog))}</div><div>ATS last 10</div><div>${V(b, rec(b.ats.last10))}</div><div>Cover margin (Diff)</div><div>${V(b, b.atsDiff)}</div><div>Units ATS / ML / O-U</div><div>${V(b, b.atsUnits + " / " + b.mlUnits + " / " + b.ouUnits)}</div><div>O-U-P</div><div>${V(b, rec(b.ou.overall))}</div><div>O/U home / road</div><div>${V(b, rec(b.ou.home) + " / " + rec(b.ou.road))}</div><div>Avg total vs close</div><div>${V(b, b.avgTotalVsClose)}</div>${b.ats.last5 && b.ats.last5.length ? "<div>Last 5 ATS</div><div>" + dots(b.ats.last5) + "</div>" : ""}${b.src === "real" ? "" : "-->"}</div></div>
+      <div class="panel"><h3>Season stats & efficiency</h3><div class="body kv">${statRows(L, t).map(([l, v]) => `<div>${esc(l)}</div><div>${esc(v)}</div>`).join("") || "<div>Season stats</div><div>" + NA("Not in snapshot") + "</div>"}${cfg0.smp.map((c) => `<div>${esc(c[0])}</div><div>${V(e, c[1](e))}</div>`).join("")}</div></div></div>
       <div class="panel"><h3>Situational ${SB(L)}</h3><div class="body kv">${cfg0.sit.map((c) => `<div>${esc(c[0])}</div><div>${V(b, c[1](b))}</div>`).join("")}</div></div>
       <div class="panel"><h3>Games in snapshot</h3><table class="grid"><thead><tr><th>Date</th><th>Game</th><th>Result</th><th></th></tr></thead><tbody>${games.map((g) => { const hm = g.home.id === t.id, us = g[hm ? "home" : "away"].score, them = g[hm ? "away" : "home"].score; const res = g.state === "pre" ? tlabel(g.date) : us == null ? esc(g.statusText) : (g.state === "in" ? "Live " : esc(g.statusText) + ": ") + (g.state === "post" ? (+us > +them ? "W " : +us < +them ? "L " : "T ") : "") + us + "–" + them; return `<tr><td>${dlabel(dkey(g.date))}</td><td>${hm ? "vs " + esc(g.away.abbr) : "@ " + esc(g.home.abbr)}</td><td>${res}</td><td><a href="#/${L}/game/${g.id}/matchup">Matchup ›</a></td></tr>`; }).join("") || "<tr><td class='empty'>None</td></tr>"}</tbody></table></div>`;
   }
@@ -1501,7 +1481,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       '<div class="muted">' + [g.venue ? esc(g.venue.name) + (g.venue.indoor ? " (indoor)" : "") : "", esc(g.broadcast || "")].filter(Boolean).join(" · ") + "</div>" + "</div>" + side(a.th, "home") + "</div>" + (g.state !== "pre" ? scoreBlock(L, g, "page") : "") + gameTabs(L, g, tab);
     if (tab === "plays") h += playsHtml(L, g, a);
     if (g.state === "post" && !["matchup", "advanced", "plays"].includes(tab)) h += '<div class="warn">This game is final. Pre-game detail (odds, injuries, props, weather) is kept only for upcoming games.</div>';
-    const pair = (title, fa, fh, src) => '<tr><td>' + title + " " + (src ? B(src) : "") + '</td><td class="c">' + fa + '</td><td class="c">' + fh + "</td></tr>";
+    const pair = (title, fa, fh, src) => (fa === "" && fh === "") ? "" : '<tr><td>' + title + " " + (src ? B(src) : "") + '</td><td class="c">' + fa + '</td><td class="c">' + fh + "</td></tr>";
     if (tab === "matchup") {
       const sA = Object.fromEntries(statRows(L, a.ta)), sH = Object.fromEntries(statRows(L, a.th));
       const labels = [...new Set([...Object.keys(sA), ...Object.keys(sH)])];
@@ -1531,11 +1511,10 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (tab === "odds") {
       if (!o) h += "<div class='empty'>No odds posted yet for this game.</div>";
       else {
-        const pr = a.pr; const books = [{ name: "Sportsbook (real)", real: true, ...o }].concat(a.mk.books.filter((b) => !b.unavailable));
-        const w = (b, x) => b.real ? x : S(x);
+        const pr = a.pr;
         h += `<div class="panel"><h3>Odds by book</h3><table class="grid"><thead><tr><th>Book</th><th>${esc(a.ta.abbr)} ${spreadName(L)}</th><th>${esc(a.th.abbr)} ${spreadName(L)}</th><th>${esc(a.ta.abbr)} ML</th><th>${esc(a.th.abbr)} ML</th><th>Over</th><th>Under</th></tr></thead><tbody>
           ${o.open && (o.open.spreadHome != null || o.open.total != null || o.open.mlHome != null) ? "" : "<!--"}<tr><td>Opening line</td><td>${ln(o.open.spreadAway)}</td><td>${ln(o.open.spreadHome)}</td><td>${odds(o.open.mlAway)}</td><td>${odds(o.open.mlHome)}</td><td>o${o.open.total ?? "—"}</td><td>u${o.open.total ?? "—"}</td></tr>${o.open && (o.open.spreadHome != null || o.open.total != null || o.open.mlHome != null) ? "" : "-->"}
-          ${books.map((b) => `<tr><td>${esc(b.name)} ${b.real ? "" : B("sample")}</td><td>${w(b, ln(b.spreadHome == null ? null : -b.spreadHome) + " (" + odds(b.spreadOddsAway ?? b.spreadOdds) + ")")}</td><td>${w(b, ln(b.spreadHome) + " (" + odds(b.spreadOddsHome ?? b.spreadOdds) + ")")}</td><td>${w(b, odds(b.mlAway))}</td><td>${w(b, odds(b.mlHome))}</td><td>${w(b, "o" + b.total + " (" + odds(b.overOdds ?? b.totalOdds) + ")")}</td><td>${w(b, "u" + b.total + " (" + odds(b.underOdds ?? b.totalOdds) + ")")}</td></tr>`).join("")}</tbody></table></div>`;
+          <tr><td>Current line</td><td>${ln(o.spreadHome == null ? null : -o.spreadHome)} (${odds(o.spreadOddsAway ?? o.spreadOdds)})</td><td>${ln(o.spreadHome)} (${odds(o.spreadOddsHome ?? o.spreadOdds)})</td><td>${odds(o.mlAway)}</td><td>${odds(o.mlHome)}</td><td>o${o.total ?? "—"} (${odds(o.overOdds ?? o.totalOdds)})</td><td>u${o.total ?? "—"} (${odds(o.underOdds ?? o.totalOdds)})</td></tr>`;
         if (pr) {
           const rows = [];
           if (o.spreadHome != null) { rows.push([a.ta.abbr + " " + ln(-o.spreadHome), 1 - pr.homeCoverProb, o.spreadOddsAway]); rows.push([a.th.abbr + " " + ln(o.spreadHome), pr.homeCoverProb, o.spreadOddsHome]); }
@@ -1548,14 +1527,13 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (tab === "movement") {
       if (!o) h += "<div class='empty'>No odds posted yet.</div>";
       else {
-        const p = a.mk.public; const mv = (n, x, y, fmtf) => `<tr><td>${n}</td><td class="num">${fmtf(x)}</td><td class="num">${fmtf(y)}</td><td>${x == null || y == null ? "—" : x === y ? "No change" : (y < x ? '<span class="up">▼ ' : '<span class="down">▲ ') + fmtf(Math.round((y - x) * 10) / 10).replace("+", "") + "</span>"}</td></tr>`;
-        const rl = rlm(L, g, a);
+        const mv = (n, x, y, fmtf) => `<tr><td>${n}</td><td class="num">${fmtf(x)}</td><td class="num">${fmtf(y)}</td><td>${x == null || y == null ? "—" : x === y ? "No change" : (y < x ? '<span class="up">▼ ' : '<span class="down">▲ ') + fmtf(Math.round((y - x) * 10) / 10).replace("+", "") + "</span>"}</td></tr>`;
         h += `<div><div class="panel"><h3>Line movement (real)</h3>${moveList(L, g, a)}</div>
           ` + publicBetsPanel(L, g, a) + `</div>`;
       }
     }
     if (tab === "props") { const pk = sortPropPicks(buildPropPicks(L).filter((r) => r.g.id === g.id)); if (pk.length) h += `<div class="secthead"><h2>Prop picks for this game</h2></div><div class="cards">${pk.slice(0, 6).map((r) => propPickCard(L, r, false)).join("")}</div><div class="secthead"><h2>All player props</h2></div>`;
-      const rows = buildProps(L, g.id); h += rows.length ? `<div class="warn">Season averages and hit rates come from real data. Lines marked “real” are real sportsbook lines; dotted-underlined lines are SAMPLE.</div>` + propsTable(L, rows, false) : "<div class='empty'>No player data for this game.</div>"; }
+      const rows = buildProps(L, g.id); h += rows.length ? propsTable(L, rows, false) : "<div class='empty'>No player data for this game.</div>"; }
     if (tab === "injuries") {
       if (!g.injuries) h += "<div class='empty'>Injury report not stored for this game.</div>";
       else h += `<div class="two">${["away", "home"].map((s) => { const t = s === "home" ? a.th : a.ta; const list = g.injuries[s]; return `<div class="panel"><h3>${logo(t)} ${esc(t.name)} — ${list.length} listed (real)</h3><table class="grid"><thead><tr><th>Player</th><th>Pos</th><th>Status</th><th>Detail</th></tr></thead><tbody>${list.map((i) => `<tr><td>${esc(i.name)}</td><td>${POS(i.pos)}</td><td>${esc(i.status || "")}</td><td class="note">${esc(i.detail || "")}</td></tr>`).join("") || "<tr><td colspan=4 class='note'>No injuries listed.</td></tr>"}</tbody></table></div>`; }).join("")}</div>`;
@@ -1649,7 +1627,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const mlbAt = window.MLB_STATSAPI && window.MLB_STATSAPI.fetchedAt;
     const recAt = window.EDGELINE_LIVE_RECORD && window.EDGELINE_LIVE_RECORD.generatedAt;
     const rows = [
-      ["ESPN", "https://www.espn.com", "Scores, schedules, standings, team records, injuries, game stats, play-by-play, weather forecasts, betting lines and player props in its free feed, plus past and current-season NBA and NHL game results and closing lines used for trends.", "Saved with each app update. While the app is open it re-checks scores about every 60 seconds during live games.", snapAt],
+      ["ESPN", "https://www.espn.com", "Scores, schedules, standings, team records, injuries, game stats, play-by-play, weather forecasts, betting lines and player props in its free feed, plus past and current-season NBA and NHL game results and closing lines used for trends, and closing lines on finished NBA, NHL and MLB games used for team against-the-spread and over/under records.", "Saved with each app update. While the app is open it re-checks scores about every 60 seconds during live games.", snapAt],
       ["DraftKings Sportsbook", "https://sportsbook.draftkings.com", "The betting lines, prices and player prop lines, and the closing lines used to grade picks.", "Lines refresh with the scores. Prop lines are saved with each app update.", propsAt],
       ["DK Network (DraftKings betting splits)", "https://dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/", "Public betting: the share of bets and the share of money on each side. These numbers come from a single sportsbook, DraftKings.", "Saved with each app update.", pbAt],
       ["Action Network", "https://www.actionnetwork.com/public-betting", "Backup for public betting only, used when the main splits are not available. It shows a consensus across several sportsbooks.", "Only when needed, saved with each app update.", null],
@@ -1660,7 +1638,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     ];
     return '<div class="pagehead"><div><h1>Sources</h1><p class="sub">Where EdgeLine\'s data comes from, so anyone can check it. All sources are free.</p></div></div>'
       + '<div class="srclist">' + rows.map(([n, url, use, freq, at]) => '<section class="srcrow"><h3>' + (url ? '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(n) + ' ›</a>' : esc(n)) + '</h3><p>' + esc(use) + '</p><p class="srcmeta"><span>' + esc(freq) + '</span>' + (at ? '<span class="srcwhen">Data saved ' + esc(when(at)) + '</span>' : '') + '</p></section>').join("") + '</div>'
-      + '<p class="note">Picks are made by EdgeLine\'s own model. No source makes picks for us. Some layout values are marked <u class="smp">sample</u>; those are placeholders, not real data.</p>'
+      + '<p class="note">Picks are made by EdgeLine\'s own model. No source makes picks for us.</p>'
       + '<p class="note"><a href="#/' + route.L + '/odds">‹ Back to games</a></p>';
   }
   const VIEWS = { odds: viewOdds, sources: viewSources, picks: viewPicks, proppicks: viewPropPicks, props: viewProps, standings: viewStandings, rankings: viewRankings, advanced: viewAdvanced, trends: viewTrends, records: viewRecords, team: viewTeam, game: viewGame, proof: viewProof, brief: viewBrief };

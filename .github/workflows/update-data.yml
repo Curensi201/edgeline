@@ -53,6 +53,11 @@ jobs:
         continue-on-error: true
         run: node automation/keep-good.mjs extras
 
+      - name: Refresh NBA, NHL and MLB team betting records (closing lines)
+        if: github.event.schedule == '17 10 * * *' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: node automation/keep-good.mjs team-betting
+
       - name: Tracker grade
         run: node automation/tracker/tracker.mjs grade
 
