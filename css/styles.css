@@ -1095,3 +1095,47 @@ body.acct-open{overflow:hidden}
 /* v20: head-to-head table (Date | Result | Covered | Won | Total), compact badges */
 .h2h .h2hcov{white-space:nowrap;padding:1px 6px}
 @media (max-width:480px){.h2h th,.h2h td{padding:6px 3px;font-size:12px}.h2h .h2hcov{padding:1px 4px;font-size:11.5px}.h2h td:first-child{font-size:11.5px}}
+
+/* v21: install row, My Teams stars and strip, Locks · Pro preview */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.install-row{display:inline-flex;align-items:center}
+.install-row[hidden]{display:none}
+.install-tip{font-size:13px;color:var(--muted)}
+.favstar{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.favstar.on{color:var(--accent);border-color:var(--accent)}
+.mxhead .favstar{align-self:center}
+.fav-hint{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;white-space:normal}
+.mtstrip{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-width:0}
+.mt-k{flex:none;font-weight:800;color:var(--accent);font-size:13px;white-space:nowrap}
+.mt-rows{display:flex;gap:6px;overflow-x:auto;min-width:0;scrollbar-width:thin}
+.mt-row{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--ink);font-size:13px;white-space:nowrap}
+.mt-row:hover{text-decoration:none;border-color:var(--accent)}
+.mt-row small{color:var(--muted);font-weight:700;font-size:11px}
+.mt-row span{color:var(--muted)}
+.mt-row.live span{color:var(--pos);font-weight:700}
+.procard{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pro-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pro-h h2{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.pro-tag{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink);letter-spacing:.4px}
+.pro-rec{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+.pro-wlp{font-size:22px;font-weight:800;line-height:1.1}
+.pro-wlp.sm{font-size:16px}
+.pro-u{font-weight:700}.pro-u.up{color:var(--pos)}.pro-u.down{color:var(--neg)}
+.pro-sub{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.pro-locked{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 10px;border:1px dashed var(--line2,var(--line));border-radius:8px;color:var(--muted);font-size:13.5px}
+.pro-list{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.pro-note{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.pro-form{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pro-form input{flex:1 1 160px;min-width:0;min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--line2,var(--line));background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.pro-btn{margin-top:8px;min-height:38px}
+.pro-form .pro-btn{margin-top:0}
+.pro-on{margin:8px 0 0;color:var(--accent);font-weight:700;font-size:14px}
+.pro-msg{margin:6px 0 0;font-size:13px}.pro-msg:empty{display:none}.pro-msg.ok{color:var(--pos)}.pro-msg.err{color:var(--neg)}
+.acct-teams{margin:0 0 12px;padding-top:10px;border-top:1px solid var(--line)}
+.acct-teams>b{font-size:14px}
+.favchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;font-size:13px}
+.favchip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:3px 9px;font-size:13px;cursor:pointer}
+.favchip small{color:var(--muted)}
+.acct-teams .teampick select{max-width:100%}
+@media(max-width:480px){.mtstrip{flex-wrap:wrap;gap:6px}.mt-rows{width:100%}}
+@media(max-width:480px){.mt-rows{flex-wrap:wrap;overflow-x:visible}}

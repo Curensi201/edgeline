@@ -103,6 +103,14 @@
       }).then(function () { recovery = false; emit(); });
     }
   };
+  // v21: helpers for My Teams, the Pro waitlist and the account panel.
+  Auth.rest = function (path, opts) { // database call; uses the user's token when logged in, otherwise the public key only
+    opts = opts || {};
+    if (!session) return api(path, opts);
+    return fresh().then(function (tok) { opts.token = tok || undefined; return api(path, opts); });
+  };
+  Auth.openModal = function (m) { if (ON) openModal(m || null); };
+  Auth.closeModal = function () { if (ON) closeModal(); };
   window.EdgeLineAuth = Auth;
   if (!ON) return; // not set up: stay invisible
 
@@ -169,7 +177,7 @@
     var b = modal.querySelector(".acct-body"), h = "";
     if (mode === "me" && Auth.isLoggedIn()) {
       var u = Auth.getUser() || {};
-      h = '<h2 id="acctTitle">Your account</h2><dl class="acct-info"><dt>Email</dt><dd>' + esc(u.email || "") + '</dd><dt>Plan</dt><dd><span class="acct-plan ' + (tier === "pro" ? "pro" : "") + '">' + (tier === "pro" ? "Pro" : "Free") + '</span></dd></dl><button type="button" class="btn acct-main" data-a="logout">Log out</button>';
+      h = '<h2 id="acctTitle">Your account</h2><dl class="acct-info"><dt>Email</dt><dd>' + esc(u.email || "") + '</dd><dt>Plan</dt><dd><span class="acct-plan ' + (tier === "pro" ? "pro" : "") + '">' + (tier === "pro" ? "Pro" : "Free") + '</span></dd></dl><div id="acctExtra"></div><button type="button" class="btn acct-main" data-a="logout">Log out</button>';
     } else if (mode === "reset") {
       h = '<h2 id="acctTitle">Choose a new password</h2><form data-f="reset"><label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label><button type="submit" class="btn acct-main">Save password</button></form>';
     } else if (mode === "forgot") {
