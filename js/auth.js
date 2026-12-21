@@ -21,7 +21,8 @@
   function api(path, opts) {
     opts = opts || {};
     var h = { apikey: KEY, "Content-Type": "application/json" };
-    h.Authorization = "Bearer " + (opts.token || KEY);
+    // v19: publishable keys (sb_publishable_...) are not JWTs, so Authorization carries only the user's access token.
+    if (opts.token) h.Authorization = "Bearer " + opts.token;
     if (opts.prefer) h.Prefer = opts.prefer;
     return fetch(URL_ + path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
       .then(function (r) {
