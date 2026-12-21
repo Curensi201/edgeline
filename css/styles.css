@@ -1176,3 +1176,26 @@ body.acct-open{overflow:hidden}
 .gs-lg{flex:none;color:var(--muted);font-size:12px;font-weight:700}
 .searchnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 @media(max-width:720px){.gsearch{padding:6px 10px 0}.gsearch input{width:100%}.gsearch-list{left:10px;right:10px;width:auto;max-width:none}}
+
+/* ===== v23.1: sub-tab rows stay on one line and scroll sideways; tidy spacing under the search bar ===== */
+#app .subnav{display:flex;flex-wrap:nowrap;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px}
+#app .subnav::-webkit-scrollbar{display:none}
+#app .subnav>a,#app .subnav .teampick,#app .subnav .teampick>span{white-space:nowrap;flex:0 0 auto}
+#app .subnav .teampick{width:auto;margin-left:auto;align-self:center}
+#app .subnav .teampick select{min-height:32px;padding:4px 10px;max-width:190px}
+#app .subnav.sn-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent 100%)}
+#app .subnav.sn-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 100%)}
+#app .subnav.sn-l.sn-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.gsearch{padding-bottom:8px}
+#app .subnav{background-repeat:no-repeat;background-attachment:local,local,scroll,scroll;background-position:left center,right center,left center,right center;background-size:24px 100%}
+#app .subnav.sn-r{background-image:none,none,none,linear-gradient(to left,var(--bg,#0b0d10) 20%,rgba(0,0,0,0))}
+#app .subnav.sn-l{background-image:none,none,linear-gradient(to right,var(--bg,#0b0d10) 20%,rgba(0,0,0,0)),none}
+#app .subnav.sn-l.sn-r{background-image:none,none,linear-gradient(to right,var(--bg,#0b0d10) 20%,rgba(0,0,0,0)),linear-gradient(to left,var(--bg,#0b0d10) 20%,rgba(0,0,0,0))}
+@media(max-width:720px){
+  #app .subnav{margin-left:-10px;margin-right:-10px;padding-left:4px;padding-right:4px;margin-bottom:10px}
+  #app .subnav .teampick{margin-left:10px;padding-bottom:0;gap:6px;font-size:13px}
+  #app .subnav .teampick select{max-width:150px;font-size:13px}
+  .gsearch{padding-bottom:6px}
+  main:has(> .subnav),main:has(> a.back){padding-top:6px}
+}
+@media(max-width:520px){.tr-controls .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tr-controls .seg::-webkit-scrollbar{display:none}.tr-controls .seg button{flex:0 0 auto;white-space:nowrap}}

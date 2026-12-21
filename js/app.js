@@ -1587,7 +1587,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const all = GTABS.filter((t) => t[0] !== "plays" || g.state !== "pre");
     const main = all.filter((t) => GMAIN.includes(t[0])), more = all.filter((t) => !GMAIN.includes(t[0]));
     const act = more.find((t) => t[0] === tab);
-    return `<div class="subnav">${main.map(link).join("")}<details class="moretabs${act ? " on" : ""}"><summary>${act ? act[1] : "More"} ▾</summary><div class="menu">${more.map(link).join("")}</div></details></div>`;
+    return `<div class="subnav">${main.concat(more).map(link).join("")}</div>`; // v23.1: every game tab in one sideways-scrolling row (no "More" menu)
   }
   function bind() {
     const segBind = (id, key) => { const el = document.getElementById(id); if (el) el.querySelectorAll("button").forEach((b) => b.onclick = () => { ui[key] = b.dataset.k; render(); }); };
@@ -1676,6 +1676,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     try { $("#app").innerHTML = subnav() + (VIEWS[route.view] || viewOdds)(); if (openIdx) { const ds = document.querySelectorAll("#app details"); openIdx.forEach((i) => { if (ds[i]) ds[i].open = true; }); } } catch (e) { console.error(e); $("#app").innerHTML = `<div class="warn">Something went wrong rendering this view: ${esc(e.message)}</div>`; }
     if (route.view === "advanced") document.querySelectorAll("#app > .panel").forEach((p, i) => { const h3 = p.querySelector(":scope > h3"); if (!h3) return; const d = document.createElement("details"); d.className = "panel fold"; if (i === 0) d.open = true; const s = document.createElement("summary"); s.innerHTML = h3.innerHTML; h3.remove(); d.appendChild(s); while (p.firstChild) d.appendChild(p.firstChild); p.replaceWith(d); });
     bind();
+    syncSubnav(); // v23.1
     if (window.Glossary) { window.Glossary.setTeams(route.L, teamsOf(route.L)); window.Glossary.apply($("#app")); window.Glossary.apply($("#scoreStrip")); window.Glossary.apply(document.querySelector(".foot")); }
     if (window.AutoUpdate && window.AutoUpdate.paint) window.AutoUpdate.paint();
   }
@@ -1692,6 +1693,16 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     window.scrollTo(0, 0); render();
   });
   window.addEventListener("resize", () => syncStripEdges());
+  // v23.1: fade the right (or left) edge of a sub-tab row while more tabs are off-screen
+  function syncSubnav() {
+    document.querySelectorAll("#app .subnav").forEach((sn) => {
+      const upd = () => { const max = sn.scrollWidth - sn.clientWidth; sn.classList.toggle("sn-r", max > 2 && sn.scrollLeft < max - 2); sn.classList.toggle("sn-l", sn.scrollLeft > 2); };
+      sn.addEventListener("scroll", upd, { passive: true });
+      upd();
+      const on = sn.querySelector("a.on");
+      if (on && sn.scrollWidth > sn.clientWidth) { const l = on.offsetLeft - sn.offsetLeft; if (l < sn.scrollLeft || l + on.offsetWidth > sn.scrollLeft + sn.clientWidth - 24) sn.scrollLeft = Math.max(0, l - 16); upd(); }
+    });
+  }
   // v13: drop games as they finish even if the page is left open
   setInterval(() => { const y = window.scrollY; render(); window.scrollTo(0, y); }, 60e3);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
