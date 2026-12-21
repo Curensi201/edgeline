@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T07:42:22.495Z",
+  "generatedAt": "2026-12-21T09:20:10.095Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-21T07:42:22.404Z",
-  "lastGradeAt": "2026-12-21T07:42:20.878Z",
+  "lastSnapshotAt": "2026-12-21T09:20:09.985Z",
+  "lastGradeAt": "2026-12-21T09:20:09.077Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD+PB: recommended (3+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative",
     "publicBetsRule": "Public betting layer (js/public-bets.js): plus = money % on our side is at least 10 points above bets % and money % is over 50 (+1 star when the price has value); minus = our side has 35% or less of both bets and money, and money is not above bets (-1 star, min 1, blocks Lock). Player depth and public betting together can move stars by at most 2. Source: DraftKings Sportsbook splits (DK Network), fallback Action Network.",
-    "recommendedRule": "3+ stars with positive expected value (matches the web app Proof page).",
+    "recommendedRule": "4+ stars with positive expected value from v22 on (matches the web app Proof page). Picks saved before v22 used 3+ stars and keep their original Recommended flag.",
     "allPicksRule": "Every pre-game spread, moneyline, and total pick produced by EdgeLine's model at snapshot time, never overwritten."
   },
   "recommended": {
