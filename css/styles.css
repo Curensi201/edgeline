@@ -1139,3 +1139,23 @@ body.acct-open{overflow:hidden}
 .acct-teams .teampick select{max-width:100%}
 @media(max-width:480px){.mtstrip{flex-wrap:wrap;gap:6px}.mt-rows{width:100%}}
 @media(max-width:480px){.mt-rows{flex-wrap:wrap;overflow-x:visible}}
+
+/* v22: game header records keep their separator and spacing on phones */
+.mx-tn small .mx-sep{white-space:pre}
+@media (max-width:480px){.mx-tn small{display:flex;flex-wrap:wrap;column-gap:4px;row-gap:0;align-items:baseline}.mx-team.home .mx-tn small{justify-content:flex-end}.mx-tn small .mx-split{white-space:nowrap}}
+
+/* v22: Locks · Pro section */
+.pro-value{margin:6px 0 0;font-size:14px;font-weight:600}
+.pro-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.pro-st{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line);min-width:0}
+.pro-sk{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.pro-st b{font-size:18px;line-height:1.15;white-space:nowrap}
+.pro-st b.up,.pro-lr.W b{color:var(--pos)}.pro-st b.down,.pro-lr.L b{color:var(--neg)}
+.pro-last{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.pro-lr{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;white-space:nowrap}
+.pro-lr small{color:var(--muted)}
+.pro-inc{margin-top:8px;font-size:13.5px}
+.pro-inc ul{margin:3px 0 0;padding-left:18px}
+.pro-inc li{margin:1px 0}
+.pro-fine{margin:6px 0 0;font-size:12px;color:var(--muted)}
+@media (max-width:380px){.pro-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

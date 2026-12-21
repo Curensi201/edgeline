@@ -287,7 +287,7 @@
       const ot = /OT|Shootout|SO\b/i.test(g.statusText || "") ? " OT" : "";
       const pk = picks.length ? '<div class="fin-picks"><span class="fin-pk-k">Our pick' + (picks.length > 1 ? "s" : "") + '</span>'
         + picks.map((r) => '<span class="fin-pk' + (r.recommended ? " rec" : "") + '">'
-          + (r.recommended ? '<span class="fin-pk-star" data-tip="Recommended pick: 3+ stars with positive value" tabindex="0">★</span>' : "")
+          + (r.recommended ? '<span class="fin-pk-star" data-tip="Recommended pick: 4+ stars with positive value (picks saved before v22 used 3+ stars)" tabindex="0">★</span>' : "")
           + '<b>' + esc(window.ProofUI.plainPick(r)) + '</b>'
           + '<span class="pf-res ' + resCls(r) + '">' + resWord(r) + '</span></span>').join("") + "</div>" : "";
       return '<a class="fin-row" href="#/' + L + '/game/' + g.id + '/plays"><div class="fin-st"><span class="fin-final">Final' + ot + '</span><span class="fin-time">' + tlabel(g.date) + '</span></div>'
@@ -295,7 +295,7 @@
     };
     return '<section class="finals" id="finalGames"><div class="fin-h"><h2>Final games</h2><span class="fin-note">' + note + ' · ' + list.length + ' game' + (list.length === 1 ? '' : 's') + '</span></div>'
       + days.map((d) => '<div class="fin-day">' + dshort(d.k + "T12:00:00") + ' <span>' + d.games.length + ' game' + (d.games.length === 1 ? '' : 's') + '</span></div><div class="fin-grid">' + d.games.map(row).join("") + '</div>').join("")
-      + '<p class="fin-foot">★ marks a recommended pick (3+ stars with positive value). Results come from our official track record. <a href="#/' + L + '/proof">See the Proof page ›</a></p></section>';
+      + '<p class="fin-foot">★ marks a recommended pick (4+ stars with positive value; picks saved before v22 used 3+ stars). Results come from our official track record. <a href="#/' + L + '/proof">See the Proof page ›</a></p></section>';
   }
 
   // ---------- ODDS BOARD ----------
@@ -357,11 +357,11 @@
   // v8 home rail: top picks for the games in view, a short proof summary, and My teams.
   function railPicks(L, games) {
     const rows = [];
-    for (const g of games) { if (g.state !== "pre") continue; const a = analyze(L, g); if (!a) continue; const b = bestPick(a); if (b && !b.noEdge && b.stars >= 3) rows.push({ g, a, b }); }
+    for (const g of games) { if (g.state !== "pre") continue; const a = analyze(L, g); if (!a) continue; const b = bestPick(a); if (b && !b.noEdge && b.stars >= 4) rows.push({ g, a, b }); }
     rows.sort((x, y) => y.b.stars - x.b.stars || y.b.score - x.b.score);
     const top = rows.slice(0, 5);
     const body = top.length ? top.map(({ g, a, b }) => '<a class="rp-row" href="#/' + L + '/game/' + g.id + '/prediction"><span class="rp-m">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + '<small>' + dshort(g.date) + " · " + tlabel(g.date) + '</small></span><span class="rp-p"><b>' + esc(pickLabel(L, g, b, a)) + '</b><span class="rp-s">' + stars(b.stars) + " " + RATING(b) + "</span></span></a>").join("")
-      : '<p class="rp-empty">No Solid or Strong picks for these games' + (games.some((g) => g.state === "pre") ? " yet." : ". They have all started or finished.") + "</p>";
+      : '<p class="rp-empty">No Recommended picks (4+ stars with value) for these games' + (games.some((g) => g.state === "pre") ? " yet." : ". They have all started or finished.") + "</p>";
     return '<section class="rcard"><div class="rc-h"><h2>Top picks</h2><a href="#/' + L + '/picks">All picks ›</a></div>' + body + "</section>";
   }
   // v9: live record across all four leagues leads; the past-games test is a small secondary line.
@@ -907,7 +907,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   const pctO = (o) => o && o.winPct != null && o.graded ? Number(o.winPct).toFixed(1) + "%" : "—";
   const updO = (R) => dshort(R.generatedAt) + " " + tlabel(R.generatedAt);
   function officialTable(R, L) {
-    const groups = [["Recommended picks", R.recommended, "3+ stars with positive value"], ["All picks", R.allPicks, "Every model pick"], ["Locks", R.locks, "Our strictest picks"]];
+    const groups = [["Recommended picks", R.recommended, "4+ stars with positive value (before v22: 3+ stars)"], ["All picks", R.allPicks, "Every model pick"], ["Locks", R.locks, "Our strictest picks"]];
     let h = '<div class="scroll"><table class="grid pf-lg off-rec"><thead><tr><th>Record</th><th class="num">W-L-P</th><th class="num">Win %</th><th class="num">Units</th><th class="num">Waiting</th></tr></thead><tbody>';
     for (const [name, grp, note] of groups) {
       if (!grp || !grp.overall) continue;
@@ -1482,7 +1482,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const L = route.L, g = D.getGame(L, route.id); if (!g) return "<div class='empty'>Game not found in snapshot.</div>";
     const a = analyze(L, g); if (!a) return "<div class='empty'>Team data missing.</div>";
     const tab = route.tab || "matchup", o = g.odds;
-    const side = (t, s) => '<a class="mx-team ' + s + '" href="#/' + L + "/team/" + t.id + '"' + tcStyle(L, t) + ">" + logo(t) + '<span class="mx-tn"><b>' + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + (s === "away" ? (t.rec.road ? " · road " + esc(recWL(t.rec.road)) : "") : (t.rec.home ? " · home " + esc(recWL(t.rec.home)) : "")) + "</small></span></a>";
+    const side = (t, s) => '<a class="mx-team ' + s + '" href="#/' + L + "/team/" + t.id + '"' + tcStyle(L, t) + ">" + logo(t) + '<span class="mx-tn"><b>' + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + (s === "away" ? (t.rec.road ? '<span class="mx-sep"> · </span><span class="mx-split">road ' + esc(recWL(t.rec.road)) + "</span>" : "") : (t.rec.home ? '<span class="mx-sep"> · </span><span class="mx-split">home ' + esc(recWL(t.rec.home)) + "</span>" : "")) + "</small></span></a>";
     const when = new Date(g.date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
     let h = '<div class="mxhead"><a class="back" href="#/' + L + '/odds">‹ Games</a>' + side(a.ta, "away") + '<div class="mx-mid">' + (g.state === "pre" ? "<b>" + when + " · " + tlabel(g.date) + "</b>" : '<b class="' + (g.state === "in" ? "livetxt" : "") + '">' + (g.state === "in" ? '<i class="livedot"></i>' : "") + esc(g.statusText) + "</b> <span>" + when + "</span>") +
       '<div class="muted">' + [g.venue ? esc(g.venue.name) + (g.venue.indoor ? " (indoor)" : "") : "", esc(g.broadcast || "")].filter(Boolean).join(" · ") + "</div>" + "</div>" + side(a.th, "home") + "</div>" + (g.state !== "pre" ? scoreBlock(L, g, "page") : "") + gameTabs(L, g, tab);

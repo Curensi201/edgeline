@@ -131,16 +131,30 @@
   function lockRecord() {
     var R = window.EDGELINE_LIVE_RECORD; if (!R || !R.locks || !R.locks.overall) return null;
     var o = R.locks.overall;
-    return { total: o.total || 0, graded: o.graded || 0, pending: o.pending || 0, w: o.w || 0, l: o.l || 0, p: o.p || 0, units: o.units };
+    return { total: o.total || 0, graded: o.graded || 0, pending: o.pending || 0, w: o.w || 0, l: o.l || 0, p: o.p || 0, units: o.units, winPct: o.winPct, roiPct: o.roiPct };
   }
   function unitsTxt(u) { if (u == null) return ""; var n = Math.round(u * 100) / 100; return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(2) + "u"; }
+  function pctTxt(v) { return v == null ? "" : (Math.round(v * 10) / 10) + "%"; }
+  function lastLocks(n) { // last n graded Lock results, newest first, from the tracker only
+    var R = window.EDGELINE_LIVE_RECORD; if (!R || !R.picks) return [];
+    return R.picks.filter(function (p) { return p.isLock && (p.result === "W" || p.result === "L" || p.result === "P"); })
+      .sort(function (a, b) { return (b.gradedAt || b.date).localeCompare(a.gradedAt || a.date); }).slice(0, n);
+  }
   function proPicks() { // Pro hook: upcoming Locks saved by the tracker, shown only when the plan is Pro
     var R = window.EDGELINE_LIVE_RECORD; if (!R || !R.picks) return [];
     var now = Date.now();
     return R.picks.filter(function (p) { return p.isLock && !p.result && new Date(p.date).getTime() > now; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
   }
+  // v22: logged-out visitors can't read the waitlist, but a missing table answers 404 while an existing one answers "permission denied".
+  var wlPublic = "unknown"; // unknown | ok | missing
+  function checkWaitlistPublic() {
+    if (!accountsOn() || loggedIn() || wlPublic !== "unknown") return Promise.resolve();
+    wlPublic = "checking";
+    return A().rest("/rest/v1/waitlist?select=id&limit=1").then(function () { wlPublic = "ok"; }, function (e) { wlPublic = e.status === 404 ? "missing" : (e.status === 401 || e.status === 403) ? "ok" : "missing"; })
+      .then(function () { paintPro(); });
+  }
   function checkWaitlist() {
-    if (!loggedIn()) { wl = { state: "idle", on: false, user: null }; return Promise.resolve(); }
+    if (!loggedIn()) { wl = { state: "idle", on: false, user: null }; return checkWaitlistPublic(); }
     var u = A().getUser(); if (!u) return Promise.resolve();
     if (wl.user === u.id && wl.state !== "idle") return Promise.resolve();
     wl = { state: "loading", on: false, user: u.id };
@@ -149,10 +163,23 @@
   }
   function proCard() {
     var rec = lockRecord();
-    var recHtml;
-    if (!rec) recHtml = "";
-    else if (rec.graded) recHtml = '<div class="pro-rec"><span class="pro-wlp">' + rec.w + "-" + rec.l + "-" + rec.p + '</span><span class="pro-u ' + (rec.units > 0 ? "up" : rec.units < 0 ? "down" : "") + '">' + unitsTxt(rec.units) + "</span>" + (rec.pending ? '<span class="muted">' + rec.pending + " waiting</span>" : "") + "</div><p class=\"pro-sub\">Live Lock record · " + rec.total + " Lock" + (rec.total === 1 ? "" : "s") + " so far</p>";
-    else recHtml = '<div class="pro-rec"><span class="pro-wlp sm">Tracking started</span></div><p class="pro-sub">' + rec.total + " Lock" + (rec.total === 1 ? "" : "s") + " saved" + (rec.pending ? " · " + rec.pending + " waiting for the final" : "") + "</p>";
+    var stats = "";
+    if (rec && rec.graded) {
+      var dec = rec.w + rec.l;
+      var cells = [['<abbr class="gl" tabindex="0" data-tip="Wins-Losses-Pushes">W-L-P</abbr>', rec.w + "-" + rec.l + "-" + rec.p, ""]];
+      if (dec && rec.winPct != null) cells.push(["Win %", pctTxt(rec.winPct), ""]);
+      if (rec.units != null) cells.push(["Units", unitsTxt(rec.units), rec.units > 0 ? "up" : rec.units < 0 ? "down" : ""]);
+      if (rec.roiPct != null) cells.push(['<abbr class="gl" tabindex="0" data-tip="Return on investment: units won or lost compared with units risked">ROI</abbr>', (rec.roiPct > 0 ? "+" : "") + pctTxt(rec.roiPct), rec.roiPct > 0 ? "up" : rec.roiPct < 0 ? "down" : ""]);
+      stats = '<div class="pro-stats">' + cells.map(function (c) { return '<div class="pro-st"><span class="pro-sk">' + c[0] + '</span><b class="' + c[2] + '">' + c[1] + "</b></div>"; }).join("") + "</div>"
+        + '<p class="pro-sub">Live Lock record · ' + rec.total + " Lock" + (rec.total === 1 ? "" : "s") + " tracked" + (rec.pending ? " · " + rec.pending + " waiting" : "") + "</p>";
+      var last = lastLocks(5);
+      if (last.length) stats += '<div class="pro-last"><span class="pro-sk">Last ' + last.length + '</span>' + last.map(function (p) {
+        var d = new Date(p.date);
+        return '<span class="pro-lr ' + p.result + '" title="' + esc(p.label + " · " + p.away + " @ " + p.home) + '"><b>' + p.result + "</b> " + esc(p.label) + " <small>" + (d.getMonth() + 1) + "/" + d.getDate() + "</small></span>";
+      }).join("") + "</div>";
+    } else if (rec) {
+      stats = '<div class="pro-rec"><span class="pro-wlp sm">Tracking started</span></div><p class="pro-sub">' + rec.total + " Lock" + (rec.total === 1 ? "" : "s") + " saved" + (rec.pending ? " · " + rec.pending + " waiting for the final" : "") + "</p>";
+    }
     var picks;
     if (isPro()) {
       var list = proPicks();
@@ -160,16 +187,20 @@
     } else {
       picks = '<div class="pro-locked"><span class="pro-lock" aria-hidden="true">🔒</span><span>Lock picks are part of Pro.</span></div>';
     }
+    var includes = '<div class="pro-inc"><span class="pro-sk">Pro will include</span><ul><li>Every Lock pick, as soon as it\'s saved</li><li>The full Lock record, graded game by game</li></ul></div>';
     var btn = "";
     if (accountsOn() && !isPro()) {
       if (loggedIn()) {
         if (wl.state === "ok") btn = wl.on ? '<p class="pro-on">✓ You\'re on the list</p>' : '<button type="button" class="btn pro-btn" id="proNotify">Notify me when Pro opens</button>';
-      } else {
+      } else if (wlPublic === "ok") {
         btn = '<form class="pro-form" id="proForm"><label class="sr-only" for="proEmail">Email</label><input type="email" id="proEmail" placeholder="Your email" autocomplete="email" required><button type="submit" class="btn pro-btn">Notify me when Pro opens</button></form>';
       }
     }
-    return '<section class="procard" aria-label="Locks Pro preview"><div class="pro-h"><h2>Locks <span class="pro-tag">Pro</span></h2><span class="muted">Preview</span></div>' + recHtml + picks
-      + '<p class="pro-note">Pro launches once the live Lock record proves itself.</p>' + btn + '<p class="pro-msg" role="status"></p></section>';
+    return '<section class="procard" aria-label="Locks Pro preview"><div class="pro-h"><h2>Locks <span class="pro-tag">Pro</span></h2><span class="muted">Preview</span></div>'
+      + '<p class="pro-value">Our strictest picks: the model\'s highest-confidence edges, fully tracked.</p>'
+      + stats + picks + '<p class="pro-note">Every Lock is graded publicly, wins and losses.</p>' + includes
+      + '<p class="pro-note">Pro launches once the live Lock record proves itself.</p>' + btn
+      + '<p class="pro-fine">No pick is guaranteed. For entertainment and research; bet responsibly.</p><p class="pro-msg" role="status"></p></section>';
   }
   function joinWaitlist(email, btn, msgEl) {
     var body = { email: email };
