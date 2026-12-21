@@ -1056,3 +1056,38 @@ details.pf-past h2{font-size:20px}details.pf-past[open] .pf-tag{visibility:hidde
 
 /* v17c: Proof filter dropdowns sized to their text at phone widths so labels are not cut off */
 @media (max-width: 480px) { .pf-filters select{flex:1 1 auto;width:auto;padding:6px 6px;font-size:13px} }
+
+/* v18: accounts (only visible once js/config.js has the Supabase settings) */
+.top .acctbtn{white-space:nowrap;flex:none}
+.top .acctbtn.on{border-color:var(--accent);color:var(--accent)}
+.acct-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.66);display:flex;align-items:flex-start;justify-content:center;padding:64px 12px 12px;overflow:auto}
+.acct-back[hidden]{display:none}
+body.acct-open{overflow:hidden}
+.acct-box{position:relative;width:100%;max-width:380px;background:var(--card);border:1px solid var(--line2,var(--line));border-radius:14px;padding:18px 16px 14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.acct-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:16px;cursor:pointer}
+.acct-x:hover{background:var(--card2);color:var(--ink)}
+.acct-box h2{margin:0 36px 12px 0;font-size:21px;line-height:1.2}
+.acct-sub{margin:0 0 10px;color:var(--muted);font-size:14px}
+.acct-tabs{display:flex;gap:4px;padding:3px;margin:0 0 12px;background:var(--card2);border:1px solid var(--line);border-radius:10px}
+.acct-tabs button{flex:1;min-height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.acct-tabs button.on{background:var(--accent);color:var(--accent-ink)}
+.acct-box form{display:flex;flex-direction:column;gap:10px}
+.acct-box label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.acct-box label small{font-weight:400;font-size:12px}
+.acct-box input{width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line2,var(--line));background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.acct-box input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.acct-main{margin-top:4px;min-height:44px;background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accent-ink)!important;font-weight:800}
+.acct-main:disabled{opacity:.6;cursor:default}
+.acct-link{display:inline-block;margin-top:10px;padding:4px 0;border:0;background:none;color:var(--link,var(--accent));font-size:14px;cursor:pointer}
+.acct-link:hover{text-decoration:underline}
+.acct-info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:15px}
+.acct-info dt{color:var(--muted)}.acct-info dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.acct-plan{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid var(--line2,var(--line));font-weight:700;font-size:13px}
+.acct-plan.pro{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.acct-msg{margin:10px 0 0;font-size:14px;min-height:0}
+.acct-msg:empty{display:none}
+.acct-msg.err{color:var(--neg)}.acct-msg.ok{color:var(--pos)}
+.acct-box .acct-main[data-a="logout"]{width:100%}
+@media(max-width:420px){.top .acctbtn{padding:4px 10px!important;font-size:13px!important}.acct-back{padding-top:48px}}
+/* v18: with accounts on, keep the header Log in button fully on screen on phones */
+@media(max-width:480px){.topin{grid-template-columns:auto minmax(0,1fr) auto}.top .data-status{gap:6px;max-width:100%}.top .data-status .btn{padding-left:8px!important;padding-right:8px!important}.top .status{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
