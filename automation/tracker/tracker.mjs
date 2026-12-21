@@ -224,7 +224,7 @@ async function computeLock(L, app, game, rec, modelEdge, modelEdgeSrc) {
     restSrc: "ESPN team schedule, calendar days between games (Eastern game day)",
   };
   const fails = [];
-  if (!rec.recommended) fails.push("not a recommended pick (needs 3+ stars and positive value)");
+  if (!(rec.stars >= 3 && !rec.noEdge)) fails.push("not a recommended pick (needs 3+ stars and positive value)"); // v22: Lock keeps its own 3+ star test, unchanged
   if (rec.playerDepth && rec.playerDepth.direction === "minus") fails.push("player depth works against this pick (" + rec.playerDepth.summary + ")");
   if (rec.publicBets && rec.publicBets.direction === "minus") fails.push("public betting works against this pick (" + (rec.publicBets.summary || "public clearly against our side") + ")");
   if (rec.market === "total") fails.push("totals are never Locks");
@@ -397,7 +397,7 @@ function buildExports(store, app) {
     notes: {
       lockRule: LOCK_RULE,
       publicBetsRule: PUBLIC_BETS_RULE,
-      recommendedRule: "3+ stars with positive expected value (matches the web app Proof page).",
+      recommendedRule: "4+ stars with positive expected value from v22 on (matches the web app Proof page). Picks saved before v22 used 3+ stars and keep their original Recommended flag.",
       allPicksRule: "Every pre-game spread, moneyline, and total pick produced by EdgeLine's model at snapshot time, never overwritten.",
     },
     recommended: buildBreakdowns(recommended, app),
@@ -629,7 +629,9 @@ async function runSnapshot(app, opts) {
           const label = app.pickLabel(L, g, p, a);
           const rating = app.RATING(p);
           const verdict = app.VERDICT(p);
-          const recommended = p.stars >= 3 && !p.noEdge;
+          // v22: Recommended = 4+ stars with positive value (was 3+). Only new picks; saved picks keep their flag.
+          const recommended = p.stars >= 4 && !p.noEdge;
+          
           const isBestPick = !!(best && best.market === p.market && best.side === p.side);
           const reasons = (p.pros || []).slice(0, 6).map((f) => ({ k: f.key, l: f.label }));
           const oddsVal = p.odds ?? -110;
@@ -702,7 +704,7 @@ async function runSnapshot(app, opts) {
       }
 
       console.log(
-        `  ${L}: ${lRep.upcomingInWindow} upcoming game(s) in window (${lRep.gamesWithOdds} with odds, ${lRep.gamesMissingOdds.length} missing odds) -> ${lRep.newPicks} new pick(s) (${lRep.recommendedNew} recommended 3★+), ${lRep.existingPicks} already recorded`
+        `  ${L}: ${lRep.upcomingInWindow} upcoming game(s) in window (${lRep.gamesWithOdds} with odds, ${lRep.gamesMissingOdds.length} missing odds) -> ${lRep.newPicks} new pick(s) (${lRep.recommendedNew} recommended 4★+), ${lRep.existingPicks} already recorded`
       );
       if (lRep.gamesMissingOdds.length) {
         console.log(`    Missing odds: ${lRep.gamesMissingOdds.join("; ")}`);
@@ -754,7 +756,7 @@ async function runSnapshot(app, opts) {
   buildExports(store, app);
 
   console.log(
-    `[snapshot] Done. Recorded ${report.totalNew} new pick(s) (${report.totalRecommendedNew} recommended 3★+ with value). Total stored: ${Object.keys(store.picks).length}.`
+    `[snapshot] Done. Recorded ${report.totalNew} new pick(s) (${report.totalRecommendedNew} recommended 4★+ with value). Total stored: ${Object.keys(store.picks).length}.`
   );
   console.log(`[snapshot] Saved: ${PICKS_FILE} (backup: ${backupPath})`);
   return report;
