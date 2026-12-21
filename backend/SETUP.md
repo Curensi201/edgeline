@@ -62,3 +62,14 @@ Nothing is locked today.
    active, or back to `'free'` when it ends. It also saves `subscription_status`.
    Because it uses the service_role key on the server, the tier guard lets it through.
 5. The app doesn't change: it just reads the tier with `EdgeLineAuth.getTier()`.
+
+## v21: My Teams and the Pro waitlist
+
+1. In Supabase, open **SQL Editor**, click **New query**, paste the whole contents of
+   `backend/v21.sql`, and click **Run**. It should say "Success". Running it again is safe.
+2. That's it. Until this is run, the star buttons, the My Teams strip and the waitlist button
+   stay hidden, and the rest of the app works as before.
+3. To see who joined the waitlist, run `select email, created_at from public.waitlist order by created_at;`
+   in the SQL Editor. The app itself can never read the list.
+4. To make someone Pro (later, through payments), set their `profiles.tier` to `'pro'` in the SQL Editor.
+   Pro accounts see the Lock picks instead of the lock icon.
