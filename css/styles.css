@@ -1091,3 +1091,7 @@ body.acct-open{overflow:hidden}
 @media(max-width:420px){.top .acctbtn{padding:4px 10px!important;font-size:13px!important}.acct-back{padding-top:48px}}
 /* v18: with accounts on, keep the header Log in button fully on screen on phones */
 @media(max-width:480px){.topin{grid-template-columns:auto minmax(0,1fr) auto}.top .data-status{gap:6px;max-width:100%}.top .data-status .btn{padding-left:8px!important;padding-right:8px!important}.top .status{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* v20: head-to-head table (Date | Result | Covered | Won | Total), compact badges */
+.h2h .h2hcov{white-space:nowrap;padding:1px 6px}
+@media (max-width:480px){.h2h th,.h2h td{padding:6px 3px;font-size:12px}.h2h .h2hcov{padding:1px 4px;font-size:11.5px}.h2h td:first-child{font-size:11.5px}}

@@ -1315,12 +1315,12 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function h2hData(L, g, a) {
     const hh = D.getH2H(L, g);
     if (hh) return { src: "nflverse", rows: hh.games.slice(0, 6).map((x) => { const sh = x.spread == null ? null : -x.spread, fav = sh == null ? null : sh < 0 ? x.home : sh > 0 ? x.away : null;
-      return { date: x.date + "T12:00:00", tag: x.type !== "REG" ? "Playoffs" : "", away: x.away, home: x.home, as: x.as, hs: x.hs, spread: sh == null ? null : favLine(fav, sh), cover: x.homeAts ? (x.homeAts === "W" ? x.home : x.homeAts === "L" ? x.away : "Push") : null, tl: x.tl, ou: x.ou ? (x.ou === "O" ? "Over" : x.ou === "U" ? "Under" : "Push") : null, lineState: sh == null ? "none" : "ok" }; }), next: [] };
+      return { date: x.date + "T12:00:00", tag: x.type !== "REG" ? "Playoffs" : "", away: x.away, home: x.home, as: x.as, hs: x.hs, sh, spread: sh == null ? null : favLine(fav, sh), cover: x.homeAts ? (x.homeAts === "W" ? x.home : x.homeAts === "L" ? x.away : "Push") : null, tl: x.tl, ou: x.ou ? (x.ou === "O" ? "Over" : x.ou === "U" ? "Under" : "Push") : null, lineState: sh == null ? "none" : "ok" }; }), next: [] };
     const sch = H() ? H().schedule(L, a.th.id) : null;
     if (!sch) return { src: "espn", loading: !!H(), rows: [], next: [] };
     const vs = sch.filter((x) => x.hid === a.ta.id || x.aid === a.ta.id);
     const rows = vs.filter((x) => x.done && x.id !== g.id && x.hs != null).reverse().slice(0, 6).map((x) => { const ln0 = H().line(L, x), gr = ln0 ? H().grade(x, ln0) : null;
-      return { date: x.date, tag: x.type && !/regular/i.test(x.type) ? x.type : "", away: x.away, home: x.home, as: x.as, hs: x.hs, spread: gr ? gr.spread : null, cover: gr ? gr.cover : null, tl: gr ? gr.total : null, ou: gr ? gr.ou : null, lineState: ln0 === undefined ? "loading" : ln0 === null ? "none" : "ok" }; });
+      return { date: x.date, tag: x.type && !/regular/i.test(x.type) ? x.type : "", away: x.away, home: x.home, as: x.as, hs: x.hs, sh: ln0 && ln0.sh != null ? ln0.sh : null, spread: gr ? gr.spread : null, cover: gr ? gr.cover : null, tl: gr ? gr.total : null, ou: gr ? gr.ou : null, lineState: ln0 === undefined ? "loading" : ln0 === null ? "none" : "ok" }; });
     const next = vs.filter((x) => !x.done && x.id !== g.id && new Date(x.date) > new Date(g.date)).slice(0, 2);
     return { src: "espn", rows, next };
   }
@@ -1328,15 +1328,27 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const d = h2hData(L, g, a), rows = d.rows;
     const winner = (r) => r.hs > r.as ? r.home : r.as > r.hs ? r.away : null;
     const wins = {}; rows.forEach((r) => { const w0 = winner(r); if (w0) wins[w0] = (wins[w0] || 0) + 1; });
-    const covs = {}; const gradedAll = rows.length && rows.every((r) => r.cover); rows.forEach((r) => { if (r.cover && r.cover !== "Push") covs[r.cover] = (covs[r.cover] || 0) + 1; });
+    const covs = {}; let pushes = 0, graded = 0; rows.forEach((r) => { if (r.cover && r.sh != null) { graded++; if (r.cover === "Push") pushes++; else covs[r.cover] = (covs[r.cover] || 0) + 1; } });
     const ab = [a.ta.abbr, a.th.abbr];
-    let sum = rows.length ? "Last " + rows.length + " meeting" + (rows.length === 1 ? "" : "s") + " vs each other: " + ab.map((x) => x + " won " + (wins[x] || 0)).join(", ") + (gradedAll ? " · covered: " + ab.map((x) => x + " " + (covs[x] || 0)).join(", ") : "") : "";
-    const cell = (r, k) => r.lineState === "loading" ? '<span class="muted">…</span>' : k === "spread" ? (r.spread ? esc(r.spread) : '<span class="muted">—</span>') : k === "cover" ? covTag(r.cover, null) : ouTag(r.tl, r.ou);
+    // v20: summary in plain words: "Won NE 2, KC 4 · Covered NE 1, KC 4, Push 1"
+    let sum = rows.length ? "Last " + rows.length + " meeting" + (rows.length === 1 ? "" : "s") + " vs each other: Won " + ab.map((x) => x + " " + (wins[x] || 0)).join(", ") + (graded ? " · Covered " + ab.map((x) => x + " " + (covs[x] || 0)).join(", ") + (pushes ? ", Push " + pushes : "") : "") : "";
+    const num = (v) => String(Math.round(Math.abs(v) * 10) / 10);
+    // v20: COVERED badge = the team that covered with its own closing line ("KC -10", "NE +3", "Push · KC -10"). Empty when there is no line.
+    const covCell = (r) => {
+      if (r.lineState === "loading") return '<span class="muted">…</span>';
+      if (r.sh == null || !r.cover) return "";
+      const fav = r.sh < 0 ? r.home : r.sh > 0 ? r.away : null;
+      const favTxt = fav ? fav + " -" + num(r.sh) : "Pick'em";
+      if (r.cover === "Push") return '<span class="cov push h2hcov">Push · ' + esc(favTxt) + "</span>";
+      const line = r.cover === r.home ? r.sh : -r.sh;
+      return '<span class="cov h2hcov">' + esc(r.cover + " " + (line === 0 ? "PK" : (line < 0 ? "-" : "+") + num(line))) + "</span>";
+    };
+    const wonCell = (r) => { const w0 = winner(r); return w0 ? '<span class="cov h2hcov">' + esc(w0) + "</span>" : '<span class="muted">Tie</span>'; };
+    const totCell = (r) => r.lineState === "loading" ? '<span class="muted">…</span>' : r.tl == null ? "" : ouTag(r.tl, r.ou);
     const nextTxt = d.next.length ? '<p class="mx-next"><b>Next meeting after this one:</b> ' + d.next.map((x) => esc(new Date(x.date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" }) + " · " + tlabel(x.date)) + " (" + esc(x.away) + " @ " + esc(x.home) + ")").join("; ") + "</p>" : "";
-    const body = rows.length ? '<table class="grid mxl5"><thead><tr><th>Date</th><th>Result</th><th>Spread</th><th>Covered</th><th>Total</th></tr></thead><tbody>' + rows.map((r) => { const w0 = winner(r), ws = w0 === r.home ? r.hs : r.as, ls = w0 === r.home ? r.as : r.hs; return '<tr><td class="muted nowrap">' + mdy(r.date) + (r.tag ? " <small>" + esc(r.tag) + "</small>" : "") + '</td><td class="nowrap">' + (w0 ? "<b>" + esc(w0) + "</b> " + ws + "-" + ls + ' <span class="muted">' + (w0 === r.home ? "vs " + esc(r.away) : "@ " + esc(r.home)) + "</span>" : "Tie " + r.hs + "-" + r.as) + '</td><td class="nowrap">' + cell(r, "spread") + "</td><td>" + cell(r, "cover") + '</td><td class="nowrap">' + cell(r, "total") + "</td></tr>"; }).join("") + "</tbody></table>"
+    const body = rows.length ? '<table class="grid mxl5 h2h"><thead><tr><th>Date</th><th>Result</th><th>Covered</th><th>Won</th><th>Total</th></tr></thead><tbody>' + rows.map((r) => { const w0 = winner(r), ws = w0 === r.home ? r.hs : r.as, ls = w0 === r.home ? r.as : r.hs; return '<tr><td class="muted nowrap">' + mdy(r.date) + (r.tag ? " <small>" + esc(r.tag) + "</small>" : "") + '</td><td class="nowrap">' + (w0 ? "<b>" + esc(w0) + "</b> " + ws + "-" + ls + ' <span class="muted">' + (w0 === r.home ? "vs " + esc(r.away) : "@ " + esc(r.home)) + "</span>" : "Tie " + r.hs + "-" + r.as) + '</td><td class="nowrap">' + covCell(r) + '</td><td class="nowrap">' + wonCell(r) + '</td><td class="nowrap">' + totCell(r) + "</td></tr>"; }).join("") + "</tbody></table>"
       : '<div class="empty sm">' + (d.loading ? "Loading past meetings…" : "These teams have not met in the last two seasons.") + "</div>";
-    const anyNone = rows.some((r) => r.lineState === "none");
-    const src = d.src === "nflverse" ? "Scores and closing lines: free public NFL data." : "Scores, spreads and totals: real results and closing lines." + (anyNone ? " A dash means no closing line is available for that game." : "");
+    const src = d.src === "nflverse" ? "Scores and closing lines: free public NFL data." : "Scores, spreads and totals: real results and closing lines.";
     return '<section class="panel mxp"><h3>Head-to-head <small class="h3x">vs each other</small>' + (sum ? ' <span class="h3s">' + esc(sum) + "</span>" : "") + "</h3>" + body + nextTxt + '<p class="note mxsrc">' + src + "</p></section>";
   }
   // The key answer: our pick, verdict, top three reasons (or the result once the game starts).
