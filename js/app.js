@@ -6,7 +6,7 @@
   const D = window.DataLayer, M = window.Model;
   const LEAGUES = ["NFL", "NBA", "MLB", "NHL"];
   const TABS = [["odds", "Odds"], ["picks", "Picks"], ["props", "Props"], ["standings", "Standings"], ["rankings", "Rankings"], ["advanced", "Advanced Metrics"], ["trends", "Trends & Insights"], ["records", "Records"]];
-  const ui = { market: "spread", dates: {}, standMode: "spread", pickMarket: "all", pickSort: "score", minStars: 1, propGame: "all", propType: "all", propStars: 1, rankMode: "power", standAll: false, pickLimit: 8, propLimit: 16, ppLimit: 8, ppType: "all", gview: "cards", lmMarket: "spread", pbpMode: "key", pbpLimit: 40, trTeam: "all", trMkt: "all", trDim: "all", trHeld: false, trLimit: 30, pfTier: "recommended", pfSport: "all", pfMarket: "all", pfLimit: 25, pfSplit: { recommended: "sport", locks: "sport", allPicks: "sport" } };
+  const ui = { market: "spread", dates: {}, standMode: "spread", pickMarket: "all", pickSort: "score", minStars: 1, propGame: "all", propType: "all", propStars: 1, propPlayer: null, dayAll: null, rankMode: "power", standAll: false, pickLimit: 8, propLimit: 16, ppLimit: 8, ppType: "all", gview: "cards", lmMarket: "spread", pbpMode: "key", pbpLimit: 40, trTeam: "all", trMkt: "all", trDim: "all", trHeld: false, trLimit: 30, pfTier: "recommended", pfSport: "all", pfMarket: "all", pfLimit: 25, pfSplit: { recommended: "sport", locks: "sport", allPicks: "sport" } };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const BT = { sample: "Sample (mock) data, not real. Shown only to demonstrate the layout.", derived: "Derived: simple math on real data (for example per-game averages).", model: "Model estimate from EdgeLine's demo model, not a fact or a guarantee.", unavailable: "Not available in the free data sources." };
@@ -378,7 +378,19 @@
       rows.push('<a class="rp-row" href="#/' + L + "/game/" + g.id + "/" + (g.state === "pre" ? "prediction" : "plays") + '"><span class="rp-m">' + esc(g.away.abbr) + " @ " + esc(g.home.abbr) + "<small>" + (g.state === "in" ? "Live" : dshort(g.date) + " · " + tlabel(g.date)) + '</small></span><span class="rp-p">' + (best ? "<b>" + esc(pickLabel(L, g, best, a)) + '</b><span class="rp-s">' + stars(best.stars) + "</span>" : '<span class="muted">' + (g.state === "in" ? "In progress" : "No line yet") + "</span>") + "</span></a>"); }
     return '<section class="rcard"><div class="rc-h"><h2>My teams</h2><a href="#/' + route.L + '/brief">Brief ›</a></div>' + rows.slice(0, 6).join("") + "</section>";
   }
+  // v23: search result for a date. Shows every game on that date in this league, finished games included.
+  function viewDay(L, k) {
+    const lg = D.getLeague(L);
+    const games = (lg.games || []).filter((g) => dkey(g.date) === k).sort((x, y) => String(x.date).localeCompare(String(y.date)));
+    let h = '<div class="pagebar"><div class="pb-title"><h1>' + L + ' <span>' + dlabel(k) + '</span></h1><p class="sub">' + games.length + " game" + (games.length === 1 ? "" : "s") + ' on this date</p></div><div class="pb-ctrl"><button type="button" class="btn sm" id="dayAllBack">All games ›</button></div></div>';
+    if (!games.length) return h + '<div class="empty">No ' + L + ' games on this date.</div>';
+    h += '<div class="gcards">';
+    for (const g of games) { const a = analyze(L, g); if (a) h += gameCard(L, g, a, {}); }
+    return h + "</div>";
+  }
+
   function viewOdds() {
+    if (ui.dayAll && ui.dayAll.L === route.L) return viewDay(route.L, ui.dayAll.k);
     const L = route.L, lg = D.getLeague(L);
     if (!lg.games.length) return offseason(L) + finalsSection(L);
     // v13: only live and upcoming games on the homepage / odds board
@@ -1116,9 +1128,10 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const all = buildProps(L);
     const games = [...new Map(all.map((r) => [r.g.id, r.a.ta.abbr + " @ " + r.a.th.abbr])).entries()];
     const types = [...new Set(all.map((r) => r.type))];
-    const rows = all.filter((r) => (ui.propGame === "all" || r.g.id === ui.propGame) && (ui.propType === "all" || r.type === ui.propType) && r.stars >= ui.propStars).sort((x, y) => y.ev - x.ev);
+    const rows = all.filter((r) => (!ui.propPlayer || String(r.ld.player).toLowerCase() === String(ui.propPlayer).toLowerCase()) && (ui.propGame === "all" || r.g.id === ui.propGame) && (ui.propType === "all" || r.type === ui.propType) && r.stars >= ui.propStars).sort((x, y) => y.ev - x.ev);
     const shown = rows.slice(0, ui.propLimit);
     return `<div class="pagehead"><div><h1>Player props · ${L}</h1><p class="sub">${rows.length} prop${rows.length === 1 ? "" : "s"}, best expected value first</p></div></div>
+      ${ui.propPlayer ? `<div class="searchnote">Showing props for <b>${esc(ui.propPlayer)}</b> <button type="button" class="btn sm" id="propPlayerClear">Show all players</button></div>` : ""}
       <details class="demo"><summary><span class="pill">Mixed data</span> Real sportsbook lines where posted, real game-log hit rates; other lines are sample. Tap to read more.</summary><p>Player averages come from real team leaders (${L === "NBA" ? "per game" : "season totals ÷ team games played"}). Hit rates are computed from <b>real game logs</b>. Where the sportsbook has posted the prop, the <b>line is real</b> (marked “real”); otherwise the line and price are <u class="smp">sample</u>. NFL prop prices are not in the free feed, so NFL prices are an assumed −110. For model-ranked picks with full reasons, open <a href="#/${L}/proppicks">Prop picks</a>.</p></details>
       <div class="toolbar"><label>Matchup <select id="ppGame"><option value="all">All matchups</option>${games.map(([id, n]) => `<option value="${id}" ${ui.propGame === id ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
       <label>Prop type <select id="ppType"><option value="all">All props</option>${types.map((t) => `<option ${ui.propType === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
@@ -1581,10 +1594,12 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     segBind("mktSeg", "market"); segBind("gvSeg", "gview"); segBind("pbpSeg", "pbpMode"); segBind("lmSeg", "lmMarket");
     const pm = document.getElementById("pbpMore"); if (pm) pm.onclick = () => { ui.pbpLimit += 60; render(); }; segBind("stSeg", "standMode"); segBind("pmSeg", "pickMarket"); segBind("ppkSeg", "ppType"); segBind("rkSeg", "rankMode");
     document.querySelectorAll(".pb-ctrl .dates").forEach((d) => { const on = d.querySelector("button.on"); if (on && d.scrollWidth > d.clientWidth) d.scrollLeft = on.offsetLeft - d.offsetLeft - (d.clientWidth - on.offsetWidth) / 2; });
-    document.querySelectorAll(".nextup [data-d]").forEach((b) => b.onclick = () => { ui.dates[route.L] = b.dataset.d; render(); window.scrollTo(0, 0); });
-    document.querySelectorAll(".dates button").forEach((b) => b.onclick = () => { if (b.dataset.w) ui.week = +b.dataset.w; else ui.dates[route.L] = b.dataset.d; render(); });
+    document.querySelectorAll(".nextup [data-d]").forEach((b) => b.onclick = () => { ui.dayAll = null; ui.dates[route.L] = b.dataset.d; render(); window.scrollTo(0, 0); });
+    document.querySelectorAll(".dates button").forEach((b) => b.onclick = () => { ui.dayAll = null; if (b.dataset.w) ui.week = +b.dataset.w; else ui.dates[route.L] = b.dataset.d; render(); });
     const sel = (id, key, numeric) => { const el = document.getElementById(id); if (el) el.onchange = () => { ui[key] = numeric ? +el.value : el.value; render(); }; };
     sel("pSort", "pickSort"); sel("pStars", "minStars", true); sel("ppGame", "propGame"); sel("ppType", "propType"); sel("ppStars", "propStars", true);
+    const db = document.getElementById("dayAllBack"); if (db) db.onclick = () => { ui.dayAll = null; render(); window.scrollTo(0, 0); };
+    const pc = document.getElementById("propPlayerClear"); if (pc) pc.onclick = () => { ui.propPlayer = null; render(); };
     const sa = document.getElementById("stAll"); if (sa) sa.onclick = () => { ui.standAll = !ui.standAll; render(); };
     document.querySelectorAll(".morebtn").forEach((b) => b.onclick = () => { const y = window.scrollY; ui[b.dataset.lim] += 12; render(); window.scrollTo(0, y); });
     const tj = document.getElementById("teamJump"); if (tj) tj.onchange = () => { if (tj.value) go("#/" + route.L + "/team/" + tj.value); };
@@ -1664,8 +1679,18 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (window.Glossary) { window.Glossary.setTeams(route.L, teamsOf(route.L)); window.Glossary.apply($("#app")); window.Glossary.apply($("#scoreStrip")); window.Glossary.apply(document.querySelector(".foot")); }
     if (window.AutoUpdate && window.AutoUpdate.paint) window.AutoUpdate.paint();
   }
-  window.App = { render, capture, propPicks: (L) => buildPropPicks(L || route.L), allPicks: (L) => allPicks(L || route.L), clearCache: () => Object.keys(acache).forEach((k) => delete acache[k]) };
-  window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+  window.App = { render, capture,
+    buildProps: (L) => buildProps(L),
+    // v23: search hooks
+    showDay: (L, k) => { ui.dayAll = { L, k }; const h = "#/" + L + "/odds"; if (location.hash === h) render(); else location.hash = h; window.scrollTo(0, 0); },
+    showPlayer: (L, name) => { ui.propPlayer = name; ui.propPlayerL = L; ui.propGame = "all"; ui.propType = "all"; ui.propStars = 1; ui.propLimit = 16; const h = "#/" + L + "/props"; if (location.hash === h) render(); else location.hash = h; window.scrollTo(0, 0); }, propPicks: (L) => buildPropPicks(L || route.L), allPicks: (L) => allPicks(L || route.L), clearCache: () => Object.keys(acache).forEach((k) => delete acache[k]) };
+  // v23: leaving the searched day or player clears that search filter
+  window.addEventListener("hashchange", () => {
+    parseRoute();
+    if (ui.dayAll && !(route.view === "odds" && route.L === ui.dayAll.L)) ui.dayAll = null;
+    if (ui.propPlayer && !(route.view === "props" && route.L === ui.propPlayerL)) ui.propPlayer = null;
+    window.scrollTo(0, 0); render();
+  });
   window.addEventListener("resize", () => syncStripEdges());
   // v13: drop games as they finish even if the page is left open
   setInterval(() => { const y = window.scrollY; render(); window.scrollTo(0, y); }, 60e3);
