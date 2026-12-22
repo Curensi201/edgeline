@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-22T15:03:08.685Z",
-  "lastGradeAt": "2026-12-22T15:03:07.642Z",
+  "lastSnapshotAt": "2026-12-22T17:04:49.404Z",
+  "lastGradeAt": "2026-12-22T17:04:46.746Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -42439,6 +42439,104 @@
     {
       "type": "snapshot",
       "at": "2026-12-22T15:03:07.730Z",
+      "targetDates": [
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 18,
+          "upcomingInWindow": 18,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 3,
+          "gamesMissingOdds": [
+            "DET @ ATL (2026-12-23, id 401910172)",
+            "CHA @ ORL (2026-12-23, id 401910173)",
+            "CLE @ WSH (2026-12-23, id 401910174)",
+            "POR @ BOS (2026-12-23, id 401910175)",
+            "SA @ BKN (2026-12-23, id 401910176)",
+            "CHI @ MIA (2026-12-23, id 401910177)",
+            "UTAH @ NY (2026-12-23, id 401910178)",
+            "HOU @ PHI (2026-12-23, id 401910179)",
+            "TOR @ MEM (2026-12-23, id 401910180)",
+            "MIN @ MIL (2026-12-23, id 401910181)",
+            "OKC @ NO (2026-12-23, id 401910182)",
+            "IND @ PHX (2026-12-23, id 401910183)",
+            "DEN @ LAL (2026-12-23, id 401910184)",
+            "DAL @ SAC (2026-12-23, id 401910185)",
+            "GS @ LAC (2026-12-23, id 401910186)"
+          ],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 9,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 11,
+          "upcomingInWindow": 11,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 11,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 33,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 42,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-22T17:04:46.746Z",
+      "checkedGames": 0,
+      "skippedFuture": 14,
+      "newlyGraded": 0,
+      "newlyVoided": 0,
+      "closesCaptured": 0,
+      "stillPending": 42
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-22T17:04:46.857Z",
       "targetDates": [
         "2026-12-22",
         "2026-12-23"
