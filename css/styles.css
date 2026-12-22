@@ -1199,3 +1199,25 @@ body.acct-open{overflow:hidden}
   main:has(> .subnav),main:has(> a.back){padding-top:6px}
 }
 @media(max-width:520px){.tr-controls .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tr-controls .seg::-webkit-scrollbar{display:none}.tr-controls .seg button{flex:0 0 auto;white-space:nowrap}}
+
+/* ===== v23.3: every box, bubble and label fits its area; no ellipsis or clipping ===== */
+.mx-v{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+.mx-pl{white-space:nowrap;display:inline-block}
+.mx-stats .mx-pl{display:block}
+.mx-k{overflow-wrap:normal;word-break:normal}
+.mx-tn b,.fin-name,.rl-s,.rl-bt{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal}
+.top .status,.top .status .stl{white-space:normal;overflow:visible;text-overflow:clip;text-align:left}
+.top .status{line-height:1.2}
+.ob-p{white-space:nowrap}
+@media(max-width:720px){
+  table.oddsbook{font-size:12.5px;table-layout:fixed}
+  table.oddsbook th,table.oddsbook td{padding:6px 2px;text-align:center;white-space:normal;font-size:12.5px;letter-spacing:0}
+  table.oddsbook th:first-child,table.oddsbook td:first-child{text-align:left;padding-left:8px;width:58px}
+  table.oddsbook td{white-space:nowrap}
+  table.oddsbook td:first-child{white-space:normal}
+  table.oddsbook .ob-p{display:block;font-size:11.5px;color:var(--muted)}
+  .panel>table.grid:not(.oddsbook) th,.panel>table.grid:not(.oddsbook) td,.two .panel>table.grid th,.two .panel>table.grid td{padding-left:6px;padding-right:6px}
+  .panel>table.grid th{white-space:normal}
+}
+@media(min-width:1101px){.top .status{max-width:330px}}
+@media(max-width:720px){.top .status{font-size:12px;padding:4px 8px}}

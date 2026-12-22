@@ -1382,7 +1382,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       rows.push('<div class="mx-wc"><div class="mx-k">Our chance to win</div>' + probBar("Our chance", pr.homeWinProb, a, "model") + oddsLine(a, pr) + "</div>");
     }
     const st = [];
-    if (pr) st.push(["Our projected score", esc(a.ta.abbr) + " " + f1(pr.projAway) + ", " + esc(a.th.abbr) + " " + f1(pr.projHome), seeLine(a, pr)]);
+    if (pr) st.push(["Our projected score", '<span class="mx-pl">' + esc(a.ta.abbr) + " " + f1(pr.projAway) + '</span><span class="mx-pl">' + esc(a.th.abbr) + " " + f1(pr.projHome) + "</span>", seeLine(a, pr)]); // v23.3: one team per line so the score never gets cut off
     if (o && o.spreadHome != null) { const fav = o.spreadHome <= 0 ? a.th : a.ta, v = -Math.abs(o.spreadHome), ov = o.open && o.open.spreadHome != null ? o.open.spreadHome : null;
       st.push([spreadName(L), v === 0 ? "Pick'em" : esc(fav.abbr) + " " + ln(v), ov == null ? "" : "Opened " + (ov === 0 ? "pick'em" : esc((ov <= 0 ? a.th : a.ta).abbr) + " " + ln(-Math.abs(ov)))]); }
     if (o && o.total != null) st.push(["Total", String(o.total), o.open && o.open.total != null ? "Opened " + o.open.total : ""]);
@@ -1504,7 +1504,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (!pr) h += "<div class='empty'>Not enough data to project.</div>";
       else {
         const mkt = pr.market ? pr.market.a : null;
-        h += '<section class="panel pred-strip"><div class="ps-cell"><div class="mx-k">Our projected score ' + B("model") + '</div><div class="mx-v">' + esc(a.ta.abbr) + " " + f1(pr.projAway) + " – " + esc(a.th.abbr) + " " + f1(pr.projHome) + '</div><div class="muted">' + seeLine(a, pr) + '</div></div><div class="ps-cell ps-wide"><div class="mx-k">Our chance to win</div>' + probBar("Our chance", pr.homeWinProb, a, "model") + oddsLine(a, pr) + '</div><details class="ps-how"><summary>How we made this</summary><p>We project each team\'s score from its real points scored and allowed per game, home field and recent form, then compare our chances with the betting price. The price is never used to make the pick.</p></details></section>';
+        h += '<section class="panel pred-strip"><div class="ps-cell"><div class="mx-k">Our projected score ' + B("model") + '</div><div class="mx-v"><span class="mx-pl">' + esc(a.ta.abbr) + " " + f1(pr.projAway) + '</span> <span class="mx-pl">' + esc(a.th.abbr) + " " + f1(pr.projHome) + '</span></div><div class="muted">' + seeLine(a, pr) + '</div></div><div class="ps-cell ps-wide"><div class="mx-k">Our chance to win</div>' + probBar("Our chance", pr.homeWinProb, a, "model") + oddsLine(a, pr) + '</div><details class="ps-how"><summary>How we made this</summary><p>We project each team\'s score from its real points scored and allowed per game, home field and recent form, then compare our chances with the betting price. The price is never used to make the pick.</p></details></section>';
         h += '<div class="cards p3">' + (a.picks.map((p) => pickCard(L, g, p, a, false)).join("") || "<div class='empty'>No posted lines to evaluate.</div>") + "</div>";
       }
     }
@@ -1512,9 +1512,9 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (!o) h += "<div class='empty'>No odds posted yet for this game.</div>";
       else {
         const pr = a.pr;
-        h += `<div class="panel"><h3>Odds by book</h3><table class="grid"><thead><tr><th>Book</th><th>${esc(a.ta.abbr)} ${spreadName(L)}</th><th>${esc(a.th.abbr)} ${spreadName(L)}</th><th>${esc(a.ta.abbr)} ML</th><th>${esc(a.th.abbr)} ML</th><th>Over</th><th>Under</th></tr></thead><tbody>
-          ${o.open && (o.open.spreadHome != null || o.open.total != null || o.open.mlHome != null) ? "" : "<!--"}<tr><td>Opening line</td><td>${ln(o.open.spreadAway)}</td><td>${ln(o.open.spreadHome)}</td><td>${odds(o.open.mlAway)}</td><td>${odds(o.open.mlHome)}</td><td>o${o.open.total ?? "—"}</td><td>u${o.open.total ?? "—"}</td></tr>${o.open && (o.open.spreadHome != null || o.open.total != null || o.open.mlHome != null) ? "" : "-->"}
-          <tr><td>Current line</td><td>${ln(o.spreadHome == null ? null : -o.spreadHome)} (${odds(o.spreadOddsAway ?? o.spreadOdds)})</td><td>${ln(o.spreadHome)} (${odds(o.spreadOddsHome ?? o.spreadOdds)})</td><td>${odds(o.mlAway)}</td><td>${odds(o.mlHome)}</td><td>o${o.total ?? "—"} (${odds(o.overOdds ?? o.totalOdds)})</td><td>u${o.total ?? "—"} (${odds(o.underOdds ?? o.totalOdds)})</td></tr>`;
+        h += `<div class="panel"><h3>Odds by book</h3><table class="grid oddsbook"><thead><tr><th>Book</th><th>${esc(a.ta.abbr)} ${spreadName(L)}</th><th>${esc(a.th.abbr)} ${spreadName(L)}</th><th>${esc(a.ta.abbr)} ML</th><th>${esc(a.th.abbr)} ML</th><th>Over</th><th>Under</th></tr></thead><tbody>
+          ${o.open && (o.open.spreadHome != null || o.open.total != null || o.open.mlHome != null) ? "" : "<!--"}<tr><td>Opening<br>line</td><td>${ln(o.open.spreadAway)}</td><td>${ln(o.open.spreadHome)}</td><td>${odds(o.open.mlAway)}</td><td>${odds(o.open.mlHome)}</td><td>o${o.open.total ?? "—"}</td><td>u${o.open.total ?? "—"}</td></tr>${o.open && (o.open.spreadHome != null || o.open.total != null || o.open.mlHome != null) ? "" : "-->"}
+          <tr><td>Current<br>line</td><td>${ln(o.spreadHome == null ? null : -o.spreadHome)} <span class="ob-p">(${odds(o.spreadOddsAway ?? o.spreadOdds)})</span></td><td>${ln(o.spreadHome)} <span class="ob-p">(${odds(o.spreadOddsHome ?? o.spreadOdds)})</span></td><td>${odds(o.mlAway)}</td><td>${odds(o.mlHome)}</td><td>o${o.total ?? "—"} <span class="ob-p">(${odds(o.overOdds ?? o.totalOdds)})</span></td><td>u${o.total ?? "—"} <span class="ob-p">(${odds(o.underOdds ?? o.totalOdds)})</span></td></tr>`;
         if (pr) {
           const rows = [];
           if (o.spreadHome != null) { rows.push([a.ta.abbr + " " + ln(-o.spreadHome), 1 - pr.homeCoverProb, o.spreadOddsAway]); rows.push([a.th.abbr + " " + ln(o.spreadHome), pr.homeCoverProb, o.spreadOddsHome]); }
@@ -1657,7 +1657,26 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     syncSubnav(); // v23.1
     if (window.Glossary) { window.Glossary.setTeams(route.L, teamsOf(route.L)); window.Glossary.apply($("#app")); window.Glossary.apply($("#scoreStrip")); window.Glossary.apply(document.querySelector(".foot")); }
     if (window.AutoUpdate && window.AutoUpdate.paint) window.AutoUpdate.paint();
+    fitText(); setTimeout(fitText, 60); // v23.3 (second pass catches cards added right after render, like Locks)
   }
+  // v23.3: keep hyphenated records, dates and words (10-5, 8-7-3, 2026-12-21, back-to-back) on one line,
+  // and let any table still wider than its box scroll sideways inside it instead of being cut off.
+  const NBH = /([0-9A-Za-z])[-\u2010](?=[0-9A-Za-z])/g;
+  function fitText() {
+    const roots = [document.getElementById("app"), document.getElementById("scoreStrip"), document.querySelector(".foot"), document.querySelector(".strip")].filter(Boolean);
+    for (const root of roots) {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const todo = []; let n;
+      while ((n = w.nextNode())) { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) continue; if (NBH.test(n.nodeValue)) todo.push(n); NBH.lastIndex = 0; }
+      todo.forEach((t) => { t.nodeValue = t.nodeValue.replace(NBH, "$1\u2011"); });
+      root.querySelectorAll("table").forEach((t) => {
+        const par = t.parentElement; if (!par || par.classList.contains("scroll") || par.classList.contains("tblwrap")) return;
+        if (t.offsetParent === null) return;
+        if (t.getBoundingClientRect().width > par.clientWidth + 1) { const d = document.createElement("div"); d.className = "scroll fit-scroll"; par.insertBefore(d, t); d.appendChild(t); }
+      });
+    }
+  }
+  let fitTimer = null;
+  window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { document.querySelectorAll(".fit-scroll").forEach((d) => { const t = d.firstElementChild; d.replaceWith(t); }); fitText(); }, 150); });
   window.App = { render, capture,
     buildProps: (L) => buildProps(L),
     // v23: search hooks
