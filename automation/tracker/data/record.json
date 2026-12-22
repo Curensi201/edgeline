@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T23:25:46.994Z",
+  "generatedAt": "2026-12-22T01:25:02.736Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-21T23:25:46.905Z",
-  "lastGradeAt": "2026-12-21T23:25:44.105Z",
+  "lastSnapshotAt": "2026-12-22T01:25:02.650Z",
+  "lastGradeAt": "2026-12-22T01:25:00.568Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD+PB: recommended (3+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative",
