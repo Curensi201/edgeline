@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-23T20:56:58.585Z",
-  "lastGradeAt": "2026-12-23T20:56:56.954Z",
+  "lastSnapshotAt": "2026-12-23T22:54:26.865Z",
+  "lastGradeAt": "2026-12-23T22:54:25.433Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -49989,6 +49989,88 @@
     {
       "type": "snapshot",
       "at": "2026-12-23T20:56:57.039Z",
+      "targetDates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 1,
+          "upcomingInWindow": 1,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 1,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 3,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 15,
+          "upcomingInWindow": 15,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 15,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 45,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 48,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-23T22:54:25.433Z",
+      "checkedGames": 0,
+      "skippedFuture": 16,
+      "newlyGraded": 0,
+      "newlyVoided": 0,
+      "closesCaptured": 0,
+      "stillPending": 48
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-23T22:54:25.527Z",
       "targetDates": [
         "2026-12-23",
         "2026-12-24"
