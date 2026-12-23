@@ -85,7 +85,13 @@
       var wrap = document.createElement("span"); wrap.innerHTML = starBtn(r.L, t.abbr, t.name);
       var b = wrap.firstChild; b.dataset.side = s;
       b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (!loggedIn()) showHint(b); else toggleFav(r.L, t.abbr); };
-      link.parentNode.insertBefore(b, s === "away" ? link : link.nextSibling);
+      // v23.4: one star beside each team (away star left of the away team, home star right of the home team)
+      var cell = link.parentNode;
+      if (!cell.classList.contains("mx-cell")) {
+        cell = document.createElement("div"); cell.className = "mx-cell " + s;
+        link.parentNode.insertBefore(cell, link); cell.appendChild(link);
+      }
+      if (s === "away") cell.insertBefore(b, link); else cell.appendChild(b);
     });
   }
   function myTeamsStrip() {

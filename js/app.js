@@ -6,7 +6,11 @@
   const D = window.DataLayer, M = window.Model;
   const LEAGUES = ["NFL", "NBA", "MLB", "NHL"];
   const TABS = [["odds", "Odds"], ["picks", "Picks"], ["props", "Props"], ["standings", "Standings"], ["rankings", "Rankings"], ["advanced", "Advanced Metrics"], ["trends", "Trends & Insights"], ["records", "Records"]];
-  const ui = { market: "spread", dates: {}, standMode: "spread", pickMarket: "all", pickSort: "score", minStars: 1, propGame: "all", propType: "all", propStars: 1, propPlayer: null, dayAll: null, rankMode: "power", standAll: false, pickLimit: 8, propLimit: 16, ppLimit: 8, ppType: "all", gview: "cards", lmMarket: "spread", pbpMode: "key", pbpLimit: 40, trTeam: "all", trMkt: "all", trDim: "all", trHeld: false, trLimit: 30, pfTier: "recommended", pfSport: "all", pfMarket: "all", pfLimit: 25, pfSplit: { recommended: "sport", locks: "sport", allPicks: "sport" } };
+  function gamesViewEarly() {
+    try { const s = localStorage.getItem("edgeline.gamesView.v1"); if (s === "cards" || s === "list" || s === "signals") return s; } catch (e) {}
+    return window.matchMedia && window.matchMedia("(max-width:600px)").matches ? "list" : "cards";
+  }
+  const ui = { market: "spread", dates: {}, standMode: "spread", pickMarket: "all", pickSort: "score", minStars: 1, propGame: "all", propType: "all", propStars: 1, propPlayer: null, dayAll: null, rankMode: "power", standAll: false, pickLimit: 8, propLimit: 16, ppLimit: 8, ppType: "all", gview: gamesViewEarly(), lmMarket: "spread", pbpMode: "key", pbpLimit: 40, trTeam: "all", trMkt: "all", trDim: "all", trHeld: false, trLimit: 30, pfTier: "recommended", pfSport: "all", pfMarket: "all", pfLimit: 25, pfSplit: { recommended: "sport", locks: "sport", allPicks: "sport" } };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const BT = { derived: "Derived: simple math on real data (for example per-game averages).", model: "Model estimate from EdgeLine's own model, not a fact or a guarantee.", unavailable: "Not available in the free data sources." };
@@ -50,6 +54,8 @@
   function parseRoute() {
     const p = location.hash.replace(/^#\/?/, "").split("/");
     if (p[0] === "sources") { route = { L: lastLeague || "NFL", view: "sources", id: null, tab: null }; return; } // v14
+    if (!p[0] || p[0] === "today") { route = { L: lastLeague || "NFL", view: "today", id: null, tab: null }; return; } // v23.4: Today hub is the homepage
+    if (p[0] === "proof") { route = { L: lastLeague || "NFL", view: "proof", id: null, tab: null }; return; }
     if (LEAGUES.includes(p[0])) lastLeague = p[0];
     route = { L: LEAGUES.includes(p[0]) ? p[0] : "NFL", view: p[1] || "odds", id: p[2] || null, tab: p[3] || null };
   }
@@ -104,7 +110,7 @@
 
   // ---------- chrome ----------
   const LNAME = { NFL: "Football", NBA: "Basketball", MLB: "Baseball", NHL: "Hockey" };
-  const SECTIONS = [["Games", ["odds", "game"], "odds"], ["Picks", ["picks", "proppicks", "props"], "picks"], ["Proof", ["proof"], "proof"], ["Teams", ["standings", "rankings", "advanced", "team", "brief"], "standings"], ["Trends", ["trends", "records"], "trends"]];
+  const SECTIONS = [["Today", ["today"], "today"], ["Games", ["odds", "game"], "odds"], ["Picks", ["picks", "proppicks", "props"], "picks"], ["Proof", ["proof"], "proof"], ["Teams", ["standings", "rankings", "advanced", "team", "brief"], "standings"], ["Trends", ["trends", "records"], "trends"]];
   const SUBNAV = { picks: [["picks", "Best bets"], ["proppicks", "Prop picks"], ["props", "All props"]], standings: [["standings", "Standings"], ["brief", "My teams"], ["rankings", "Rankings"], ["advanced", "Advanced stats"]], trends: [["trends", "Insights & trends"], ["records", "Records"]] };
   const SUBKEY = { picks: "picks", proppicks: "picks", props: "picks", standings: "standings", rankings: "standings", advanced: "standings", team: "standings", brief: "standings", trends: "trends", records: "trends" };
   function subnav() {
@@ -115,12 +121,15 @@
   }
   function renderChrome() {
     const sec = SECTIONS.find((s) => s[1].includes(route.view)) || SECTIONS[0];
-    $("#leagueNav").innerHTML = LEAGUES.map((L) => `<button class="${L === route.L ? "on" : ""}" data-l="${L}" aria-pressed="${L === route.L}"><b>${L}</b><span>${LNAME[L]}</span></button>`).join("");
-    $("#leagueNav").querySelectorAll("button").forEach((b) => b.onclick = () => { go("#/" + b.dataset.l + "/" + (route.view === "team" ? "standings" : route.view === "game" ? "odds" : route.view)); });
-    $("#tabNav").innerHTML = SECTIONS.map(([n, , first]) => `<a href="#/${route.L}/${first}" class="${n === sec[0] ? "on" : ""}">${n}</a>`).join("");
+    const today = route.view === "today";
+    document.body.classList.toggle("today-page", today);
+    $("#leagueNav").innerHTML = LEAGUES.map((L) => `<button class="${L === route.L && !today ? "on" : ""}" data-l="${L}" aria-pressed="${L === route.L}"><b>${L}</b><span>${LNAME[L]}</span></button>`).join("");
+    $("#leagueNav").querySelectorAll("button").forEach((b) => b.onclick = () => { go("#/" + b.dataset.l + "/" + (route.view === "team" ? "standings" : route.view === "game" || route.view === "today" ? "odds" : route.view)); });
+    $("#tabNav").innerHTML = SECTIONS.map(([n, , first]) => `<a href="${first === "today" ? "#/today" : "#/" + route.L + "/" + first}" class="${n === sec[0] ? "on" : ""}">${n}</a>`).join("");
     $("#dataStatus").innerHTML = `<button class="demochip" data-about title="Picks come from our own model. No pick is guaranteed. Click to learn more.">Our model</button><span id="autoStatus" class="status">Loading…</span><button class="btn" id="refreshBtn" title="Fetch the latest data now (free, no key)">↻ Refresh</button>`;
     $("#refreshBtn").onclick = () => { if (window.EdgeLineVersion) window.EdgeLineVersion.onRefresh(route.L); else if (window.AutoUpdate) window.AutoUpdate.refreshNow(route.L); };
     renderStrip();
+    const stripEl = document.getElementById("scoreStrip"); if (stripEl && today) { stripEl.hidden = true; }
     document.querySelectorAll("[data-about]").forEach((ab) => ab.onclick = () => { const d = document.getElementById("about"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
 
@@ -433,31 +442,12 @@
   }
   const a0Home = () => "home team";
   function gamesSignals(L, games) {
-    const up = games.filter((g) => g.state === "pre");
-    if (!up.length) return `<div class="empty">Signals are for upcoming games. Every game in this view has started or finished.</div>`;
-    const tipVal = "Whether the betting price is worth it: we compare our chance for the pick with the chance the price needs to break even.";
-    let h = `<div class="panel"><div class="scroll"><table class="grid sig"><thead><tr><th>Game</th><th>Our pick</th><th>Why</th><th><span data-tip="${tipVal}" tabindex="0">Worth it at this price?</span></th><th>Game context</th></tr></thead><tbody>`;
-    for (const g of up) {
-      const a = analyze(L, g); if (!a) continue; const o = g.odds, best = bestPick(a);
-      const lab = best ? pickLabel(L, g, best, a) : "";
-      const fl = (sh) => sh === 0 ? "Pick'em" : esc((sh < 0 ? a.th : a.ta).abbr) + " " + ln(-Math.abs(sh));
-      const mv = o && o.open && o.open.spreadHome != null && o.spreadHome != null ? (o.open.spreadHome === o.spreadHome ? "no change" : "moved from " + fl(o.open.spreadHome) + " to <b>" + fl(o.spreadHome) + "</b>") : "—";
-      const rA = D.getRest(L, g, "away"), rH = D.getRest(L, g, "home");
-      const rs = (r, t) => r ? esc(t.abbr) + " " + r.days + (r.b2b ? ' <span class="flag">B2B</span>' : "") : esc(t.abbr) + " —";
-      const out = (sd) => g.injuries ? g.injuries[sd].filter((i) => /^(out|doubtful)/i.test(i.status || "")).length : null;
-      const inj = g.injuries ? esc(a.ta.abbr) + " " + out("away") + " · " + esc(a.th.abbr) + " " + out("home") : "";
-      const w = a.wx; const wx = w.indoor ? "Indoor" : w.temp == null ? "" : w.temp + "°F" + (w.gust != null ? ", gusts " + w.gust + " mph" : "");
-      const rw = best ? ratingWhy(best, lab, a) : "";
-      const pickCell = best ? `<b>${esc(lab)}</b> <span class="pk-odds">${odds(best.odds)}</span><div>${stars(best.stars)} <b${rw ? ` data-tip="${esc(rw)}" tabindex="0" class="tipword"` : ""}>${RATING(best)}</b></div>` : '<span class="muted">No line yet</span>';
-      const whyCell = best && best.pros.length ? esc(best.pros[0].note) + (best.pros.length > 1 ? ` <a class="more-link" href="#/${L}/game/${g.id}/prediction">+${best.pros.length - 1} more ›</a>` : "") : best ? '<span class="muted">No factor leans clearly either way.</span>' : "—";
-      const pnS = best ? priceNote(L, g, a, best) : null;
-      const valCell = best && best.prob != null && best.implied != null ? verdictChip(best) + '<div class="note">' + esc(valueSentence(best, lab)) + "</div>" + (pnS ? '<div class="note pn-s">' + esc(pnS) + "</div>" : "") : "—";
-      h += `<tr><td><a href="#/${L}/game/${g.id}/prediction"><b>${esc(a.ta.abbr)} @ ${esc(a.th.abbr)}</b></a><div class="note">${dlabel(dkey(g.date))} ${tlabel(g.date)}</div></td>
-        <td>${pickCell}</td><td class="why">${whyCell}</td><td>${valCell}</td>
-        <td class="ctx"><div><span class="muted">Line</span> ${mv}</div><div><span class="muted">Rest (days)</span> ${rs(rA, a.ta)} · ${rs(rH, a.th)}</div>${inj ? '<div><span class="muted">Out/doubtful</span> ' + inj + "</div>" : ""}${(L === "NFL" || L === "MLB") && wx ? `<div><span class="muted">Weather</span> ${wx}</div>` : ""}</td></tr>`;
-    }
-    return h + `</tbody></table></div></div><p class="note">Every pick, star rating and value number comes only from EdgeLine's own model. Nobody else's predictions are used. The inputs are real data: scores, records, injuries and sportsbook lines, rest days worked out from the schedule${L === "NFL" ? ", and NFL against-the-spread history" : ""}. Tap a game for every reason and the math. B2B = second game in two days.</p>`;
+    // v23.4: Signals shows the alive trends plus any Think Twice flag (line moves stay on the Matchup page)
+    const rows = games.map((g) => { const a = analyze(L, g); return a ? { L, g, a, best: g.state === "pre" ? bestPick(a) : null } : null; }).filter(Boolean);
+    if (!rows.some((r) => r.g.state === "pre")) return '<div class="empty">Signals are for upcoming games. Every game in this view has started or finished.</div>';
+    return '<div class="today sigleague">' + signalsList(rows, thinkTwice(rows)) + "</div>";
   }
+
   function offseason(L) {
     const lg = D.getLeague(L);
     return `<div class="hero-empty"><h2>${L} is in the offseason</h2><p>No games, lines, picks or props are scheduled right now (data snapshot from ${new Date(D.state.fetchedAt).toLocaleDateString()}). Standings, rankings, stats and records still show the final ${lg.seasonYear} season.</p><div class="btnrow"><a class="btn primary" href="#/${L}/standings">See standings</a><a class="btn" href="#/${L}/rankings">Rankings</a><a class="btn" href="#/${L}/records">Records</a></div></div>`;
@@ -1471,8 +1461,22 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (pHome == null) return `<div class="kv"><div>${label}</div><div>${NA()}</div></div>`;
     return `<div class="pbar"><div class="note">${label} ${B(src)}</div><div class="split"><span style="width:${(1 - pHome) * 100}%;background:#3aa0ff">${esc(a.ta.abbr)}&nbsp;${pct(1 - pHome)}</span><span style="width:${pHome * 100}%;background:#21c07a">${esc(a.th.abbr)}&nbsp;${pct(pHome)}</span></div></div>`;
   }
+  // v23.4: a finished game that has dropped out of the schedule data, rebuilt from the official tracker
+  // record (teams, date, final score). Only real saved values are used.
+  function savedGameFromRecord(L, gid) {
+    const R = window.ProofUI ? window.ProofUI.getRecord() : null; if (!R || !R.picks) return null;
+    const rs = R.picks.filter((r) => r.L === L && String(r.gid) === String(gid)); if (!rs.length) return null;
+    const r = rs.find((x) => x.homeScore != null && x.awayScore != null) || rs[0];
+    const lg = D.getLeague(L) || { teams: {} };
+    const team = (sd) => { const ab = r[sd]; const t = Object.values(lg.teams || {}).find((x) => x.abbr === ab); return Object.assign({ id: t ? t.id : ab, abbr: ab, name: r[sd + "Name"] || (t && t.name) || ab, logo: t ? t.logo : "" , records: {} }, t ? { id: t.id, logo: t.logo, name: t.name } : {}); };
+    const fin = r.homeScore != null && r.awayScore != null;
+    const home = team("home"), away = team("away");
+    if (fin) { home.score = r.homeScore; away.score = r.awayScore; home.winner = r.homeScore > r.awayScore; away.winner = r.awayScore > r.homeScore; }
+    return { id: String(gid), league: L, date: r.date, state: fin ? "post" : "pre", srcState: fin ? "post" : "pre", statusText: fin ? "Final" : "", home, away, odds: null, fromRecord: true };
+  }
   function viewGame() {
-    const L = route.L, g = D.getGame(L, route.id); if (!g) return "<div class='empty'>Game not found in snapshot.</div>";
+    const L = route.L; let g = D.getGame(L, route.id); if (!g) g = savedGameFromRecord(L, route.id); // v23.4: Proof picks for games no longer in the schedule still open a Matchup page
+    if (!g) return "<div class='empty'>Game not found in snapshot.</div>";
     const a = analyze(L, g); if (!a) return "<div class='empty'>Team data missing.</div>";
     const tab = route.tab || "matchup", o = g.odds;
     const side = (t, s) => '<a class="mx-team ' + s + '" href="#/' + L + "/team/" + t.id + '"' + tcStyle(L, t) + ">" + logo(t) + '<span class="mx-tn"><b>' + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + (s === "away" ? (t.rec.road ? '<span class="mx-sep"> · </span><span class="mx-split">road ' + esc(recWL(t.rec.road)) + "</span>" : "") : (t.rec.home ? '<span class="mx-sep"> · </span><span class="mx-split">home ' + esc(recWL(t.rec.home)) + "</span>" : "")) + "</small></span></a>";
@@ -1569,7 +1573,9 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   }
   function bind() {
     const segBind = (id, key) => { const el = document.getElementById(id); if (el) el.querySelectorAll("button").forEach((b) => b.onclick = () => { ui[key] = b.dataset.k; render(); }); };
-    segBind("mktSeg", "market"); segBind("gvSeg", "gview"); segBind("pbpSeg", "pbpMode"); segBind("lmSeg", "lmMarket");
+    segBind("mktSeg", "market"); segBind("gvSeg", "gview");
+    const gvs = document.getElementById("gvSeg"); if (gvs) gvs.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { try { localStorage.setItem(GVKEY, b.dataset.k); } catch (e) {} }));
+    const tg = document.getElementById("tgSeg"); if (tg) tg.querySelectorAll("button").forEach((b) => b.onclick = () => { try { localStorage.setItem(GVKEY, b.dataset.k); } catch (e) {} const y = window.scrollY; render(); window.scrollTo(0, y); }); segBind("pbpSeg", "pbpMode"); segBind("lmSeg", "lmMarket");
     const pm = document.getElementById("pbpMore"); if (pm) pm.onclick = () => { ui.pbpLimit += 60; render(); }; segBind("stSeg", "standMode"); segBind("pmSeg", "pickMarket"); segBind("ppkSeg", "ppType"); segBind("rkSeg", "rankMode");
     document.querySelectorAll(".pb-ctrl .dates").forEach((d) => { const on = d.querySelector("button.on"); if (on && d.scrollWidth > d.clientWidth) d.scrollLeft = on.offsetLeft - d.offsetLeft - (d.clientWidth - on.offsetWidth) / 2; });
     document.querySelectorAll(".nextup [data-d]").forEach((b) => b.onclick = () => { ui.dayAll = null; ui.dates[route.L] = b.dataset.d; render(); window.scrollTo(0, 0); });
@@ -1641,7 +1647,366 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       + '<p class="note">Picks are made by EdgeLine\'s own model. No source makes picks for us.</p>'
       + '<p class="note"><a href="#/' + route.L + '/odds">‹ Back to games</a></p>';
   }
-  const VIEWS = { odds: viewOdds, sources: viewSources, picks: viewPicks, proppicks: viewPropPicks, props: viewProps, standings: viewStandings, rankings: viewRankings, advanced: viewAdvanced, trends: viewTrends, records: viewRecords, team: viewTeam, game: viewGame, proof: viewProof, brief: viewBrief };
+
+  // ======================= v23.4: TODAY HUB (homepage) =======================
+  // Cross-sport front page built from the approved v4 mockup. Real data only; a section with nothing
+  // real to show is left out. Picks come from the same analyze()/bestPick() the rest of the app uses.
+  const PTZ = "America/Los_Angeles";
+  const ptKey = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: PTZ });
+  const ptDay = (iso) => new Date(iso).toLocaleDateString("en-US", { weekday: "short", timeZone: PTZ }) + " " + new Date(iso).toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: PTZ });
+  const ptTime = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: PTZ }) + " PT";
+  const ptClock = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: PTZ });
+  const nick = (t) => (t && (t.short || (t.name || "").split(" ").pop())) || "";
+  const starsT = (n) => "★".repeat(Math.max(0, n)) + '<span class="off">' + "★".repeat(Math.max(0, 5 - n)) + "</span>";
+  const isRec = (p) => !!p && p.stars >= 4 && !p.noEdge && p.prob != null && p.implied != null && gapNum(p) > 0;
+  const trackerPick = (L, gid, p) => { const R = window.ProofUI ? window.ProofUI.getRecord() : null; if (!R || !R.picks) return null; return R.picks.find((r) => r.L === L && String(r.gid) === String(gid) && r.market === p.market && r.side === p.side) || null; };
+  const isLockPick = (L, g, p) => { const r = trackerPick(L, g.id, p); return !!(r && r.isLock); };
+  const gHref = (L, g, tab) => "#/" + L + "/game/" + g.id + "/" + (tab || "matchup");
+  const teamLogoT = (t) => t && t.logo ? '<img src="' + esc(t.logo) + '" alt="" onerror="this.style.display=\'none\'">' : "";
+  // Think Twice: flag when the spread and our projected margin differ by at least this many points.
+  const TW_GAP = { NFL: 3, NBA: 3.5, NHL: 1, MLB: 1.5 };
+  function slateDay() { // today's Pacific date if any game is today, else the next date with games
+    const todayK = ptKey(new Date().toISOString()); const keys = new Set();
+    for (const L of LEAGUES) for (const g of ((D.getLeague(L) || {}).games || [])) if (!isPast(L, g)) keys.add(ptKey(g.date));
+    if (keys.has(todayK)) return todayK;
+    const nx = [...keys].filter((k) => k >= todayK).sort()[0];
+    return nx || todayK;
+  }
+  function slateGames(dayK, includeLive) {
+    const out = [];
+    for (const L of LEAGUES) for (const g of ((D.getLeague(L) || {}).games || [])) {
+      if (isPast(L, g)) continue;
+      if (ptKey(g.date) !== dayK && !(includeLive && g.state === "in")) continue;
+      const a = analyze(L, g); if (!a) continue;
+      out.push({ L, g, a, best: g.state === "pre" ? bestPick(a) : null });
+    }
+    return out.sort((x, y) => (x.g.state === "in" ? 0 : 1) - (y.g.state === "in" ? 0 : 1) || x.g.date.localeCompare(y.g.date) || LEAGUES.indexOf(x.L) - LEAGUES.indexOf(y.L));
+  }
+  const valOf = (p) => p && p.prob != null && p.implied != null ? gapNum(p) : -99;
+  function rankRec(rows) {
+    const rec = [];
+    for (const r of rows) { if (r.g.state !== "pre" || !r.a.picks) continue; for (const p of r.a.picks) if (isRec(p)) rec.push(Object.assign({}, r, { p })); }
+    // one entry per game: its best recommended pick
+    const byGame = {};
+    for (const r of rec) { const k = r.L + "|" + r.g.id; const o = byGame[k]; if (!o || r.p.stars > o.p.stars || (r.p.stars === o.p.stars && valOf(r.p) > valOf(o.p))) byGame[k] = r; }
+    return Object.values(byGame).sort((x, y) => y.p.stars - x.p.stars || valOf(y.p) - valOf(x.p) || (y.p.score || 0) - (x.p.score || 0) || x.g.date.localeCompare(y.g.date));
+  }
+  function projSentence(L, g, p, a) {
+    const pr = a.pr; if (!pr || pr.projAway == null || pr.projHome == null) return "";
+    const u = UNITW(L);
+    if (p.market === "total") {
+      const t = rTot(pr), d = r1n(t - p.line);
+      if (Math.abs(d) < 0.05) return "Our projected score is " + f1(t) + " " + u + ", right on the " + p.line + " line.";
+      return "Our projected score is " + f1(t) + " " + u + ", about " + Math.abs(d) + (d > 0 ? " more" : " fewer") + " than the " + p.line + " line.";
+    }
+    const m = rMar(pr);
+    const who = Math.abs(m) < 0.5 ? "We project a nearly even game" : "We project " + nick(m > 0 ? a.th : a.ta) + " to win by about " + Math.abs(m);
+    if (p.market === "moneyline") return who + ".";
+    const t = p.side === "home" ? a.th : a.ta;
+    const lineTxt = p.line > 0 ? nick(t) + " get " + p.line + " points" : p.line < 0 ? nick(t) + " have to win by more than " + Math.abs(p.line) : "the line is a pick'em";
+    return who + ", and " + lineTxt + ".";
+  }
+  function heroReason(L, g, p, a) {
+    const full = (t) => (t && (t.name || t.short)) || "";
+    const pr = a.pr || {};
+    const pts = L === "NHL" ? "goals" : L === "MLB" ? "runs" : "points";
+    const unit = UNITW(L);
+    const near = L === "NHL" || L === "MLB" ? 0.5 : L === "NFL" ? 2 : 1.5;
+    // home/road records: the picked team's split at this venue vs the opponent's split at theirs
+    const pct = (r) => { const m = String(r || "").match(/^(\d+)-(\d+)(?:-(\d+))?/); if (!m) return null; const w = +m[1], n = w + +m[2] + (m[3] ? +m[3] : 0); return n >= 3 ? w / n : null; };
+    const splitBacks = (side) => {
+      const mine = side === "home" ? a.th.rec.home : a.ta.rec.road, theirs = side === "home" ? a.ta.rec.road : a.th.rec.home;
+      const x = pct(mine), y = pct(theirs);
+      return x != null && y != null && x - y >= 0.1;
+    };
+    const withSplit = (txt, backs, them) => txt + (backs ? ", and the home and road records back " + them : "") + ".";
+    if (p.market === "total") {
+      if (pr.projAway == null) return projSentence(L, g, p, a);
+      const t = rTot(pr), d = t - p.line, n = Math.abs(Math.round(d));
+      const ou = p.side === "over" ? "Over" : "Under";
+      if (Math.abs(d) < 0.5) return "We project about " + f1(t) + " " + unit + ", right around the " + p.line + " line.";
+      const dir = d > 0 ? "higher" : "lower";
+      return "We project about " + f1(t) + " " + unit + " in this game, " + (n >= 1 ? "about " + n : "a little") + " " + dir + " than the " + p.line + " line, which points to the " + ou + ".";
+    }
+    const side = p.side, t = side === "home" ? a.th : a.ta, o = side === "home" ? a.ta : a.th;
+    const name = "the " + full(t), opp = "the " + full(o);
+    if (pr.projHome == null) return projSentence(L, g, p, a);
+    const m = rMar(pr), mine = side === "home" ? m : -m; // our projected margin for the picked team
+    const r = Math.abs(Math.round(mine));
+    if (p.market === "moneyline") {
+      let txt;
+      if (mine >= near) txt = "We see " + name + " winning by about " + r;
+      else if (mine > -near) txt = "We see this game as close to even, with " + name + " just about level with " + opp;
+      else txt = "We see " + opp + " winning by about " + r + ", but the price on " + name + " still leaves value";
+      return withSplit(txt, splitBacks(side), "them");
+    }
+    const line = p.line;
+    let txt;
+    if (line > 0) {
+      if (mine > near) txt = "We see " + name + " winning by about " + r + ", and they also get " + line + " " + pts;
+      else if (mine >= -near) txt = "We see this game as nearly even, but " + name + " get " + line + " " + pts;
+      else if (-mine < line) txt = "We see " + opp + " winning by about " + r + ", but " + name + " get " + line + " " + pts;
+      else txt = "We see " + opp + " winning by about " + r + ", close to the " + line + " " + pts + " " + name + " get";
+    } else if (line < 0) {
+      const need = Math.abs(line);
+      if (mine - need >= 1) txt = "We see " + name + " winning by about " + r + ", more than the " + need + " " + pts + " they have to win by";
+      else txt = "We see " + name + " winning by about " + r + ", and they have to win by more than " + need;
+    } else {
+      txt = mine > near ? "The line is a pick'em, and we see " + name + " winning by about " + r : "The line is a pick'em, and we see this game as nearly even";
+    }
+    return withSplit(txt, splitBacks(side), "them");
+  }
+  // Alive trends that support this pick's side.
+  function supportTrends(L, g, a, p) {
+    if (!window.TrendsUI) return [];
+    let ms = []; try { ms = window.TrendsUI.matchGame(L, g, a) || []; } catch (e) { ms = []; }
+    const opp = (s) => s === "home" ? "away" : "home";
+    return ms.filter((t) => {
+      const side = t.team === g.home.abbr ? "home" : t.team === g.away.abbr ? "away" : null; if (!side) return false;
+      if (p.market === "total") return t.market === "OU" && t.dir === p.side;
+      if (p.market === "spread") return t.market === "ATS" && ((side === p.side && t.dir === "cover") || (side === opp(p.side) && t.dir === "fail"));
+      if (p.market === "moneyline") return t.market === "SU" && ((side === p.side && t.dir === "win") || (side === opp(p.side) && t.dir === "loss"));
+      return false;
+    });
+  }
+  const trendShort = (L, t) => {
+    const mkt = t.market === "OU" ? (t.dir === "over" ? "Over" : "Under") : (t.market === "ATS" ? (L === "NHL" ? "puck line" : L === "MLB" ? "run line" : "against the spread") : "straight up");
+    if (t.market === "OU") return t.team + " games went " + (t.dir === "over" ? t.w + "-" + t.l : t.l + "-" + t.w) + " to the " + mkt + " " + t.label + " (since " + t.since + ")";
+    return t.team + " " + t.rec + " " + mkt + " " + t.label + " (since " + t.since + ")";
+  };
+  function thinkTwice(rows) {
+    const out = [];
+    for (const r of rows) {
+      const { L, g, a } = r; if (g.state !== "pre") continue;
+      const o = g.odds; if (!o || o.spreadHome == null || !a.pr || a.pr.projHome == null) continue;
+      const lineH = -o.spreadHome, projH = rMar(a.pr), gap = lineH - projH;
+      if (Math.abs(gap) < (TW_GAP[L] || 3)) continue;
+      // skip games where we recommend the spread ourselves
+      if ((a.picks || []).some((p) => p.market === "spread" && isRec(p))) continue;
+      // the team the line rates too high: home if gap > 0
+      // Talk about the underdog getting the points when there is one, otherwise the favorite laying them.
+      const dogSide = o.spreadHome > 0 ? "home" : "away";
+            const dogT = dogSide === "home" ? a.th : a.ta, othT = dogSide === "home" ? a.ta : a.th;
+      const dogLine = dogSide === "home" ? o.spreadHome : -o.spreadHome;
+      const dogProj = dogSide === "home" ? projH : -projH; // our projected margin for the underdog (negative = loses)
+      const ab = (x) => Math.round(Math.abs(x));
+      let head, line;
+      const may = " When a line is this far off, the market may know something.";
+      if (dogLine > 0) {
+        head = "Line looks off: " + nick(dogT) + " +" + dogLine;
+        const fav = nick(othT) + " are favored by " + dogLine;
+        if (gap > 0) {
+          // the favorite is favored by more than we project: the underdog's points look too generous
+          line = dogProj < -0.5 ? fav + ", but we have them winning by about " + ab(dogProj) + "." + may
+            : dogProj > 0.5 ? fav + ", but we have " + nick(dogT) + " winning by about " + ab(dogProj) + "." + may
+            : fav + ", but we see a close to even game." + may;
+        } else {
+          // we project a bigger margin than the line: the favorite is not favored by enough
+          line = dogProj < -0.5 ? fav + ", but we have them winning by about " + ab(dogProj) + "." + may
+            : fav + ", but we see a close to even game." + may;
+        }
+      } else {
+        const favSide = projH >= 0 ? "home" : "away";
+        const favT = favSide === "home" ? a.th : a.ta;
+        head = "Line looks off: pick'em";
+        line = "The line is a pick'em, but we have " + nick(favT) + " winning by about " + ab(projH) + "." + may;
+      }
+      out.push({ L, g, a, gap: Math.abs(gap), head, line });
+    }
+    return out.sort((x, y) => y.gap - x.gap).slice(0, 3);
+  }
+  function buzzItems(rows) {
+    const out = [];
+    for (const r of rows) {
+      const { L, g, a } = r; if (g.state !== "pre" || !a.depth || !a.depth.available) continue;
+      const moved = (a.picks || []).filter((p) => p.playerDepth && p.playerDepth.ratingDelta && p.playerDepth.finalStars != null && p.playerDepth.baseStars != null && p.playerDepth.finalStars !== p.playerDepth.baseStars);
+      if (!moved.length) continue;
+      // the game's headline pick if the depth layer moved it, else the moved pick with the most stars
+      const bp = bestPick(a);
+      const p = moved.find((x) => bp && x.market === bp.market && x.side === bp.side) || moved.slice().sort((x, y) => Math.max(y.stars, y.playerDepth.baseStars) - Math.max(x.stars, x.playerDepth.baseStars))[0];
+      const pd = p.playerDepth;
+      // v23.4 fix: "after" = the final stars shown everywhere (depth + public betting); "before" = the same final stars without the depth change, public betting still applied
+      const clampS = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+      const baseS = p.baseStars != null ? p.baseStars : (pd.baseStars != null ? pd.baseStars : p.stars);
+      const pbApplied = p.publicBets && p.publicBets.appliedDelta ? p.publicBets.appliedDelta : 0;
+      const beforeS = clampS(baseS + clampS(pbApplied, -2, 2), 1, 5), afterS = p.stars;
+      if (beforeS === afterS) continue;
+      const up = afterS > beforeS;
+      const ko = (sd) => ((a.depth[sd] && a.depth[sd].keyOut) || []);
+      let pool = [];
+      if (p.market === "total") pool = ko("away").concat(ko("home"));
+      else {
+        // spread/moneyline: the players missing from the team the depth moved against
+        const favSide = a.depth.homeEdge > 0 ? "home" : "away", dogSide = favSide === "home" ? "away" : "home";
+        pool = ko(dogSide).length ? ko(dogSide) : ko(favSide);
+      }
+      const withTeam = [];
+      for (const sd of ["away", "home"]) for (const k of ko(sd)) if (pool.includes(k)) withTeam.push({ k, t: sd === "home" ? a.th : a.ta });
+      const starsOut = withTeam.filter((x) => x.k.isStar);
+      const chosen = starsOut.length ? starsOut : withTeam.slice(0, 2);
+      if (!chosen.length) continue;
+      const names = chosen.map((x) => x.k.name);
+      const teamNames = [...new Set(chosen.map((x) => nick(x.t)))];
+      const who = names.length === 1 ? names[0] : names.slice(0, 2).join(" and ") + (names.length > 2 ? " and others" : "");
+      const teamTxt = " for " + (teamNames.length === 1 ? teamNames[0] : teamNames.join(" and "));
+      const bet = p.market === "total" ? a.ta.abbr + " @ " + a.th.abbr + " " + (p.side === "over" ? "Over " : "Under ") + p.line
+        : p.market === "moneyline" ? nick(p.side === "home" ? a.th : a.ta) + " moneyline" + (p.side === "home" ? " against " + nick(a.ta) : " at " + nick(a.th))
+        : a.ta.abbr + " @ " + a.th.abbr + " " + pickLabel(L, g, p, a);
+      out.push({ L, g, a, p, up, from: beforeS, to: afterS, who, plural: names.length > 1, teamTxt, bet, rec: isRec(p) || beforeS >= 4 });
+    }
+    return out.sort((x, y) => (y.rec - x.rec) || Math.max(y.from, y.to) - Math.max(x.from, x.to) || x.g.date.localeCompare(y.g.date)).slice(0, 5);
+  }
+  function todayStrip(rows, dayK) {
+    const live = rows.filter((r) => r.g.state === "in"), up = rows.filter((r) => r.g.state !== "in");
+    const all = live.concat(up); if (!all.length) return "";
+    const lgs = [...new Set(all.map((r) => r.L))];
+    const card = ({ L, g }) => {
+      const lv = g.state === "in";
+      const tm = (s) => '<div class="r">' + teamLogoT(g[s]) + "<b>" + esc(g[s].abbr) + "</b>" + (lv && g[s].score != null ? "<em>" + esc(String(g[s].score)) + "</em>" : "") + "</div>";
+      return '<a class="sc" href="' + gHref(L, g, lv ? "plays" : "matchup") + '"><div class="d' + (lv ? " f" : "") + '">' + (lv ? '<i class="livedot"></i>LIVE · ' : "") + L + " · " + ptTime(g.date) + "</div>" + tm("away") + tm("home") + "</a>";
+    };
+    return '<div class="stripwrap"><div class="sl"><span>' + (live.length ? "Live & upcoming" : "Upcoming") + " · " + ptDay(dayK + "T20:00:00Z") + "</span><b>" + all.length + " game" + (all.length === 1 ? "" : "s") + (lgs.length === 1 ? " · " + lgs[0] : "") + " · times PT</b></div><div class=\"strip\">" + all.map(card).join("") + "</div></div>";
+  }
+  function todayRecord() {
+    const R = window.ProofUI ? window.ProofUI.getRecord() : null; if (!R) return "";
+    const o = R.recommended.overall || {};
+    const per = LEAGUES.map((L) => { const x = R.recommended.byLeague && R.recommended.byLeague[L]; if (!x || !x.graded) return ""; return "<span><b>" + L + "</b> " + x.w + "-" + x.l + (x.p ? "-" + x.p : "") + "</span>"; }).filter(Boolean).join("");
+    const dCls = (o.units || 0) < 0 ? " neg" : "";
+    return '<a class="trec" href="#/proof" aria-label="Track record, open the Proof page"><div class="tr1"><span class="k">Track record</span><span class="v">' + (o.w || 0) + "-" + (o.l || 0) + "-" + (o.p || 0) + '</span><span class="wl" title="Wins-Losses-Pushes">W-L-P</span>' + (o.graded ? '<span class="d' + dCls + '">' + window.ProofUI.dollars(o.units) + "</span>" : "") + '<span class="go">See all ›</span></div>'
+      + (per ? '<div class="tr2">' + per + "<span>Recommended picks · all sports</span></div>" : "") + "</a>";
+  }
+  function todayHero(h) {
+    if (!h) return "";
+    const { L, g, a, p } = h, lock = isLockPick(L, g, p);
+    const tm = (s) => { const t = s === "home" ? a.th : a.ta; return "<div>" + teamLogoT(t) + esc(nick(t)) + " <small>" + esc(gRec(g, s, t)) + "</small></div>"; };
+    const lab = pickLabel(L, g, p, a);
+    const pr = a.pr;
+    const lineTxt = p.market === "total" ? (p.side === "over" ? "o" : "u") + p.line : p.market === "moneyline" ? (p.side === "home" ? a.th : a.ta).abbr + " ML" : pickLabel(L, g, p, a);
+    const heroLab = p.market === "total" ? lab : nick(p.side === "home" ? a.th : a.ta) + (p.market === "spread" ? " " + ln(p.line) : " ML");
+    return '<a class="hero" href="' + gHref(L, g, "prediction") + '">'
+      + teamLogoT(p.market !== "total" && p.side === "away" ? a.ta : a.th).replace("<img ", '<img class="bg1" ') + teamLogoT(a.ta).replace("<img ", '<img class="bg2" ')
+      + '<div class="hk"><div class="k">Pick of the day' + (lock ? ' <span class="locktag">Lock</span>' : "") + '</div><div class="dt">' + L + " · " + ptDay(g.date) + " · " + ptTime(g.date) + "</div></div>"
+      + '<div class="hrow"><div class="ht">' + tm("away") + tm("home") + "</div>"
+      + '<div class="hb"><div class="b">' + esc(heroLab) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="stars">' + starsT(p.stars) + '<span class="rt">' + RATING(p) + (VERDICT(p) ? " · " + VERDICT(p) : "") + "</span></div></div></div>"
+      + '<div class="why">' + esc(heroReason(L, g, p, a)) + "</div>"
+      + (pr && pr.projAway != null ? '<div class="proj"><div><small>Our projected score</small><b>' + esc(a.ta.abbr) + " " + f1(pr.projAway) + " · " + esc(a.th.abbr) + " " + f1(pr.projHome) + '</b></div><div><small>Line</small><b>' + esc(lineTxt) + "</b></div></div>" : "")
+      + "</a>";
+  }
+  function todayTops(list) {
+    if (!list.length) return "";
+    return '<div class="sec"><h2>' + "Top picks" + '</h2><span>Recommended · 4★+</span></div><div class="tops">' + list.map(({ L, g, a, p }) => {
+      const tr = supportTrends(L, g, a, p)[0];
+      return '<a class="tp" href="' + gHref(L, g, "prediction") + '"><div class="lg">' + teamLogoT(a.ta) + teamLogoT(a.th) + '</div><div class="m"><div class="g">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + " · " + L + " · " + ptTime(g.date) + (isLockPick(L, g, p) ? ' · <b class="locktag">Lock</b>' : "") + '</div><div class="p">' + esc(pickLabel(L, g, p, a)) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="w">' + esc(projSentence(L, g, p, a)) + "</div>"
+        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(VERDICT(p) || RATING(p)) + "</small></div></a>";
+    }).join("") + "</div>";
+  }
+  function todayThink(tw) {
+    if (!tw.length) return "";
+    return '<div class="sec tt"><h2>Think Twice</h2><span>Lines worth a second look</span></div><div class="trap">' + tw.map((t) => '<a class="tr" href="' + gHref(t.L, t.g, "matchup") + '"><div class="ic">?</div><div class="tb"><div class="g">' + esc(t.a.ta.abbr) + " @ " + esc(t.a.th.abbr) + " · " + t.L + " · " + ptTime(t.g.date) + '</div><div class="th">' + esc(t.head) + "</div><p>" + esc(t.line) + ' <span class="cue">See why ›</span></p></div></a>').join("") + "</div>";
+  }
+  function todayBuzz(bz) {
+    if (!bz.length) return "";
+    return '<div class="sec"><h2>The Buzz</h2><span>Injuries that moved our stars</span></div><div class="buzz">' + bz.map((b) => '<a class="bz" href="' + gHref(b.L, b.g, "injuries") + '"><span class="ic2' + (b.up ? " up" : "") + '">' + (b.up ? "↑" : "↓") + "</span><p><b>" + esc(b.who) + (b.plural ? " are out" : " is out") + "</b>" + esc(b.teamTxt) + ", so we " + (b.up ? "raised " : "dropped ") + esc(b.bet) + ' <span class="ch' + (b.up ? " up" : "") + '">' + b.from + "★ → " + b.to + '★</span></p><span class="lk" aria-hidden="true">›</span></a>').join("") + "</div>";
+  }
+  const GVKEY = "edgeline.gamesView.v1";
+  function gamesView() {
+    try { const s = localStorage.getItem(GVKEY); if (s === "cards" || s === "list" || s === "signals") return s; } catch (e) {}
+    return window.matchMedia && window.matchMedia("(max-width:600px)").matches ? "list" : "cards";
+  }
+  function todayList(rows) {
+    return '<div class="gl"><div class="gh"><span>Time PT</span><span>Game</span><span>Our best side</span><span style="text-align:right">Stars</span></div>' + rows.map(({ L, g, a, best }) => {
+      const hi = isRec(best);
+      const live = g.state === "in";
+      const t = live ? '<i class="livedot"></i>Live' : ptClock(g.date);
+      const side = live ? (g.away.score != null ? esc(g.away.abbr) + " " + esc(String(g.away.score)) + " – " + esc(g.home.abbr) + " " + esc(String(g.home.score)) : "In progress") : best ? esc(pickLabel(L, g, best, a)) : "";
+      return '<a class="gr ' + (hi ? "hi" : "lo") + '" href="' + gHref(L, g, "matchup") + '"><span class="t">' + t + '</span><span class="g">' + teamLogoT(a.ta) + esc(a.ta.abbr) + "<span>@</span>" + teamLogoT(a.th) + esc(a.th.abbr) + '</span><span class="b">' + side + '</span><span class="s">' + (!live && best ? starsT(best.stars) : "") + "</span></a>";
+    }).join("") + "</div>";
+  }
+  function todayCards(rows) {
+    return '<div class="gcards">' + rows.map(({ L, g, a, best }) => {
+      const live = g.state === "in", hi = isRec(best);
+      const tm = (s) => { const t = s === "home" ? a.th : a.ta; return '<div class="gg"' + tcStyle(L, t) + '><div class="t">' + teamLogoT(t) + "<b>" + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + "</small></div>" + (live && g[s].score != null ? '<div class="sc live-sc">' + esc(String(g[s].score)) + "</div>" : "") + "</div>"; };
+      const pk = live ? '<div class="gp"><span class="lbl">Live</span><b>' + esc(g.statusText || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st">' + starsT(best.stars) + '</span><span class="rt">' + RATING(best) + "</span></div>" : "";
+      return '<a class="gc" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="mb">' + L + " · Matchup ›</span></div>" + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
+    }).join("") + "</div>";
+  }
+  function signalsList(rows, tw) {
+    const items = [];
+    for (const r of rows) {
+      if (r.g.state !== "pre") continue;
+      let ms = []; try { ms = window.TrendsUI ? window.TrendsUI.matchGame(r.L, r.g, r.a) || [] : []; } catch (e) {}
+      const flag = (tw || []).find((t) => t.L === r.L && String(t.g.id) === String(r.g.id));
+      if (!ms.length && !flag) continue;
+      items.push({ r, ms, flag });
+    }
+    if (!items.length) return '<div class="sigp"><div class="empty">No current trends or Think Twice flags for these games.</div></div>';
+    return '<div class="sigp">' + items.map(({ r, ms, flag }) => {
+      const { L, g, a, best } = r, hi = isRec(best);
+      return '<a class="sg" href="' + gHref(L, g, "matchup") + '"><div class="r1"><span class="g">' + teamLogoT(a.ta) + esc(a.ta.abbr) + " @ " + teamLogoT(a.th) + esc(a.th.abbr) + '<span class="tm">' + L + " · " + ptTime(g.date) + '</span></span>' + (best ? '<span class="pk' + (hi ? "" : " lo") + '"><b>' + esc(pickLabel(L, g, best, a)) + '</b> <span class="st">' + starsT(best.stars) + "</span></span>" : "") + "</div>"
+        + ms.slice(0, 3).map((t) => '<div class="tl"><span class="tk">Trend</span>' + esc(trendShort(L, t)) + "</div>").join("")
+        + (flag ? '<div class="tw"><span>Think Twice</span><b>' + esc(flag.head) + "</b> · " + esc(flag.line) + "</div>" : "") + "</a>";
+    }).join("") + "</div>";
+  }
+  function todayFinals() {
+    const hasScore = (v) => v != null && v !== "" && isFinite(Number(v));
+    const all = [];
+    for (const L of LEAGUES) {
+      const lg = D.getLeague(L); if (!lg) continue;
+      const R0 = window.ProofUI ? window.ProofUI.getRecord() : null;
+      const graded = {};
+      for (const r of ((R0 && R0.picks) || [])) if (r.L === L && r.result && r.result !== "V" && r.homeScore != null && r.awayScore != null) graded[String(r.gid)] = r;
+      const seen = new Set();
+      for (const g of (lg.games || [])) {
+        if (/CANCEL|POSTPONE/i.test(g.statusText || "")) continue;
+        if (srcState(g) === "post" && hasScore(g.home.score) && hasScore(g.away.score)) { all.push({ L, g }); seen.add(String(g.id)); }
+        else if (graded[String(g.id)] && !seen.has(String(g.id))) { const r = graded[String(g.id)]; const o = Object.assign({}, g, { home: Object.assign({}, g.home), away: Object.assign({}, g.away) }); o.home.score = r.homeScore; o.away.score = r.awayScore; all.push({ L, g: o }); }
+      }
+    }
+    if (!all.length) return "";
+    const lastK = all.map((x) => ptKey(x.g.date)).sort().pop();
+    const list = all.filter((x) => ptKey(x.g.date) === lastK).sort((x, y) => y.g.date.localeCompare(x.g.date));
+    const card = ({ L, g }) => {
+      const picks = finalPicksFor(L, g.id); const r = picks[0];
+      const hs = Number(g.home.score), as = Number(g.away.score);
+      const lg = D.getLeague(L);
+      const row = (s) => { const t = (lg.teams && lg.teams[g[s].id]) || g[s]; const won = s === "home" ? hs > as : as > hs; return '<div class="r' + (won ? " w" : "") + '">' + teamLogoT(t) + "<b>" + esc(g[s].abbr) + "</b><em>" + esc(String(g[s].score)) + "</em></div>"; };
+      const resWord = r ? (r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "Waiting") : "";
+      return '<a class="fn" href="' + gHref(L, g, "plays") + '"><div class="d">' + L + " · Final</div>" + row("away") + row("home") + (r ? '<div class="pk">Our pick ' + esc(window.ProofUI.plainPick(r)) + ' <b class="' + esc(r.result) + '">' + resWord + "</b></div>" : "") + "</a>";
+    };
+    return '<div class="sec"><h2>Final</h2><span>' + ptDay(list[0].g.date) + '</span></div><div class="fins">' + list.map(card).join("") + "</div>";
+  }
+  function viewToday() {
+    const dayK = slateDay();
+    const rows = slateGames(dayK, true);
+    const rec = rankRec(rows);
+    const hero = rec[0] || null;
+    const tops = rec.slice(1, 4);
+    const tw = thinkTwice(rows);
+    const bz = buzzItems(rows);
+    const view = gamesView();
+    const lgs = [...new Set(rows.map((r) => r.L))];
+    let h = '<div class="today"><div class="wrap">';
+    h += todayStrip(rows, dayK);
+    h += todayRecord();
+    h += '<div class="cols"><div class="main">';
+    h += todayHero(hero);
+    h += todayTops(tops);
+    if (rows.length) h += '<div class="sigprev"><div class="sig-h sec"><h2>Signals</h2><span>Trends still holding this season</span></div>' + signalsList(rows, tw) + "</div>";
+    h += '</div><div class="side">';
+    h += todayThink(tw);
+    h += todayBuzz(bz);
+    h += "</div></div>";
+    if (rows.length) {
+      h += '<div class="sec"><h2>Games</h2><span>' + (lgs.length === 1 ? lgs[0] + " · " : "") + ptDay(dayK + "T20:00:00Z") + " · " + rows.length + " game" + (rows.length === 1 ? "" : "s") + "</span></div>";
+      h += '<div class="seg" id="tgSeg" role="group" aria-label="Games layout">' + [["cards", "Cards"], ["list", "List"], ["signals", "Signals"]].map(([k, n]) => '<button type="button" data-k="' + k + '" class="' + (view === k ? "on" : "") + '">' + n + "</button>").join("") + "</div>";
+      h += view === "list" ? todayList(rows) : view === "signals" ? signalsList(rows, tw) : todayCards(rows);
+    }
+    h += todayFinals();
+    h += '<div class="ft">Every pick is tracked in public, wins and losses. No pick is guaranteed. 21+.</div>';
+    return h + "</div></div>";
+  }
+
+  const VIEWS = { today: viewToday, odds: viewOdds, sources: viewSources, picks: viewPicks, proppicks: viewPropPicks, props: viewProps, standings: viewStandings, rankings: viewRankings, advanced: viewAdvanced, trends: viewTrends, records: viewRecords, team: viewTeam, game: viewGame, proof: viewProof, brief: viewBrief };
   let lastHash = null;
   function capture() { /* v15: official tracker record only; no browser storage writes for picks */ }
   function render() {

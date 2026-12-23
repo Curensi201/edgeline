@@ -219,7 +219,7 @@
       const score = r.final ? esc(r.final) : (r.awayScore != null && r.homeScore != null ? esc(r.away + " " + r.awayScore + " – " + r.home + " " + r.homeScore) : "");
       // v16: the pick is the headline of each row; date, matchup and score are secondary.
       const odds = fmtOdds(r.odds);
-      return '<div class="pf-row pf-row16">'
+      return '<a class="pf-row pf-row16 pf-rowlink" href="#/' + esc(r.L) + '/game/' + esc(String(r.gid)) + '/matchup" aria-label="Open the ' + esc(r.away + ' at ' + r.home) + ' matchup page">'
         + '<div class="pf-pk">'
         + '<span class="pf-pk-main"><span class="pf-pk-k">Our pick</span><b class="pf-pk-v">' + esc(plainPick(r)) + '</b>'
         + (odds ? '<span class="pf-pk-o">' + esc(odds) + '</span>' : '') + '</span>'
@@ -234,7 +234,7 @@
         + (r.recommended ? '<span class="pf-mrec">Recommended</span>' : '')
         + (r.isLock ? '<span class="pf-mrec lock">Lock</span>' : '')
         + (score ? '<span class="pf-rscore">Final: ' + score + '</span>' : '')
-        + '</div></div>';
+        + '</div></a>';
     };
     // v17b: two labeled sections. Settled (Win/Loss/Push, newest first), then Pending (not graded yet, soonest first).
     const settled = list.filter((r) => r.result);
