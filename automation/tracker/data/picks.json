@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-22T22:51:43.196Z",
-  "lastGradeAt": "2026-12-22T22:51:41.092Z",
+  "lastSnapshotAt": "2026-12-23T01:26:49.451Z",
+  "lastGradeAt": "2026-12-23T01:26:45.305Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -40494,6 +40494,1868 @@
         "prevGameAway": "2026-12-20T20:30Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       }
+    },
+    "NBA|401910177|spread": {
+      "id": "NBA|401910177|spread",
+      "L": "NBA",
+      "gid": "401910177",
+      "date": "2026-12-24T00:30Z",
+      "localDate": "2026-12-23",
+      "away": "CHI",
+      "home": "MIA",
+      "awayName": "Chicago Bulls",
+      "homeName": "Miami Heat",
+      "market": "spread",
+      "side": "home",
+      "line": -8.5,
+      "odds": -110,
+      "provider": "Draft Kings",
+      "label": "MIA -8.5",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.69,
+        "summary": "Player depth favors MIA: CHI is missing Jalen Smith (Out).",
+        "note": "Player depth agrees (Player depth favors MIA: CHI is missing Jalen Smith (Out).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Jalen Smith (F) — Out — team leader (7.5 RPG)",
+          "Caleb Wilson (F) — Out (Hand)"
+        ],
+        "homeFactors": [
+          "Giannis Antetokounmpo (F) — Key leader active, clean injury report"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 2,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 55,
+      "score": 0.106,
+      "prob": 0.4891,
+      "modelProb": 0.4785,
+      "implied": 0.5238,
+      "ev": -0.0664,
+      "coverage": 0.8,
+      "proj": {
+        "away": 113.93,
+        "home": 120.74,
+        "margin": 6.81,
+        "total": 234.67
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": -8.5,
+        "odds": -110,
+        "at": "2026-12-23T01:26:47.091Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.091Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); our projected score does not agree with the pick (modelEdge -0.215); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": -0.215,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T00:30Z",
+        "prevGameAway": "2026-12-22T00:30Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910177|moneyline": {
+      "id": "NBA|401910177|moneyline",
+      "L": "NBA",
+      "gid": "401910177",
+      "date": "2026-12-24T00:30Z",
+      "localDate": "2026-12-23",
+      "away": "CHI",
+      "home": "MIA",
+      "awayName": "Chicago Bulls",
+      "homeName": "Miami Heat",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -333,
+      "provider": "Draft Kings",
+      "label": "MIA ML",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.69,
+        "summary": "Player depth favors MIA: CHI is missing Jalen Smith (Out).",
+        "note": "Player depth agrees (Player depth favors MIA: CHI is missing Jalen Smith (Out).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Jalen Smith (F) — Out — team leader (7.5 RPG)",
+          "Caleb Wilson (F) — Out (Hand)"
+        ],
+        "homeFactors": [
+          "Giannis Antetokounmpo (F) — Key leader active, clean injury report"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 5,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 77,
+      "score": 0.53198,
+      "prob": 0.636,
+      "modelProb": 0.5828,
+      "implied": 0.7691,
+      "ev": -0.173,
+      "coverage": 0.93,
+      "proj": {
+        "away": 113.93,
+        "home": 120.74,
+        "margin": 6.81,
+        "total": 234.67
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -333,
+        "at": "2026-12-23T01:26:47.156Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.156Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "home",
+        "modelEdge": 0.828,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T00:30Z",
+        "prevGameAway": "2026-12-22T00:30Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910177|total": {
+      "id": "NBA|401910177|total",
+      "L": "NBA",
+      "gid": "401910177",
+      "date": "2026-12-24T00:30Z",
+      "localDate": "2026-12-23",
+      "away": "CHI",
+      "home": "MIA",
+      "awayName": "Chicago Bulls",
+      "homeName": "Miami Heat",
+      "market": "total",
+      "side": "under",
+      "line": 236.5,
+      "odds": -110,
+      "provider": "Draft Kings",
+      "label": "Under 236.5",
+      "baseStars": 1,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 1,
+        "baseStars": 1,
+        "finalStars": 2,
+        "alignedScore": 0.27,
+        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
+        "note": "Boosted +1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
+        "awayFactors": [
+          "Jalen Smith (F) — Out — team leader (7.5 RPG)",
+          "Caleb Wilson (F) — Out (Hand)"
+        ],
+        "homeFactors": [
+          "Giannis Antetokounmpo (F) — Key leader active, clean injury report"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 1,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 1,
+      "valueCap": 3,
+      "rating": "Lean",
+      "verdict": "Fair price",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 54,
+      "score": 0.08731,
+      "prob": 0.5259,
+      "modelProb": 0.5172,
+      "implied": 0.5238,
+      "ev": 0.004,
+      "coverage": 0.86,
+      "proj": {
+        "away": 113.93,
+        "home": 120.74,
+        "margin": 6.81,
+        "total": 234.67
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        }
+      ],
+      "first": {
+        "line": 236.5,
+        "odds": -110,
+        "at": "2026-12-23T01:26:47.156Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.156Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.172,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-22T00:30Z",
+        "prevGameAway": "2026-12-22T00:30Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910178|spread": {
+      "id": "NBA|401910178|spread",
+      "L": "NBA",
+      "gid": "401910178",
+      "date": "2026-12-24T00:30Z",
+      "localDate": "2026-12-23",
+      "away": "UTAH",
+      "home": "NY",
+      "awayName": "Utah Jazz",
+      "homeName": "New York Knicks",
+      "market": "spread",
+      "side": "away",
+      "line": 8.5,
+      "odds": -116,
+      "provider": "Draft Kings",
+      "label": "UTAH +8.5",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.43,
+        "summary": "Player depth favors UTAH: NY has 4 players out vs 2 for UTAH.",
+        "note": "Player depth agrees (Player depth favors UTAH: NY has 4 players out vs 2 for UTAH.), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Josh Green (G) — Out (Ankle)",
+          "Darryn Peterson (G) — Out (Groin)"
+        ],
+        "homeFactors": [
+          "Miles McBride (G) — Out (Groin)",
+          "Landry Shamet (G) — Out (Calf)",
+          "Mohamed Diawara (F) — Out (Calf)",
+          "+1 more NY out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 2,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": true,
+      "conf": 55,
+      "score": 0.09133,
+      "prob": 0.5266,
+      "modelProb": 0.5175,
+      "implied": 0.537,
+      "ev": -0.0195,
+      "coverage": 0.8,
+      "proj": {
+        "away": 107.29,
+        "home": 114.42,
+        "margin": 7.13,
+        "total": 221.71
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        },
+        {
+          "k": "rest",
+          "l": "Rest advantage"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        }
+      ],
+      "first": {
+        "line": 8.5,
+        "odds": -116,
+        "at": "2026-12-23T01:26:47.157Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.157Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": 0.175,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 3,
+        "restPicked": 3,
+        "restOpp": 2,
+        "restAdv": 1,
+        "prevGameHome": "2026-12-22T00:00Z",
+        "prevGameAway": "2026-12-20T23:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910178|moneyline": {
+      "id": "NBA|401910178|moneyline",
+      "L": "NBA",
+      "gid": "401910178",
+      "date": "2026-12-24T00:30Z",
+      "localDate": "2026-12-23",
+      "away": "UTAH",
+      "home": "NY",
+      "awayName": "Utah Jazz",
+      "homeName": "New York Knicks",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -289,
+      "provider": "Draft Kings",
+      "label": "NY ML",
+      "baseStars": 2,
+      "stars": 1,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": -1,
+        "baseStars": 2,
+        "finalStars": 1,
+        "alignedScore": -0.42,
+        "summary": "Player depth favors UTAH: NY has 4 players out vs 2 for UTAH.",
+        "note": "Lowered -1 star: Player depth favors UTAH: NY has 4 players out vs 2 for UTAH.",
+        "awayFactors": [
+          "Josh Green (G) — Out (Ankle)",
+          "Darryn Peterson (G) — Out (Groin)"
+        ],
+        "homeFactors": [
+          "Miles McBride (G) — Out (Groin)",
+          "Landry Shamet (G) — Out (Calf)",
+          "Mohamed Diawara (F) — Out (Calf)",
+          "+1 more NY out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": -1,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 4,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 65,
+      "score": 0.29218,
+      "prob": 0.6155,
+      "modelProb": 0.5863,
+      "implied": 0.7429,
+      "ev": -0.1715,
+      "coverage": 0.93,
+      "proj": {
+        "away": 107.29,
+        "home": 114.42,
+        "margin": 7.13,
+        "total": 221.71
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -289,
+        "at": "2026-12-23T01:26:47.223Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.223Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); player depth works against this pick (Player depth favors UTAH: NY has 4 players out vs 2 for UTAH.); picked team does not have at least 1 more day of rest (2 vs 3)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "home",
+        "modelEdge": 0.863,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 3,
+        "restPicked": 2,
+        "restOpp": 3,
+        "restAdv": -1,
+        "prevGameHome": "2026-12-22T00:00Z",
+        "prevGameAway": "2026-12-20T23:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910178|total": {
+      "id": "NBA|401910178|total",
+      "L": "NBA",
+      "gid": "401910178",
+      "date": "2026-12-24T00:30Z",
+      "localDate": "2026-12-23",
+      "away": "UTAH",
+      "home": "NY",
+      "awayName": "Utah Jazz",
+      "homeName": "New York Knicks",
+      "market": "total",
+      "side": "over",
+      "line": 221.5,
+      "odds": -110,
+      "provider": "Draft Kings",
+      "label": "Over 221.5",
+      "baseStars": 1,
+      "stars": 1,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": -0.2,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Josh Green (G) — Out (Ankle)",
+          "Darryn Peterson (G) — Out (Groin)"
+        ],
+        "homeFactors": [
+          "Miles McBride (G) — Out (Groin)",
+          "Landry Shamet (G) — Out (Calf)",
+          "Mohamed Diawara (F) — Out (Calf)",
+          "+1 more NY out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 51,
+      "score": 0.018609999999999998,
+      "prob": 0.5038,
+      "modelProb": 0.502,
+      "implied": 0.5238,
+      "ev": -0.0381,
+      "coverage": 0.86,
+      "proj": {
+        "away": 107.29,
+        "home": 114.42,
+        "margin": 7.13,
+        "total": 221.71
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        }
+      ],
+      "first": {
+        "line": 221.5,
+        "odds": -110,
+        "at": "2026-12-23T01:26:47.224Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.224Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 0.02,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 3,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-22T00:00Z",
+        "prevGameAway": "2026-12-20T23:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910181|spread": {
+      "id": "NBA|401910181|spread",
+      "L": "NBA",
+      "gid": "401910181",
+      "date": "2026-12-24T01:00Z",
+      "localDate": "2026-12-23",
+      "away": "MIN",
+      "home": "MIL",
+      "awayName": "Minnesota Timberwolves",
+      "homeName": "Milwaukee Bucks",
+      "market": "spread",
+      "side": "away",
+      "line": -10.5,
+      "odds": -108,
+      "provider": "Draft Kings",
+      "label": "MIN -10.5",
+      "baseStars": 1,
+      "stars": 1,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.47,
+        "summary": "Player depth favors MIN: MIL is missing Tyler Herro (Out).",
+        "note": "Player depth agrees (Player depth favors MIN: MIL is missing Tyler Herro (Out).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Anthony Edwards (G) — Out (Knee)",
+          "Donte DiVincenzo (G) — Out (Achilles)",
+          "Joan Beringer (F) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Tyler Herro (G) — Out — team leader (20.9 PPG, 4.6 APG)",
+          "Caris LeVert (G) — Out (Knee)",
+          "Jaime Jaquez Jr. (F) — Out (Ankle)",
+          "+1 more MIL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 54,
+      "score": 0.07734,
+      "prob": 0.4713,
+      "modelProb": 0.4636,
+      "implied": 0.5192,
+      "ev": -0.0922,
+      "coverage": 0.8,
+      "proj": {
+        "away": 117.52,
+        "home": 109.9,
+        "margin": -7.62,
+        "total": 227.42
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": -10.5,
+        "odds": -108,
+        "at": "2026-12-23T01:26:47.224Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.224Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); our projected score does not agree with the pick (modelEdge -0.364); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": -0.364,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T01:00Z",
+        "prevGameAway": "2026-12-22T01:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910181|moneyline": {
+      "id": "NBA|401910181|moneyline",
+      "L": "NBA",
+      "gid": "401910181",
+      "date": "2026-12-24T01:00Z",
+      "localDate": "2026-12-23",
+      "away": "MIN",
+      "home": "MIL",
+      "awayName": "Minnesota Timberwolves",
+      "homeName": "Milwaukee Bucks",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -503,
+      "provider": "Draft Kings",
+      "label": "MIN ML",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.47,
+        "summary": "Player depth favors MIN: MIL is missing Tyler Herro (Out).",
+        "note": "Player depth agrees (Player depth favors MIN: MIL is missing Tyler Herro (Out).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Anthony Edwards (G) — Out (Knee)",
+          "Donte DiVincenzo (G) — Out (Achilles)",
+          "Joan Beringer (F) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Tyler Herro (G) — Out — team leader (20.9 PPG, 4.6 APG)",
+          "Caris LeVert (G) — Out (Knee)",
+          "Jaime Jaquez Jr. (F) — Out (Ankle)",
+          "+1 more MIL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 5,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 80,
+      "score": 0.5929500000000001,
+      "prob": 0.6509,
+      "modelProb": 0.5916,
+      "implied": 0.8342,
+      "ev": -0.2197,
+      "coverage": 0.93,
+      "proj": {
+        "away": 117.52,
+        "home": 109.9,
+        "margin": -7.62,
+        "total": 227.42
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -503,
+        "at": "2026-12-23T01:26:47.300Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.300Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.916,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T01:00Z",
+        "prevGameAway": "2026-12-22T01:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910181|total": {
+      "id": "NBA|401910181|total",
+      "L": "NBA",
+      "gid": "401910181",
+      "date": "2026-12-24T01:00Z",
+      "localDate": "2026-12-23",
+      "away": "MIN",
+      "home": "MIL",
+      "awayName": "Minnesota Timberwolves",
+      "homeName": "Milwaukee Bucks",
+      "market": "total",
+      "side": "under",
+      "line": 230.5,
+      "odds": -114,
+      "provider": "Draft Kings",
+      "label": "Under 230.5",
+      "baseStars": 2,
+      "stars": 3,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 1,
+        "baseStars": 2,
+        "finalStars": 3,
+        "alignedScore": 0.43,
+        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
+        "note": "Boosted +1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
+        "awayFactors": [
+          "Anthony Edwards (G) — Out (Knee)",
+          "Donte DiVincenzo (G) — Out (Achilles)",
+          "Joan Beringer (F) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Tyler Herro (G) — Out — team leader (20.9 PPG, 4.6 APG)",
+          "Caris LeVert (G) — Out (Knee)",
+          "Jaime Jaquez Jr. (F) — Out (Ankle)",
+          "+1 more MIL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 1,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 2,
+      "valueCap": 3,
+      "rating": "Solid",
+      "verdict": "Small value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 59,
+      "score": 0.17324,
+      "prob": 0.546,
+      "modelProb": 0.5287,
+      "implied": 0.5327,
+      "ev": 0.025,
+      "coverage": 0.86,
+      "proj": {
+        "away": 117.52,
+        "home": 109.9,
+        "margin": -7.62,
+        "total": 227.42
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": 230.5,
+        "odds": -114,
+        "at": "2026-12-23T01:26:47.300Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.300Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.287,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-22T01:00Z",
+        "prevGameAway": "2026-12-22T01:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910183|spread": {
+      "id": "NBA|401910183|spread",
+      "L": "NBA",
+      "gid": "401910183",
+      "date": "2026-12-24T02:00Z",
+      "localDate": "2026-12-23",
+      "away": "IND",
+      "home": "PHX",
+      "awayName": "Indiana Pacers",
+      "homeName": "Phoenix Suns",
+      "market": "spread",
+      "side": "home",
+      "line": -2.5,
+      "odds": -114,
+      "provider": "Draft Kings",
+      "label": "PHX -2.5",
+      "baseStars": 1,
+      "stars": 1,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": -0.13,
+        "summary": "Player depth is roughly even between IND and PHX.",
+        "note": "Player depth is balanced between IND and PHX.",
+        "awayFactors": [
+          "Tyrese Haliburton (G) — Out (Hamstring)",
+          "Ivica Zubac (C) — Day-to-Day (Ankle)"
+        ],
+        "homeFactors": [
+          "Dillon Brooks (F) — Out (Knee)",
+          "Koa Peat (F) — Out (Ankle)",
+          "Collin Gillespie (G) — Out (Ankle)",
+          "+1 more PHX out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T01:26:07+00:00",
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 50,
+      "score": 0.00591,
+      "prob": 0.4957,
+      "modelProb": 0.4951,
+      "implied": 0.5327,
+      "ev": -0.0694,
+      "coverage": 0.8,
+      "proj": {
+        "away": 112.46,
+        "home": 114.57,
+        "margin": 2.12,
+        "total": 227.03
+      },
+      "reasons": [
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": -2.5,
+        "odds": -114,
+        "at": "2026-12-23T01:26:47.300Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.300Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); our projected score does not agree with the pick (modelEdge -0.049); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": -0.049,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T01:00Z",
+        "prevGameAway": "2026-12-22T03:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910183|moneyline": {
+      "id": "NBA|401910183|moneyline",
+      "L": "NBA",
+      "gid": "401910183",
+      "date": "2026-12-24T02:00Z",
+      "localDate": "2026-12-23",
+      "away": "IND",
+      "home": "PHX",
+      "awayName": "Indiana Pacers",
+      "homeName": "Phoenix Suns",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -140,
+      "provider": "Draft Kings",
+      "label": "PHX ML",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": -0.13,
+        "summary": "Player depth is roughly even between IND and PHX.",
+        "note": "Player depth is balanced between IND and PHX.",
+        "awayFactors": [
+          "Tyrese Haliburton (G) — Out (Hamstring)",
+          "Ivica Zubac (C) — Day-to-Day (Ankle)"
+        ],
+        "homeFactors": [
+          "Dillon Brooks (F) — Out (Knee)",
+          "Koa Peat (F) — Out (Ankle)",
+          "Collin Gillespie (G) — Out (Ankle)",
+          "+1 more PHX out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 63,
+        "moneyPct": 91,
+        "sides": {
+          "home": {
+            "bets": 63,
+            "money": 91,
+            "odds": "-140"
+          },
+          "away": {
+            "bets": 38,
+            "money": 9,
+            "odds": "+118"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T01:26:07+00:00",
+        "summary": "bigger bettors lean PHX: 91% of the money vs 63% of the bets",
+        "note": "Public betting agrees (bigger bettors lean PHX: 91% of the money vs 63% of the bets), but stars stay capped because the price has no value."
+      },
+      "leanStars": 2,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 56,
+      "score": 0.12781,
+      "prob": 0.5397,
+      "modelProb": 0.5269,
+      "implied": 0.5833,
+      "ev": -0.0748,
+      "coverage": 0.93,
+      "proj": {
+        "away": 112.46,
+        "home": 114.57,
+        "margin": 2.12,
+        "total": 227.03
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -140,
+        "at": "2026-12-23T01:26:47.398Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.398Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "home",
+        "modelEdge": 0.269,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T01:00Z",
+        "prevGameAway": "2026-12-22T03:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910183|total": {
+      "id": "NBA|401910183|total",
+      "L": "NBA",
+      "gid": "401910183",
+      "date": "2026-12-24T02:00Z",
+      "localDate": "2026-12-23",
+      "away": "IND",
+      "home": "PHX",
+      "awayName": "Indiana Pacers",
+      "homeName": "Phoenix Suns",
+      "market": "total",
+      "side": "over",
+      "line": 225.5,
+      "odds": -110,
+      "provider": "Draft Kings",
+      "label": "Over 225.5",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": -0.17,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Tyrese Haliburton (G) — Out (Hamstring)",
+          "Ivica Zubac (C) — Day-to-Day (Ankle)"
+        ],
+        "homeFactors": [
+          "Dillon Brooks (F) — Out (Knee)",
+          "Koa Peat (F) — Out (Ankle)",
+          "Collin Gillespie (G) — Out (Ankle)",
+          "+1 more PHX out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T01:26:07+00:00",
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 2,
+      "valueCap": 3,
+      "rating": "Lean",
+      "verdict": "Fair price",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 55,
+      "score": 0.10468999999999999,
+      "prob": 0.5248,
+      "modelProb": 0.5143,
+      "implied": 0.5238,
+      "ev": 0.0019,
+      "coverage": 0.86,
+      "proj": {
+        "away": 112.46,
+        "home": 114.57,
+        "margin": 2.12,
+        "total": 227.03
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        }
+      ],
+      "first": {
+        "line": 225.5,
+        "odds": -110,
+        "at": "2026-12-23T01:26:47.398Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.398Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 0.143,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-22T01:00Z",
+        "prevGameAway": "2026-12-22T03:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910184|spread": {
+      "id": "NBA|401910184|spread",
+      "L": "NBA",
+      "gid": "401910184",
+      "date": "2026-12-24T03:00Z",
+      "localDate": "2026-12-23",
+      "away": "DEN",
+      "home": "LAL",
+      "awayName": "Denver Nuggets",
+      "homeName": "Los Angeles Lakers",
+      "market": "spread",
+      "side": "home",
+      "line": -4.5,
+      "odds": -105,
+      "provider": "Draft Kings",
+      "label": "LAL -4.5",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.1,
+        "summary": "Player depth is roughly even between DEN and LAL.",
+        "note": "Player depth is balanced between DEN and LAL.",
+        "awayFactors": [
+          "Trevon Brazile (F) — Out (Thumb)"
+        ],
+        "homeFactors": [
+          "Luka Doncic (G) — Key leader active, clean injury report"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T01:26:07+00:00",
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 2,
+      "valueCap": 4,
+      "rating": "Lean",
+      "verdict": "Small value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 59,
+      "score": 0.18368,
+      "prob": 0.5333,
+      "modelProb": 0.5149,
+      "implied": 0.5122,
+      "ev": 0.0412,
+      "coverage": 0.8,
+      "proj": {
+        "away": 112.3,
+        "home": 117.97,
+        "margin": 5.67,
+        "total": 230.27
+      },
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": -4.5,
+        "odds": -105,
+        "at": "2026-12-23T01:26:47.398Z"
+      },
+      "savedAt": "2026-12-23T01:26:47.398Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": 0.149,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T03:00Z",
+        "prevGameAway": "2026-12-22T03:30Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910184|moneyline": {
+      "id": "NBA|401910184|moneyline",
+      "L": "NBA",
+      "gid": "401910184",
+      "date": "2026-12-24T03:00Z",
+      "localDate": "2026-12-23",
+      "away": "DEN",
+      "home": "LAL",
+      "awayName": "Denver Nuggets",
+      "homeName": "Los Angeles Lakers",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -169,
+      "provider": "Draft Kings",
+      "label": "LAL ML",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.1,
+        "summary": "Player depth is roughly even between DEN and LAL.",
+        "note": "Player depth is balanced between DEN and LAL.",
+        "awayFactors": [
+          "Trevon Brazile (F) — Out (Thumb)"
+        ],
+        "homeFactors": [
+          "Luka Doncic (G) — Key leader active, clean injury report"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 80,
+        "moneyPct": 98,
+        "sides": {
+          "home": {
+            "bets": 80,
+            "money": 98,
+            "odds": "-169"
+          },
+          "away": {
+            "bets": 20,
+            "money": 2,
+            "odds": "+142"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T01:26:07+00:00",
+        "summary": "bigger bettors lean LAL: 98% of the money vs 80% of the bets",
+        "note": "Public betting agrees (bigger bettors lean LAL: 98% of the money vs 80% of the bets), but stars stay capped because the price has no value."
+      },
+      "leanStars": 5,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 72,
+      "score": 0.43649,
+      "prob": 0.6136,
+      "modelProb": 0.57,
+      "implied": 0.6283,
+      "ev": -0.0233,
+      "coverage": 0.93,
+      "proj": {
+        "away": 112.3,
+        "home": 117.97,
+        "margin": 5.67,
+        "total": 230.27
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -169,
+        "at": "2026-12-23T01:26:48.506Z"
+      },
+      "savedAt": "2026-12-23T01:26:48.506Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "home",
+        "modelEdge": 0.7,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-22T03:00Z",
+        "prevGameAway": "2026-12-22T03:30Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910184|total": {
+      "id": "NBA|401910184|total",
+      "L": "NBA",
+      "gid": "401910184",
+      "date": "2026-12-24T03:00Z",
+      "localDate": "2026-12-23",
+      "away": "DEN",
+      "home": "LAL",
+      "awayName": "Denver Nuggets",
+      "homeName": "Los Angeles Lakers",
+      "market": "total",
+      "side": "under",
+      "line": 235.5,
+      "odds": -115,
+      "provider": "Draft Kings",
+      "label": "Under 235.5",
+      "baseStars": 4,
+      "stars": 4,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 4,
+        "finalStars": 4,
+        "alignedScore": 0.03,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Trevon Brazile (F) — Out (Thumb)"
+        ],
+        "homeFactors": [
+          "Luka Doncic (G) — Key leader active, clean injury report"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 4,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T01:26:07+00:00",
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 4,
+      "valueCap": 5,
+      "rating": "Strong",
+      "verdict": "Good value",
+      "recommended": true,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 65,
+      "score": 0.29024,
+      "prob": 0.5773,
+      "modelProb": 0.5483,
+      "implied": 0.5349,
+      "ev": 0.0794,
+      "coverage": 0.86,
+      "proj": {
+        "away": 112.3,
+        "home": 117.97,
+        "margin": 5.67,
+        "total": 230.27
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        }
+      ],
+      "first": {
+        "line": 235.5,
+        "odds": -115,
+        "at": "2026-12-23T01:26:48.506Z"
+      },
+      "savedAt": "2026-12-23T01:26:48.506Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": true,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.483,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-22T03:00Z",
+        "prevGameAway": "2026-12-22T03:30Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
     }
   },
   "runs": [
@@ -44396,6 +46258,95 @@
       "totalNew": 12,
       "totalExisting": 42,
       "totalRecommendedNew": 2,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-23T01:26:45.305Z",
+      "checkedGames": 11,
+      "skippedFuture": 7,
+      "newlyGraded": 0,
+      "newlyVoided": 0,
+      "closesCaptured": 0,
+      "stillPending": 54
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-23T01:26:45.398Z",
+      "targetDates": [
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 18,
+          "upcomingInWindow": 16,
+          "startedOrFinalInWindow": 2,
+          "gamesWithOdds": 10,
+          "gamesMissingOdds": [
+            "DET @ ATL (2026-12-23, id 401910172)",
+            "CLE @ WSH (2026-12-23, id 401910174)",
+            "TOR @ MEM (2026-12-23, id 401910180)",
+            "OKC @ NO (2026-12-23, id 401910182)",
+            "DAL @ SAC (2026-12-23, id 401910185)",
+            "GS @ LAC (2026-12-23, id 401910186)"
+          ],
+          "partialMarkets": [],
+          "newPicks": 15,
+          "existingPicks": 15,
+          "recommendedNew": 1,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 11,
+          "upcomingInWindow": 2,
+          "startedOrFinalInWindow": 9,
+          "gamesWithOdds": 2,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 6,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 15,
+      "totalExisting": 21,
+      "totalRecommendedNew": 1,
       "lockBackfill": {
         "checked": 0,
         "flagged": 0,
