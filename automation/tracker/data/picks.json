@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-23T07:28:50.451Z",
-  "lastGradeAt": "2026-12-23T07:28:49.161Z",
+  "lastSnapshotAt": "2026-12-23T09:05:01.060Z",
+  "lastGradeAt": "2026-12-23T09:04:59.476Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -44835,6 +44835,403 @@
         "prevGameAway": "2026-12-21T01:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       }
+    },
+    "NFL|401873140|spread": {
+      "id": "NFL|401873140|spread",
+      "L": "NFL",
+      "gid": "401873140",
+      "date": "2026-12-25T01:15Z",
+      "localDate": "2026-12-24",
+      "away": "HOU",
+      "home": "PHI",
+      "awayName": "Houston Texans",
+      "homeName": "Philadelphia Eagles",
+      "market": "spread",
+      "side": "home",
+      "line": 7,
+      "odds": -107,
+      "provider": "Draft Kings",
+      "label": "PHI +7",
+      "baseStars": 1,
+      "stars": 1,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": -0.32,
+        "summary": "Player depth favors HOU: PHI is missing Joe Milton III (Doubtful).",
+        "note": "Caution: Player depth favors HOU: PHI is missing Joe Milton III (Doubtful).",
+        "awayFactors": [
+          "Dylan Horton (DE) — IR (Achilles)",
+          "Ed Ingram (G) — Doubtful (Ankle)"
+        ],
+        "homeFactors": [
+          "Joe Milton III (QB) — Doubtful — starting QB",
+          "Saquon Barkley (RB) — Questionable (Neck)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 59,
+        "moneyPct": 65,
+        "sides": {
+          "away": {
+            "bets": 41,
+            "money": 35,
+            "odds": "-112",
+            "line": -7
+          },
+          "home": {
+            "bets": 59,
+            "money": 65,
+            "odds": "-107",
+            "line": 7
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T09:02:15+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 59% of bets and 65% of money on PHI +7.",
+        "note": "Public betting is not clearly for or against this pick: 59% of bets and 65% of money on PHI +7."
+      },
+      "leanStars": 1,
+      "valueCap": 4,
+      "rating": "Lean",
+      "verdict": "Small value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 51,
+      "score": 0.019829999999999997,
+      "prob": 0.5453,
+      "modelProb": 0.5433,
+      "implied": 0.5169,
+      "ev": 0.0548,
+      "coverage": 1,
+      "proj": {
+        "away": 23.79,
+        "home": 20.49,
+        "margin": -3.29,
+        "total": 44.28
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "rest",
+          "l": "Rest advantage"
+        }
+      ],
+      "first": {
+        "line": 7,
+        "odds": -107,
+        "at": "2026-12-23T09:05:00.307Z"
+      },
+      "savedAt": "2026-12-23T09:05:00.307Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); player depth works against this pick (Player depth favors HOU: PHI is missing Joe Milton III (Doubtful).)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": 0.433,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 5,
+        "restAway": 4,
+        "restPicked": 5,
+        "restOpp": 4,
+        "restAdv": 1,
+        "prevGameHome": "2026-12-19T22:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NFL|401873140|moneyline": {
+      "id": "NFL|401873140|moneyline",
+      "L": "NFL",
+      "gid": "401873140",
+      "date": "2026-12-25T01:15Z",
+      "localDate": "2026-12-24",
+      "away": "HOU",
+      "home": "PHI",
+      "awayName": "Houston Texans",
+      "homeName": "Philadelphia Eagles",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -364,
+      "provider": "Draft Kings",
+      "label": "HOU ML",
+      "baseStars": 2,
+      "stars": 2,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.32,
+        "summary": "Player depth favors HOU: PHI is missing Joe Milton III (Doubtful).",
+        "note": "Player depth agrees (Player depth favors HOU: PHI is missing Joe Milton III (Doubtful).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Dylan Horton (DE) — IR (Achilles)",
+          "Ed Ingram (G) — Doubtful (Ankle)"
+        ],
+        "homeFactors": [
+          "Joe Milton III (QB) — Doubtful — starting QB",
+          "Saquon Barkley (RB) — Questionable (Neck)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 72,
+        "moneyPct": 63,
+        "sides": {
+          "home": {
+            "bets": 28,
+            "money": 37,
+            "odds": "+291"
+          },
+          "away": {
+            "bets": 72,
+            "money": 63,
+            "odds": "-364"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T09:02:15+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 72% of bets and 63% of money on HOU.",
+        "note": "Public betting is not clearly for or against this pick: 72% of bets and 63% of money on HOU."
+      },
+      "leanStars": 3,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 64,
+      "score": 0.27413,
+      "prob": 0.566,
+      "modelProb": 0.5385,
+      "implied": 0.7845,
+      "ev": -0.2786,
+      "coverage": 1,
+      "proj": {
+        "away": 23.79,
+        "home": 20.49,
+        "margin": -3.29,
+        "total": 44.28
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -364,
+        "at": "2026-12-23T09:05:00.373Z"
+      },
+      "savedAt": "2026-12-23T09:05:00.373Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 3+ stars and positive value); picked team does not have at least 1 more day of rest (4 vs 5)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.385,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 5,
+        "restAway": 4,
+        "restPicked": 4,
+        "restOpp": 5,
+        "restAdv": -1,
+        "prevGameHome": "2026-12-19T22:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NFL|401873140|total": {
+      "id": "NFL|401873140|total",
+      "L": "NFL",
+      "gid": "401873140",
+      "date": "2026-12-25T01:15Z",
+      "localDate": "2026-12-24",
+      "away": "HOU",
+      "home": "PHI",
+      "awayName": "Houston Texans",
+      "homeName": "Philadelphia Eagles",
+      "market": "total",
+      "side": "over",
+      "line": 36.5,
+      "odds": -108,
+      "provider": "Draft Kings",
+      "label": "Over 36.5",
+      "baseStars": 4,
+      "stars": 3,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": -1,
+        "baseStars": 4,
+        "finalStars": 3,
+        "alignedScore": -0.3,
+        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "note": "Lowered -1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "awayFactors": [
+          "Dylan Horton (DE) — IR (Achilles)",
+          "Ed Ingram (G) — Doubtful (Ankle)"
+        ],
+        "homeFactors": [
+          "Joe Milton III (QB) — Doubtful — starting QB",
+          "Saquon Barkley (RB) — Questionable (Neck)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": -1,
+        "netDelta": -1,
+        "starsBeforePublic": 3,
+        "betsPct": 64,
+        "moneyPct": 60,
+        "sides": {
+          "over": {
+            "bets": 64,
+            "money": 60,
+            "odds": "-108",
+            "line": 36.5
+          },
+          "under": {
+            "bets": 36,
+            "money": 40,
+            "odds": "-111",
+            "line": 36.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-23T09:02:15+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 64% of bets and 60% of money on Over 36.5.",
+        "note": "Public betting is not clearly for or against this pick: 64% of bets and 60% of money on Over 36.5."
+      },
+      "leanStars": 4,
+      "valueCap": 5,
+      "rating": "Solid",
+      "verdict": "Good value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 69,
+      "score": 0.37433,
+      "prob": 0.6457,
+      "modelProb": 0.6082,
+      "implied": 0.5192,
+      "ev": 0.2435,
+      "coverage": 1,
+      "proj": {
+        "away": 23.79,
+        "home": 20.49,
+        "margin": -3.29,
+        "total": 44.28
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        }
+      ],
+      "first": {
+        "line": 36.5,
+        "odds": -108,
+        "at": "2026-12-23T09:05:00.373Z"
+      },
+      "savedAt": "2026-12-23T09:05:00.373Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "player depth works against this pick (Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 1,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 5,
+        "restAway": 4,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-19T22:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
     }
   },
   "runs": [
@@ -49077,6 +49474,88 @@
         }
       },
       "totalNew": 0,
+      "totalExisting": 45,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-23T09:04:59.476Z",
+      "checkedGames": 0,
+      "skippedFuture": 15,
+      "newlyGraded": 0,
+      "newlyVoided": 0,
+      "closesCaptured": 0,
+      "stillPending": 45
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-23T09:04:59.579Z",
+      "targetDates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 1,
+          "upcomingInWindow": 1,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 1,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 3,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 15,
+          "upcomingInWindow": 15,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 15,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 45,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 3,
       "totalExisting": 45,
       "totalRecommendedNew": 0,
       "lockBackfill": {
