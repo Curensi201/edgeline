@@ -215,8 +215,8 @@
 
   // v23.7 (Jonathan, Dec 23, 2026): same rule for player props (applied in scoreProp). A pick can be 4 or 5 stars only when its price is "Good value"
   // (our chance is at least 3 points above break-even, the same cut-off as the VERDICT label in app.js).
-  // "Small value", "Fair price" and "No value" picks are capped at 3 stars. Runs after both stacking layers.
-  const priceVerdict = (p) => p.prob == null || p.implied == null ? null : (p.noEdge || (p.prob - p.implied) <= 0) ? "No value" : (p.prob - p.implied) * 100 < 1 ? "Fair price" : (p.prob - p.implied) * 100 < 3 ? "Small value" : "Good value";
+  // "Some value", "Fair price" and "No value" picks are capped at 3 stars. Runs after both stacking layers.
+  const priceVerdict = (p) => p.prob == null || p.implied == null ? null : (p.noEdge || (p.prob - p.implied) <= 0) ? "No value" : (p.prob - p.implied) * 100 < 1 ? "Fair price" : (p.prob - p.implied) * 100 < 3 ? "Some value" : "Good value";
   function capStarsByValue(picks) {
     if (!Array.isArray(picks)) return picks;
     for (const p of picks) {

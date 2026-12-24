@@ -204,7 +204,7 @@ function modelEdgeFromStored(r, app) {
 function priceVerdictOf(r) {
   if (r.prob == null || r.implied == null) return null;
   const e = (r.prob - r.implied) * 100;
-  return (r.noEdge || e <= 0) ? "No value" : e < 1 ? "Fair price" : e < 3 ? "Small value" : "Good value";
+  return (r.noEdge || e <= 0) ? "No value" : e < 1 ? "Fair price" : e < 3 ? "Some value" : "Good value";
 }
 function enforceValueCap(store, app) {
   const changed = [];
@@ -395,8 +395,8 @@ function buildBreakdowns(recs, app) {
     byRating[rt] = summarizeGroup(recs.filter((r) => r.rating === rt), app);
   }
   const byVerdict = {};
-  for (const vd of ["Good value", "Small value", "Fair price", "No value"]) {
-    byVerdict[vd] = summarizeGroup(recs.filter((r) => r.verdict === vd), app);
+  for (const vd of ["Good value", "Some value", "Fair price", "No value"]) {
+    byVerdict[vd] = summarizeGroup(recs.filter((r) => r.verdict === vd || (vd === "Some value" && r.verdict === "Small value")), app); // v23.9: "Small value" renamed "Some value"; older saved picks keep the old label
   }
   const byPlayerDepth = {};
   for (const dir of ["plus", "neutral", "minus"]) {

@@ -536,16 +536,16 @@
   const gapPts = (p) => ((p.prob - p.implied) * 100).toFixed(1);
   // v9: one plain verdict for value at the price + one plain sentence (replaces "+0.2 pts" / "we say 52% · price needs 52%")
   const gapNum = (p) => (p.prob - p.implied) * 100;
-  const VERDICT = (p) => p.prob == null || p.implied == null ? null : (p.noEdge || gapNum(p) <= 0) ? "No value" : gapNum(p) < 1 ? "Fair price" : gapNum(p) < 3 ? "Small value" : "Good value";
-  const VCLS = { "Good value": "good", "Small value": "small", "Fair price": "fair", "No value": "none" };
-  const VTIP = { "Good value": "Our chance is clearly above what the price needs to break even.", "Small value": "Our chance is a little above what the price needs to break even.", "Fair price": "Our chance is only just above what the price needs, so it is barely worth it.", "No value": "Our chance is not above what the price needs to break even, so it is not worth betting at this price." };
+  const VERDICT = (p) => p.prob == null || p.implied == null ? null : (p.noEdge || gapNum(p) <= 0) ? "No value" : gapNum(p) < 1 ? "Fair price" : gapNum(p) < 3 ? "Some value" : "Good value";
+  const VCLS = { "Good value": "good", "Some value": "small", "Fair price": "fair", "No value": "none" };
+  const VTIP = { "Good value": "Our chance is clearly above what the price needs to break even.", "Some value": "Our chance is a little above what the price needs to break even.", "Fair price": "Our chance is only just above what the price needs, so it is barely worth it.", "No value": "Our chance is not above what the price needs to break even, so it is not worth betting at this price." };
   const verdictChip = (p) => { const v = VERDICT(p); return v ? '<span class="vchip ' + VCLS[v] + '" data-tip="' + VTIP[v] + '" tabindex="0">' + v + "</span>" : ""; };
   function valueSentence(p, lab) {
     if (p.prob == null || p.implied == null) return "";
     const v = VERDICT(p); let x = pct(p.prob), y = pct(p.implied); if (x === y) { x = pct(p.prob, 1); y = pct(p.implied, 1); }
     const verb = p.market === "spread" ? "covers" : p.market === "moneyline" ? "wins" : "hits";
     const who = p.market === "moneyline" ? lab.replace(/ ML$/, "") : lab;
-    const tail = { "Good value": "there's a real edge", "Small value": "there's a small edge", "Fair price": "it's barely worth it", "No value": "it isn't worth it at this price" }[v];
+    const tail = { "Good value": "there's a real edge", "Some value": "there's a small edge", "Fair price": "it's barely worth it", "No value": "it isn't worth it at this price" }[v];
     return "We think " + who + " " + verb + " " + x + " of the time. At " + odds(p.odds) + " you need " + y + " to break even, so " + tail + ".";
   }
   const doesWord = (p) => p.market === "spread" ? "covers" : p.market === "moneyline" ? "wins" : "hits";
@@ -595,12 +595,12 @@
     const fin = p.stars;
     const v = VERDICT(p);
     const priceCapped = p.leanStars != null && p.leanStars > base;
-    const priceTxt = p.noEdge ? "the price is too steep" : v === "Fair price" ? "the price is only fair" : v === "Small value" ? "the price is only a small value" : "the price leaves only a small edge";
+    const priceTxt = p.noEdge ? "the price is too steep" : v === "Fair price" ? "the price is only fair" : v === "Some value" ? "the price is only some value" : "the price leaves only a small edge";
     const afterDepth = pd.finalStars != null ? pd.finalStars : base + dD;
     // v23.7: the price kept this pick below 4 stars.
     if (p.valueCapped && fin <= 3 && v && v !== "Good value") {
       const raised = dD > 0 || pD > 0;
-      const priceWord = v === "Small value" ? "only a small value" : v === "Fair price" ? "only fair" : "not in our favor";
+      const priceWord = v === "Some value" ? "only some value" : v === "Fair price" ? "only fair" : "not in our favor";
       return (raised ? "Our reasons are strong" : "Our reasons lean " + lab) + ", but the price is " + priceWord + ", so it stays at " + starWord(fin) + ".";
     }
     // v12 A) Public betting moved the stars (on top of player depth).
@@ -631,8 +631,8 @@
     // 2) Player depth raised the stars.
     if (delta > 0 && fin > base) {
       let t = "Player depth agrees (" + depthForText(p) + "), so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
-      if ((v === "Small value" || v === "Fair price") && fin >= 4) t = "Player depth agrees, so we raised it to " + starWord(fin) + ", even though the price is only " + (v === "Fair price" ? "fair" : "a small value") + ".";
-      else if (v === "Small value" || v === "Fair price") t = "Player depth agrees (" + depthForText(p) + "), so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
+      if ((v === "Some value" || v === "Fair price") && fin >= 4) t = "Player depth agrees, so we raised it to " + starWord(fin) + ", even though the price is only " + (v === "Fair price" ? "fair" : "some value") + ".";
+      else if (v === "Some value" || v === "Fair price") t = "Player depth agrees (" + depthForText(p) + "), so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
       if (pbAgainstNoMove) t += " But " + pbAgainstText(p) + ".";
       return t;
     }
@@ -640,7 +640,7 @@
     if (p.noEdge) return "The reasons lean " + lab + ", but the price is too steep" + (priceCapped || p.leanStars > fin ? ", so it gets only " + starWord(fin) : "") + "." + (pbAgainstNoMove ? " Also, " + pbAgainstText(p) + "." : "");
     if (priceCapped) return "The reasons lean clearly " + lab + ", but " + priceTxt + ", so it gets " + starWord(fin) + "." + (pbAgainstNoMove ? " Also, " + pbAgainstText(p) + "." : "");
     // 4) Good price, but the reasons are only a lean.
-    if ((v === "Good value" || v === "Small value") && fin <= 2) { const c = pd.direction === "minus" ? ", and player depth points against it (" + depthBecause(p, a) + ")" : ""; const c2 = pbAgainstNoMove ? ", and " + pbAgainstText(p) : ""; return "The price is " + (v === "Good value" ? "good" : "a small value") + ", but our reasons only lean toward " + lab + c + c2 + ", so it gets " + starWord(fin) + "."; }
+    if ((v === "Good value" || v === "Some value") && fin <= 2) { const c = pd.direction === "minus" ? ", and player depth points against it (" + depthBecause(p, a) + ")" : ""; const c2 = pbAgainstNoMove ? ", and " + pbAgainstText(p) : ""; return "The price is " + (v === "Good value" ? "good" : "only some value") + ", but our reasons only lean toward " + lab + c + c2 + ", so it gets " + starWord(fin) + "."; }
     // 5) Player depth points against it but could not lower it further.
     if (pd.direction === "minus" && delta === 0) return "Player depth points against this pick (" + depthBecause(p, a) + ")" + (pbAgainstNoMove ? ", and " + pbAgainstText(p) : "") + ", so treat it with care.";
     if (pbAgainstNoMove) return cap1(pbAgainstText(p)) + ", so treat it with care.";
@@ -794,6 +794,30 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const add = (text, hits, n, bonus, kind) => { if (text && n >= 1) out.push({ text, hits, n, score: ffScore(hits, n, bonus), kind }); };
     const atsWord = L === "NHL" ? "on the puck line" : L === "MLB" ? "on the run line" : "ATS";
     const recTxt = (r) => r.w + "-" + r.l + (r.p ? "-" + r.p : "");
+    // v23.9: facts read as "X of N", never as W-L records.
+    const ffPoss = (n) => n + (/s$/i.test(n) ? "\u2019" : "\u2019s");
+    const ffPush = (psh) => psh ? " (" + psh + " push" + (psh === 1 ? "" : "es") + ")" : "";
+    const ffCnt = (hits, r) => hits + " of " + (r.n + (r.p || 0)) + ffPush(r.p || 0);
+    // game-by-game logs (NFL) let us use a recent window
+    const ffLog = (t, tb) => {
+      if (!tb || !Array.isArray(tb.log) || !tb.log.length) return null;
+      return tb.log.map((x) => ({ road: /^@/.test(String(x.opp || "")), fav: x.line != null ? +x.line < 0 : null, ats: x.ats, ou: x.ou, su: x.su }));
+    };
+    // results: array newest-last of "hit"/"miss"/"push"; returns best recent window if as strong as the season split
+    const ffWindow = (games, key, wantHit) => {
+      if (!games || games.length < 10) return null;
+      let best = null;
+      for (const N of [10, 15]) {
+        if (games.length <= N) continue;
+        const w = games.slice(-N);
+        let hits = 0, miss = 0, psh = 0;
+        for (const x of w) { const v = x[key]; if (v == null || v === "") continue; const hit = wantHit(v); if (hit == null) psh++; else if (hit) hits++; else miss++; }
+        const n = hits + miss; if (!n) continue;
+        const c = { hits, n, p: psh, N, rate: hits / n };
+        if (!best || c.rate > best.rate + 1e-9) best = c;
+      }
+      return best;
+    };
     const sideT = p.side === "home" ? a.th : p.side === "away" ? a.ta : null;
     const oppT = p.side === "home" ? a.ta : p.side === "away" ? a.th : null;
     const tbOf = (t) => { try { const tb = D.getTeamBetting(L, t); return tb && tb.src === "real" ? tb : null; } catch (e) { return null; } };
@@ -808,12 +832,30 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         const tLine = t === sideT ? line : (line == null ? null : -line);
         if (tLine != null && tLine !== 0) cands.push([tLine < 0 ? "fav" : "dog", tb.ats[tLine < 0 ? "fav" : "dog"], tLine < 0 ? " as favorites" : " as underdogs"]);
         if (tLine != null && tLine !== 0) { const v = tb.ats[venueOf(sd) + (tLine < 0 ? "Fav" : "Dog")]; if (v) cands.push(["vd", v, " " + (sd === "home" ? "at home" : "on the road") + (tLine < 0 ? " as favorites" : " as underdogs")]); }
-        for (const [, arr, where] of cands) {
+        const log = ffLog(t, tb);
+        for (const [kind, arr, where] of cands) {
           const r = ffRec(arr); if (!r || !r.n) continue;
-          const hits = forPick ? r.w : r.l;
+          let hits = forPick ? r.w : r.l;
           if (hits / r.n < 0.6) continue;
-          if (forPick) add(ffName(t) + " are " + recTxt(r) + " " + atsWord + where + " this season", hits, r.n, where ? 6 : 0, "ats");
-          else add(ffName(t) + " are " + recTxt(r) + " " + atsWord + where + " this season, so betting against them has paid off", hits, r.n, where ? 6 : 0, "ats");
+          let recent = null;
+          if (log) {
+            const sub = log.filter((x) => (kind === "overall" || ((kind === "home" || kind === "road" || kind === "vd") ? (kind === "home" || (kind === "vd" && sd === "home") ? !x.road : x.road) : true)) && ((kind === "fav" || kind === "dog" || kind === "vd") ? x.fav === ((kind === "fav") || (kind === "vd" && tLine < 0)) : true));
+            const w = ffWindow(sub, "ats", (v) => v === "P" ? null : forPick ? v === "W" : v === "L");
+            if (w && w.rate >= hits / r.n && w.rate >= 0.6) recent = w;
+          } else if (kind === "overall" && Array.isArray(tb.ats.last10) && forPick) {
+            const l10 = ffRec(tb.ats.last10);
+            if (l10 && l10.n && tb.ats.last10.length >= 2 && l10.w / l10.n >= hits / r.n && l10.w / l10.n >= 0.6) recent = { hits: l10.w, n: l10.n, p: l10.p, N: l10.n + l10.p };
+          }
+          const nm = ffName(t);
+          const tail = forPick ? "" : ", so betting against them has paid off";
+          if (recent) {
+            const cnt = recent.hits + " of their last " + recent.N  + " games" + where + ffPush(recent.p);
+            add(forPick ? nm + " have covered in " + cnt : nm + " have failed to cover in " + cnt + tail, recent.hits, recent.n, (where ? 6 : 0) + 3, "ats");
+          } else {
+            const games = (r.n + (r.p || 0));
+            const phrase = hits + " of their " + games  + " games" + where + " this season" + ffPush(r.p || 0);
+            add(forPick ? nm + " have covered in " + phrase : nm + " have failed to cover in " + phrase + tail, hits, r.n, where ? 6 : 0, "ats");
+          }
         }
       }
     }
@@ -831,7 +873,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         const rec = t.rec || {};
         const vr = sd === "home" ? rec.home : rec.road;
         const m = vr && String(vr).match(/^(\d+)-(\d+)(?:-(\d+))?/);
-        if (m) { const w = +m[1], l = +m[2], n = w + l, hits = forPick ? w : l; if (n && hits / n >= 0.6) add(ffName(t) + " are " + vr + (sd === "home" ? " at home" : " on the road") + " this season", hits, n, 3, "split"); }
+        if (m) { const w = +m[1], l = +m[2], n = w + l, hits = forPick ? w : l; if (n && hits / n >= 0.6) { const ties = m[3] ? +m[3] : 0; const all = n + ties; const where2 = sd === "home" ? " at home" : " on the road"; add(forPick ? ffName(t) + " have won " + w + " of their " + all + " games " + where2 + " this season" + (ties ? " (" + ties + " tie" + (ties === 1 ? "" : "s") + ")" : "") : ffName(t) + " have lost " + l + " of their " + all + " games " + where2 + " this season" + (ties ? " (" + ties + " tie" + (ties === 1 ? "" : "s") + ")" : ""), hits, n, 3, "split"); } }
       }
     }
     if (p.market === "total") {
@@ -843,7 +885,16 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
           const r = ffRec(arr); if (!r || !r.n) continue;
           const hits = want === "over" ? r.w : r.l;
           if (hits / r.n < 0.6) continue;
-          add((want === "over" ? "Over" : "Under") + " is " + hits + "-" + (r.n - hits) + (r.p ? "-" + r.p : "") + " in " + ffName(t) + " games" + where + " this season", hits, r.n, where ? 5 : 0, "ou");
+          const W = want === "over" ? "Over" : "Under";
+          const log = ffLog(t, tb);
+          let recent = null;
+          if (log) {
+            const sub = where ? log.filter((x) => sd === "home" ? !x.road : x.road) : log;
+            const w = ffWindow(sub, "ou", (v) => v === "P" ? null : want === "over" ? v === "O" : v === "U");
+            if (w && w.rate >= hits / r.n && w.rate >= 0.6) recent = w;
+          }
+          if (recent) add("The " + W + " has hit in " + recent.hits + " of " + ffPoss(ffName(t)).replace(/s'$/, "s'") + " last " + recent.N  + " games" + where + ffPush(recent.p), recent.hits, recent.n, (where ? 5 : 0) + 3, "ou");
+          else add("The " + W + " has hit in " + hits + " of " + ffPoss(ffName(t)).replace(/s'$/, "s'") + " " + (r.n + (r.p || 0))  + " games" + where + " this season" + ffPush(r.p || 0), hits, r.n, where ? 5 : 0, "ou");
         }
       }
     }
@@ -853,8 +904,23 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const hits = t.dir === "fail" || t.dir === "loss" ? t.l : t.w;
       if (hits / n < 0.6) continue;
       let txt;
-      if (t.market === "OU") txt = t.team + " games went " + (t.dir === "over" ? t.w + "-" + t.l : t.l + "-" + t.w) + " to the " + (t.dir === "over" ? "Over" : "Under") + " " + t.label + " (since " + t.since + ")";
-      else txt = t.team + " " + t.rec + " " + (t.market === "ATS" ? atsWord : "straight up") + " " + t.label + " (since " + t.since + ")";
+      const tname = t.teamName ? String(t.teamName).split(" ").pop() : t.team;
+      const lab = t.label ? " " + t.label : "";
+      const since = t.since ? " since " + t.since : "";
+      const psh = t.p || 0, N = n + psh;
+      const last5 = t.last5 && t.last5.n >= 5 && t.last5.hits != null ? t.last5 : null;
+      const useLast = last5 && last5.hits / last5.n >= hits / n && last5.hits / last5.n >= 0.6;
+      if (t.market === "OU") {
+        const W = t.dir === "over" ? "Over" : "Under";
+        txt = useLast ? "The " + W + " has hit in " + last5.hits + " of " + ffPoss(tname) + " last " + last5.n + " games" + lab : "The " + W + " has hit in " + hits + " of " + ffPoss(tname) + " " + N + " games" + lab + since + ffPush(psh);
+      } else if (t.market === "ATS") {
+        const against = t.dir === "fail";
+        txt = useLast ? tname + " have covered in " + (against ? "only " : "") + (against ? last5.n - last5.hits : last5.hits) + " of their last " + last5.n + " games" + lab : tname + " have covered in " + (against ? "only " : "") + hits + " of their " + N + " games" + lab + since + ffPush(psh);
+        if (against) txt += ", so betting against them has paid off";
+      } else {
+        const lost = t.dir === "loss";
+        txt = tname + " have " + (lost ? "lost " : "won ") + hits + " of their " + N + " games" + lab + since + ffPush(psh);
+      }
       add(txt, hits, n, 2, "trend");
     }
     // vs each other (head-to-head meetings already loaded)
@@ -895,6 +961,19 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return (good[0] || facts[0]).text;
   }
   // "Why" list: facts first (most striking first), then the model's projection and other model reasons.
+  // v23.9: rewrite W-L records in model reasons as "X of N".
+  const ffTie = (t) => t ? " (" + t + (t === 1 ? " tie" : " ties") + ")" : "";
+  function ffRephraseRecords(t) {
+    let s = String(t || "");
+    const D1 = "[\\u2011-]";
+    s = s.replace(new RegExp("Against the spread this season: ([A-Z]{2,4}) (\\d+)" + D1 + "(\\d+)(?:" + D1 + "(\\d+))?, ([A-Z]{2,4}) (\\d+)" + D1 + "(\\d+)(?:" + D1 + "(\\d+))?", "g"),
+      (m, a, w1, l1, p1, b, w2, l2, p2) => { const t1 = +(p1 || 0), t2 = +(p2 || 0); return a + " have covered in " + w1 + " of their " + (+w1 + +l1 + t1) + " games this season" + ffTie(t1) + "; " + b + " have covered in " + w2 + " of their " + (+w2 + +l2 + t2) + " games this season" + ffTie(t2); });
+    s = s.replace(new RegExp("Against the spread: ([A-Z]{2,4}) (at home|on the road) (\\d+)" + D1 + "(\\d+)(?:" + D1 + "(\\d+))? \\(\\d+%\\)(?:; ([A-Z]{2,4}) (at home|on the road) (\\d+)" + D1 + "(\\d+)(?:" + D1 + "(\\d+))? \\(\\d+%\\))?", "g"),
+      (m, a, wa, w1, l1, p1, b, wb, w2, l2, p2) => { const t1 = +(p1 || 0); let o = a + " have covered in " + w1 + " of their " + (+w1 + +l1 + t1) + " games " + wa + " this season" + ffTie(t1); if (b) { const t2 = +(p2 || 0); o += "; " + b + " have covered in " + w2 + " of their " + (+w2 + +l2 + t2) + " games " + wb + " this season" + ffTie(t2); } return o; });
+    s = s.replace(new RegExp("\\b([A-Z]{2,4}) are (\\d+)" + D1 + "(\\d+)(?:(" + D1 + ")(\\d+))? (at home|on the road)", "g"),
+      (m, a, w, l, dash, t, where) => { const tt = +(t || 0); return a + " have won " + w + " of their " + (+w + +l + tt) + " games " + where + " this season" + ffTie(tt); });
+    return s;
+  }
   function ffWhyList(p, facts, a) {
     const seen = new Set();
     const items = [];
@@ -903,14 +982,14 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const proj = model.filter((f) => f.key === "modelEdge");
     const rest = model.filter((f) => f.key !== "modelEdge");
     for (const f of rest.concat(proj)) { const t = String(f.note || "").replace(/\s+$/, ""); if (t && !seen.has(t.toLowerCase())) { seen.add(t.toLowerCase()); items.push(/[.!?]$/.test(t) ? t : t + "."); } }
-    return items;
+    return items.map(ffRephraseRecords);
   }
   const ffSentence = (t) => /[.!?)]$/.test(t) ? t : t + ".";
   function ffWhyHtml(label, items, cons, open) {
     if (!items.length && !cons.length) return "";
     const li = (t, i, neg) => '<li class="rs' + (neg ? " neg" : "") + '"><span class="rn">' + (neg ? "!" : i + 1) + '</span><div class="rb"><div class="rt ff-rt">' + esc(ffSentence(t)) + "</div></div></li>";
     const body = (items.length ? '<ol class="reasons-list">' + items.map((t, i) => li(t, i, false)).join("") + "</ol>" : "") +
-      (cons.length ? '<div class="rs-against">Against this pick</div><ol class="reasons-list">' + cons.slice(0, 4).map((f, i) => li(String(f.note || f.label || ""), i, true)).join("") + "</ol>" : "");
+      (cons.length ? '<div class="rs-against">Against this pick</div><ol class="reasons-list">' + cons.slice(0, 4).map((f, i) => li(ffRephraseRecords(String(f.note || f.label || "")), i, true)).join("") + "</ol>" : "");
     return '<details class="more reasons ff-why"' + (open ? " open" : "") + '><summary>Why ' + esc(label) + " · " + items.length + " reason" + (items.length === 1 ? "" : "s") + (cons.length ? ", " + cons.length + " against" : "") + '</summary><div class="inner">' + body + "</div></details>";
   }
   // Drop model notes that quote a different line than the saved pick, or recent-form notes that don't clearly back the picked team.
@@ -2083,6 +2162,68 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     }
     return out.sort((x, y) => (y.rec - x.rec) || Math.max(y.from, y.to) - Math.max(x.from, x.to) || x.g.date.localeCompare(y.g.date)).slice(0, 5);
   }
+  // v23.9: live clock text. "47.9 - 4th" -> "47.9 sec · 4th", "3:12 - OT" -> "3:12 · OT".
+  function liveClockText(t) {
+    let s = String(t || "").trim();
+    const m = s.match(/^(\d+(?:\.\d+)?)\s*-\s*(.+)$/);
+    if (m) return (m[1].includes(".") ? m[1] + " sec" : m[1]) + " · " + m[2].trim();
+    return s.replace(/\s+-\s+/g, " · ");
+  }
+  // v23.9: featured picks stay on the homepage after their games start.
+  function savedPickObj(r) {
+    return { market: r.market, side: r.side, line: r.line, odds: r.odds, stars: r.stars, prob: r.prob, implied: r.implied, noEdge: !!r.noEdge, playerDepth: r.playerDepth, publicBets: r.publicBets, rating: r.rating };
+  }
+  function dayFeatured(dayK, rows) {
+    const out = rankRec(rows).slice();
+    const seen = new Set(out.map((r) => r.L + "|" + r.g.id));
+    const R = window.EDGELINE_LIVE_RECORD;
+    const saved = R && Array.isArray(R.picks) ? R.picks : [];
+    for (const L of LEAGUES) {
+      const lg = D.getLeague(L); if (!lg) continue;
+      for (const g of lg.games || []) {
+        if (g.state === "pre" || ptKey(g.date) !== dayK) continue;
+        const k = L + "|" + g.id; if (seen.has(k)) continue;
+        const recs = saved.filter((r) => r.L === L && String(r.gid) === String(g.id) && r.recommended && r.result !== "V");
+        if (!recs.length) continue;
+        recs.sort((x, y) => (y.stars - x.stars) || (((y.prob - y.implied) || 0) - ((x.prob - x.implied) || 0)));
+        const a = analyze(L, g); if (!a) continue;
+        seen.add(k);
+        out.push({ L, g, a, p: savedPickObj(recs[0]), saved: recs[0] });
+      }
+    }
+    return out.sort((x, y) => y.p.stars - x.p.stars || valOf(y.p) - valOf(x.p) || (y.p.score || 0) - (x.p.score || 0) || x.g.date.localeCompare(y.g.date));
+  }
+  function gradeFromScore(p, g) {
+    const hs = Number(g.home.score), as = Number(g.away.score);
+    if (!isFinite(hs) || !isFinite(as) || g.home.score == null || g.away.score == null) return "";
+    let d;
+    if (p.market === "moneyline") { if (hs === as) return "P"; const w = hs > as ? "home" : "away"; return w === p.side ? "W" : "L"; }
+    if (p.market === "spread") { d = (p.side === "home" ? hs - as : as - hs) + Number(p.line); }
+    else { d = p.side === "over" ? hs + as - Number(p.line) : Number(p.line) - (hs + as); }
+    return d > 0 ? "W" : d < 0 ? "L" : "P";
+  }
+  function featuredStatus(h) {
+    const { g, p } = h, hs = g.home.score, as = g.away.score;
+    const score = hs != null && as != null && hs !== "" && as !== "" ? g.away.abbr + " " + as + " – " + g.home.abbr + " " + hs : "";
+    if (g.state === "in") {
+      let now = "";
+      const r = gradeFromScore(p, g);
+      if (r) {
+        if (p.market === "spread") now = r === "W" ? "Covering now" : r === "L" ? "Not covering now" : "Push now";
+        else if (p.market === "total" && p.side === "under" && r === "L") now = "Losing now";
+        else if (p.market === "total" && p.side === "over" && r !== "W") now = r === "P" ? "Push now" : "Not there yet";
+        else now = r === "W" ? "Winning now" : r === "L" ? "Losing now" : "Tied now";
+      }
+      return { kind: "live", tag: "LIVE", text: [score, /^live$/i.test(String(g.statusText || "").trim()) ? "" : liveClockText(g.statusText), now].filter(Boolean).join(" · ") };
+    }
+    if (g.state === "post") {
+      const r = (h.saved && h.saved.result) || gradeFromScore(p, g);
+      const word = r === "W" ? "Won" : r === "L" ? "Lost" : r === "P" ? "Push" : "Final";
+      return { kind: "final", tag: word, text: score };
+    }
+    return null;
+  }
+  const featStatusHtml = (st, cls) => st ? '<div class="' + cls + " " + st.kind + '"><span class="fstag ' + st.kind + (st.kind === "final" ? " " + st.tag.toLowerCase() : "") + '">' + (st.kind === "live" ? '<i class="livedot"></i>' : "") + esc(st.tag) + "</span>" + (st.text ? "<span>" + esc(st.text) + "</span>" : "") + "</div>" : "";
   function todayStrip(rows, dayK) {
     const live = rows.filter((r) => r.g.state === "in"), up = rows.filter((r) => r.g.state !== "in");
     const all = live.concat(up); if (!all.length) return "";
@@ -2103,8 +2244,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       + (per ? '<div class="tr2">' + per + "<span>Recommended picks · all sports</span></div>" : "") + "</a>";
   }
   function todayHero(h) {
-    if (!h) return "";
-    const { L, g, a, p } = h, lock = isLockPick(L, g, p);
+    if (!h) return '<div class="hero hero-empty"><div class="hk"><div class="k">Pick of the day</div></div><p class="fempty">No recommended pick for this day. Check back when the next picks are in.</p></div>';
+    const { L, g, a, p } = h, lock = isLockPick(L, g, p), fst = featuredStatus(h);
     const tm = (s) => { const t = s === "home" ? a.th : a.ta; return "<div>" + teamLogoT(t) + esc(nick(t)) + " <small>" + esc(gRec(g, s, t)) + "</small></div>"; };
     const lab = pickLabel(L, g, p, a);
     const pr = a.pr;
@@ -2115,16 +2256,18 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       + '<div class="hk"><div class="k">Pick of the day' + (lock ? ' <span class="locktag">Lock</span>' : "") + '</div><div class="dt">' + L + " · " + ptDay(g.date) + " · " + ptTime(g.date) + "</div></div>"
       + '<div class="hrow"><div class="ht">' + tm("away") + tm("home") + "</div>"
       + '<div class="hb"><div class="b">' + esc(heroLab) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="stars">' + starsT(p.stars) + '<span class="rt">' + RATING(p) + (VERDICT(p) ? " · " + VERDICT(p) : "") + "</span></div></div></div>"
+      + featStatusHtml(fst, "fstat")
       + '<div class="why">' + esc(heroReason(L, g, p, a)) + "</div>"
       + (pr && pr.projAway != null ? '<div class="proj"><div><small>Our projected score</small><b>' + esc(a.ta.abbr) + " " + f1(pr.projAway) + " · " + esc(a.th.abbr) + " " + f1(pr.projHome) + '</b></div><div><small>Line</small><b>' + esc(lineTxt) + "</b></div></div>" : "")
       + "</a>";
   }
-  function todayTops(list) {
-    if (!list.length) return "";
-    return '<div class="sec"><h2>' + "Top picks" + '</h2><span>Recommended · 4★+</span></div><div class="tops">' + list.map(({ L, g, a, p }) => {
+  function todayTops(list, anyFeatured) {
+    if (!list.length) return anyFeatured ? "" : '<div class="sec"><h2>' + "Top picks" + '</h2><span>Recommended · 4★+</span></div><div class="tops"><div class="fempty">No other recommended picks for this day.</div></div>';
+    return '<div class="sec"><h2>' + "Top picks" + '</h2><span>Recommended · 4★+</span></div><div class="tops">' + list.map((h) => { const { L, g, a, p } = h;
       const tr = supportTrends(L, g, a, p)[0];
+      const fst = featuredStatus(h);
       return '<a class="tp" href="' + gHref(L, g, "prediction") + '"><div class="lg">' + teamLogoT(a.ta) + teamLogoT(a.th) + '</div><div class="m"><div class="g">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + " · " + L + " · " + ptTime(g.date) + (isLockPick(L, g, p) ? ' · <b class="locktag">Lock</b>' : "") + '</div><div class="p">' + esc(pickLabel(L, g, p, a)) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="w">' + esc(projSentence(L, g, p, a)) + "</div>"
-        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(VERDICT(p) || RATING(p)) + "</small></div></a>";
+        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(VERDICT(p) || RATING(p)) + "</small></div></a>";
     }).join("") + "</div>";
   }
   function todayThink(tw) {
@@ -2153,7 +2296,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return '<div class="gcards">' + rows.map(({ L, g, a, best }) => {
       const live = g.state === "in", hi = isRec(best);
       const tm = (s) => { const t = s === "home" ? a.th : a.ta; return '<div class="gg"' + tcStyle(L, t) + '><div class="t">' + teamLogoT(t) + "<b>" + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + "</small></div>" + (live && g[s].score != null ? '<div class="sc live-sc">' + esc(String(g[s].score)) + "</div>" : "") + "</div>"; };
-      const pk = live ? '<div class="gp"><span class="lbl">Live</span><b>' + esc(g.statusText || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st">' + starsT(best.stars) + '</span><span class="rt">' + RATING(best) + "</span></div>" : "";
+      const pk = live ? '<div class="gp"><span class="lbl">Live</span><b>' + esc(liveClockText(g.statusText) || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st">' + starsT(best.stars) + '</span><span class="rt">' + RATING(best) + "</span></div>" : "";
       return '<a class="gc" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="mb">' + L + " · Matchup ›</span></div>" + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
     }).join("") + "</div>";
   }
@@ -2205,7 +2348,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function viewToday() {
     const dayK = slateDay();
     const rows = slateGames(dayK, true);
-    const rec = rankRec(rows);
+    const rec = dayFeatured(dayK, rows);
     const hero = rec[0] || null;
     const tops = rec.slice(1, 4);
     const tw = thinkTwice(rows);
@@ -2217,7 +2360,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     h += todayRecord();
     h += '<div class="cols"><div class="main">';
     h += todayHero(hero);
-    h += todayTops(tops);
+    h += todayTops(tops, !!hero);
     if (rows.length) h += '<div class="sigprev"><div class="sig-h sec"><h2>Signals</h2><span>Trends still holding this season</span></div>' + signalsList(rows, tw) + "</div>";
     h += '</div><div class="side">';
     h += todayThink(tw);

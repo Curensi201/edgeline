@@ -190,7 +190,7 @@ export function loadAppSandbox(appDir = DEFAULT_APP_DIR) {
       : gapNum(p) < 1
       ? "Fair price"
       : gapNum(p) < 3
-      ? "Small value"
+      ? "Some value"
       : "Good value";
 
   // --- Exact grading & CLV helpers from js/tracker.js ---
