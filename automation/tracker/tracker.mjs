@@ -198,6 +198,37 @@ function modelEdgeFromStored(r, app) {
   return rd(clamp((app.M.phi((r.proj.total - r.line) / c.sigmaT) - 0.5) * 0.4 * 10) * sign);
 }
 
+// v23.7 value cap (Jonathan, Dec 23, 2026): 4 or 5 stars need "Good value" (our chance at least 3 points
+// above break-even). Ungraded stored picks are re-checked on every run: stars, rating, recommended flag and
+// Lock flag. Graded picks and the record are never changed.
+function priceVerdictOf(r) {
+  if (r.prob == null || r.implied == null) return null;
+  const e = (r.prob - r.implied) * 100;
+  return (r.noEdge || e <= 0) ? "No value" : e < 1 ? "Fair price" : e < 3 ? "Small value" : "Good value";
+}
+function enforceValueCap(store, app) {
+  const changed = [];
+  for (const r of Object.values(store.picks || {})) {
+    if (r.result) continue; // graded: history, untouched
+    if (r.stars == null || r.stars <= 3) continue;
+    if (priceVerdictOf(r) === "Good value") continue;
+    const before = { stars: r.stars, recommended: !!r.recommended, isLock: !!r.isLock };
+    r.starsBeforeValueCap = r.stars;
+    r.stars = 3;
+    r.rating = app.RATING(r);
+    r.recommended = r.stars >= 4 && !r.noEdge;
+    if (r.isLock === true) {
+      r.isLock = false;
+      r.lockReason = "Not a Lock under the current Lock rule: " + lockStarFails(r).concat(["the price is not Good value, so it stays at 3 stars"]).join("; ");
+      r.lockRemovedAt = new Date().toISOString();
+    }
+    r.valueCapAppliedAt = new Date().toISOString();
+    changed.push(r.id + " (" + before.stars + "* -> 3*, recommended " + before.recommended + " -> " + r.recommended + ", Lock " + before.isLock + " -> " + !!r.isLock + ")");
+  }
+  if (changed.length) console.log("  [stars] Value cap applied to " + changed.length + " ungraded pick(s): " + changed.join("; "));
+  return changed;
+}
+
 // v23.5 Lock star rule. Returns the list of failed star conditions (empty = passes).
 function lockStarFails(rec) {
   const fails = [];
@@ -574,6 +605,7 @@ async function runSnapshot(app, opts) {
     console.log(`  [public bets] fetch failed (${e.message}); using the last saved splits file if it is fresh enough`);
   }
   const store = loadStore();
+  const valueCapFixed = enforceValueCap(store, app);
   const lockRuleFixed = enforceLockRule(store);
 
   const report = {
@@ -694,6 +726,7 @@ async function runSnapshot(app, opts) {
             label,
             baseStars: p.baseStars ?? p.stars,
             stars: p.stars,
+            starsBeforeValueCap: p.starsBeforeValueCap ?? null,
             playerDepth: p.playerDepth || null,
             publicBets: publicBetsRecord(p, a),
             leanStars: p.leanStars,
@@ -806,6 +839,7 @@ async function runGrade(app) {
   const now = new Date();
   console.log(`[grade] Starting at ${now.toISOString()}`);
   const store = loadStore();
+  const valueCapFixed = enforceValueCap(store, app);
   const lockRuleFixed = enforceLockRule(store);
   const picks = Object.values(store.picks);
 
@@ -956,8 +990,9 @@ function printSection(title, blk) {
 
 function runSummary(app) {
   const store = loadStore();
+  const valueCapFixed = enforceValueCap(store, app);
   const lockRuleFixed = enforceLockRule(store);
-  if (lockRuleFixed.length) saveStore(store);
+  if (lockRuleFixed.length || valueCapFixed.length) saveStore(store);
   const record = buildExports(store, app);
 
   console.log("EdgeLine Sports — Headless Model Track Record");

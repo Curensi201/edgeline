@@ -166,6 +166,7 @@ export function loadAppSandbox(appDir = DEFAULT_APP_DIR) {
     // v12: public betting stacking layer (same module and order as the web app)
     const pb = PB && g.state === "pre" ? PB.forGame(L, g) : null;
     if (pb && picks.length) PB.applyToPicks(picks, pb, g);
+    if (picks.length && M.capStarsByValue) M.capStarsByValue(picks); // v23.7: 4-5 stars need Good value (same as the web app)
     return { th, ta, tbH, tbA, mk, inp, pr, picks, depth, wx, pb };
   }
 

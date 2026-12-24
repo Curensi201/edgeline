@@ -97,7 +97,34 @@
     // v12: public betting splits stacking layer (after player depth; core model math unchanged)
     const pb = window.PublicBets && g.state === "pre" ? window.PublicBets.forGame(L, g) : null;
     if (pb && picks.length) window.PublicBets.applyToPicks(picks, pb, g);
+    if (picks.length && M.capStarsByValue) M.capStarsByValue(picks); // v23.7: 4-5 stars need Good value
+    if (picks.length) useOfficialPicks(L, g, picks); // v23.7: the tracker's saved pick is the official one
     return (acache[g.id] = { th, ta, tbH, tbA, mk, inp, pr, picks, depth, wx, pb });
+  }
+  // v23.7: once the tracker has saved a game's picks before tip-off, those saved picks (side, line, price,
+  // stars, value) are what every page shows for that game, so the page and the official track record agree.
+  // Games the tracker has not saved yet keep the live model picks.
+  function useOfficialPicks(L, g, picks) {
+    const R = window.EDGELINE_LIVE_RECORD; if (!R || !Array.isArray(R.picks)) return;
+    for (const p of picks) {
+      const r = R.picks.find((x) => x.L === L && String(x.gid) === String(g.id) && x.market === p.market);
+      if (!r || r.stars == null) continue;
+      const flipped = r.side !== p.side;
+      if (flipped && Array.isArray(p.factors)) {
+        p.factors = p.factors.map((f) => Object.assign({}, f, { score: -f.score, contribution: -f.contribution }));
+        const pros = p.pros || [], cons = p.cons || [];
+        p.pros = cons.map((f) => p.factors.find((x) => x.key === f.key) || f).sort((x, y) => y.contribution - x.contribution);
+        p.cons = pros.map((f) => p.factors.find((x) => x.key === f.key) || f).sort((x, y) => x.contribution - y.contribution);
+      }
+      p.side = r.side; p.line = r.line; p.odds = r.odds;
+      for (const k of ["prob", "modelProb", "implied", "ev", "conf", "score", "leanStars", "valueCap", "baseStars", "coverage"]) if (r[k] != null) p[k] = r[k];
+      p.noEdge = !!r.noEdge;
+      if (r.playerDepth) p.playerDepth = r.playerDepth;
+      if (r.publicBets) p.publicBets = r.publicBets;
+      p.stars = r.stars;
+      p.official = { savedAt: r.savedAt, recommended: !!r.recommended, isLock: !!r.isLock, starsBeforeValueCap: r.starsBeforeValueCap ?? null };
+      if (r.starsBeforeValueCap != null && r.starsBeforeValueCap > r.stars) { p.starsBeforeValueCap = r.starsBeforeValueCap; p.valueCapped = true; } else { delete p.valueCapped; delete p.starsBeforeValueCap; }
+    }
   }
   // Headline pick for a game: picks with value at the price first, then more stars, then bet score.
   const bestPick = (a) => a.picks.slice().sort((x, y) => (x.noEdge - y.noEdge) || (y.stars - x.stars) || (y.score - x.score))[0];
@@ -570,6 +597,12 @@
     const priceCapped = p.leanStars != null && p.leanStars > base;
     const priceTxt = p.noEdge ? "the price is too steep" : v === "Fair price" ? "the price is only fair" : v === "Small value" ? "the price is only a small value" : "the price leaves only a small edge";
     const afterDepth = pd.finalStars != null ? pd.finalStars : base + dD;
+    // v23.7: the price kept this pick below 4 stars.
+    if (p.valueCapped && fin <= 3 && v && v !== "Good value") {
+      const raised = dD > 0 || pD > 0;
+      const priceWord = v === "Small value" ? "only a small value" : v === "Fair price" ? "only fair" : "not in our favor";
+      return (raised ? "Our reasons are strong" : "Our reasons lean " + lab) + ", but the price is " + priceWord + ", so it stays at " + starWord(fin) + ".";
+    }
     // v12 A) Public betting moved the stars (on top of player depth).
     if (pD !== 0) {
       const parts = [];
@@ -598,7 +631,8 @@
     // 2) Player depth raised the stars.
     if (delta > 0 && fin > base) {
       let t = "Player depth agrees (" + depthForText(p) + "), so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
-      if (v === "Small value" || v === "Fair price") t = "Player depth agrees, so we raised it to " + starWord(fin) + ", even though the price is only " + (v === "Fair price" ? "fair" : "a small value") + ".";
+      if ((v === "Small value" || v === "Fair price") && fin >= 4) t = "Player depth agrees, so we raised it to " + starWord(fin) + ", even though the price is only " + (v === "Fair price" ? "fair" : "a small value") + ".";
+      else if (v === "Small value" || v === "Fair price") t = "Player depth agrees (" + depthForText(p) + "), so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
       if (pbAgainstNoMove) t += " But " + pbAgainstText(p) + ".";
       return t;
     }
@@ -636,6 +670,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function depthChip(p) {
     const pd = p && p.playerDepth;
     if (!pd || pd.direction === "neutral") return "";
+    if (pd.ratingDelta > 0 && p.valueCapped) return '<span class="pd-chip plus" data-tip="' + esc(pd.note) + '" tabindex="0">+ Player depth agrees</span>';
     if (pd.ratingDelta > 0) return '<span class="pd-chip plus" data-tip="' + esc(pd.note) + '" tabindex="0">+1★ Boosted by player depth</span>';
     if (pd.ratingDelta < 0) return '<span class="pd-chip minus" data-tip="' + esc(pd.note) + '" tabindex="0">−1★ Lowered by player depth</span>';
     if (pd.direction === "plus") return '<span class="pd-chip plus" data-tip="' + esc(pd.note) + '" tabindex="0">+ Player depth agrees</span>';
@@ -644,6 +679,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function pbChip(p) {
     const q = p && p.publicBets;
     if (!q || !q.available || q.direction === "neutral") return "";
+    if (q.ratingDelta > 0 && p.valueCapped) return '<span class="pd-chip plus" data-tip="' + esc(q.note) + '" tabindex="0">+ Public betting agrees</span>';
     if (q.ratingDelta > 0) return '<span class="pd-chip plus" data-tip="' + esc(q.note) + '" tabindex="0">+' + q.ratingDelta + '★ Public betting agrees</span>';
     if (q.ratingDelta < 0) return '<span class="pd-chip minus" data-tip="' + esc(q.note) + '" tabindex="0">−' + (-q.ratingDelta) + '★ Public betting against</span>';
     if (q.direction === "plus") return '<span class="pd-chip plus" data-tip="' + esc(q.note) + '" tabindex="0">+ Public betting agrees</span>';
