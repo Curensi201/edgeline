@@ -125,7 +125,24 @@
       p.official = { savedAt: r.savedAt, recommended: !!r.recommended, isLock: !!r.isLock, starsBeforeValueCap: r.starsBeforeValueCap ?? null };
       if (r.starsBeforeValueCap != null && r.starsBeforeValueCap > r.stars) { p.starsBeforeValueCap = r.starsBeforeValueCap; p.valueCapped = true; } else { delete p.valueCapped; delete p.starsBeforeValueCap; }
     }
+    // v24.0: a pulled saved pick stays shown as the saved pick, marked Pulled, instead of a new pick.
+    const PL = Array.isArray(R.pulledPicks) ? R.pulledPicks : [];
+    for (const p of picks) {
+      const r = PL.find((x) => x.L === L && String(x.gid) === String(g.id) && x.market === p.market);
+      if (!r) continue;
+      if (r.side !== p.side && Array.isArray(p.factors)) {
+        p.factors = p.factors.map((f) => Object.assign({}, f, { score: -f.score, contribution: -f.contribution }));
+        const pros = p.pros || [], cons = p.cons || [];
+        p.pros = cons.map((f) => p.factors.find((x) => x.key === f.key) || f).sort((x, y) => y.contribution - x.contribution);
+        p.cons = pros.map((f) => p.factors.find((x) => x.key === f.key) || f).sort((x, y) => x.contribution - y.contribution);
+      }
+      p.side = r.side; p.line = r.line; p.odds = r.odds; p.stars = r.stars;
+      p.pulled = { reason: r.pulledReason || "", line: r.pulledLine, at: r.pulledAt, recommended: !!r.recommendedBeforePull };
+      p.official = { savedAt: r.savedAt, recommended: false, isLock: false, starsBeforeValueCap: null };
+    }
   }
+  const pulledTag = (p) => p && p.pulled ? '<span class="pulltag">Pulled · line moved</span>' : "";
+  const pulledNote = (p) => p && p.pulled ? '<div class="pullnote"><b>Pulled · line moved.</b> ' + esc(p.pulled.reason || "") + (p.pulled.recommended ? " This pick is no longer recommended and won't count in the record." : " This pick won't count in the record.") + "</div>" : "";
   // Headline pick for a game: picks with value at the price first, then more stars, then bet score.
   const bestPick = (a) => a.picks.slice().sort((x, y) => (x.noEdge - y.noEdge) || (y.stars - x.stars) || (y.score - x.score))[0];
   function pickLabel(L, g, p, a) {
@@ -354,7 +371,7 @@
         <tr><td>Current line</td><td>${bookCell(L, g, o, "merged", true)}</td></tr>
         </tbody></table>
         <p class="note">Opening and current lines are real sportsbook lines. Half, quarter and period lines are not in the free data.</p></div></details>` : "";
-    const pickLine = best ? `<div class="gc-pick"><span class="lbl">Our pick</span><b>${esc(pickLabel(L, g, best, a))}</b> ${stars(best.stars)}<span class="muted">${RATING(best)}</span></div>` : g.state === "pre" ? `<div class="gc-pick muted">Pick appears once odds are posted</div>` : (() => { const sv = savedPicksFor(L, g.id); return sv.length ? `<div class="gc-pick"><span class="lbl">Our saved pick</span>${sv.map((r) => "<b>" + esc(r.label) + "</b> " + (r.result ? '<span class="res ' + r.result + '">' + r.result + "</span>" : '<span class="muted">waiting for final</span>')).join(" · ")}<a class="muted" href="#/${L}/proof">Track record ›</a></div>` : `<div class="gc-pick muted">${g.state === "in" ? "In progress" : "Final"} · no saved pick for this game</div>`; })();
+    const pickLine = best ? `<div class="gc-pick"><span class="lbl">Our pick</span><b>${esc(pickLabel(L, g, best, a))}</b> ${stars(best.stars)}<span class="muted">${RATING(best)}</span> ${pulledTag(best)}</div>` : g.state === "pre" ? `<div class="gc-pick muted">Pick appears once odds are posted</div>` : (() => { const sv = savedPicksFor(L, g.id); return sv.length ? `<div class="gc-pick"><span class="lbl">Our saved pick</span>${sv.map((r) => "<b>" + esc(r.label) + "</b> " + (r.result ? '<span class="res ' + r.result + '">' + r.result + "</span>" : '<span class="muted">waiting for final</span>')).join(" · ")}<a class="muted" href="#/${L}/proof">Track record ›</a></div>` : `<div class="gc-pick muted">${g.state === "in" ? "In progress" : "Final"} · no saved pick for this game</div>`; })();
     const sb = scoreBlock(L, g, "card");
     return `<article class="gcard${g.state === "in" ? " live" : ""}${g.state === "post" ? " final" : ""}"${opt.first && opt.k ? ` id="day-${opt.k}"` : ""}><div class="gc-top"><span class="gday">${dshort(g.date)}</span><span class="gtime">${g.state === "pre" ? tlabel(g.date) : g.state === "in" ? (sb ? "" : '<i class="livedot"></i>' + esc(g.statusText)) : esc(g.statusText)}</span><span class="muted">${esc(g.broadcast || "")}</span><a class="btn sm" href="#/${L}/game/${g.id}/matchup">Matchup ›</a></div>
       ${sb}<div class="gc-grid"><div class="ch"></div><div class="ch">${spreadName(L)}</div><div class="ch">Total</div><div class="ch">Moneyline</div>${trow("away")}${trow("home")}</div>
@@ -461,7 +478,7 @@
         const sp = (src) => src && src.spreadHome != null ? two(ln(-src.spreadHome), ln(src.spreadHome)) : "—";
         h += `<tr><td class="nowrap">${dshort(g.date)}<br>${g.state === "pre" ? tlabel(g.date) : esc(g.statusText)}<div class="note">${esc(g.broadcast || "")}</div></td><td><a class="rowlink" href="#/${L}/game/${g.id}/matchup">${tr("away")}${tr("home")}</a></td>
           <td class="c muted">${o ? sp(o.open) : "—"}</td><td class="c">${o ? sp(o) : "—"}</td><td class="c">${o && o.total != null ? two("o" + o.total, "u" + o.total) : "—"}</td><td class="c">${o && o.mlHome != null ? two(odds(o.mlAway), odds(o.mlHome)) : "—"}</td>
-          <td>${best ? `<b>${esc(pickLabel(L, g, best, a))}</b><div>${stars(best.stars)}</div>` : `<span class="muted">${g.state === "pre" ? "No line yet" : "—"}</span>`}</td></tr>`;
+          <td>${best ? `<b>${esc(pickLabel(L, g, best, a))}</b><div>${stars(best.stars)}</div>${pulledTag(best)}` : `<span class="muted">${g.state === "pre" ? "No line yet" : "—"}</span>`}</td></tr>`;
       }
       h += `</tbody></table></div></div>`;
     }
@@ -1053,8 +1070,9 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const fl = (f) => esc(f.label) + " — " + esc(f.note);
     return `<article class="pick${expanded ? " wide" : ""}"><div class="pk-top"><span>${esc(a.ta.abbr)} @ ${esc(a.th.abbr)} · ${dlabel(dkey(g.date))} ${tlabel(g.date)}</span><a href="#/${L}/game/${g.id}/prediction">Matchup ›</a></div>
       <div class="pk-main"><div><div class="pk-market">${mk}</div><div class="pk-label">${esc(pickLabel(L, g, p, a))} <span class="pk-odds">${odds(p.odds)}</span></div>
-        <div class="pk-sub">${stars(p.stars)} <b>${RATING(p)}</b> ${depthChip(p)} ${pbChip(p)}</div></div>
+        <div class="pk-sub">${stars(p.stars)} <b>${RATING(p)}</b> ${pulledTag(p)} ${depthChip(p)} ${pbChip(p)}</div></div>
         ${valueBox(p)}</div>
+      ${pulledNote(p)}
       ${ffHeadHtml(ffHeadline(ffGameFacts(L, g, a, p)))}
       ${ratingWhy(p, pickLabel(L, g, p, a), a) ? '<p class="rwhy">' + esc(ratingWhy(p, pickLabel(L, g, p, a), a)) + '</p>' : ""}
       ${pnoteHtml(priceNote(L, g, a, p))}
@@ -1133,7 +1151,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   const isFollowed = (L, id) => follows().includes(L + "|" + id);
   function toggleFollow(k) { const f = follows(); setFollows(f.includes(k) ? f.filter((x) => x !== k) : f.concat(k)); }
   const followBtn = (L, t) => `<button class="btn sm follow${isFollowed(L, t.id) ? " on" : ""}" data-follow="${L}|${t.id}" aria-pressed="${isFollowed(L, t.id)}">${isFollowed(L, t.id) ? "★ Following" : "☆ Follow"}</button>`;
-  const savedPicksFor = (L, gid) => { const R = window.ProofUI ? window.ProofUI.getRecord() : null; return R && R.picks ? R.picks.filter((r) => r.L === L && String(r.gid) === String(gid) && r.recommended && r.result !== "V") : []; };
+  const pulledFor = (L, gid) => { const R = window.EDGELINE_LIVE_RECORD; return R && Array.isArray(R.pulledPicks) ? R.pulledPicks.filter((r) => r.L === L && String(r.gid) === String(gid)) : []; };
+  const savedPicksFor = (L, gid) => { const R = window.ProofUI ? window.ProofUI.getRecord() : null; const base = R && R.picks ? R.picks.filter((r) => r.L === L && String(r.gid) === String(gid) && r.recommended && r.result !== "V") : []; return base.concat(pulledFor(L, gid).filter((r) => r.recommendedBeforePull)); };
 
   // ============ v7: DAILY BRIEF ============
   function briefItem(L, t) {
@@ -1652,7 +1671,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (g.state !== "pre") {
       const hs = +g.home.score, as = +g.away.score, lead = hs === as ? null : hs > as ? a.th : a.ta, sv = savedPicksFor(L, g.id);
       return '<section class="mx-answer"><div class="mx-k">' + (g.state === "in" ? '<i class="livedot"></i>Live · ' + esc(g.statusText) : "Final") + '</div><div class="mx-big">' + (lead ? esc(lead.abbr) + (g.state === "in" ? " leads " : " won ") + Math.max(hs, as) + "-" + Math.min(hs, as) : "Tied " + hs + "-" + as) + "</div>" +
-        (sv.length ? '<div class="mx-saved"><span class="mx-k">Our saved pick' + (sv.length > 1 ? "s" : "") + "</span>" + sv.map((r) => "<div><b>" + esc(r.label) + "</b> " + odds(r.odds) + " " + (r.result ? '<span class="res ' + r.result + '">' + (r.result === "P" ? "Push" : r.result) + "</span>" : '<span class="muted">' + (g.state === "in" ? "in play" : "grading…") + "</span>") + "</div>").join("") + '<a href="#/' + L + '/proof">Track record ›</a></div>' : '<p class="muted">No pick was saved for this game (only Solid and Strong picks with value are saved before start).</p>') +
+        (sv.length ? '<div class="mx-saved"><span class="mx-k">Our saved pick' + (sv.length > 1 ? "s" : "") + "</span>" + sv.map((r) => "<div><b>" + esc(r.label) + "</b> " + odds(r.odds) + " " + (r.pulled ? '<span class="pulltag">Pulled · line moved</span>' : r.result ? '<span class="res ' + r.result + '">' + (r.result === "P" ? "Push" : r.result) + "</span>" : '<span class="muted">' + (g.state === "in" ? "in play" : "grading…") + "</span>") + (r.pulled ? '<div class="pullnote">' + esc(r.pulledReason || "") + " Not counted in the record.</div>" : "") + "</div>").join("") + '<a href="#/' + L + '/proof">Track record ›</a></div>' : '<p class="muted">No pick was saved for this game (only Solid and Strong picks with value are saved before start).</p>') +
         '<div class="mx-links"><a class="btn sm" href="#/' + L + "/game/" + g.id + '/plays">Play-by-play ›</a></div></section>';
     }
     if (!best) return '<section class="mx-answer"><div class="mx-k">Our pick</div><div class="mx-big muted">Waiting for odds</div><p class="muted">Our pick appears once lines are posted for this game.</p></section>';
@@ -1660,6 +1679,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const saved = savedPicksFor(L, g.id).some((r) => r.market === best.market);
     const pros = best.pros.slice(0, 3);
     return '<section class="mx-answer"><div class="mx-k">Our pick · ' + mk + '</div><div class="mx-pickrow"><div class="mx-big">' + esc(lab) + ' <span class="pk-odds">' + odds(best.odds) + '</span></div><div class="mx-rate">' + stars(best.stars) + " <b>" + RATING(best) + "</b> " + verdictChip(best) + " " + depthChip(best) + " " + pbChip(best) + "</div></div>" +
+      pulledNote(best) +
       ffHeadHtml(ffHeadline(ffGameFacts(L, g, a, best))) +
       (ratingWhy(best, lab, a) ? '<p class="rwhy mx-rwhy">' + esc(ratingWhy(best, lab, a)) + '</p>' : "") +
       ffWhyHtml(lab, ffWhyList(best, ffGameFacts(L, g, a, best), a).slice(0, 4), [], false) +
@@ -1990,7 +2010,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   const valOf = (p) => p && p.prob != null && p.implied != null ? gapNum(p) : -99;
   function rankRec(rows) {
     const rec = [];
-    for (const r of rows) { if (r.g.state !== "pre" || !r.a.picks) continue; for (const p of r.a.picks) if (isRec(p)) rec.push(Object.assign({}, r, { p })); }
+    for (const r of rows) { if (r.g.state !== "pre" || !r.a.picks) continue; for (const p of r.a.picks) if (isRec(p) && !p.pulled) rec.push(Object.assign({}, r, { p })); }
     // one entry per game: its best recommended pick
     const byGame = {};
     for (const r of rec) { const k = r.L + "|" + r.g.id; const o = byGame[k]; if (!o || r.p.stars > o.p.stars || (r.p.stars === o.p.stars && valOf(r.p) > valOf(o.p))) byGame[k] = r; }
@@ -2082,7 +2102,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function thinkTwice(rows) {
     const out = [];
     for (const r of rows) {
-      const { L, g, a } = r; if (g.state !== "pre") continue;
+      const { L, g, a } = r; // v24.0: started games of the day stay listed too
       const o = g.odds; if (!o || o.spreadHome == null || !a.pr || a.pr.projHome == null) continue;
       const lineH = -o.spreadHome, projH = rMar(a.pr), gap = lineH - projH;
       if (Math.abs(gap) < (TW_GAP[L] || 3)) continue;
@@ -2123,7 +2143,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function buzzItems(rows) {
     const out = [];
     for (const r of rows) {
-      const { L, g, a } = r; if (g.state !== "pre" || !a.depth || !a.depth.available) continue;
+      const { L, g, a } = r; if (!a.depth || !a.depth.available) continue; // v24.0: started games of the day stay listed too
       const moved = (a.picks || []).filter((p) => p.playerDepth && p.playerDepth.ratingDelta && p.playerDepth.finalStars != null && p.playerDepth.baseStars != null && p.playerDepth.finalStars !== p.playerDepth.baseStars);
       if (!moved.length) continue;
       // the game's headline pick if the depth layer moved it, else the moved pick with the most stars
@@ -2191,6 +2211,23 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         out.push({ L, g, a, p: savedPickObj(recs[0]), saved: recs[0] });
       }
     }
+    // v24.0: recommended picks that were pulled before the game stay on the homepage, marked Pulled.
+    const pulledList = R && Array.isArray(R.pulledPicks) ? R.pulledPicks : [];
+    const byGame = {};
+    for (const r of pulledList) {
+      if (!r.recommendedBeforePull || ptKey(r.date) !== dayK) continue;
+      const k = r.L + "|" + r.gid;
+      if (!byGame[k] || r.stars > byGame[k].stars) byGame[k] = r;
+    }
+    for (const r of Object.values(byGame)) {
+      const k = r.L + "|" + r.gid;
+      if (out.some((x) => x.L + "|" + x.g.id === k && !x.pulled)) continue;
+      const lg = D.getLeague(r.L); const g = lg && (lg.games || []).find((x) => String(x.id) === String(r.gid));
+      if (!g) continue;
+      const a = analyze(r.L, g); if (!a) continue;
+      const p = Object.assign(savedPickObj(r), { pulled: { reason: r.pulledReason || "", line: r.pulledLine, at: r.pulledAt, recommended: true } });
+      out.push({ L: r.L, g, a, p, saved: r, pulled: true });
+    }
     return out.sort((x, y) => y.p.stars - x.p.stars || valOf(y.p) - valOf(x.p) || (y.p.score || 0) - (x.p.score || 0) || x.g.date.localeCompare(y.g.date));
   }
   function gradeFromScore(p, g) {
@@ -2257,6 +2294,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       + '<div class="hrow"><div class="ht">' + tm("away") + tm("home") + "</div>"
       + '<div class="hb"><div class="b">' + esc(heroLab) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="stars">' + starsT(p.stars) + '<span class="rt">' + RATING(p) + (VERDICT(p) ? " · " + VERDICT(p) : "") + "</span></div></div></div>"
       + featStatusHtml(fst, "fstat")
+      + pulledNote(p)
       + '<div class="why">' + esc(heroReason(L, g, p, a)) + "</div>"
       + (pr && pr.projAway != null ? '<div class="proj"><div><small>Our projected score</small><b>' + esc(a.ta.abbr) + " " + f1(pr.projAway) + " · " + esc(a.th.abbr) + " " + f1(pr.projHome) + '</b></div><div><small>Line</small><b>' + esc(lineTxt) + "</b></div></div>" : "")
       + "</a>";
@@ -2267,16 +2305,77 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const tr = supportTrends(L, g, a, p)[0];
       const fst = featuredStatus(h);
       return '<a class="tp" href="' + gHref(L, g, "prediction") + '"><div class="lg">' + teamLogoT(a.ta) + teamLogoT(a.th) + '</div><div class="m"><div class="g">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + " · " + L + " · " + ptTime(g.date) + (isLockPick(L, g, p) ? ' · <b class="locktag">Lock</b>' : "") + '</div><div class="p">' + esc(pickLabel(L, g, p, a)) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="w">' + esc(projSentence(L, g, p, a)) + "</div>"
-        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(VERDICT(p) || RATING(p)) + "</small></div></a>";
+        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + (p.pulled ? '<div class="fstat"><span class="pulltag">Pulled · line moved</span></div>' : "") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(VERDICT(p) || RATING(p)) + "</small></div></a>";
     }).join("") + "</div>";
+  }
+
+  // v24.0: pick changes for the homepage boxes. Saved picks whose line has moved since we saved it,
+  // and picks the pre-game re-check pulled. Real saved data and the current line only.
+  function dayRowsAll(dayK) {
+    const out = [];
+    for (const L of LEAGUES) for (const g of ((D.getLeague(L) || {}).games || [])) {
+      if (ptKey(g.date) !== dayK) continue;
+      if (/CANCEL|POSTPONE/i.test(g.statusText || "")) continue;
+      const a = analyze(L, g); if (!a) continue;
+      out.push({ L, g, a, best: g.state === "pre" ? bestPick(a) : null });
+    }
+    return out;
+  }
+  function curLineFor(r, g) {
+    const o = g.odds; if (!o) return null;
+    if (r.market === "spread") { if (o.spreadHome == null) return null; return r.side === "home" ? o.spreadHome : -o.spreadHome; }
+    if (r.market === "total") return o.total == null ? null : o.total;
+    const v = r.side === "home" ? o.mlHome : o.mlAway; return v == null ? null : v;
+  }
+  const sgn = (x) => (x > 0 ? "+" : "") + x;
+  const impOf = (x) => (x == null ? null : x < 0 ? -x / (-x + 100) : 100 / (x + 100));
+  function moveWords(r, from, to, x) {
+    const gm = x ? x.a.ta.abbr + " @ " + x.a.th.abbr + " " : "";
+    if (r.market === "moneyline") return "Price moved: " + gm + (r.label || "") + " " + sgn(from) + " → " + sgn(to);
+    return "Line moved: " + gm + (r.label || "").replace(/\s*[+\-]?\d+(\.\d+)?$/, "") + " " + (r.market === "total" ? from : sgn(from)) + " → " + (r.market === "total" ? to : sgn(to));
+  }
+  function pickChanges(dayK) {
+    const R = window.EDGELINE_LIVE_RECORD || {};
+    const saved = Array.isArray(R.picks) ? R.picks : [];
+    const pulled = Array.isArray(R.pulledPicks) ? R.pulledPicks : [];
+    const games = {};
+    for (const x of dayRowsAll(dayK)) games[x.L + "|" + x.g.id] = x;
+    const think = [], buzz = [];
+    for (const r of pulled) {
+      const x = games[r.L + "|" + r.gid]; if (!x) continue;
+      const to = r.pulledLine != null ? r.pulledLine : curLineFor(r, x.g);
+      const head = (to != null && r.line != null && r.market !== "moneyline") || (to != null && r.odds != null && r.market === "moneyline")
+        ? moveWords(r, r.market === "moneyline" ? r.odds : r.line, to, x) + ", pick pulled"
+        : (r.label || "Our pick") + ": pick pulled";
+      const item = { L: x.L, g: x.g, a: x.a, gap: 99, head, line: (r.pulledReason || "") + (r.recommendedBeforePull ? " No longer recommended and not counted in the record." : " Not counted in the record.") };
+      (r.recommendedBeforePull ? think : buzz).push(item);
+    }
+    for (const r of saved) {
+      if (r.pulled || r.result === "V") continue;
+      const x = games[r.L + "|" + r.gid]; if (!x) continue;
+      const to = curLineFor(r, x.g); if (to == null) continue;
+      const from = r.market === "moneyline" ? r.odds : r.line;
+      if (from == null || from === to) continue;
+      let against = 0;
+      if (r.market === "spread") against = from - to;
+      else if (r.market === "total") against = r.side === "over" ? to - from : from - to;
+      else against = (impOf(to) - impOf(from)) * 100 / 3; // price in points of win chance, about 3 per point of spread
+      const dir = against > 0 ? "moved against our pick" : "moved in our favor";
+      const started = x.g.state !== "pre";
+      const tail = r.result ? ". Result: " + (r.result === "W" ? "Win" : r.result === "L" ? "Loss" : "Push") + "." : started ? ". Game started, pick stays as saved." : ". Pick stays as saved.";
+      const item = { L: x.L, g: x.g, a: x.a, gap: 50 + Math.abs(against), head: moveWords(r, from, to, x), line: (r.recommended ? "Recommended pick. " : "Our saved pick. ") + "It " + dir + tail, href: "prediction" };
+      (r.recommended && against >= 2 ? think : buzz).push(item);
+    }
+    think.sort((p, q) => q.gap - p.gap); buzz.sort((p, q) => q.gap - p.gap);
+    return { think, buzz };
   }
   function todayThink(tw) {
     if (!tw.length) return "";
-    return '<div class="sec tt"><h2>Think Twice</h2><span>Lines worth a second look</span></div><div class="trap">' + tw.map((t) => '<a class="tr" href="' + gHref(t.L, t.g, "matchup") + '"><div class="ic">?</div><div class="tb"><div class="g">' + esc(t.a.ta.abbr) + " @ " + esc(t.a.th.abbr) + " · " + t.L + " · " + ptTime(t.g.date) + '</div><div class="th">' + esc(t.head) + "</div><p>" + esc(t.line) + ' <span class="cue">See why ›</span></p></div></a>').join("") + "</div>";
+    return '<div class="sec tt"><h2>Think Twice</h2><span>Lines worth a second look</span></div><div class="trap">' + tw.map((t) => '<a class="tr" href="' + gHref(t.L, t.g, t.href || "matchup") + '"><div class="ic">?</div><div class="tb"><div class="g">' + esc(t.a.ta.abbr) + " @ " + esc(t.a.th.abbr) + " · " + t.L + " · " + ptTime(t.g.date) + '</div><div class="th">' + esc(t.head) + "</div><p>" + esc(t.line) + ' <span class="cue">See why ›</span></p></div></a>').join("") + "</div>";
   }
   function todayBuzz(bz) {
     if (!bz.length) return "";
-    return '<div class="sec"><h2>The Buzz</h2><span>Injuries that moved our stars</span></div><div class="buzz">' + bz.map((b) => '<a class="bz" href="' + gHref(b.L, b.g, "injuries") + '"><span class="ic2' + (b.up ? " up" : "") + '">' + (b.up ? "↑" : "↓") + "</span><p><b>" + esc(b.who) + (b.plural ? " are out" : " is out") + "</b>" + esc(b.teamTxt) + ", so we " + (b.up ? "raised " : "dropped ") + esc(b.bet) + ' <span class="ch' + (b.up ? " up" : "") + '">' + b.from + "★ → " + b.to + '★</span></p><span class="lk" aria-hidden="true">›</span></a>').join("") + "</div>";
+    return '<div class="sec"><h2>The Buzz</h2><span>' + (bz.some((b) => b.head) ? "Pick changes and line moves" : "Injuries that moved our stars") + '</span></div><div class="buzz">' + bz.map((b) => b.head ? '<a class="bz" href="' + gHref(b.L, b.g, b.href || "matchup") + '"><span class="dot' + (b.pulledItem ? "" : " up") + '"></span><p><b>' + esc(b.head) + "</b> · " + esc(b.line) + '</p><span class="lk" aria-hidden="true">›</span></a>' : '<a class="bz" href="' + gHref(b.L, b.g, "injuries") + '"><span class="ic2' + (b.up ? " up" : "") + '">' + (b.up ? "↑" : "↓") + "</span><p><b>" + esc(b.who) + (b.plural ? " are out" : " is out") + "</b>" + esc(b.teamTxt) + ", so we " + (b.up ? "raised " : "dropped ") + esc(b.bet) + ' <span class="ch' + (b.up ? " up" : "") + '">' + b.from + "★ → " + b.to + '★</span></p><span class="lk" aria-hidden="true">›</span></a>').join("") + "</div>";
   }
   const GVKEY = "edgeline.gamesView.v1";
   function gamesView() {
@@ -2288,7 +2387,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const hi = isRec(best);
       const live = g.state === "in";
       const t = live ? '<i class="livedot"></i>Live' : ptClock(g.date);
-      const side = live ? (g.away.score != null ? esc(g.away.abbr) + " " + esc(String(g.away.score)) + " – " + esc(g.home.abbr) + " " + esc(String(g.home.score)) : "In progress") : best ? esc(pickLabel(L, g, best, a)) : "";
+      const side = live ? (g.away.score != null ? esc(g.away.abbr) + " " + esc(String(g.away.score)) + " – " + esc(g.home.abbr) + " " + esc(String(g.home.score)) : "In progress") : best ? esc(pickLabel(L, g, best, a)) + (best.pulled ? " · Pulled" : "") : "";
       return '<a class="gr ' + (hi ? "hi" : "lo") + '" href="' + gHref(L, g, "matchup") + '"><span class="t">' + t + '</span><span class="g">' + teamLogoT(a.ta) + esc(a.ta.abbr) + "<span>@</span>" + teamLogoT(a.th) + esc(a.th.abbr) + '</span><span class="b">' + side + '</span><span class="s">' + (!live && best ? starsT(best.stars) : "") + "</span></a>";
     }).join("") + "</div>";
   }
@@ -2296,7 +2395,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return '<div class="gcards">' + rows.map(({ L, g, a, best }) => {
       const live = g.state === "in", hi = isRec(best);
       const tm = (s) => { const t = s === "home" ? a.th : a.ta; return '<div class="gg"' + tcStyle(L, t) + '><div class="t">' + teamLogoT(t) + "<b>" + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + "</small></div>" + (live && g[s].score != null ? '<div class="sc live-sc">' + esc(String(g[s].score)) + "</div>" : "") + "</div>"; };
-      const pk = live ? '<div class="gp"><span class="lbl">Live</span><b>' + esc(liveClockText(g.statusText) || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st">' + starsT(best.stars) + '</span><span class="rt">' + RATING(best) + "</span></div>" : "";
+      const pk = live ? '<div class="gp"><span class="lbl">Live</span><b>' + esc(liveClockText(g.statusText) || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st">' + starsT(best.stars) + '</span><span class="rt">' + RATING(best) + "</span>" + pulledTag(best) + "</div>" : "";
       return '<a class="gc" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="mb">' + L + " · Matchup ›</span></div>" + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
     }).join("") + "</div>";
   }
@@ -2351,8 +2450,10 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const rec = dayFeatured(dayK, rows);
     const hero = rec[0] || null;
     const tops = rec.slice(1, 4);
-    const tw = thinkTwice(rows);
-    const bz = buzzItems(rows);
+    const boxRows = dayRowsAll(dayK);
+    const chg = pickChanges(dayK);
+    const tw = chg.think.concat(thinkTwice(boxRows)).slice(0, 5);
+    const bz = chg.buzz.concat(buzzItems(boxRows)).slice(0, 6);
     const view = gamesView();
     const lgs = [...new Set(rows.map((r) => r.L))];
     let h = '<div class="today"><div class="wrap">';

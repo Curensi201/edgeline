@@ -2022,3 +2022,8 @@ body.today-page #scoreStrip{display:none}
 .tp-stat{margin:4px 0 0;font-size:12px}
 .fempty{margin:8px 0;padding:12px;border:1px dashed #2a313b;border-radius:12px;color:#a3abb7;font-size:13px}
 .hero-empty{padding:16px}
+/* v24.0: pulled picks */
+.pulltag{display:inline-block;font-size:11px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:999px;border:1px solid rgba(255,181,71,.55);color:#ffb547;background:rgba(255,181,71,.12);white-space:normal;vertical-align:middle}
+.pullnote{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.08);color:#e3e8ed;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.pullnote b{color:#ffb547}
+.today .hero .pullnote{position:relative;z-index:1}

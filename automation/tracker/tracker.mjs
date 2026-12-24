@@ -209,7 +209,7 @@ function priceVerdictOf(r) {
 function enforceValueCap(store, app) {
   const changed = [];
   for (const r of Object.values(store.picks || {})) {
-    if (r.result) continue; // graded: history, untouched
+    if (r.result || r.pulled) continue; // graded: history, untouched
     if (r.stars == null || r.stars <= 3) continue;
     if (priceVerdictOf(r) === "Good value") continue;
     const before = { stars: r.stars, recommended: !!r.recommended, isLock: !!r.isLock };
@@ -422,7 +422,9 @@ function buildBreakdowns(recs, app) {
 
 function buildExports(store, app) {
   ensureDirs();
-  const all = Object.values(store.picks).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const allStored = Object.values(store.picks).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const all = allStored.filter((r) => !r.pulled); // v24.0: pulled picks count in no record
+  const pulledPicks = allStored.filter((r) => r.pulled).map((r) => ({ id: r.id, L: r.L, gid: r.gid, date: r.date, localDate: r.localDate, away: r.away, home: r.home, market: r.market, side: r.side, line: r.line, odds: r.odds, label: r.label, stars: r.stars, verdict: r.verdict, recommendedBeforePull: !!r.recommendedBeforePull, pulled: true, pulledAt: r.pulledAt, pulledReason: r.pulledReason, pulledLine: r.pulledLine }));
   const recommended = all.filter((r) => r.recommended);
   const bestOnly = all.filter((r) => r.isBestPick);
 
@@ -475,6 +477,7 @@ function buildExports(store, app) {
     locks: buildLockBreakdown(all.filter((r) => r.isLock === true), app, all),
     bestPicksOnly: buildBreakdowns(bestOnly, app),
     picks: all,
+    pulledPicks,
     proofPicksMap,
   };
 
@@ -585,6 +588,73 @@ function buildExports(store, app) {
   atomicWrite(PICKS_CSV, [cols.join(","), ...rows].join("\r\n") + "\r\n");
 
   return record;
+}
+
+
+// v24.0 (Jonathan, Dec 23, 2026): pre-game re-check. Up until a game starts, every saved ungraded pick is
+// re-run on the current line and odds. A recommended pick is pulled when the line moved 2+ points against
+// our side (spreads and totals), when the moneyline price got at least 6 percentage points worse (about the
+// same as a 2-point spread move, since 1 point is worth roughly 3 points of win chance), or when the
+// re-checked pick is no longer recommended with Good value. A line move in our favor never pulls a pick.
+// Pulled picks are removed from recommended, never graded and left out of every record.
+const ML_PULL_GAP = 0.06;
+const impliedOf = (o) => (o == null ? null : o < 0 ? -o / (-o + 100) : 100 / (o + 100));
+const fmtLine = (x) => (x > 0 ? "+" + x : String(x));
+const fmtOdds = (x) => (x > 0 ? "+" + x : String(x));
+function lineAgainst(r, curLine) {
+  if (r.line == null || curLine == null) return 0;
+  if (r.market === "spread") return r.line - curLine; // picked side's line: smaller is worse
+  if (r.market === "total") return r.side === "over" ? curLine - r.line : r.line - curLine;
+  return 0;
+}
+async function recheckSavedPicks(store, app) {
+  const now = Date.now();
+  const pulled = [];
+  const games = {};
+  for (const L of LEAGUES) { try { for (const g of app.D.getLeague(L).games || []) games[L + "|" + g.id] = g; } catch {} }
+  for (const r of Object.values(store.picks)) {
+    if (r.result || r.pulled) continue;
+    if (new Date(r.date).getTime() <= now) continue; // started: left alone
+    const g = games[r.L + "|" + r.gid];
+    if (!g || g.state !== "pre" || !g.odds) continue;
+    let a = null;
+    try { a = app.analyze(r.L, g); } catch { a = null; }
+    if (!a || !a.picks) continue;
+    const cur = a.picks.find((p) => p.market === r.market);
+    if (!cur) continue;
+    const reasons = [];
+    let pulledLine = null;
+    if (r.market === "moneyline") {
+      const curOdds = cur.side === r.side ? cur.odds : null;
+      if (curOdds != null && r.odds != null) {
+        const worse = impliedOf(curOdds) - impliedOf(r.odds);
+        if (worse >= ML_PULL_GAP) { reasons.push("Price moved from " + fmtOdds(r.odds) + " to " + fmtOdds(curOdds)); pulledLine = curOdds; }
+      }
+    } else {
+      const curLine = cur.side === r.side ? cur.line : cur.line == null ? null : -cur.line;
+      const against = lineAgainst(r, curLine);
+      if (against >= 2) {
+        reasons.push(r.market === "total" ? "Line moved from " + r.line + " to " + curLine : "Line moved from " + fmtLine(r.line) + " to " + fmtLine(curLine));
+        pulledLine = curLine;
+      }
+    }
+    if (r.recommended) {
+      const verdict = app.VERDICT(cur);
+      const stillGood = cur.side === r.side && cur.stars >= 4 && !cur.noEdge && verdict === "Good value";
+      if (!stillGood) reasons.push(cur.side !== r.side ? "Re-check now leans the other side" : "Re-check no longer rates it a recommended pick with good value");
+    }
+    if (!reasons.length) continue;
+    r.pulled = true;
+    r.pulledAt = new Date().toISOString();
+    r.pulledReason = reasons.join(". ") + ".";
+    r.pulledLine = pulledLine;
+    if (r.recommended) { r.recommendedBeforePull = true; r.recommended = false; }
+    if (r.isLock) { r.isLock = false; }
+    pulled.push(r.id + ": " + r.pulledReason);
+  }
+  if (pulled.length) console.log("  [re-check] Pulled " + pulled.length + " pick(s): " + pulled.join("; "));
+  else console.log("  [re-check] No saved picks pulled.");
+  return pulled.length;
 }
 
 async function runSnapshot(app, opts) {
@@ -793,6 +863,8 @@ async function runSnapshot(app, opts) {
     report.leagues[L] = lRep;
   }
 
+  await recheckSavedPicks(store, app);
+
   // Backfill the Lock flag onto picks recorded before the Lock tier existed.
   // Only games that have not started; only Lock fields are added; nothing else changes.
   const backfill = { checked: 0, flagged: 0, locks: 0, skippedStarted: 0, skippedNoGameData: 0 };
@@ -925,6 +997,7 @@ async function runGrade(app) {
     const as = a && a.score != null ? Number(a.score) : NaN;
 
     for (const r of recs) {
+      if (r.pulled) continue; // v24.0: pulled picks are never graded
       if (!r.result && !isNaN(hs) && !isNaN(as)) {
         const g = app.gradeOne(r, hs, as);
         Object.assign(r, g);
