@@ -167,7 +167,25 @@
     return A().rest("/rest/v1/waitlist?select=id&user_id=eq." + encodeURIComponent(u.id)).then(function (rows) { wl.state = "ok"; wl.on = !!(rows && rows.length); }, function () { wl.state = "missing"; })
       .then(function () { paintPro(); });
   }
-  function proCard() {
+  // v24.4: Locks are FREE for now. The big "Locks · Pro · Preview" box is replaced by one slim line that links to Proof.
+  // The Pro tier comes later: set LOCKS_PRO_GATE to true to bring the Pro preview box back (proCardPro below, kept unchanged).
+  var LOCKS_PRO_GATE = false;
+  function lockLine() {
+    var R = window.EDGELINE_LIVE_RECORD; if (!R || !R.locks || !R.locks.overall) return "";
+    var rec = lockRecord(); if (!rec) return "";
+    var r = rec.w + "-" + rec.l + (rec.p ? "-" + rec.p : "");
+    var last = lastLocks(2);
+    var parts = ['<span class="lsl-k">Locks</span> <b>' + r + "</b>"];
+    if (rec.graded && rec.units != null) parts.push('<b class="' + (rec.units > 0 ? "up" : rec.units < 0 ? "down" : "") + '">' + unitsTxt(rec.units) + "</b>");
+    last.forEach(function (p) { parts.push('<span class="lsl-r ' + p.result + '"><b>' + p.result + "</b> " + esc(p.label) + "</span>"); });
+    var now = Date.now();
+    var up = (R.picks || []).filter(function (p) { return p.isLock && !p.result && new Date(p.date).getTime() > now; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    up.slice(0, 2).forEach(function (p) { parts.push('<span class="lsl-r up"><b>Lock</b> ' + esc(p.label) + "</span>"); });
+    var lg = (location.hash.match(/^#\/(NFL|NBA|MLB|NHL)/) || [])[1] || "NFL";
+    return '<a class="lockline" href="#/' + lg + '/proof" aria-label="Locks record, opens the Proof page"><span class="lsl-t">' + parts.join('<span class="lsl-d"> · </span>') + '</span><span class="lsl-go">Proof ›</span></a>';
+  }
+  function proCard() { return LOCKS_PRO_GATE ? proCardPro() : lockLine(); }
+  function proCardPro() {
     var rec = lockRecord();
     var stats = "";
     if (rec && rec.graded) {
@@ -228,7 +246,7 @@
   }
   function paintPro() {
     var r = routeInfo(), app = document.getElementById("app"); if (!app) return;
-    var old = app.querySelector(".procard");
+    var old = app.querySelector(".procard, .lockline");
     if (!LEAGUES.includes(r.L) || r.view !== "odds") { if (old) old.remove(); return; }
     var html = proCard();
     if (old && old._sig === html) return;

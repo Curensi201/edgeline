@@ -93,6 +93,8 @@
     return (global.EDGELINE_TRENDS && global.EDGELINE_TRENDS.leagues && global.EDGELINE_TRENDS.leagues[L]) || null;
   }
 
+  // v24.4 standing rule: a trend shows only when it stands out: over 60% in its direction on at least 10 games.
+  const stands = (t) => (t.n || 0) >= 10 && (t.pct == null || t.pct > 60);
   function matchGame(L, g, a) {
     const ld = getLeagueData(L);
     if (!ld || !ld.trends || !g) return [];
@@ -231,7 +233,7 @@
       }
       dedup.push(t);
     }
-    return dedup;
+    return dedup.filter(stands); // v24.4: only trends that stand out (over 60% on 10+ games)
   }
 
   // v17: plain-words markers for current trends: this season's record and the last 5 times it came up.
@@ -346,7 +348,7 @@
       if (cur) meta.push('<span class="tgm' + tagCls(cur) + '">' + SEASON_WORD[L] + " " + cur[0] + "-" + cur[1] + "</span>");
       if (l5 && !cold) meta.push('<span class="tgm' + tagCls(l5) + '">Last ' + t.last5.n + ": " + l5[0] + "-" + l5[1] + "</span>");
       if (cold) meta.push('<span class="tgm cold">Cold lately · ' + l5[0] + "-" + l5[1] + " last " + t.last5.n + "</span>");
-      if (t.n < 20) meta.push('<span class="tgm">Smaller sample: ' + t.n + " games</span>");
+      // v24.4: "Smaller sample" note removed (the game count is already shown)
       const relTag = r ? '<span class="tgm ' + (r.agrees ? "win" : "against") + '">' + (r.agrees ? "Agrees with" : "Goes against") + " our " + esc(r.lab) + " pick</span>" : "";
       const txt = t.market === "OU" && t.dir === "under" ? t.text : t.text;
       return '<div class="tg' + (cold ? " cold" : "") + '"><div class="tg-rec">' + esc(dirRec(t)) + "<small>" + t.pct + "% · " + t.n + (t.market === "OU" ? " decided games" : " games") + "</small></div>"
@@ -369,7 +371,7 @@
     const fHeld = !!ui.trHeld;
     const lim = ui.trLimit || 30;
 
-    let list = ld.trends.slice();
+    let list = ld.trends.filter(stands); // v24.4
     if (fTeam !== "all") list = list.filter((t) => t.team === fTeam);
     if (fMkt === "streak") list = list.filter((t) => t.streak);
     else if (fMkt !== "all") list = list.filter((t) => t.market === fMkt);

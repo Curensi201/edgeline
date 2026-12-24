@@ -2099,3 +2099,40 @@ body.today-page #scoreStrip{display:none}
 .uw-tag{background:#1b1f26;border:1px solid rgba(255,181,71,.5);border-left:3px solid #ffb547;border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.45}
 .uw-tag b{color:#ffb547;margin-right:4px}
 .uw-tag span{color:#d5dbe2}
+
+/* v24.4: Confidence label on stars, Odds tag, slim Locks line, Today top prop picks, player links */
+.conf-k{font-family:var(--body,inherit);font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--muted);text-transform:none;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.stars.conf{white-space:nowrap}
+.ochip .ok-k{font-weight:700;opacity:.8;margin-right:3px}
+.pk-verdict.ochip .pk-vv{font-size:15px;text-transform:none}
+.tp .s .vchip{display:inline-block;margin-top:4px;font-size:11px;white-space:nowrap}
+.hero .hb .vchip{margin-left:6px;white-space:nowrap}
+.lockline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 var(--gap,12px);padding:8px 12px;border:1px solid #252c35;border-radius:10px;background:#14171c;color:var(--ink);font-size:14px;line-height:1.45;text-decoration:none}
+.lockline:hover{text-decoration:none;border-color:var(--accent)}
+.lsl-t{min-width:0;overflow-wrap:anywhere}
+.lsl-k{font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;font-size:12px}
+.lsl-d{color:var(--muted)}
+.lsl-r b{color:var(--muted)}
+.lsl-r.W b{color:var(--pos)}
+.lsl-r.L b{color:var(--neg, #ff6b6b)}
+.lsl-r.up b{color:var(--accent)}
+.lsl-go{color:var(--accent);font-weight:700;white-space:nowrap}
+.lockline .up{color:var(--pos)}.lockline .down{color:var(--neg,#ff6b6b)}
+.tprops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tpp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:9px 11px;border:1px solid #252c35;border-radius:10px;background:#14171c;color:var(--ink);text-decoration:none;min-width:0}
+.tpp:hover{text-decoration:none;border-color:var(--accent)}
+.tpp-p{font-weight:800}
+.tpp-l{grid-column:1;font-weight:700}
+.tpp-m{grid-column:1;color:var(--muted);font-size:12px}
+.tpp-s{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;font-size:12px}
+.tpp-s .vchip{font-size:11px;white-space:nowrap}
+.tprops-more{margin:6px 0 4px;text-align:right;font-size:13px}
+@media(max-width:700px){.tprops{grid-template-columns:minmax(0,1fr)}}
+a.plink{color:inherit;text-decoration:underline;text-decoration-color:rgba(180,230,60,.45);text-underline-offset:2px}
+a.plink:hover{color:var(--accent)}
+@media(max-width:420px){.top .tabs a{font-size:12.5px;padding-left:2px;padding-right:2px;letter-spacing:.2px}}
+/* v24.4: narrow Stars column in list tables stacks the Confidence label above the stars */
+.stcell .stars.conf{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.stcell .conf-k{margin-right:0;font-size:10px}
+.today .gr .s.stcell{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.today .gr .s.stcell .conf-k{margin-right:0;font-size:9.5px;letter-spacing:0}

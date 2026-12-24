@@ -16,7 +16,7 @@
     "ML": ["Moneyline", "A bet on who wins the game, no spread."],
     "EV": ["Expected value", "Average profit or loss per 1 unit bet if the model's probability is right. Positive = good price."],
     "Key number": ["Key number", "A final margin NFL games land on often, mostly 3 and 7 (also 6, 10, 14). A spread half a point either side of one decides a lot of bets."],
-    "Factor lean": ["Factor lean (0-100)", "How strongly EdgeLine's factors agree on a side. It is not a win chance. Stars also depend on value at the price."],
+    "Factor lean": ["Factor lean (0-100)", "How strongly EdgeLine's factors agree on a side. It is not a win chance. Stars show confidence; the Odds tag shows the price."],
     "Break-even": ["Break-even chance", "How often a bet at this price must win just to not lose money over time. -110 needs about 52.4%."],
     "RLM": ["Reverse line movement", "Most tickets are on one side but the line moves the other way."],
     "B2B": ["Back-to-back", "Playing on consecutive days."],

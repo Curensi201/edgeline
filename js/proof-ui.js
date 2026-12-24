@@ -11,7 +11,7 @@
   const TIER_META = {
     recommended: {
       name: "Recommended",
-      desc: "Our 4+ star picks with positive value at the price (picks saved before v22 used 3+ stars).",
+      desc: "Our 4+ star picks with Odds: Good price (picks saved before v22 used 3+ stars).",
       filter: (r) => !!r.recommended,
     },
     locks: {
