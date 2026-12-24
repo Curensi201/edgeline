@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T01:22:57.743Z",
+  "generatedAt": "2026-12-24T01:23:50.682Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-23T22:54:26.865Z",
-  "lastGradeAt": "2026-12-23T22:54:25.433Z",
+  "lastSnapshotAt": "2026-12-24T01:23:50.586Z",
+  "lastGradeAt": "2026-12-24T01:23:48.616Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD+PB + v23.5 star rule: 5 stars, or 4 stars with at least one stacking-layer plus (player depth or public betting) + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative. 3 stars or lower can never be a Lock.",
