@@ -2032,3 +2032,12 @@ body.today-page #scoreStrip{display:none}
 .top .topin{flex-wrap:wrap}
 .today .cols > .main,.today .cols > .side{min-width:0}
 @media (min-width:901px){.today .cols{grid-template-columns:minmax(0,1fr) minmax(0,384px)}.today .tops{grid-template-columns:repeat(3,minmax(0,1fr))}.today .tp{min-width:0}}
+/* v24.1: Records, splits & team stats opens full width in side-by-side groups on desktop/laptop; phones stay one column. */
+.mxrgs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.mxrg{min-width:0}
+.mxrg-t{font-family:var(--head);font-weight:800;font-size:15px;letter-spacing:.4px;color:var(--muted);margin:2px 0 4px}
+.mxrg .mxrec{width:100%}
+.mxrg .mxrec td:first-child{white-space:normal}
+@media (min-width:601px){.mxrgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.mxrgs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mxrg-stack{display:grid;gap:12px;align-content:start;min-width:0}
