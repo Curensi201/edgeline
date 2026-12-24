@@ -2031,7 +2031,7 @@ body.today-page #scoreStrip{display:none}
 /* v24.1: fit every screen width, same layout. Top bar may wrap onto a second row instead of pushing past the edge; homepage columns and Top picks may shrink below their content width. */
 .top .topin{flex-wrap:wrap}
 .today .cols > .main,.today .cols > .side{min-width:0}
-@media (min-width:901px){.today .cols{grid-template-columns:minmax(0,1fr) minmax(0,384px)}.today .tops{grid-template-columns:repeat(3,minmax(0,1fr))}.today .tp{min-width:0}}
+@media (min-width:901px){.today .cols{grid-template-columns:minmax(0,1fr) minmax(0,384px)}.today .tops{grid-template-columns:minmax(0,1fr)}.today .tp{min-width:0}}
 /* v24.1: Records, splits & team stats opens full width in side-by-side groups on desktop/laptop; phones stay one column. */
 .mxrgs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
 .mxrg{min-width:0}
@@ -2136,3 +2136,5 @@ a.plink:hover{color:var(--accent)}
 .stcell .conf-k{margin-right:0;font-size:10px}
 .today .gr .s.stcell{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
 .today .gr .s.stcell .conf-k{margin-right:0;font-size:9.5px;letter-spacing:0}
+/* v24.5: Top picks shows upcoming picks from any day; keep the same one-column rows on desktop as on phones */
+.today .tp .g .tpd{display:block}

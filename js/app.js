@@ -2455,12 +2455,24 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       + (pr && pr.projAway != null ? '<div class="proj"><div><small>Our projected score</small><b>' + esc(a.ta.abbr) + " " + f1(pr.projAway) + " · " + esc(a.th.abbr) + " " + f1(pr.projHome) + '</b></div><div><small>Line</small><b>' + esc(lineTxt) + "</b></div></div>" : "")
       + "</a>";
   }
+  // v24.5: homepage Top picks / Top prop picks look at every upcoming game that hasn't started, any day.
+  const notStarted = (g) => g.state === "pre" && new Date(g.date).getTime() > Date.now() && !/CANCEL|POSTPONE/i.test(g.statusText || "");
+  const topDayLabel = (iso) => ptKey(iso) === ptKey(new Date().toISOString()) ? "Today" : ptDay(iso);
+  function upcomingRec() {
+    const rows = [];
+    for (const L of LEAGUES) for (const g of ((D.getLeague(L) || {}).games || [])) {
+      if (!notStarted(g)) continue;
+      const a = analyze(L, g); if (!a) continue;
+      rows.push({ L, g, a, best: bestPick(a) });
+    }
+    return rankRec(rows);
+  }
   function todayTops(list, anyFeatured) {
-    if (!list.length) return anyFeatured ? "" : '<div class="sec"><h2>' + "Top picks" + '</h2><span>Recommended · 4★+</span></div><div class="tops"><div class="fempty">No other recommended picks for this day.</div></div>';
+    if (!list.length) return ""; // v24.5: hidden only when no upcoming recommended pick exists
     return '<div class="sec"><h2>' + "Top picks" + '</h2><span>Recommended · 4★+</span></div><div class="tops">' + list.map((h) => { const { L, g, a, p } = h;
       const tr = supportTrends(L, g, a, p)[0];
       const fst = featuredStatus(h);
-      return '<a class="tp" href="' + gHref(L, g, "prediction") + '"><div class="lg">' + teamLogoT(a.ta) + teamLogoT(a.th) + '</div><div class="m"><div class="g">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + " · " + L + " · " + ptTime(g.date) + (isLockPick(L, g, p) ? ' · <b class="locktag">Lock</b>' : "") + '</div><div class="p">' + esc(pickLabel(L, g, p, a)) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="w">' + esc(projSentence(L, g, p, a)) + "</div>"
+      return '<a class="tp" href="' + gHref(L, g, "prediction") + '"><div class="lg">' + teamLogoT(a.ta) + teamLogoT(a.th) + '</div><div class="m"><div class="g">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + " · " + L + '<span class="tpd">' + topDayLabel(g.date) + " · " + ptTime(g.date).replace(/ /g, "\u00a0") + "</span>" + (isLockPick(L, g, p) ? ' · <b class="locktag">Lock</b>' : "") + '</div><div class="p">' + esc(pickLabel(L, g, p, a)) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="w">' + esc(projSentence(L, g, p, a)) + "</div>"
         + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + (p.pulled ? '<div class="fstat"><span class="pulltag">Pulled · line moved</span></div>' : "") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(RATING(p)) + "</small>" + (oddsShown(p) ? verdictChip(p) : "") + "</div></a>";;
     }).join("") + "</div>";
   }
@@ -2607,14 +2619,14 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       let pp = []; try { pp = buildPropPicks(L); } catch (e) { pp = []; }
       for (const r of pp) {
         if (r.g.state !== "pre" || r.p.stars < 4 || r.p.priceSrc !== "real" || VERDICT(r.p) !== "Good value") continue;
-        if (dayK && dkey(r.g.date) !== dayK && !slateHas(dayK, L, r.g)) continue;
+        if (!notStarted(r.g)) continue; // v24.5: any upcoming game, not only the slate day
         list.push(Object.assign({ L }, r));
       }
     }
     if (!list.length) return "";
-    list.sort((x, y) => y.p.stars - x.p.stars || y.p.score - x.p.score);
+    list.sort((x, y) => y.p.stars - x.p.stars || x.g.date.localeCompare(y.g.date) || y.p.score - x.p.score);
     const top = list.slice(0, 4);
-    return '<div class="sec tprops-h"><h2>Top prop picks</h2><span>Recommended · 4★+ · Good price</span></div><div class="tprops">' + top.map((r) => '<a class="tpp" href="#/' + r.L + '/game/' + r.g.id + '/props"><span class="tpp-p">' + esc(r.log.name) + '</span> <span class="tpp-l">' + (r.p.side === "over" ? "Over " : "Under ") + r.p.line + " " + esc(UNIT[r.x.key] || "") + ' <small>(' + odds(r.p.odds) + ')</small></span><span class="tpp-m">' + esc(r.tm.abbr) + " · " + r.L + " · " + esc(r.x.label) + '</span><span class="tpp-s">' + stars(r.p.stars) + verdictChip(r.p) + "</span></a>").join("") + '</div><div class="tprops-more"><a href="#/' + top[0].L + '/proppicks">See all prop picks ›</a></div>';
+    return '<div class="sec tprops-h"><h2>Top prop picks</h2><span>Recommended · 4★+ · Good price</span></div><div class="tprops">' + top.map((r) => '<a class="tpp" href="#/' + r.L + '/game/' + r.g.id + '/props"><span class="tpp-p">' + esc(r.log.name) + '</span> <span class="tpp-l">' + (r.p.side === "over" ? "Over " : "Under ") + r.p.line + " " + esc(UNIT[r.x.key] || "") + ' <small>(' + odds(r.p.odds) + ')</small></span><span class="tpp-m">' + esc(r.tm.abbr) + " · " + r.L + " · " + topDayLabel(r.g.date) + " · " + esc(r.x.label) + '</span><span class="tpp-s">' + stars(r.p.stars) + verdictChip(r.p) + "</span></a>").join("") + '</div><div class="tprops-more"><a href="#/' + top[0].L + '/proppicks">See all prop picks ›</a></div>';
   }
   function slateHas(dayK, L, g) { try { return slateGames(dayK, true).some((x) => x.L === L && x.g.id === g.id); } catch (e) { return false; } }
 
@@ -2623,7 +2635,9 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const rows = slateGames(dayK, true);
     const rec = dayFeatured(dayK, rows);
     const hero = rec[0] || null;
-    const tops = rec.slice(1, 4);
+    // v24.5: Top picks = best upcoming recommended picks (any day), highest stars first, then soonest start; same max of 3.
+    const heroKey = hero && hero.g.state === "pre" && !hero.pulled ? hero.L + "|" + hero.g.id : "";
+    const tops = upcomingRec().filter((h) => h.L + "|" + h.g.id !== heroKey).sort((x, y) => y.p.stars - x.p.stars || x.g.date.localeCompare(y.g.date)).slice(0, 3);
     const boxRows = dayRowsAll(dayK);
     const chg = pickChanges(dayK);
     const uwItems = [];
