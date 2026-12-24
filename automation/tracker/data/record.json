@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T22:54:26.966Z",
+  "generatedAt": "2026-12-24T01:21:11.909Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
   "lastSnapshotAt": "2026-12-23T22:54:26.865Z",
   "lastGradeAt": "2026-12-23T22:54:25.433Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
-    "lockRule": "R5+PD+PB: recommended (3+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative",
+    "lockRule": "R5+PD+PB + v23.5 star rule: 5 stars, or 4 stars with at least one stacking-layer plus (player depth or public betting) + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative. 3 stars or lower can never be a Lock.",
     "publicBetsRule": "Public betting layer (js/public-bets.js): plus = money % on our side is at least 10 points above bets % and money % is over 50 (+1 star when the price has value); minus = our side has 35% or less of both bets and money, and money is not above bets (-1 star, min 1, blocks Lock). Player depth and public betting together can move stars by at most 2. Source: DraftKings Sportsbook splits (DK Network), fallback Action Network.",
     "recommendedRule": "4+ stars with positive expected value from v22 on (matches the web app Proof page). Picks saved before v22 used 3+ stars and keep their original Recommended flag.",
     "allPicksRule": "Every pre-game spread, moneyline, and total pick produced by EdgeLine's model at snapshot time, never overwritten."
@@ -1110,30 +1110,30 @@
     }
   },
   "locks": {
-    "rule": "R5+PD+PB: recommended (3+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative",
+    "rule": "R5+PD+PB + v23.5 star rule: 5 stars, or 4 stars with at least one stacking-layer plus (player depth or public betting) + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative. 3 stars or lower can never be a Lock.",
     "flagged": 372,
     "notFlagged": 0,
     "overall": {
-      "total": 3,
-      "graded": 2,
-      "pending": 1,
+      "total": 1,
+      "graded": 1,
+      "pending": 0,
       "voided": 0,
-      "w": 2,
+      "w": 1,
       "l": 0,
       "p": 0,
-      "units": 1.69,
+      "units": 0.8,
       "winPct": 100,
-      "roiPct": 84.5,
+      "roiPct": 80,
       "clv": {
-        "n": 2,
-        "beat": 2,
+        "n": 1,
+        "beat": 1,
         "same": 0,
         "missing": 0,
         "waiting": 0
       },
-      "breakEvenPct": 54.19,
+      "breakEvenPct": 55.56,
       "standardBreakEvenPct": 52.4,
-      "winPctVsBreakEven": 45.81
+      "winPctVsBreakEven": 44.44
     },
     "byLeague": {
       "NFL": {
@@ -1159,26 +1159,26 @@
         "winPctVsBreakEven": null
       },
       "NBA": {
-        "total": 2,
-        "graded": 1,
-        "pending": 1,
+        "total": 0,
+        "graded": 0,
+        "pending": 0,
         "voided": 0,
-        "w": 1,
+        "w": 0,
         "l": 0,
         "p": 0,
-        "units": 0.89,
-        "winPct": 100,
-        "roiPct": 89,
+        "units": 0,
+        "winPct": null,
+        "roiPct": null,
         "clv": {
-          "n": 1,
-          "beat": 1,
+          "n": 0,
+          "beat": 0,
           "same": 0,
           "missing": 0,
           "waiting": 0
         },
-        "breakEvenPct": 52.83,
+        "breakEvenPct": null,
         "standardBreakEvenPct": 52.4,
-        "winPctVsBreakEven": 47.17
+        "winPctVsBreakEven": null
       },
       "NHL": {
         "total": 1,
@@ -1227,26 +1227,26 @@
     },
     "byMarket": {
       "spread": {
-        "total": 3,
-        "graded": 2,
-        "pending": 1,
+        "total": 1,
+        "graded": 1,
+        "pending": 0,
         "voided": 0,
-        "w": 2,
+        "w": 1,
         "l": 0,
         "p": 0,
-        "units": 1.69,
+        "units": 0.8,
         "winPct": 100,
-        "roiPct": 84.5,
+        "roiPct": 80,
         "clv": {
-          "n": 2,
-          "beat": 2,
+          "n": 1,
+          "beat": 1,
           "same": 0,
           "missing": 0,
           "waiting": 0
         },
-        "breakEvenPct": 54.19,
+        "breakEvenPct": 55.56,
         "standardBreakEvenPct": 52.4,
-        "winPctVsBreakEven": 45.81
+        "winPctVsBreakEven": 44.44
       },
       "moneyline": {
         "total": 0,
@@ -1273,22 +1273,6 @@
     },
     "picks": [
       {
-        "id": "NBA|401910185|spread",
-        "L": "NBA",
-        "localDate": "2026-12-23",
-        "date": "2026-12-24T03:00Z",
-        "game": "DAL @ SAC",
-        "label": "DAL -5.5",
-        "line": -5.5,
-        "odds": -110,
-        "stars": 3,
-        "modelEdge": 0.016,
-        "restPicked": 4,
-        "restOpp": 2,
-        "result": null,
-        "units": null
-      },
-      {
         "id": "NHL|401892983|spread",
         "L": "NHL",
         "localDate": "2026-12-22",
@@ -1303,22 +1287,6 @@
         "restOpp": 2,
         "result": "W",
         "units": 0.8
-      },
-      {
-        "id": "NBA|401910132|spread",
-        "L": "NBA",
-        "localDate": "2026-12-17",
-        "date": "2026-12-18T02:00Z",
-        "game": "ATL @ DEN",
-        "label": "ATL +4.5",
-        "line": 4.5,
-        "odds": -112,
-        "stars": 3,
-        "modelEdge": 0.442,
-        "restPicked": 3,
-        "restOpp": 2,
-        "result": "W",
-        "units": 0.89
       }
     ]
   },
@@ -3273,8 +3241,8 @@
       "close": null,
       "closeChecked": false,
       "closeAt": null,
-      "isLock": true,
-      "lockReason": "Lock: recommended side pick, projected score agrees, rest advantage 2 day(s)",
+      "isLock": false,
+      "lockReason": "Not a Lock under the current Lock rule: not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
       "lockInputs": {
         "rule": "R5",
         "recommended": false,
@@ -3290,7 +3258,8 @@
         "prevGameHome": "2026-12-22T00:00Z",
         "prevGameAway": "2026-12-20T01:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
+      },
+      "lockRemovedAt": "2026-12-24T01:20:59.322Z"
     },
     {
       "id": "NBA|401910185|total",
@@ -43984,8 +43953,8 @@
       },
       "closeChecked": true,
       "closeAt": "2026-12-18T16:18:56.337Z",
-      "isLock": true,
-      "lockReason": "Lock: recommended side pick, projected score agrees, rest advantage 1 day(s)",
+      "isLock": false,
+      "lockReason": "Not a Lock under the current Lock rule: not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
       "lockInputs": {
         "rule": "R5",
         "recommended": true,
@@ -44002,7 +43971,8 @@
         "prevGameAway": "2026-12-15T02:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       },
-      "lockFlaggedAt": "2026-12-17T23:09:14.277Z"
+      "lockFlaggedAt": "2026-12-17T23:09:14.277Z",
+      "lockRemovedAt": "2026-12-24T01:20:59.322Z"
     },
     {
       "id": "NBA|401910132|total",

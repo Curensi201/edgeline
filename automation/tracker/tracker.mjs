@@ -108,7 +108,7 @@ function round2(n) {
 // from live ESPN team schedules, using the same Eastern game-day convention (UTC-5) as the
 // Lock backtest in /workspace/edgeline-locks. If rest can't be determined, isLock = false.
 // ---------------------------------------------------------------------------
-const LOCK_RULE = "R5+PD+PB: recommended (3+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative";
+const LOCK_RULE = "R5+PD+PB + v23.5 star rule: 5 stars, or 4 stars with at least one stacking-layer plus (player depth or public betting) + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative. 3 stars or lower can never be a Lock.";
 const PUBLIC_BETS_RULE = "Public betting layer (js/public-bets.js): plus = money % on our side is at least 10 points above bets % and money % is over 50 (+1 star when the price has value); minus = our side has 35% or less of both bets and money, and money is not above bets (-1 star, min 1, blocks Lock). Player depth and public betting together can move stars by at most 2. Source: DraftKings Sportsbook splits (DK Network), fallback Action Network.";
 const PUBLIC_SPLITS_FILE = path.join(DATA_DIR, "public-splits.json");
 
@@ -198,6 +198,40 @@ function modelEdgeFromStored(r, app) {
   return rd(clamp((app.M.phi((r.proj.total - r.line) / c.sigmaT) - 0.5) * 0.4 * 10) * sign);
 }
 
+// v23.5 Lock star rule. Returns the list of failed star conditions (empty = passes).
+function lockStarFails(rec) {
+  const fails = [];
+  const stars = Number(rec.stars);
+  const recommended = rec.recommended !== false && stars >= 4 && !rec.noEdge;
+  if (!recommended) fails.push("not a recommended pick (needs 4+ stars and positive value)");
+  if (!(stars >= 5)) {
+    if (stars === 4) {
+      const plus = (rec.playerDepth && rec.playerDepth.direction === "plus") || (rec.publicBets && rec.publicBets.direction === "plus");
+      if (!plus) fails.push("4-star pick with no stacking-layer plus (player depth or public betting)");
+    } else {
+      fails.push((Number.isFinite(stars) ? stars : "?") + "-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)");
+    }
+  }
+  return fails;
+}
+
+// v23.5: a Lock flag, once set, is never recomputed, so re-check stored Locks against the star rule on every
+// run. A stored Lock that breaks it is unflagged (only the Lock fields change; grading fields are untouched).
+function enforceLockRule(store) {
+  const changed = [];
+  for (const r of Object.values(store.picks || {})) {
+    if (r.isLock !== true) continue;
+    const fails = lockStarFails(r);
+    if (!fails.length) continue;
+    r.isLock = false;
+    r.lockReason = "Not a Lock under the current Lock rule: " + fails.join("; ");
+    r.lockRemovedAt = new Date().toISOString();
+    changed.push(r.id);
+  }
+  if (changed.length) console.log("  [locks] Unflagged " + changed.length + " stored Lock(s) that break the Lock star rule: " + changed.join(", "));
+  return changed;
+}
+
 async function computeLock(L, app, game, rec, modelEdge, modelEdgeSrc) {
   const [rh, ra] = await Promise.all([
     restDaysFor(L, app, game.home?.id, rec.home, game),
@@ -224,7 +258,10 @@ async function computeLock(L, app, game, rec, modelEdge, modelEdgeSrc) {
     restSrc: "ESPN team schedule, calendar days between games (Eastern game day)",
   };
   const fails = [];
-  if (!(rec.stars >= 3 && !rec.noEdge)) fails.push("not a recommended pick (needs 3+ stars and positive value)"); // v22: Lock keeps its own 3+ star test, unchanged
+  // v23.5 Lock rule (Jonathan, Dec 21 + Dec 23, 2026): a Lock is 5 stars, or 4 stars with at least one
+  // stacking-layer plus (player depth or public betting). It must also be recommended (4+ stars, positive value).
+  // 3 stars or lower can never be a Lock. Uses the pick's final stored stars.
+  fails.push(...lockStarFails(rec));
   if (rec.playerDepth && rec.playerDepth.direction === "minus") fails.push("player depth works against this pick (" + rec.playerDepth.summary + ")");
   if (rec.publicBets && rec.publicBets.direction === "minus") fails.push("public betting works against this pick (" + (rec.publicBets.summary || "public clearly against our side") + ")");
   if (rec.market === "total") fails.push("totals are never Locks");
@@ -535,6 +572,7 @@ async function runSnapshot(app, opts) {
     console.log(`  [public bets] fetch failed (${e.message}); using the last saved splits file if it is fresh enough`);
   }
   const store = loadStore();
+  const lockRuleFixed = enforceLockRule(store);
 
   const report = {
     at: now.toISOString(),
@@ -766,6 +804,7 @@ async function runGrade(app) {
   const now = new Date();
   console.log(`[grade] Starting at ${now.toISOString()}`);
   const store = loadStore();
+  const lockRuleFixed = enforceLockRule(store);
   const picks = Object.values(store.picks);
 
   if (!picks.length) {
@@ -915,6 +954,8 @@ function printSection(title, blk) {
 
 function runSummary(app) {
   const store = loadStore();
+  const lockRuleFixed = enforceLockRule(store);
+  if (lockRuleFixed.length) saveStore(store);
   const record = buildExports(store, app);
 
   console.log("EdgeLine Sports — Headless Model Track Record");

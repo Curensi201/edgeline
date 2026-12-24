@@ -929,8 +929,8 @@
       },
       "closeChecked": true,
       "closeAt": "2026-12-18T16:18:56.337Z",
-      "isLock": true,
-      "lockReason": "Lock: recommended side pick, projected score agrees, rest advantage 1 day(s)",
+      "isLock": false,
+      "lockReason": "Not a Lock under the current Lock rule: not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
       "lockInputs": {
         "rule": "R5",
         "recommended": true,
@@ -947,7 +947,8 @@
         "prevGameAway": "2026-12-15T02:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       },
-      "lockFlaggedAt": "2026-12-17T23:09:14.277Z"
+      "lockFlaggedAt": "2026-12-17T23:09:14.277Z",
+      "lockRemovedAt": "2026-12-24T01:20:59.322Z"
     },
     "NBA|401910132|moneyline": {
       "id": "NBA|401910132|moneyline",
@@ -44171,8 +44172,8 @@
       "close": null,
       "closeChecked": false,
       "closeAt": null,
-      "isLock": true,
-      "lockReason": "Lock: recommended side pick, projected score agrees, rest advantage 2 day(s)",
+      "isLock": false,
+      "lockReason": "Not a Lock under the current Lock rule: not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
       "lockInputs": {
         "rule": "R5",
         "recommended": false,
@@ -44188,7 +44189,8 @@
         "prevGameHome": "2026-12-22T00:00Z",
         "prevGameAway": "2026-12-20T01:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
+      },
+      "lockRemovedAt": "2026-12-24T01:20:59.322Z"
     },
     "NBA|401910185|moneyline": {
       "id": "NBA|401910185|moneyline",
