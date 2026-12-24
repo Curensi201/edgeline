@@ -370,7 +370,7 @@
         <tr><td>Opening line</td><td>${bookCell(L, g, { spreadHome: o.open.spreadHome, total: o.open.total, mlHome: o.open.mlHome, mlAway: o.open.mlAway }, "merged", true)}</td></tr>
         <tr><td>Current line</td><td>${bookCell(L, g, o, "merged", true)}</td></tr>
         </tbody></table>
-        <p class="note">Opening and current lines are real sportsbook lines. Half, quarter and period lines are not in the free data.</p></div></details>` : "";
+        <p class="note">Opening and current lines are real betting lines. Half, quarter and period lines are not in the free data.</p></div></details>` : "";
     const pickLine = best ? `<div class="gc-pick"><span class="lbl">Our pick</span><b>${esc(pickLabel(L, g, best, a))}</b> ${stars(best.stars)}<span class="muted">${RATING(best)}</span> ${pulledTag(best)}</div>` : g.state === "pre" ? `<div class="gc-pick muted">Pick appears once odds are posted</div>` : (() => { const sv = savedPicksFor(L, g.id); return sv.length ? `<div class="gc-pick"><span class="lbl">Our saved pick</span>${sv.map((r) => "<b>" + esc(r.label) + "</b> " + (r.result ? '<span class="res ' + r.result + '">' + r.result + "</span>" : '<span class="muted">waiting for final</span>')).join(" · ")}<a class="muted" href="#/${L}/proof">Track record ›</a></div>` : `<div class="gc-pick muted">${g.state === "in" ? "In progress" : "Final"} · no saved pick for this game</div>`; })();
     const sb = scoreBlock(L, g, "card");
     return `<article class="gcard${g.state === "in" ? " live" : ""}${g.state === "post" ? " final" : ""}"${opt.first && opt.k ? ` id="day-${opt.k}"` : ""}><div class="gc-top"><span class="gday">${dshort(g.date)}</span><span class="gtime">${g.state === "pre" ? tlabel(g.date) : g.state === "in" ? (sb ? "" : '<i class="livedot"></i>' + esc(g.statusText)) : esc(g.statusText)}</span><span class="muted">${esc(g.broadcast || "")}</span><a class="btn sm" href="#/${L}/game/${g.id}/matchup">Matchup ›</a></div>
@@ -482,7 +482,7 @@
       }
       h += `</tbody></table></div></div>`;
     }
-    return h + `<p class="note">Open = the first line the sportsbook posted. Top line = away team, bottom line = home team. Click a matchup for the full breakdown.</p>`;
+    return h + `<p class="note">Open = the first line posted. Top line = away team, bottom line = home team. Click a matchup for the full breakdown.</p>`;
   }
   const a0Home = () => "home team";
   function gamesSignals(L, games) {
@@ -504,13 +504,13 @@
     const rows = p.factors.map((f) => {
       const w = Math.min(50, Math.abs(f.score) * 50);
       const src = !f.available ? B("unavailable") : f.src === "real" ? '<span class="badge real">real</span>' : B(f.src);
-      const contrib = f.available ? " Contribution to the pick: " + (f.contribution >= 0 ? "+" : "−") + (Math.abs(f.contribution) * 100).toFixed(1) + "." : "";
-      const sig = !f.available ? "not used" : f.score > 0.05 ? "leans toward this pick" : f.score < -0.05 ? "leans against this pick" : "neutral";
-      const tip = (f.note ? f.note + " " : "") + "Signal: " + sig + "." + contrib;
+      const contrib = f.available ? " It moves the pick by " + (f.contribution >= 0 ? "+" : "−") + (Math.abs(f.contribution) * 100).toFixed(1) + "." : "";
+      const sig = !f.available ? "not used" : f.score > 0.05 ? "supports this pick" : f.score < -0.05 ? "points against this pick" : "neutral";
+      const tip = (f.note ? f.note + " " : "") + "This " + sig + "." + contrib;
       return `<div class="fl-row" data-tip="${esc(tip)}" tabindex="0"><div class="fl-name"><span class="fl-label">${esc(f.label)}</span>${src}</div><div class="fl-w"><small>weight</small>${(f.weight * 100).toFixed(0)}%</div>` +
         `<div class="bar fl-bar" aria-label="${sig}"><span class="mid"></span><i class="${f.score < 0 ? "neg" : ""}" style="${f.score < 0 ? "right:50%" : "left:50%"};width:${w}%"></i></div></div>`;
     }).join("");
-    const note = noteOverride ? `<p class="note">${noteOverride}</p>` : `<details class="more fl-how"><summary>How the stars are set</summary><div class="inner note">Each factor gets a weight (how much it counts) and a signal (green bar = leans toward this pick, red bar = leans against, tick = neutral). Stronger agreement gives more stars: factor lean of 72 or more is 5 stars, 65 is 4, 60 is 3, 55 is 2, otherwise 1. Then the price can cap the stars: no value means at most 2 stars, a very small edge at most 3, a small edge at most 4. Player depth can then add or remove one star. Missing data counts as neutral. No outside predictions are used. Data coverage ${pct(p.coverage)}.</div></details>`;
+    const note = noteOverride ? `<p class="note">${noteOverride}</p>` : `<details class="more fl-how"><summary>How the stars are set</summary><div class="inner note">Each factor gets a weight (how much it counts) and a signal (green bar = supports this pick, red bar = points against it, tick = neutral). Stronger agreement gives more stars: an agreement score of 72 or more is 5 stars, 65 is 4, 60 is 3, 55 is 2, otherwise 1. Then the price can cap the stars: no value means at most 2 stars, barely any value at most 3, some value at most 4. Player depth can then add or remove one star. Missing data counts as neutral. No outside predictions are used. Data coverage ${pct(p.coverage)}.</div></details>`;
     return `<div class="flist"><div class="fl-legend"><span>Green bar = for this pick · red bar = against</span><span>Hover or tap a row for details</span></div>${rows}</div>` + note;
   }
   function reasoning(L, g, p, a) {
@@ -531,10 +531,10 @@
     for (const mk of ["spread", "moneyline", "total"]) {
       const m = pb.markets[mk]; if (!m) continue;
       const sides = mk === "total" ? ["over", "under"] : ["away", "home"];
-      bits.push("<div><b>" + (mk === "spread" ? "Spread" : mk === "moneyline" ? "Moneyline" : "Total") + ":</b> " + sides.map((sd) => esc((mk === "total" ? (sd === "over" ? "Over" : "Under") : sd) + " " + (m[sd].bets ?? "") + "% of bets, " + (m[sd].money ?? "") + "% of money")).join(" · ") + "</div>");
+      bits.push("<div><b>" + (mk === "spread" ? "Spread" : mk === "moneyline" ? "Moneyline" : "Total") + ":</b> " + sides.map((sd) => esc((mk === "total" ? (sd === "over" ? "Over" : "Under") : (sd === "home" ? a.th : a.ta).abbr) + " " + (m[sd].bets ?? "") + "% of bets, " + (m[sd].money ?? "") + "% of money")).join(" · ") + "</div>");
     }
     if (!bits.length) return "";
-    return '<details class="more mt"><summary>Public betting</summary><div class="inner note">' + bits.join("") + '<div class="muted">' + (pb.sourceKey === "dk" ? "One sportsbook" : "Backup source: consensus of several sportsbooks") + ' · updated ' + esc(pbTime(pb.updatedAt)) + '</div></div></details>';
+    return '<details class="more mt"><summary>Public betting</summary><div class="inner note">' + bits.join("") + '<div class="muted">' + 'Updated ' + esc(pbTime(pb.updatedAt)) + '</div></div></details>';
   }
   function supportBlock(L, g, a) {
     const r = (side) => D.getRest(L, g, side);
@@ -562,7 +562,7 @@
     const v = VERDICT(p); let x = pct(p.prob), y = pct(p.implied); if (x === y) { x = pct(p.prob, 1); y = pct(p.implied, 1); }
     const verb = p.market === "spread" ? "covers" : p.market === "moneyline" ? "wins" : "hits";
     const who = p.market === "moneyline" ? lab.replace(/ ML$/, "") : lab;
-    const tail = { "Good value": "there's a real edge", "Some value": "there's a small edge", "Fair price": "it's barely worth it", "No value": "it isn't worth it at this price" }[v];
+    const tail = { "Good value": "the price is good value", "Some value": "the price offers some value", "Fair price": "the price is only fair", "No value": "the price is not worth it" }[v];
     return "We think " + who + " " + verb + " " + x + " of the time. At " + odds(p.odds) + " you need " + y + " to break even, so " + tail + ".";
   }
   const doesWord = (p) => p.market === "spread" ? "covers" : p.market === "moneyline" ? "wins" : "hits";
@@ -612,16 +612,16 @@
     const fin = p.stars;
     const v = VERDICT(p);
     const priceCapped = p.leanStars != null && p.leanStars > base;
-    const priceTxt = p.noEdge ? "the price is too steep" : v === "Fair price" ? "the price is only fair" : v === "Some value" ? "the price is only some value" : "the price leaves only a small edge";
+    const priceTxt = p.noEdge ? "the price is too steep" : v === "Fair price" ? "the price is only fair" : v === "Some value" ? "the price is only some value" : "the price is not good enough";
     const afterDepth = pd.finalStars != null ? pd.finalStars : base + dD;
     // v23.7: the price kept this pick below 4 stars.
     if (p.valueCapped && fin <= 3 && v && v !== "Good value") {
       const raised = dD > 0 || pD > 0;
       const priceWord = v === "Some value" ? "only some value" : v === "Fair price" ? "only fair" : "not in our favor";
-      return (raised ? "Our reasons are strong" : "Our reasons lean " + lab) + ", but the price is " + priceWord + ", so it stays at " + starWord(fin) + ".";
+      return (raised ? "Our reasons are strong" : "Our numbers favor " + lab) + ", but the price is " + priceWord + ", so it stays at " + starWord(fin) + ".";
     }
     // v12 A) Public betting moved the stars (on top of player depth).
-    if (pD !== 0) {
+    if (false && pD !== 0) { // v24.2: public betting is info only
       const parts = [];
       if (dD < 0) parts.push(depthBecause(p, a));
       if (dD > 0) parts.push("player depth agrees");
@@ -642,7 +642,7 @@
       let t = "Our reasons had this at " + starWord(base) + ", but " + depthBecause(p, a) + ", so we lowered it to " + starWord(fin) + ".";
       if (p.noEdge) t = "The price is too steep, and " + depthBecause(p, a) + ", so we lowered it to " + starWord(fin) + ".";
       else if (priceCapped) t = "The price is not great, and " + depthBecause(p, a) + ", so it ends up at " + starWord(fin) + ".";
-      if (qb.direction === "plus") t += " Public betting does agree: " + pbForText(p) + ".";
+      
       return t;
     }
     // 2) Player depth raised the stars.
@@ -650,17 +650,17 @@
       let t = "Player depth agrees (" + depthForText(p) + "), so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
       if ((v === "Some value" || v === "Fair price") && fin >= 4) t = "Player depth agrees, so we raised it to " + starWord(fin) + ", even though the price is only " + (v === "Fair price" ? "fair" : "some value") + ".";
       else if (v === "Some value" || v === "Fair price") t = "Player depth agrees (" + depthForText(p) + "), so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
-      if (pbAgainstNoMove) t += " But " + pbAgainstText(p) + ".";
+
       return t;
     }
     // 3) The price held the stars down.
-    if (p.noEdge) return "The reasons lean " + lab + ", but the price is too steep" + (priceCapped || p.leanStars > fin ? ", so it gets only " + starWord(fin) : "") + "." + (pbAgainstNoMove ? " Also, " + pbAgainstText(p) + "." : "");
-    if (priceCapped) return "The reasons lean clearly " + lab + ", but " + priceTxt + ", so it gets " + starWord(fin) + "." + (pbAgainstNoMove ? " Also, " + pbAgainstText(p) + "." : "");
+    if (p.noEdge) return "Our numbers favor " + lab + ", but the price is too steep" + (priceCapped || p.leanStars > fin ? ", so it gets only " + starWord(fin) : "") + "." + "";
+    if (priceCapped) return "Our numbers clearly favor " + lab + ", but " + priceTxt + ", so it gets " + starWord(fin) + "." + "";
     // 4) Good price, but the reasons are only a lean.
-    if ((v === "Good value" || v === "Some value") && fin <= 2) { const c = pd.direction === "minus" ? ", and player depth points against it (" + depthBecause(p, a) + ")" : ""; const c2 = pbAgainstNoMove ? ", and " + pbAgainstText(p) : ""; return "The price is " + (v === "Good value" ? "good" : "only some value") + ", but our reasons only lean toward " + lab + c + c2 + ", so it gets " + starWord(fin) + "."; }
+    if ((v === "Good value" || v === "Some value") && fin <= 2) { const c = pd.direction === "minus" ? ", and player depth points against it (" + depthBecause(p, a) + ")" : ""; const c2 = ""; return "The price is " + (v === "Good value" ? "good" : "only some value") + ", but our numbers only slightly favor " + lab + c + c2 + ", so it gets " + starWord(fin) + "."; }
     // 5) Player depth points against it but could not lower it further.
-    if (pd.direction === "minus" && delta === 0) return "Player depth points against this pick (" + depthBecause(p, a) + ")" + (pbAgainstNoMove ? ", and " + pbAgainstText(p) : "") + ", so treat it with care.";
-    if (pbAgainstNoMove) return cap1(pbAgainstText(p)) + ", so treat it with care.";
+    if (pd.direction === "minus" && delta === 0) return "Player depth points against this pick (" + depthBecause(p, a) + ")" + "" + ".";
+    
     return "";
   }
   function edgeSentence(p, lab) { return esc(valueSentence(p, lab)); }
@@ -671,7 +671,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return '<details class="more edgewhy"><summary>Where our ' + pct(p.prob) + ' comes from</summary><div class="inner"><ol class="steps">' +
       '<li><b>Projected score:</b> ' + esc(a.ta.abbr) + ' ' + f1(pr.projAway) + ' – ' + esc(a.th.abbr) + ' ' + f1(pr.projHome) + '. Built from each team\'s real points scored and allowed per game, home field, home/road records and recent form.</li>' +
       '<li><b>Projection vs the line:</b> that gives ' + esc(lab) + ' about ' + pct(p.modelProb) + ', ' + pull + '.</li>' +
-      '<li><b>Other factors:</b> ' + p.pros.length + ' lean this way, ' + p.cons.length + ' lean against. Together they move it ' + (nudge >= 0 ? "up " : "down ") + Math.abs(nudge).toFixed(1) + ' percentage points, to <b>' + pct(p.prob) + '</b>.</li>' +
+      '<li><b>Other factors:</b> ' + p.pros.length + ' favor this pick, ' + p.cons.length + ' point against it. Together they move it ' + (nudge >= 0 ? "up " : "down ") + Math.abs(nudge).toFixed(1) + ' percentage points, to <b>' + pct(p.prob) + '</b>.</li>' +
       '<li><b>The price:</b> at ' + odds(p.odds) + ' a bet has to win ' + pct(p.implied) + ' of the time just to break even. ' + (p.noEdge ? "Our estimate is not above that, so there is no value." : "Our estimate is " + gapPts(p) + " percentage points above that.") + '</li></ol>' +
       '<p class="note">These are EdgeLine\'s own estimates from a simple rule-based model, not a tested win probability. The Track record on Best bets grades every Solid and Strong pick against real final scores.</p></div></details>';
   }
@@ -680,7 +680,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (p.prob == null || p.implied == null) return "";
     const edge = (p.prob - p.implied) * 100;
     const eq = pct(p.prob) === pct(p.implied), d1 = eq ? 1 : 0;
-    return '<div class="pvp ff-pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob, d1) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even</div><div class="pv-v">' + pct(p.implied, d1) + '</div></div></div>' +
+    return '<div class="pvp ff-pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob, d1) + '</div></div><div class="pv-bar" title="Our chance compared with the chance the betting odds imply"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even</div><div class="pv-v">' + pct(p.implied, d1) + '</div></div></div>' +
       edgeBreakdown(p, a, lab);
   }
   const valueBox = (p) => VERDICT(p) ? '<div class="pk-verdict ' + VCLS[VERDICT(p)] + '" data-tip="' + VTIP[VERDICT(p)] + '" tabindex="0"><div class="pk-vk">Price</div><div class="pk-vv">' + VERDICT(p) + "</div></div>" : "";
@@ -693,15 +693,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (pd.direction === "plus") return '<span class="pd-chip plus" data-tip="' + esc(pd.note) + '" tabindex="0">+ Player depth agrees</span>';
     return '<span class="pd-chip minus" data-tip="' + esc(pd.note) + '" tabindex="0">− Player depth caution</span>';
   }
-  function pbChip(p) {
-    const q = p && p.publicBets;
-    if (!q || !q.available || q.direction === "neutral") return "";
-    if (q.ratingDelta > 0 && p.valueCapped) return '<span class="pd-chip plus" data-tip="' + esc(q.note) + '" tabindex="0">+ Public betting agrees</span>';
-    if (q.ratingDelta > 0) return '<span class="pd-chip plus" data-tip="' + esc(q.note) + '" tabindex="0">+' + q.ratingDelta + '★ Public betting agrees</span>';
-    if (q.ratingDelta < 0) return '<span class="pd-chip minus" data-tip="' + esc(q.note) + '" tabindex="0">−' + (-q.ratingDelta) + '★ Public betting against</span>';
-    if (q.direction === "plus") return '<span class="pd-chip plus" data-tip="' + esc(q.note) + '" tabindex="0">+ Public betting agrees</span>';
-    return '<span class="pd-chip minus" data-tip="' + esc(q.note) + '" tabindex="0">− Public is against this pick</span>';
-  }
+  function pbChip(p) { return ""; } // v24.2: public betting is info only and no longer moves stars
+
   const pbTime = (iso) => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" }) + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }) + " PT"; };
   const pbLine = (x) => x == null ? "" : (+x > 0 ? "+" + (+x) : +x === 0 ? "PK" : String(+x));
   function pbMarketText(L, g, a, mk, m) {
@@ -723,39 +716,139 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     }
     return { t, note };
   }
+  // v24.2: redesigned Public betting panel (approved mockup). Info only: public betting no longer moves stars.
+  const pbFmtLine = (x) => x == null ? "" : x === 0 ? "PK" : (x > 0 ? "+" : "") + x;
+  const pbFmtOdds = (x) => x == null ? "" : (x > 0 ? "+" : "") + x;
+  const pbAb = (g, sd) => (sd === "home" ? g.home : g.away).abbr;
+  function pbOpenedNow(L, g, mk) {
+    const o = g.odds, op = o && o.open; if (!op) return "";
+    if (mk === "spread") {
+      if (op.spreadHome == null || o.spreadHome == null) return "";
+      const h = pbAb(g, "home");
+      return op.spreadHome === o.spreadHome ? "Opened " + h + " " + pbFmtLine(op.spreadHome) + ", unchanged" : "Opened " + h + " " + pbFmtLine(op.spreadHome) + ", now " + h + " " + pbFmtLine(o.spreadHome);
+    }
+    if (mk === "total") {
+      if (op.total == null || o.total == null) return "";
+      return op.total === o.total ? "Opened " + op.total + ", unchanged" : "Opened " + op.total + ", now " + o.total;
+    }
+    if (op.mlAway == null || o.mlAway == null) return "";
+    const w = pbAb(g, "away");
+    return op.mlAway === o.mlAway ? "Opened " + w + " " + pbFmtOdds(op.mlAway) + ", unchanged" : "Opened " + w + " " + pbFmtOdds(op.mlAway) + ", now " + w + " " + pbFmtOdds(o.mlAway);
+  }
+  function pbHeadline(names, A, B) {
+    const bMaj = A.bets > B.bets ? "A" : B.bets > A.bets ? "B" : null;
+    const mMaj = A.money > B.money ? "A" : B.money > A.money ? "B" : null;
+    const nm = (k) => k === "A" ? names[0] : names[1];
+    if (bMaj && mMaj && bMaj === mMaj) {
+      const S = bMaj === "A" ? A : B;
+      if (S.money - S.bets >= 10) return { t: "Bigger bettors on " + nm(bMaj), k: bMaj };
+      if (S.bets - S.money >= 10) return { t: "Most bets on " + nm(bMaj) + ", but the money is closer", k: bMaj };
+      return { t: "Public and money agree on " + nm(bMaj), k: bMaj };
+    }
+    if (bMaj && mMaj) return { t: "More bets on " + nm(bMaj) + ", more money on " + nm(mMaj), k: null };
+    if (mMaj) return { t: "Bets are split evenly, more money on " + nm(mMaj), k: mMaj };
+    if (bMaj) return { t: "More bets on " + nm(bMaj) + ", money is split evenly", k: bMaj };
+    return { t: "Bets and money are split evenly", k: null };
+  }
   function publicBetsPanel(L, g, a) {
     const pb = a.pb; if (!pb) return "";
-    const rows = [];
+    const boxes = [];
     for (const mk of ["spread", "moneyline", "total"]) {
       const m = pb.markets[mk]; if (!m) continue;
-      const txt = pbMarketText(L, g, a, mk, m); if (!txt) continue;
-      const label = mk === "spread" ? spreadName(L) : mk === "moneyline" ? "Moneyline" : "Total";
-      const pick = a.picks.find((p) => p.market === mk);
-      const q = pick && pick.publicBets;
-      let tag = "";
-      if (q && q.available && q.direction === "plus") tag = '<span class="pd-chip plus" data-tip="' + esc(q.note) + '" tabindex="0">+ For our pick ' + esc(pickLabel(L, g, pick, a)) + '</span>';
-      else if (q && q.available && q.direction === "minus") tag = '<span class="pd-chip minus" data-tip="' + esc(q.note) + '" tabindex="0">− Against our pick ' + esc(pickLabel(L, g, pick, a)) + '</span>';
       const sides = mk === "total" ? ["over", "under"] : ["away", "home"];
-      const nm = (sd) => mk === "total" ? (sd === "over" ? "Over " : "Under ") + m[sd].line : (sd === "home" ? a.th : a.ta).abbr + (mk === "spread" ? " " + pbLine(m[sd].line) : "");
-      const bars = '<div class="pb-bars">' + sides.map((sd) => '<div class="pb-side"><span class="pb-nm">' + esc(nm(sd)) + '</span>' +
-        (m[sd].bets != null ? '<span class="pb-k">Bets</span><span class="pb-bar"><i style="width:' + m[sd].bets + '%"></i></span><span class="pb-v">' + m[sd].bets + '%</span>' : "") +
-        (m[sd].money != null ? '<span class="pb-k">Money</span><span class="pb-bar money"><i style="width:' + m[sd].money + '%"></i></span><span class="pb-v">' + m[sd].money + '%</span>' : "") + '</div>').join("") + '</div>';
-      rows.push('<div class="pb-row"><div class="pb-h"><b>' + label + '</b>' + tag + '</div><div class="pb-t">' + esc(txt.t) + (txt.note ? ' <span class="pb-note">' + esc(txt.note) + '</span>' : "") + '</div>' + bars + '</div>');
+      const A = m[sides[0]], B = m[sides[1]];
+      if (!A || !B || A.bets == null || B.bets == null || A.money == null || B.money == null) continue;
+      const nm = (sd) => mk === "total" ? (sd === "over" ? "Over " : "Under ") + m[sd].line : (sd === "home" ? a.th : a.ta).abbr + (mk === "spread" ? " " + pbFmtLine(m[sd].line) : " ML");
+      const shortNm = (sd) => mk === "total" ? (sd === "over" ? "the Over" : "the Under") : (sd === "home" ? a.th : a.ta).abbr;
+      const head = pbHeadline([shortNm(sides[0]), shortNm(sides[1])], A, B);
+      const pick = a.picks.find((p) => p.market === mk);
+      let pickLine = "";
+      if (pick) {
+        const lab = pickLabel(L, g, pick, a);
+        if (!isRec(pick)) pickLine = '<div class="pbx-pick muted"><b>Our pick: ' + esc(lab) + " (" + pick.stars + '★)</b> <span class="pbx-nr">Not recommended</span></div>';
+        else {
+          const ps = pick.side === sides[0] ? "A" : "B";
+          const rel = head.k ? (head.k === ps ? " Public and money are on our side." : " Public and money are on the other side.") : "";
+          pickLine = '<div class="pbx-pick"><b>Our pick: ' + esc(lab) + " (" + pick.stars + "★).</b>" + rel + "</div>";
+        }
+      }
+      const split = (lab, x, y) => '<div class="pbx-bl"><span class="pbx-lab">' + lab + '</span><div class="pbx-bar"><i class="l" style="width:' + x + '%">' + (x >= 15 ? x + "%" : "") + '</i><i class="r" style="width:' + y + '%">' + (y >= 15 ? y + "%" : "") + "</i>" + (x < 15 ? '<b class="pbx-sm l" style="left:calc(' + x + '% + 5px)">' + x + '%</b>' : "") + (y < 15 ? '<b class="pbx-sm r" style="right:calc(' + y + '% + 5px)">' + y + '%</b>' : "") + "</div></div>";
+      const on = pbOpenedNow(L, g, mk);
+      boxes.push('<div class="pbx"><div class="pbx-top"><b>' + (mk === "spread" ? spreadName(L) : mk === "moneyline" ? "Moneyline" : "Total") + '</b><span class="pbx-tag' + (head.k ? " on" : "") + '">' + esc(head.t) + "</span></div>" +
+        '<div class="pbx-sides"><span>' + esc(nm(sides[0])) + "</span><span>" + esc(nm(sides[1])) + "</span></div>" +
+        split("Bets", A.bets, B.bets) + split("Money", A.money, B.money) +
+        (on ? '<div class="pbx-open">' + esc(on) + "</div>" : "") + pickLine + "</div>");
     }
-    if (!rows.length) return "";
-    const src = pb.sourceKey === "dk" ? "one sportsbook" : "backup source: consensus of several sportsbooks";
-    return '<section class="panel mxp pb-panel"><h3>Public betting <span class="h3s">' + esc(src) + ' · updated ' + esc(pbTime(pb.updatedAt)) + '</span></h3>' +
-      '<p class="pb-legend">Bets = share of all bets placed. Money = share of all dollars bet. When the money leans differently from the bets, fewer but bigger bets are on that side.</p>' +
-      '<div class="pb-grid">' + rows.join("") + '</div>' +
-      '<p class="pb-legend">Our picks can move up or down a star when public betting clearly agrees or disagrees. Splits change through the day.</p></section>';
+    if (!boxes.length) return "";
+    return '<section class="panel mxp pb-panel pbx-panel"><div class="pbx-h"><h3>Public betting</h3><span>Share of bets and share of money on each side</span></div><div class="pbx-grid">' + boxes.join("") + "</div>" +
+      (a.pr && a.pr.homeWinProb != null ? '<div class="pbx-chance">Our chance to win: ' + esc(a.ta.abbr) + " " + pct(1 - a.pr.homeWinProb) + " · " + esc(a.th.abbr) + " " + pct(a.pr.homeWinProb) + "</div>" : "") + "</section>";
+  }
+  // v24.2: Player depth & lineups, styled as one set with Public betting and Trends.
+  const pdRole = (r) => r && r.roleNote ? String(r.roleNote).replace(/^starting QB$/, "team's passing leader").replace(/^backup QB$/, "").replace(/^team leader \(.*\)$/, "team leader") : "";
+  function pdTopLine(L, g, a, best) {
+    const d = a.depth, pd = best && best.playerDepth;
+    if (!best || !pd || pd.direction === "neutral") {
+      if (d.direction === "home" || d.direction === "away") {
+        const fav = d.direction === "home" ? a.th : a.ta, dog = d.direction === "home" ? a.ta : a.th;
+        const dogOut = ((d[d.direction === "home" ? "away" : "home"] || {}).keyOut || []).filter((x) => x.isStar);
+        return "Injuries and lineups favor " + fav.abbr + (dogOut.length ? ": " + dog.abbr + " is missing " + dogOut[0].name + " (" + dogOut[0].status + ")." : ".");
+      }
+      return "Injuries and lineups are about even between " + a.ta.abbr + " and " + a.th.abbr + ".";
+    }
+    const lab = pickLabel(L, g, best, a);
+    const moved = pd.finalStars != null && pd.baseStars != null ? pd.finalStars - pd.baseStars : (pd.ratingDelta || 0);
+    let head;
+    if (pd.direction === "minus") head = moved < 0 ? "Injuries and lineups cost our " + lab + (moved === -1 ? " one star" : " " + (-moved) + " stars") : "Injuries and lineups work against our " + lab;
+    else head = moved > 0 ? "Injuries and lineups added " + (moved === 1 ? "one star" : moved + " stars") + " to our " + lab : "Injuries and lineups support our " + lab;
+    let why = "";
+    const outs = (sd) => (d[sd] && d[sd].keyOut) || [];
+    const nm = (x) => x.name + (x.pos ? " (" + x.pos + ")" : "");
+    if (best.market === "total") {
+      const under = pd.direction === (best.side === "under" ? "plus" : "minus");
+      if (under) {
+        const off = ["QB", "RB", "WR", "TE", "FB"];
+        const parts = [];
+        for (const sd of ["away", "home"]) {
+          const t = sd === "home" ? a.th : a.ta;
+          const list = outs(sd).filter((x) => L === "NFL" ? (x.isStar && off.includes(String(x.pos || "").toUpperCase())) : true);
+          if (list.length) parts.push(t.abbr + " is missing " + list.slice(0, 2).map(nm).join(" and "));
+        }
+        if (parts.length) why = parts.join(", and ");
+        else if (L === "NHL") why = "the goalies point to fewer goals";
+        else if (L === "MLB") why = "the starting pitchers point to fewer runs";
+      } else if (L === "NHL") why = "the goalies point to more goals";
+      else if (L === "MLB") why = "the starting pitchers point to more runs";
+    } else {
+      const pickSide = best.side;
+      const hurtSide = pd.direction === "minus" ? pickSide : (pickSide === "home" ? "away" : "home");
+      const t = hurtSide === "home" ? a.th : a.ta;
+      const list = outs(hurtSide);
+      const stars = list.filter((x) => x.isStar);
+      const use = (stars.length ? stars : list).slice(0, 2);
+      if (use.length) why = t.abbr + " is missing " + use.map(nm).join(" and ") + (list.length > use.length ? " and " + (list.length - use.length) + " more" : "");
+    }
+    return head + (why ? ": " + why : "") + ".";
   }
   function playerDepthPanel(L, g, a) {
     const d = a && a.depth;
     if (!d || !d.available) return "";
     const best = bestPick(a);
-    const stackLine = best && best.playerDepth && best.playerDepth.direction !== "neutral"
-      ? '<div class="pd-stack ' + best.playerDepth.direction + '"><b>' + (best.playerDepth.direction === "plus" ? "+" : "−") + ' Stacked with ' + esc(pickLabel(L, g, best, a)) + ':</b> ' + esc(best.playerDepth.note) + '</div>'
-      : '<div class="pd-stack neutral">' + esc(d.summary) + '</div>';
+    const top = pdTopLine(L, g, a, best);
+    const pd = best && best.playerDepth;
+    const topCls = pd && pd.direction !== "neutral" ? (pd.direction === "plus" ? " plus" : " minus") : "";
+    const rank = (p) => {
+      const pos = String(p.pos || "").toUpperCase();
+      if (L === "NFL" && pos === "QB") return 0;
+      if (L === "NHL" && pos === "G") return 0;
+      if (p.isStar) return 1;
+      return 2;
+    };
+    const byImp = (x, y) => (rank(x) - rank(y)) || ((y.weight || 0) - (x.weight || 0));
+    const row = (p, kind) => {
+      const role = pdRole(p);
+      const meta = [p.status, role || p.detail].filter(Boolean).join(" · ");
+      return '<div class="pd-row"><span class="pd-sign ' + (kind === "q" ? "neutral" : "minus") + '">' + (kind === "q" ? "?" : "−") + '</span><div class="pd-txt"><b>' + esc(p.name) + '</b>' + (p.pos ? ' <span class="pd-pos">' + POS(p.pos) + '</span>' : '') + ' <span class="muted">' + esc(meta) + '</span></div></div>';
+    };
     const renderTeam = (sd, t) => {
       const rows = [];
       if (sd.starter && sd.starter.name) {
@@ -763,35 +856,33 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         const stats = L === "NHL"
           ? [s.status, s.svPct != null ? s.svPct.toFixed(3).replace(/^0/, "") + " SV%" : null, s.gaa != null ? s.gaa.toFixed(2) + " GAA" : null, s.wins != null && s.losses != null ? Math.round(s.wins) + "-" + Math.round(s.losses) + (s.otl != null ? "-" + Math.round(s.otl) : "") : null].filter(Boolean).join(" · ")
           : [s.era != null ? s.era.toFixed(2) + " ERA" : null, s.whip != null ? s.whip.toFixed(2) + " WHIP" : null, s.wins != null && s.losses != null ? s.wins + "-" + s.losses : null, s.note].filter(Boolean).join(" · ");
-        const stFactor = sd.factors.find((f) => /^(Goalie|Starter)/i.test(f.label));
-        const sg = stFactor ? stFactor.sign : "0";
-        rows.push('<div class="pd-row"><span class="pd-sign ' + (sg === "+" ? "plus" : sg === "-" ? "minus" : "neutral") + '">' + (sg === "-" ? "−" : sg) + '</span><div class="pd-txt"><b>' + esc(L === "NHL" ? "Goalie" : "Starter") + ': ' + esc(s.name) + '</b>' + (stats ? ' <span class="muted">' + esc(stats) + '</span>' : '') + '</div></div>');
+        const tag = L === "MLB" ? ' <span class="pd-starter">Probable starter</span>' : "";
+        rows.push('<div class="pd-row pd-top"><span class="pd-sign neutral">' + (L === "NHL" ? "G" : "SP") + '</span><div class="pd-txt"><b>' + esc(L === "NHL" ? "Goalie: " : "Pitcher: ") + esc(s.name) + '</b>' + tag + (stats ? ' <span class="muted">' + esc(stats) + '</span>' : '') + '</div></div>');
       }
       if (sd.lineup && sd.lineup.length) {
-        const top = sd.lineup.slice(0, 4).map((b) => b.name + (b.ops != null ? " (" + b.ops.toFixed(3).replace(/^0/, "") + " OPS)" : "")).join(", ");
-        rows.push('<div class="pd-row"><span class="pd-sign plus">+</span><div class="pd-txt"><b>Lineup posted (' + sd.lineup.length + ')</b> <span class="muted">' + esc(top) + '</span></div></div>');
+        const top4 = sd.lineup.slice(0, 4).map((b) => b.name + (b.ops != null ? " (" + b.ops.toFixed(3).replace(/^0/, "") + " OPS)" : "")).join(", ");
+        rows.push('<div class="pd-row pd-top"><span class="pd-sign plus">+</span><div class="pd-txt"><b>Lineup posted (' + sd.lineup.length + ')</b> <span class="muted">' + esc(top4) + '</span></div></div>');
       }
-      for (const p of sd.keyOut.slice(0, 4)) {
-        const meta = [p.status, p.roleNote || p.detail].filter(Boolean).join(" · ");
-        rows.push('<div class="pd-row"><span class="pd-sign minus">−</span><div class="pd-txt"><b>' + esc(p.name) + '</b>' + (p.pos ? ' <span class="pd-pos">' + POS(p.pos) + '</span>' : '') + ' <span class="muted">' + esc(meta) + '</span></div></div>');
+      const ko = (sd.keyOut || []).slice().sort(byImp);
+      const qs = (sd.questionable || []).slice().sort(byImp);
+      if (ko.length) {
+        rows.push('<div class="pd-grp">Out / IR</div>');
+        for (const p of ko.slice(0, 5)) rows.push(row(p, "o"));
+        if (ko.length > 5) rows.push('<div class="pd-row"><span class="pd-sign minus">−</span><div class="pd-txt muted">+' + (ko.length - 5) + ' more listed out or doubtful</div></div>');
       }
-      if (sd.keyOut.length > 4) {
-        rows.push('<div class="pd-row"><span class="pd-sign minus">−</span><div class="pd-txt muted">+' + (sd.keyOut.length - 4) + ' more listed out or doubtful</div></div>');
+      if (qs.length) {
+        rows.push('<div class="pd-grp">Questionable</div>');
+        for (const q of qs.slice(0, 3)) rows.push(row(q, "q"));
+        if (qs.length > 3) rows.push('<div class="pd-row"><span class="pd-sign neutral">?</span><div class="pd-txt muted">+' + (qs.length - 3) + ' more questionable</div></div>');
       }
-      for (const q of sd.questionable.slice(0, 2)) {
-        const meta = [q.status, q.detail].filter(Boolean).join(" · ");
-        rows.push('<div class="pd-row"><span class="pd-sign neutral">?</span><div class="pd-txt"><b>' + esc(q.name) + '</b>' + (q.pos ? ' <span class="pd-pos">' + POS(q.pos) + '</span>' : '') + ' <span class="muted">' + esc(meta) + '</span></div></div>');
-      }
-      if (sd.starsActive.length) {
-        const activeNames = sd.starsActive.filter((x) => x.status === "Active").slice(0, 3).map((x) => x.name + (x.pos ? " (" + x.pos + ")" : ""));
-        if (activeNames.length) {
-          rows.push('<div class="pd-row"><span class="pd-sign plus">+</span><div class="pd-txt"><b>Key leaders active:</b> <span class="muted">' + esc(activeNames.join(", ")) + '</span></div></div>');
-        }
-      }
+      const activeNames = (sd.starsActive || []).filter((x) => x.status === "Active").slice(0, 3).map((x) => x.name + (x.pos ? " (" + x.pos + ")" : ""));
+      if (activeNames.length) rows.push('<div class="pd-row pd-active"><span class="pd-sign plus">+</span><div class="pd-txt"><b>Key leaders active:</b> <span class="muted">' + esc(activeNames.join(", ")) + '</span></div></div>');
       if (!rows.length) rows.push('<div class="pd-row"><span class="pd-sign neutral">0</span><div class="pd-txt muted">No key absences reported.</div></div>');
-      return '<div class="pd-team"' + tcStyle(L, t) + '><div class="pd-th">' + logo(t) + '<b>' + esc(t.name) + '</b>' + (sd.keyOut.length ? '<span class="pd-cnt">' + sd.keyOut.length + ' out</span>' : '<span class="pd-cnt clean">Clean</span>') + '</div>' + rows.join("") + '</div>';
+      return '<div class="pd-team pdx-team"' + tcStyle(L, t) + '><div class="pd-th">' + logo(t) + '<b>' + esc(t.name) + '</b>' + ((sd.keyOut || []).length ? '<span class="pd-cnt">' + sd.keyOut.length + ' out</span>' : '<span class="pd-cnt clean">No one out</span>') + '</div>' + rows.join("") + '</div>';
     };
-    return '<section class="panel mxp pd-panel"><h3>Player depth &amp; lineups <span class="h3s">' + esc(depthSrcText(L, d)) + '</span></h3>' + stackLine + '<div class="pd-grid">' + renderTeam(d.away, a.ta) + renderTeam(d.home, a.th) + '</div></section>';
+    return '<section class="panel mxp pd-panel pdx-panel"><div class="pbx-h"><h3>Player depth &amp; lineups</h3><span>' + esc(depthSrcText(L, d)) + '</span></div>'
+      + '<div class="tg-story pdx-top' + topCls + '">' + esc(top) + '</div>'
+      + '<div class="pd-grid pdx-grid">' + renderTeam(d.away, a.ta) + renderTeam(d.home, a.th) + '</div></section>';
   }
 
   // ======================= v23.8: facts-first pick explanations =======================
@@ -969,7 +1060,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (pd && pd.direction === "plus" && pd.summary) add("Injuries and lineups favor this pick: " + String(pd.summary).replace(/^Player depth favors [A-Z]{2,4}:\s*/, "").replace(/^Player depth agrees[^:]*:\s*/i, "").replace(/^Boosted \+1 star:\s*/, "").replace(/\.$/, ""), 1, 1, 0, "depth"), out[out.length - 1].score = 28;
     // public betting
     const qb = p.publicBets;
-    if (qb && qb.available && qb.direction === "plus" && qb.moneyPct != null && qb.betsPct != null) { add("Bigger bettors lean this way: " + qb.moneyPct + "% of the money vs " + qb.betsPct + "% of the bets", 1, 1, 0, "public"), out[out.length - 1].score = 18 + Math.min(15, qb.moneyPct - qb.betsPct) / 2; }
+    if (qb && qb.available && qb.direction === "plus" && qb.moneyPct != null && qb.betsPct != null) { add("More of the money than of the bets is on this pick: " + qb.moneyPct + "% of the money vs " + qb.betsPct + "% of the bets", 1, 1, 0, "public"), out[out.length - 1].score = 18 + Math.min(15, qb.moneyPct - qb.betsPct) / 2; }
     return out.sort((x, y) => y.score - x.score);
   }
   function ffHeadline(facts) {
@@ -1079,7 +1170,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       ${ffWhyHtml(pickLabel(L, g, p, a), ffWhyList(p, ffGameFacts(L, g, a, p), a), p.cons || [], false)}
       ${teamPvp(p, a, pickLabel(L, g, p, a))}
       <details class="more"><summary>Full breakdown</summary><div class="inner">${reasoning(L, g, p, a)}
-      <div class="kpis"><div class="kpi"><div class="k">Our estimate</div><div class="v">${pct(p.prob)}</div></div><div class="kpi"><div class="k">Factor lean</div><div class="v">${p.confidence}<small>/100</small></div></div><div class="kpi"><div class="k">Break-even</div><div class="v">${pct(p.implied)}</div></div><div class="kpi"><div class="k">Expected value / unit</div><div class="v">${evFmt(p.ev)}</div></div><div class="kpi"><div class="k">Best line</div><div class="v">${p.market === "moneyline" ? odds(p.odds) : p.market === "total" ? (p.side === "over" ? "o" : "u") + p.line : ln(p.line)}</div></div><div class="kpi"><div class="k">Data coverage</div><div class="v">${pct(p.coverage)}</div></div></div>
+      <div class="kpis"><div class="kpi"><div class="k">Our estimate</div><div class="v">${pct(p.prob)}</div></div><div class="kpi"><div class="k">Agreement score</div><div class="v">${p.confidence}<small>/100</small></div></div><div class="kpi"><div class="k">Break-even</div><div class="v">${pct(p.implied)}</div></div><div class="kpi"><div class="k">Expected value / unit</div><div class="v">${evFmt(p.ev)}</div></div><div class="kpi"><div class="k">Best line</div><div class="v">${p.market === "moneyline" ? odds(p.odds) : p.market === "total" ? (p.side === "over" ? "o" : "u") + p.line : ln(p.line)}</div></div><div class="kpi"><div class="k">Data coverage</div><div class="v">${pct(p.coverage)}</div></div></div>
       <p class="note">Projected score: ${esc(a.ta.abbr)} ${f1(a.pr.projAway)} – ${esc(a.th.abbr)} ${f1(a.pr.projHome)} · projected total ${f1(rTot(a.pr))}</p>
       ${factorTable(p)}${supportBlock(L, g, a)}</div></details></article>`;
   }
@@ -1103,7 +1194,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       <details class="demo"><summary><span class="pill">Our model</span> Picks come from our own model. No pick is guaranteed. Tap to read more.</summary><p>Picks are ranked by a transparent weighted-factor model that uses real data and values derived from it (weights are in each pick's breakdown). The Proof page shows our live track record across all four sports.</p></details>
       ${trackRecordPanel(L)}
       <div class="toolbar"><div class="seg" id="pmSeg">${[["all", "All"], ["spread", spreadName(L)], ["moneyline", "Moneyline"], ["total", "Total"]].map(([k, n]) => `<button data-k="${k}" class="${ui.pickMarket === k ? "on" : ""}">${n}</button>`).join("")}</div>
-      <details class="opts"><summary>More filters</summary><div class="optbody"><label>Sort by <select id="pSort">${[["score", "Best bet first"], ["ev", "Expected value"], ["confidence", "Factor lean"]].map(([k, n]) => `<option value="${k}" ${ui.pickSort === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+      <details class="opts"><summary>More filters</summary><div class="optbody"><label>Sort by <select id="pSort">${[["score", "Best bet first"], ["ev", "Expected value"], ["confidence", "Agreement score"]].map(([k, n]) => `<option value="${k}" ${ui.pickSort === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <label>Minimum rating <select id="pStars">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${ui.minStars === n ? "selected" : ""}>${"★".repeat(n)} and up</option>`).join("")}</select></label></div></details></div>`;
     if (!list.length) h += `<div class="empty">No picks match. Upcoming games need posted odds (lines are posted closer to game day).</div>`;
     h += `<div class="cards">${shown.map((x, i) => pickCard(L, x.g, x.p, x.a, false)).join("")}</div>`;
@@ -1387,7 +1478,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const item = (f, i, neg) => '<li class="rs' + (neg ? " neg" : "") + '"><span class="rn">' + (neg ? "!" : i + 1) + '</span><div class="rb"><div class="rh"><b>' + esc(f.label) + '</b>' + (f.src === "sample" ? "" : f.src === "real" ? '<span class="badge real">real</span>' : B(f.src)) + '</div><div class="rt">' + esc(f.note) + '</div></div></li>';
     const priceLbl = real ? odds(p.odds) : "";
     const priceNote = real ? "Line and price: real sportsbook line (Over/Under order inferred from the feed). Updated " + esc((x.updated || "").replace("T", " ").replace("Z", " UTC")) + "."
-      : "The line is a real sportsbook line. The sportsbook price is not in the free feed for this prop.";
+      : "The line is a real betting line. The price for this prop is not posted.";
     return '<article class="pick prop-pick' + (expanded ? " wide" : "") + '"><div class="pk-top"><span>' + esc(r.a.ta.abbr) + ' @ ' + esc(r.a.th.abbr) + ' · ' + dlabel(dkey(r.g.date)) + ' ' + tlabel(r.g.date) + '</span><a href="#/' + L + '/game/' + r.g.id + '/props">Matchup ›</a></div>' +
       '<div class="pk-main"><div><div class="pk-market">' + esc(x.label) + ' · ' + esc(r.tm.abbr) + (r.log.pos ? ' · ' + POS(r.log.pos) : '') + '</div><div class="pk-player">' + esc(r.log.name) + '</div><div class="pk-label">' + pickTxt + ' <span class="pk-odds">' + priceLbl + '</span></div>' +
       '<div class="pk-sub">' + stars(p.stars) + ' <b>' + RATING(p) + '</b></div></div>' + (real ? valueBox(p) : "") + '</div>' +
@@ -1396,7 +1487,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       '<div class="pv-note ff-proj">We project <b>' + f1(p.proj) + '</b> ' + esc(UNIT[x.key] || "") + '</div>' +
       last10Strip(r) +
       ffWhyHtml(pickTxt, ffPropWhy(r, ffPropFacts(r)), p.cons || [], false) +
-      (real ? '<div class="pvp ff-pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even' + "" + '</div><div class="pv-v">' + pct(p.implied) + '</div></div></div>' : '') +
+      (real ? '<div class="pvp ff-pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob) + '</div></div><div class="pv-bar" title="Our chance compared with the chance the betting odds imply"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even' + "" + '</div><div class="pv-v">' + pct(p.implied) + '</div></div></div>' : '') +
       '<p class="note">' + priceNote + ' Game logs: real, ' + r.h.season.n + ' games this season.</p>' +
       '<details class="more"><summary>Full factor breakdown</summary><div class="scroll">' + factorTable(p, "Same system as team picks: each factor has a weight and a signal, and together they set the stars. The price can then cap the stars. Data coverage " + pct(p.coverage) + ".") + '</div></details></div></details></article>';
   }
@@ -1517,7 +1608,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         return `<tr><td><a href="#/${L}/game/${g.id}/movement">${esc(a.ta.abbr)} @ ${esc(a.th.abbr)}</a><div class="note">${dlabel(dkey(g.date))}</div></td><td>Sprd ${mv(o.open?.spreadHome, o.spreadHome)}<br>Tot ${o.open?.total == null ? "" : o.open.total + " to "}${o.total ?? "–"}</td>
         <td class="c">${pc("spread", "home")}</td><td class="c">${pc("total", "over")}</td><td class="c">${pc("moneyline", "home")}</td>${L === "NFL" ? `<td>${key && kn.src === "real" ? key : "—"}</td>` : ""}
         <td class="c">${rA ? rA.days + (rA.b2b ? " B2B" : "") : "—"} / ${rH ? rH.days + (rH.b2b ? " B2B" : "") : "—"}</td><td>${a.wx.indoor ? "Indoor" : a.wx.temp != null ? a.wx.temp + "°F, gust " + (a.wx.gust ?? "—") + ", precip " + (a.wx.precip ?? "—") + "%" : NA()}</td></tr>`; }).join("")}</tbody></table></div>
-        <p class="note">Bets / money = share of bets vs share of dollars bet. Split columns are real public betting splits from one sportsbook; a blank cell means no splits are posted for that game yet. ${L === "NHL" || L === "MLB" ? "Puck/run line is fixed at ±1.5; price moves instead of the number." : ""}${L === "NFL" && kn.src === "real" ? " Key numbers: real push rates when the closing line sat exactly on the number, and share of games decided by exactly that margin (" + window.NFLVERSE_DATA.histMeta.games + " games)." : ""}</p></div>`;
+        <p class="note">Bets / money = share of bets vs share of dollars bet. Public betting columns show the share of bets and the share of money; a blank cell means no splits are posted for that game yet. ${L === "NHL" || L === "MLB" ? "Puck/run line is fixed at ±1.5; price moves instead of the number." : ""}${L === "NFL" && kn.src === "real" ? " Key numbers: real push rates when the closing line sat exactly on the number, and share of games decided by exactly that margin (" + window.NFLVERSE_DATA.histMeta.games + " games)." : ""}</p></div>`;
     }
     return h;
   }
@@ -1889,7 +1980,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       let note = "";
       if (w.indoor) note = "Indoor venue — weather has no effect on play.";
       else if (w.temp == null) note = L === "NBA" || L === "NHL" ? "Indoor sport — weather not relevant." : "No forecast in the feed yet (it is added a few days before kickoff).";
-      else { const n = []; if ((w.gust ?? 0) >= 15) n.push("wind gusts ≥15 mph tend to suppress passing and kicking, so lean under"); if (w.temp <= 32) n.push("freezing temperatures slightly lower scoring"); if ((w.precip ?? 0) >= 50) n.push("high precipitation chance means ball security issues, so lean under"); note = n.length ? n.join("; ") + "." : "Mild conditions — minimal expected impact on the total."; }
+      else { const n = []; if ((w.gust ?? 0) >= 15) n.push("wind gusts of 15 mph or more tend to cut down passing and kicking, which favors the under"); if (w.temp <= 32) n.push("freezing temperatures slightly lower scoring"); if ((w.precip ?? 0) >= 50) n.push("high precipitation chance means ball security issues, so it favors the under"); note = n.length ? n.join("; ") + "." : "Mild conditions, with little expected effect on the total."; }
       h += `<div class="panel"><h3>Weather ${w.src === "real" ? '<span class="badge real">REAL</span>' : B("unavailable")}</h3><div class="body kv"><div>Venue</div><div>${g.venue ? esc(g.venue.name) + (g.venue.indoor ? " (indoor/dome)" : " (outdoor)") : "—"}</div><div>Conditions</div><div>${esc(w.text || "—")}</div><div>Temperature</div><div>${w.temp != null ? w.temp + "°F" : "—"}</div><div>Wind gust</div><div>${w.gust != null ? w.gust + " mph" : "—"}</div><div>Precipitation chance</div><div>${w.precip != null ? w.precip + "%" : "—"}</div><div>Impact on total</div><div>${esc(note)} ${B("model")}</div></div></div>`;
     }
     if (tab === "advanced") {

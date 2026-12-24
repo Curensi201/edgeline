@@ -16,7 +16,7 @@
     },
     locks: {
       name: "Locks",
-      desc: "Recommended spread or moneyline pick where our projected score agrees, our team has a rest edge, and neither player depth nor public betting is against it.",
+      desc: "Recommended spread or moneyline pick where our projected score agrees, our team has a rest edge, and player depth is not against it.",
       filter: (r) => r.isLock === true,
     },
     allPicks: {

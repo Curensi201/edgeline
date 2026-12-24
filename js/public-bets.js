@@ -119,7 +119,7 @@
   function fmtLine(x) { if (x == null) return ""; const n = +x; return n > 0 ? "+" + n : n === 0 ? "PK" : String(n); }
 
   function plainPlus(p, g, e) {
-    return "bigger bettors lean " + sideName(p, g) + ": " + e.moneyPct + "% of the money vs " + e.betsPct + "% of the bets";
+    return "more of the money than of the bets is on " + sideName(p, g) + ": " + e.moneyPct + "% of the money vs " + e.betsPct + "% of the bets";
   }
   function plainMinus(p, g, e) {
     return "the public is clearly against " + sideName(p, g) + ": only " + e.betsPct + "% of bets and " + e.moneyPct + "% of money are on it";
@@ -134,24 +134,18 @@
       p.baseStars = base;
       const depthDelta = p.playerDepth && p.playerDepth.ratingDelta ? p.playerDepth.ratingDelta : 0;
       const e = evaluatePick(p, pb);
-      let applied = 0;
+      let applied = 0; // v24.2: public betting is info only and never changes stars
       let note = "";
-      if (e.available && e.direction === "plus") {
-        if (p.noEdge) note = "Public betting agrees (" + plainPlus(p, g, e) + "), but stars stay capped because the price has no value.";
-        else applied = 1;
-      } else if (e.available && e.direction === "minus") {
-        applied = -1;
-      }
       const netRaw = depthDelta + applied;
       const net = clamp(netRaw, -THRESHOLDS.NET_CAP, THRESHOLDS.NET_CAP);
       const finalStars = clamp(base + net, 1, 5);
       const before = p.stars; // stars after player depth
       p.stars = finalStars;
       const change = finalStars - before; // what public betting actually changed on top of player depth
-      if (e.available && e.direction === "plus" && applied === 1) {
-        note = change > 0 ? "Raised by public betting: " + plainPlus(p, g, e) + "." : "Public betting agrees (" + plainPlus(p, g, e) + "), but the stars were already at the limit.";
+      if (e.available && e.direction === "plus") {
+        note = "Public betting is on our side: " + plainPlus(p, g, e) + ".";
       } else if (e.available && e.direction === "minus") {
-        note = change < 0 ? "Lowered by public betting: " + plainMinus(p, g, e) + "." : "Public betting points against this pick (" + plainMinus(p, g, e) + ").";
+        note = "Public betting is against our side: " + plainMinus(p, g, e) + ".";
       } else if (e.available && !note) {
         note = "Public betting is not clearly for or against this pick: " + e.betsPct + "% of bets and " + e.moneyPct + "% of money on " + sideName(p, g) + ".";
       }
@@ -168,7 +162,7 @@
         finalStars,
         betsPct: e.betsPct,
         moneyPct: e.moneyPct,
-        blocksLock: e.available && e.direction === "minus",
+        blocksLock: false, // v24.2: public betting no longer blocks a Lock
         source: pb ? pb.sourceName : null,
         updatedAt: pb ? pb.updatedAt : null,
         note,

@@ -108,8 +108,8 @@ function round2(n) {
 // from live ESPN team schedules, using the same Eastern game-day convention (UTC-5) as the
 // Lock backtest in /workspace/edgeline-locks. If rest can't be determined, isLock = false.
 // ---------------------------------------------------------------------------
-const LOCK_RULE = "R5+PD+PB + v23.5 star rule: 5 stars, or 4 stars with at least one stacking-layer plus (player depth or public betting) + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative + public betting not negative. 3 stars or lower can never be a Lock.";
-const PUBLIC_BETS_RULE = "Public betting layer (js/public-bets.js): plus = money % on our side is at least 10 points above bets % and money % is over 50 (+1 star when the price has value); minus = our side has 35% or less of both bets and money, and money is not above bets (-1 star, min 1, blocks Lock). Player depth and public betting together can move stars by at most 2. Source: DraftKings Sportsbook splits (DK Network), fallback Action Network.";
+const LOCK_RULE = "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.";
+const PUBLIC_BETS_RULE = "Public betting (js/public-bets.js) is info only since v24.2: its direction (plus / minus / neutral) is still recorded for tracking, but it never changes stars and never helps or blocks a Lock.";
 const PUBLIC_SPLITS_FILE = path.join(DATA_DIR, "public-splits.json");
 
 // Append a dated copy of every split seen this run, so history builds up for later testing.
@@ -237,8 +237,8 @@ function lockStarFails(rec) {
   if (!recommended) fails.push("not a recommended pick (needs 4+ stars and positive value)");
   if (!(stars >= 5)) {
     if (stars === 4) {
-      const plus = (rec.playerDepth && rec.playerDepth.direction === "plus") || (rec.publicBets && rec.publicBets.direction === "plus");
-      if (!plus) fails.push("4-star pick with no stacking-layer plus (player depth or public betting)");
+      const plus = !!(rec.playerDepth && rec.playerDepth.direction === "plus"); // v24.2: player depth only
+      if (!plus) fails.push("4-star pick without a player-depth plus");
     } else {
       fails.push((Number.isFinite(stars) ? stars : "?") + "-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)");
     }
@@ -296,7 +296,7 @@ async function computeLock(L, app, game, rec, modelEdge, modelEdgeSrc) {
   // 3 stars or lower can never be a Lock. Uses the pick's final stored stars.
   fails.push(...lockStarFails(rec));
   if (rec.playerDepth && rec.playerDepth.direction === "minus") fails.push("player depth works against this pick (" + rec.playerDepth.summary + ")");
-  if (rec.publicBets && rec.publicBets.direction === "minus") fails.push("public betting works against this pick (" + (rec.publicBets.summary || "public clearly against our side") + ")");
+  if (false && rec.publicBets && rec.publicBets.direction === "minus") fails.push("public betting works against this pick (" + (rec.publicBets.summary || "public clearly against our side") + ")");
   if (rec.market === "total") fails.push("totals are never Locks");
   if (rec.market !== "total") {
     if (modelEdge == null) fails.push("modelEdge unavailable");
@@ -1078,7 +1078,7 @@ function runSummary(app) {
   printSection("ALL MODEL PICKS (every spread, moneyline & total recorded)", record.allPicks);
 
   const lk = record.locks;
-  const lkTitle = "LOCKS (recommended side pick + projected score agrees + picked team has 1+ more day of rest + player depth not against + public betting not against)";
+  const lkTitle = "LOCKS (recommended side pick + projected score agrees + picked team has 1+ more day of rest + player depth not against)";
   console.log("\n" + lkTitle);
   console.log("=".repeat(lkTitle.length));
   const lkRow = (label, s) =>

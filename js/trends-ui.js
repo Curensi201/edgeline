@@ -276,12 +276,86 @@
     }).join("") + "</div>";
   }
 
+  // v24.2: redesigned "Trends that apply to this game" panel (approved mockup).
+  const wl = (rec) => { const m = String(rec || "").match(/^(\d+)-(\d+)/); return m ? [+m[1], +m[2]] : null; };
+  // record in the trend's own direction
+  function dirRec(t) {
+    if (t.market === "OU" && t.dir === "under") return t.l + "-" + t.w + (t.p ? "-" + t.p : "");
+    return t.rec;
+  }
+  // current/last5 "hits" = times it went the trend's way; the stored rec is Over-Under / team W-L, so use hits.
+  function recentDir(t, rec, obj) {
+    if (obj && obj.hits != null) { const n = obj.decided != null ? obj.decided : obj.n; if (n != null) return [obj.hits, n - obj.hits]; }
+    const x = wl(rec); if (!x) return null;
+    if (t.market === "OU" && t.dir === "under") return [x[1], x[0]];
+    if ((t.market === "SU" && t.dir === "loss") || (t.market === "ATS" && t.dir === "fail")) return [x[1], x[0]];
+    return x;
+  }
+  const isCold = (t) => { const x = t.last5 && t.last5.n >= 5 ? recentDir(t, t.last5.rec, t.last5) : null; return !!x && x[0] <= 1 && x[0] + x[1] >= 5; };
+  function trendSideWord(L, t) {
+    if (t.market === "OU") return t.dir === "over" ? "Over" : "Under";
+    if (t.market === "SU") return t.dir === "win" ? t.team + " to win" : t.team + " to lose";
+    return t.team + (t.dir === "cover" ? " to cover" : " to miss the spread");
+  }
+  // does the trend agree with our pick in the matching market?
+  function trendVsPick(L, g, a, t) {
+    const picks = (a && a.picks) || [];
+    let want = null, mk = null;
+    if (t.market === "OU") { mk = "total"; want = t.dir; }
+    else if (t.market === "SU") { mk = "moneyline"; }
+    else { mk = "spread"; }
+    const p = picks.find((x) => x.market === mk);
+    if (!p) return null;
+    let agrees;
+    if (t.market === "OU") agrees = p.side === want;
+    else {
+      const teamSide = p.market === "moneyline" || p.market === "spread" ? p.side : null;
+      const teamAbbr = teamSide === "home" ? g.home.abbr : g.away.abbr;
+      const trendForTeam = t.market === "SU" ? t.dir === "win" : t.dir === "cover";
+      agrees = (teamAbbr === t.team) === trendForTeam;
+    }
+    const lab = p.market === "total" ? (p.side === "over" ? "Over " : "Under ") + p.line : (p.side === "home" ? g.home.abbr : g.away.abbr) + (p.market === "spread" && p.line != null ? " " + (p.line > 0 ? "+" : "") + p.line : p.market === "moneyline" ? " ML" : "");
+    return { agrees, lab, stars: p.stars };
+  }
   function renderGamePanel(L, g, a, limit) {
     const ms = matchGame(L, g, a);
     if (!ms.length) return "";
-    const list = ms.slice(0, limit || 3);
-    return '<section class="panel mxp tr-match-panel"><h3>Trends that apply to this game <span class="h3s">' + ms.length + ' current trend' + (ms.length === 1 ? "" : "s") + ' · informational only</span></h3>'
-      + '<div class="tr-list compact">' + list.map((t) => trendCardHtml(L, t, null)).join("") + "</div>"
+    const rate = (t) => (t.pct != null ? t.pct : 50) / 100;
+    const strength = (t) => rate(t) * Math.sqrt(t.n || 0) * 10 + (t.n || 0) * 0.05;
+    const list = ms.slice().sort((x, y) => (isCold(x) - isCold(y)) || (strength(y) - strength(x))).slice(0, Math.max(limit || 3, 4));
+    const rel = list.map((t) => trendVsPick(L, g, a, t));
+    const ag = list.filter((t, i) => rel[i] && rel[i].agrees).length, dis = list.filter((t, i) => rel[i] && !rel[i].agrees).length;
+    let story = "";
+    if (ag + dis > 0) {
+      const top = list[0], topRel = rel[0];
+      const parts = [];
+      if (dis && !ag) parts.push((list.length === 1 ? "The trend points" : dis === list.length ? "All " + dis + " trends point" : dis + " of " + list.length + " trends point") + " against our picks");
+      else if (ag && !dis) parts.push((list.length === 1 ? "The trend points" : ag === list.length ? "All " + ag + " trends point" : ag + " of " + list.length + " trends point") + " our way");
+      else parts.push(ag + " trend" + (ag === 1 ? "" : "s") + " point" + (ag === 1 ? "s" : "") + " our way and " + dis + " point" + (dis === 1 ? "s" : "") + " against our picks");
+      story = parts[0] + ". The strongest is " + top.teamName + " " + dirRec(top) + " (" + top.pct + "%) " + top.label + (isCold(top) ? "" : "") + (topRel ? ", which " + (topRel.agrees ? "agrees with" : "goes against") + " our " + topRel.lab + " pick" : "") + ".";
+      const coldN = list.filter(isCold).length;
+      if (coldN) story += " " + (coldN === 1 ? "1 trend has" : coldN + " trends have") + " gone cold lately.";
+    }
+    const tagCls = (x) => x[0] > x[1] ? " win" : x[0] < x[1] ? " lose" : "";
+    const cards = list.map((t, i) => {
+      const cur = t.current && t.current.rec ? recentDir(t, t.current.rec, t.current) : null;
+      const l5 = t.last5 && t.last5.rec ? recentDir(t, t.last5.rec, t.last5) : null;
+      const cold = isCold(t);
+      const r = rel[i];
+      const meta = [];
+      if (cur) meta.push('<span class="tgm' + tagCls(cur) + '">' + SEASON_WORD[L] + " " + cur[0] + "-" + cur[1] + "</span>");
+      if (l5 && !cold) meta.push('<span class="tgm' + tagCls(l5) + '">Last ' + t.last5.n + ": " + l5[0] + "-" + l5[1] + "</span>");
+      if (cold) meta.push('<span class="tgm cold">Cold lately · ' + l5[0] + "-" + l5[1] + " last " + t.last5.n + "</span>");
+      if (t.n < 20) meta.push('<span class="tgm">Smaller sample: ' + t.n + " games</span>");
+      const relTag = r ? '<span class="tgm ' + (r.agrees ? "win" : "against") + '">' + (r.agrees ? "Agrees with" : "Goes against") + " our " + esc(r.lab) + " pick</span>" : "";
+      const txt = t.market === "OU" && t.dir === "under" ? t.text : t.text;
+      return '<div class="tg' + (cold ? " cold" : "") + '"><div class="tg-rec">' + esc(dirRec(t)) + "<small>" + t.pct + "% · " + t.n + (t.market === "OU" ? " decided games" : " games") + "</small></div>"
+        + '<div class="tg-b"><div class="tg-t">' + esc(txt) + '</div><div class="tg-meta">' + meta.join("") + "</div></div>"
+        + (relTag ? '<div class="tg-rel">' + relTag + "</div>" : "") + "</div>";
+    }).join("");
+    return '<section class="panel mxp tr-match-panel tg-panel"><div class="tg-h"><h3>Trends that apply to this game</h3><span>Strongest first · informational only</span></div>'
+      + (story ? '<div class="tg-story">' + esc(story) + "</div>" : "")
+      + cards
       + '<p class="tr-foot"><a href="#/' + L + '/trends">Browse all ' + L + ' trends ›</a></p></section>';
   }
 

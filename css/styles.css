@@ -2041,3 +2041,54 @@ body.today-page #scoreStrip{display:none}
 @media (min-width:601px){.mxrgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.mxrgs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mxrg-stack{display:grid;gap:12px;align-content:start;min-width:0}
+
+/* v24.2: redesigned Public betting and Trends panels (approved mockup) */
+.pbx-h,.tg-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pbx-h h3,.tg-h h3{margin:0}
+.pbx-h span,.tg-h span{color:var(--muted2,#9aa4b0);font-size:12.5px}
+.pbx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pbx{background:#1b1f26;border:1px solid #2a3039;border-radius:12px;padding:12px;min-width:0}
+.pbx-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pbx-top b{font-family:var(--head,"Barlow Condensed",sans-serif);font-size:19px;letter-spacing:.5px;text-transform:uppercase}
+.pbx-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid #3a414c;color:#f5f7fa;background:#14171c}
+.pbx-tag.on{border-color:rgba(184,242,58,.5);color:#c9f562;background:rgba(184,242,58,.08)}
+.pbx-sides{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin:10px 0 4px;font-size:13.5px}
+.pbx-bl{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pbx-lab{flex:none;width:46px;color:#9aa4b0;font-size:12px;font-weight:600}
+.pbx-bar{flex:1;display:flex;height:22px;border-radius:6px;overflow:hidden;background:#0b0d10;font-size:12px;font-weight:700;min-width:0}
+.pbx-bar i{display:flex;align-items:center;padding:0 7px;font-style:normal;white-space:nowrap;min-width:0}
+.pbx-bar i.l{background:#b8f23a;color:#0b0d10}
+.pbx-bar i.r{background:#3a414c;color:#f5f7fa;justify-content:flex-end}
+.pbx-open{color:#a3abb7;font-size:12.5px;margin-top:8px}
+.pbx-pick{margin-top:8px;padding-top:8px;border-top:1px solid #2a3039;font-size:13px;line-height:1.4}
+.pbx-pick.muted,.pbx-pick.muted b{color:#9aa4b0}
+.pbx-nr{font-size:11.5px;font-weight:700;color:#9aa4b0;border:1px solid #3a414c;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.pbx-chance{color:#a3abb7;font-size:12.5px;margin-top:10px}
+.tg-story{background:#1b1f26;border-left:3px solid #b8f23a;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:13.5px;line-height:1.45}
+.tg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:#1b1f26;border:1px solid #2a3039;border-radius:12px;padding:11px 12px;margin-top:8px}
+.tg-rec{font-family:var(--head,"Barlow Condensed",sans-serif);font-weight:800;font-size:28px;line-height:1;color:#b8f23a;white-space:nowrap}
+.tg-rec small{display:block;font-family:inherit;font-size:11.5px;color:#9aa4b0;font-weight:600;margin-top:3px;white-space:normal}
+.tg-t{font-size:14px;line-height:1.4}
+.tg-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tg-rel{display:flex;justify-content:flex-end}
+.tgm{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid #3a414c;color:#c3cbd3;background:#14171c}
+.tgm.win{color:#b8f23a;border-color:rgba(184,242,58,.45);background:rgba(184,242,58,.08)}
+.tgm.lose{color:#9aa4b0;border-color:#3a414c}
+.tgm.cold,.tgm.against{color:#ffb547;border-color:rgba(255,181,71,.5);background:rgba(255,181,71,.08)}
+@media (max-width:900px){.pbx-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.tg{grid-template-columns:auto minmax(0,1fr);gap:10px}.tg-rel{grid-column:1/-1;justify-content:flex-start}.tg-rec{font-size:26px}}
+/* v24.2: Player depth & lineups matches the Public betting and Trends panels */
+.pdx-grid{gap:12px;align-items:stretch}
+.pdx-team{background:#1b1f26;border:1px solid #2a3039;border-radius:12px;padding:11px 12px}
+.pdx-team .pd-th{margin-bottom:4px}
+.pdx-team .pd-row{padding:3px 0;font-size:12.5px;line-height:1.35}
+.pdx-team .pd-grp{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#9aa4b0;margin-top:7px;padding-top:5px;border-top:1px solid #2a3039}
+.pdx-team .pd-grp + .pd-row{border-top:0}
+.pdx-team .pd-active{margin-top:6px;border-top:1px solid #2a3039;padding-top:6px}
+.pd-starter{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;border:1px solid rgba(184,242,58,.5);color:#c9f562;margin-left:4px}
+.pdx-top.minus{border-left-color:#ffb547}
+.pdx-top.plus{border-left-color:#b8f23a}
+@media (max-width:600px){.pdx-grid{grid-template-columns:minmax(0,1fr)}}
+.pbx-bar{position:relative;overflow:visible}
+.pbx-bar i.l{border-radius:6px 0 0 6px}.pbx-bar i.r{border-radius:0 6px 6px 0}
+.pbx-sm{position:absolute;top:0;height:22px;display:flex;align-items:center;font-size:12px;font-weight:700;color:#f5f7fa}
