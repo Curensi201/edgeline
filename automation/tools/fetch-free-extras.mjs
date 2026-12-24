@@ -50,7 +50,7 @@ for (const t of [...new Set(cur.flatMap((g) => [g.home, g.away]))]) {
     ou: { overall: rec(P, "ou"), home: rec(P.filter((x) => x.home), "ou"), road: rec(P.filter((x) => !x.home), "ou"), fav: rec(P.filter((x) => x.fav), "ou"), dog: rec(P.filter((x) => x.dog), "ou") },
     avgTotalVsClose: r1(P.reduce((s, x) => s + (x.g.total - x.g.tl), 0) / P.length),
     situational: { afterWin: rec(after("W"), "ats"), afterLoss: rec(after("L"), "ats"), division: rec(P.filter((x) => x.g.div), "ats"), primetime: rec(P.filter((x) => (x.g.time || "") >= "19:00"), "ats"), afterBye: rec(P.filter((x) => (x.rest || 0) >= 13), "ats"), shortRest: rec(P.filter((x) => (x.rest || 9) <= 5), "ats"), outdoorsCold: rec(P.filter((x) => x.g.roof === "outdoors" && x.g.temp != null && x.g.temp <= 35), "ats") },
-    log: P.map((x) => ({ wk: x.g.week, opp: x.home ? x.g.away : "@" + x.g.home, score: (x.home ? x.g.hs + "-" + x.g.as : x.g.as + "-" + x.g.hs), su: x.su, line: x.line, ats: x.ats, tl: x.g.tl, ou: x.ou })) };
+    log: P.map((x) => ({ wk: x.g.week, day: x.g.day, time: x.g.time, opp: x.home ? x.g.away : "@" + x.g.home, score: (x.home ? x.g.hs + "-" + x.g.as : x.g.as + "-" + x.g.hs), su: x.su, line: x.line, ats: x.ats, tl: x.g.tl, ou: x.ou })) };
 }
 // head-to-head: last 10 meetings for every unplayed game this season
 const upcoming = all.filter((g) => g.season === season && g.result == null);

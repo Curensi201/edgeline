@@ -1592,10 +1592,18 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   const covTag = (c, us) => c == null ? '<span class="muted">—</span>' : c === "Push" ? '<span class="cov push">Push</span>' : '<span class="cov' + (us && c === us ? " us" : "") + '">' + esc(c) + "</span>";
   const ouTag = (tl, ou) => tl == null ? '<span class="muted">—</span>' : tl + ' <span class="ou ' + (ou || "")[0] + '">' + (ou || "") + "</span>";
   // A team's recent completed games with the real closing line, written with team names.
+  // v24.1: NFL "Own last 5" shows each game's real date (Pacific) instead of the week number, matched from the team's real schedule by opponent and final score.
+  function nflDateFor(g, t, x) {
+    if (x.day && x.time) { const dt = new Date(x.day + "T" + x.time + ":00-05:00"); if (!isNaN(dt)) return ptDay(dt.toISOString()); }
+    const sch = H() ? H().schedule("NFL", t.id) : null; if (!sch) return "";
+    const opp = x.opp.replace("@", ""), sc = String(x.score || "");
+    const hit = sch.filter((e) => e.done && e.date < g.date && (e.home === opp || e.away === opp) && ((e.home === t.abbr ? e.hs + "-" + e.as : e.as + "-" + e.hs) === sc || (e.hs + "-" + e.as) === sc || (e.as + "-" + e.hs) === sc));
+    return hit.length ? ptDay(hit[hit.length - 1].date) : "";
+  }
   function formRows(L, g, t) {
     const log = nvLog(L, t);
     if (log && log.length) return { src: "nflverse", rows: log.slice(-5).reverse().map((x) => { const opp = x.opp.replace("@", ""), us = t.abbr;
-      return { when: "Wk " + x.wk, opp: (x.opp.startsWith("@") ? "@ " : "vs ") + opp, res: x.su, score: x.score, spread: x.line == null ? null : x.line < 0 ? favLine(us, x.line) : x.line > 0 ? favLine(opp, x.line) : "Pick'em", cover: x.ats ? (x.ats === "W" ? us : x.ats === "L" ? opp : "Push") : null, us, tl: x.tl, ou: x.ou ? (x.ou === "O" ? "Over" : x.ou === "U" ? "Under" : "Push") : null, lineState: x.line == null ? "none" : "ok" }; }) };
+      return { when: nflDateFor(g, t, x), opp: (x.opp.startsWith("@") ? "@ " : "vs ") + opp, res: x.su, score: x.score, spread: x.line == null ? null : x.line < 0 ? favLine(us, x.line) : x.line > 0 ? favLine(opp, x.line) : "Pick'em", cover: x.ats ? (x.ats === "W" ? us : x.ats === "L" ? opp : "Push") : null, us, tl: x.tl, ou: x.ou ? (x.ou === "O" ? "Over" : x.ou === "U" ? "Under" : "Push") : null, lineState: x.line == null ? "none" : "ok" }; }) };
     const sch = H() ? H().schedule(L, t.id) : null;
     if (sch) {
       const done = sch.filter((x) => x.done && x.id !== g.id && x.date < g.date && x.hs != null).slice(-5).reverse();

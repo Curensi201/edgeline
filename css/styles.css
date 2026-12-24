@@ -740,7 +740,7 @@ details.pf-past h2{font-size:20px}details.pf-past[open] .pf-tag{visibility:hidde
   .subnav>a,.moretabs>summary{padding:6px 9px;font-size:14px;min-height:40px}
   .mxl5{font-size:12.5px;width:100%}
   .mxl5 th,.mxl5 td{padding:6px 4px}
-  .l5.mxl5 th:first-child,.l5.mxl5 td:first-child{display:none}
+  /* v24.1: keep the date column on phones too */
   .mxl5 .cov{padding:1px 5px}
 }
 @media (max-width:720px){
