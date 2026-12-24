@@ -591,6 +591,140 @@ function buildExports(store, app) {
 }
 
 
+// v24.3: injury history + newly-Out key players (for "Pulled, key injury").
+const INJ_HIST_FILE = path.join(DATA_DIR, "injury-history.json");
+const INJ_SEEN_FILE = path.join(DATA_DIR, "injury-status-latest.json");
+const outTier = (st) => /^(out|injured reserve|ir|suspension|suspended)/i.test(String(st || ""));
+function currentInjuries(app) {
+  const teams = {}; // L|abbr -> [{name,pos,status,date}]
+  for (const L of LEAGUES) {
+    let gs = []; try { gs = app.D.getLeague(L).games || []; } catch {}
+    for (const g of gs) {
+      if (!g.injuries) continue;
+      for (const sd of ["away", "home"]) {
+        const t = g[sd]; if (!t) continue;
+        const k = L + "|" + t.abbr;
+        const list = (g.injuries[sd] || []).map((i) => ({ name: i.name, pos: i.pos || null, status: i.status || null, date: i.date || null }));
+        if (!teams[k] || g.state === "pre") teams[k] = list;
+      }
+    }
+  }
+  return teams;
+}
+function recordInjuryHistory(app) {
+  const now = new Date().toISOString();
+  const teams = currentInjuries(app);
+  let hist = { note: "Injury status history. Each run stores the teams whose injury list changed since the previous run (player, status, source update time). latest = full list at the last run.", runs: [] , latest: {} };
+  if (existsSync(INJ_HIST_FILE)) { try { hist = JSON.parse(readFileSync(INJ_HIST_FILE, "utf8")); } catch {} }
+  const prev = hist.latest || {};
+  const key = (i) => (i.name || "") + "";
+  const changes = {};
+  for (const k of new Set([...Object.keys(teams), ...Object.keys(prev)])) {
+    const a = prev[k] || [], b = teams[k] || [];
+    const am = new Map(a.map((i) => [key(i), i.status])), bm = new Map(b.map((i) => [key(i), i.status]));
+    const ch = [];
+    for (const i of b) { if (!am.has(key(i))) ch.push({ name: i.name, pos: i.pos, from: null, to: i.status, date: i.date }); else if (am.get(key(i)) !== i.status) ch.push({ name: i.name, pos: i.pos, from: am.get(key(i)), to: i.status, date: i.date }); }
+    for (const i of a) if (!bm.has(key(i))) ch.push({ name: i.name, pos: i.pos, from: i.status, to: "removed from list", date: null });
+    if (ch.length) changes[k] = { list: b, changes: ch };
+  }
+  hist.runs.push({ at: now, changedTeams: Object.keys(changes).length, changes });
+  if (hist.runs.length > 3000) hist.runs = hist.runs.slice(-3000);
+  hist.latest = teams;
+  hist.updatedAt = now;
+  atomicWrite(INJ_HIST_FILE, JSON.stringify(hist) + "\n");
+  console.log("  [injuries] history saved: " + Object.keys(changes).length + " team(s) changed");
+}
+// players newly Out since the pick was saved: Out/IR now, and not Out/IR in the injury factors saved with the pick
+function newlyOutKey(r, a) {
+  const d = a && a.depth; if (!d || !d.available) return [];
+  const saved = [].concat((r.playerDepth && r.playerDepth.awayFactors) || [], (r.playerDepth && r.playerDepth.homeFactors) || []);
+  const savedOut = new Set(saved.filter((f) => /—\s*(Out|IR|Injured Reserve|Doubtful)\b/i.test(String(f)) && !/Questionable/i.test(String(f))).map((f) => String(f).split(" (")[0].trim().toLowerCase()));
+  const res = [];
+  for (const sd of ["away", "home"]) for (const p of ((d[sd] && d[sd].keyOut) || [])) {
+    if (!outTier(p.status)) continue;
+    if (!(p.isStar || (p.weight || 0) >= 0.75)) continue;
+    if (savedOut.has(String(p.name).toLowerCase())) continue;
+    res.push({ name: p.name, team: d[sd].abbr, status: p.status });
+  }
+  return res;
+}
+
+// v24.3: Upset watch tracking (info only). A side is flagged when it has 10% or less of the moneyline bets
+// AND 10% or less of the moneyline money, AND the line moved toward it since open (spread moved in its
+// favor, or its moneyline price shortened). Later rule, not built: it may move stars only once it is over
+// 60% on 10+ graded games.
+const UPSET_FILE = path.join(DATA_DIR, "upset-watch.json");
+const UPSET_RULE = "Upset watch (info only, no star changes): a side with 10% or less of moneyline bets AND 10% or less of moneyline money, and the line moved toward it since open. Tracked only; it can move stars later only once it is over 60% on 10+ graded games.";
+function loadUpset() { if (existsSync(UPSET_FILE)) { try { return JSON.parse(readFileSync(UPSET_FILE, "utf8")); } catch {} } return { rule: UPSET_RULE, flags: [] }; }
+const mlImpT = (o) => (o == null || !isFinite(+o) || +o === 0 ? null : (+o > 0 ? 100 / (+o + 100) : -o / (-o + 100)));
+function upsetFlagsFor(L, g, pb) {
+  const o = g.odds; if (!pb || !pb.markets || !pb.markets.moneyline || !o || !o.open) return [];
+  const ml = pb.markets.moneyline, out = [];
+  for (const sd of ["away", "home"]) {
+    const m = ml[sd]; if (!m || m.bets == null || m.money == null) continue;
+    if (!(m.bets <= 10 && m.money <= 10)) continue;
+    let movedBy = null;
+    if (o.open.spreadHome != null && o.spreadHome != null) {
+      const toward = sd === "home" ? o.open.spreadHome - o.spreadHome : o.spreadHome - o.open.spreadHome;
+      if (toward > 0) movedBy = "spread";
+    }
+    if (!movedBy) { const k = sd === "home" ? "mlHome" : "mlAway"; const oi = mlImpT(o.open[k]), ni = mlImpT(o[k]); if (oi != null && ni != null && ni > oi + 1e-9) movedBy = "moneyline"; }
+    if (!movedBy) continue;
+    out.push({ side: sd, betsPct: m.bets, moneyPct: m.money, movedBy,
+      openSpreadHome: o.open.spreadHome ?? null, spreadHome: o.spreadHome ?? null,
+      openMlAway: o.open.mlAway ?? null, openMlHome: o.open.mlHome ?? null, mlAway: o.mlAway ?? null, mlHome: o.mlHome ?? null });
+  }
+  return out;
+}
+function recordUpsetWatch(app) {
+  const store = loadUpset(); const seen = new Set(store.flags.map((f) => f.key));
+  const now = Date.now(); let added = 0;
+  for (const L of LEAGUES) {
+    let gs = []; try { gs = app.D.getLeague(L).games || []; } catch {}
+    for (const g of gs) {
+      if (g.state !== "pre" || new Date(g.date).getTime() <= now) continue;
+      let pb = null; try { const an = app.analyze(L, g); pb = an ? an.pb : null; } catch { pb = null; }
+      for (const f of upsetFlagsFor(L, g, pb)) {
+        const key = L + "|" + g.id + "|" + f.side;
+        if (seen.has(key)) { const e = store.flags.find((x) => x.key === key); if (e) e.lastSeenAt = new Date().toISOString(); continue; }
+        seen.add(key);
+        store.flags.push(Object.assign({ key, L, gid: String(g.id), date: g.date, away: g.away.abbr, home: g.home.abbr, team: g[f.side].abbr, flaggedAt: new Date().toISOString(), lastSeenAt: new Date().toISOString(), mlResult: null, atsResult: null }, f));
+        added++;
+      }
+    }
+  }
+  store.rule = UPSET_RULE;
+  atomicWrite(UPSET_FILE, JSON.stringify(store, null, 1) + "\n");
+  console.log("  [upset watch] " + added + " new flag(s), " + store.flags.length + " tracked");
+}
+async function gradeUpsetWatch() {
+  const store = loadUpset(); const now = Date.now(); let graded = 0;
+  for (const f of store.flags) {
+    if (f.mlResult && f.atsResult) continue;
+    if (new Date(f.date).getTime() > now) continue;
+    const j = await fetchJSON(`${ESPN_BASE}/${({ NFL: "football/nfl", NBA: "basketball/nba", NHL: "hockey/nhl", MLB: "baseball/mlb" })[f.L]}/summary?event=${f.gid}`);
+    const comp = j && j.header && j.header.competitions && j.header.competitions[0];
+    if (!comp || !comp.status || !comp.status.type || !comp.status.type.completed) continue;
+    const h = (comp.competitors || []).find((x) => x.homeAway === "home"), a = (comp.competitors || []).find((x) => x.homeAway === "away");
+    const hs = h && h.score != null ? Number(h.score) : NaN, as = a && a.score != null ? Number(a.score) : NaN;
+    if (isNaN(hs) || isNaN(as)) continue;
+    const mine = f.side === "home" ? hs : as, theirs = f.side === "home" ? as : hs;
+    f.final = f.away + " " + as + " - " + f.home + " " + hs;
+    f.mlResult = mine > theirs ? "W" : mine < theirs ? "L" : "P";
+    if (f.spreadHome != null) { const line = f.side === "home" ? f.spreadHome : -f.spreadHome; const m = mine + line - theirs; f.atsResult = m > 0 ? "W" : m < 0 ? "L" : "P"; f.spreadLine = line; }
+    else f.atsResult = "n/a";
+    f.gradedAt = new Date().toISOString(); graded++;
+  }
+  atomicWrite(UPSET_FILE, JSON.stringify(store, null, 1) + "\n");
+  console.log("  [upset watch] graded " + graded + " flag(s)");
+}
+function upsetSummary() {
+  const store = loadUpset();
+  const rec = (k) => { const w = store.flags.filter((f) => f[k] === "W").length, l = store.flags.filter((f) => f[k] === "L").length, p = store.flags.filter((f) => f[k] === "P").length; return w + "-" + l + (p ? "-" + p : ""); };
+  console.log("\nUPSET WATCH (info only): " + store.flags.length + " flagged side(s); moneyline " + rec("mlResult") + ", spread " + rec("atsResult"));
+  for (const f of store.flags) console.log("  " + f.L + " " + f.away + " @ " + f.home + " " + f.team + ": " + f.betsPct + "% bets, " + f.moneyPct + "% money; ML " + (f.mlResult || "pending") + ", spread " + (f.atsResult || "pending") + (f.final ? " (" + f.final + ")" : ""));
+}
+
 // v24.0 (Jonathan, Dec 23, 2026): pre-game re-check. Up until a game starts, every saved ungraded pick is
 // re-run on the current line and odds. A recommended pick is pulled when the line moved 2+ points against
 // our side (spreads and totals), when the moneyline price got at least 6 percentage points worse (about the
@@ -638,15 +772,23 @@ async function recheckSavedPicks(store, app) {
         pulledLine = curLine;
       }
     }
+    let injuryPull = null;
     if (r.recommended) {
       const verdict = app.VERDICT(cur);
       const stillGood = cur.side === r.side && cur.stars >= 4 && !cur.noEdge && verdict === "Good value";
-      if (!stillGood) reasons.push(cur.side !== r.side ? "Re-check now leans the other side" : "Re-check no longer rates it a recommended pick with good value");
+      if (!stillGood) {
+        const newly = newlyOutKey(r, a);
+        const depthWorse = cur.playerDepth && (cur.playerDepth.direction === "minus" || (r.playerDepth && r.playerDepth.direction !== "minus" && cur.playerDepth.ratingDelta < (r.playerDepth.ratingDelta || 0)));
+        if (newly.length && cur.side === r.side && depthWorse) {
+          injuryPull = "Pulled, key injury: " + newly.slice(0, 2).map((x) => x.name + " (" + x.team + ")").join(" and ") + (newly.length > 2 ? " and others" : "") + (newly.length === 1 ? " is" : " are") + " now " + (newly.every((x) => /reserve/i.test(x.status)) ? "on injured reserve" : "out") + ". Now " + cur.stars + " star" + (cur.stars === 1 ? "" : "s") + ", no longer a recommended pick with good value.";
+        } else reasons.push(cur.side !== r.side ? "Re-check now leans the other side" : "Re-check no longer rates it a recommended pick with good value");
+      }
     }
-    if (!reasons.length) continue;
+    if (!reasons.length && !injuryPull) continue;
     r.pulled = true;
     r.pulledAt = new Date().toISOString();
-    r.pulledReason = reasons.join(". ") + ".";
+    r.pulledReason = injuryPull ? injuryPull + (reasons.length ? " " + reasons.join(". ") + "." : "") : reasons.join(". ") + ".";
+    if (injuryPull) r.pulledByInjury = true;
     r.pulledLine = pulledLine;
     if (r.recommended) { r.recommendedBeforePull = true; r.recommended = false; }
     if (r.isLock) { r.isLock = false; }
@@ -864,6 +1006,8 @@ async function runSnapshot(app, opts) {
   }
 
   await recheckSavedPicks(store, app);
+  try { recordInjuryHistory(app); } catch (e) { console.log("  [injuries] history failed: " + e.message); }
+  try { recordUpsetWatch(app); } catch (e) { console.log("  [upset watch] failed: " + e.message); }
 
   // Backfill the Lock flag onto picks recorded before the Lock tier existed.
   // Only games that have not started; only Lock fields are added; nothing else changes.
@@ -908,6 +1052,7 @@ async function runSnapshot(app, opts) {
 }
 
 async function runGrade(app) {
+  try { await gradeUpsetWatch(); } catch (e) { console.log("  [upset watch] grade failed: " + e.message); }
   const now = new Date();
   console.log(`[grade] Starting at ${now.toISOString()}`);
   const store = loadStore();
@@ -1067,6 +1212,7 @@ function runSummary(app) {
   const lockRuleFixed = enforceLockRule(store);
   if (lockRuleFixed.length || valueCapFixed.length) saveStore(store);
   const record = buildExports(store, app);
+  try { upsetSummary(); } catch (e) { console.log("  [upset watch] summary failed: " + e.message); }
 
   console.log("EdgeLine Sports — Headless Model Track Record");
   console.log(`Generated:     ${record.generatedAt}`);

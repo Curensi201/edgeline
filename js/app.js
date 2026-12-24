@@ -781,6 +781,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     }
     if (!boxes.length) return "";
     return '<section class="panel mxp pb-panel pbx-panel"><div class="pbx-h"><h3>Public betting</h3><span>Share of bets and share of money on each side</span></div><div class="pbx-grid">' + boxes.join("") + "</div>" +
+      (function () { const uw = upsetWatch(L, g, a); return uw.length ? '<div class="uw-wrap">' + uw.map((u) => '<div class="uw-tag"><b>Upset watch · ' + esc(u.abbr) + '</b> <span>' + esc(u.reason) + ' A watch note, not a pick.</span></div>').join('') + '</div>' : ''; })() +
       (a.pr && a.pr.homeWinProb != null ? '<div class="pbx-chance">Our chance to win: ' + esc(a.ta.abbr) + " " + pct(1 - a.pr.homeWinProb) + " · " + esc(a.th.abbr) + " " + pct(a.pr.homeWinProb) + "</div>" : "") + "</section>";
   }
   // v24.2: Player depth & lineups, styled as one set with Public betting and Trends.
@@ -829,6 +830,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     }
     return head + (why ? ": " + why : "") + ".";
   }
+  // v24.3: "updated Wed 12/23 9:47 PM PT" from the source's injury timestamp
+  const injUpd = (iso) => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; const tz = "America/Los_Angeles"; return "updated " + d.toLocaleDateString("en-US", { weekday: "short", timeZone: tz }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: tz }) + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }) + " PT"; };
   function playerDepthPanel(L, g, a) {
     const d = a && a.depth;
     if (!d || !d.available) return "";
@@ -846,7 +849,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const byImp = (x, y) => (rank(x) - rank(y)) || ((y.weight || 0) - (x.weight || 0));
     const row = (p, kind) => {
       const role = pdRole(p);
-      const meta = [p.status, role || p.detail].filter(Boolean).join(" · ");
+      const meta = [p.status, role || p.detail, injUpd(p.date)].filter(Boolean).join(" · ");
       return '<div class="pd-row"><span class="pd-sign ' + (kind === "q" ? "neutral" : "minus") + '">' + (kind === "q" ? "?" : "−") + '</span><div class="pd-txt"><b>' + esc(p.name) + '</b>' + (p.pos ? ' <span class="pd-pos">' + POS(p.pos) + '</span>' : '') + ' <span class="muted">' + esc(meta) + '</span></div></div>';
     };
     const renderTeam = (sd, t) => {
@@ -1898,12 +1901,53 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (fin) { home.score = r.homeScore; away.score = r.awayScore; home.winner = r.homeScore > r.awayScore; away.winner = r.awayScore > r.homeScore; }
     return { id: String(gid), league: L, date: r.date, state: fin ? "post" : "pre", srcState: fin ? "post" : "pre", statusText: fin ? "Final" : "", home, away, odds: null, fromRecord: true };
   }
+  // v24.3: Upset watch (info only, never changes stars). A side is flagged when it has 10% or less of the
+  // moneyline bets AND 10% or less of the moneyline money, AND the line moved toward it since open.
+  const mlImp = (o) => o == null || !isFinite(+o) || +o === 0 ? null : (+o > 0 ? 100 / (+o + 100) : -o / (-o + 100));
+  const fmtSpreadSide = (abbr, sh) => abbr + " " + (sh === 0 ? "PK" : (sh > 0 ? "+" : "") + sh);
+  function upsetWatch(L, g, a) {
+    const pb = a && a.pb, o = g.odds; if (!pb || !pb.markets || !pb.markets.moneyline || !o || !o.open || g.state !== "pre") return [];
+    const ml = pb.markets.moneyline, out = [];
+    for (const sd of ["away", "home"]) {
+      const m = ml[sd]; if (!m || m.bets == null || m.money == null) continue;
+      if (!(m.bets <= 10 && m.money <= 10)) continue;
+      const t = sd === "home" ? a.th : a.ta, op = o.open;
+      let moved = false, moveTxt = "";
+      if (op.spreadHome != null && o.spreadHome != null) {
+        const toward = sd === "home" ? op.spreadHome - o.spreadHome : o.spreadHome - op.spreadHome;
+        if (toward > 0) { moved = true; moveTxt = "the spread moved from " + fmtSpreadSide(a.th.abbr, op.spreadHome) + " to " + fmtSpreadSide(a.th.abbr, o.spreadHome); }
+      }
+      if (!moved) {
+        const k = sd === "home" ? "mlHome" : "mlAway";
+        const oi = mlImp(op[k]), ni = mlImp(o[k]);
+        if (oi != null && ni != null && ni > oi + 1e-9) { moved = true; moveTxt = "its moneyline price shortened from " + (op[k] > 0 ? "+" : "") + op[k] + " to " + (o[k] > 0 ? "+" : "") + o[k]; }
+      }
+      if (!moved) continue;
+      const reason = "Only " + m.bets + "% of bets and " + m.money + "% of money on " + t.abbr + ", but " + moveTxt + ".";
+      out.push({ L, g, a, side: sd, abbr: t.abbr, bets: m.bets, money: m.money, reason });
+    }
+    return out;
+  }
   function viewGame() {
     const L = route.L; let g = D.getGame(L, route.id); if (!g) g = savedGameFromRecord(L, route.id); // v23.4: Proof picks for games no longer in the schedule still open a Matchup page
     if (!g) return "<div class='empty'>Game not found in snapshot.</div>";
     const a = analyze(L, g); if (!a) return "<div class='empty'>Team data missing.</div>";
     const tab = route.tab || "matchup", o = g.odds;
-    const side = (t, s) => '<a class="mx-team ' + s + '" href="#/' + L + "/team/" + t.id + '"' + tcStyle(L, t) + ">" + logo(t) + '<span class="mx-tn"><b>' + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + (s === "away" ? (t.rec.road ? '<span class="mx-sep"> · </span><span class="mx-split">road ' + esc(recWL(t.rec.road)) + "</span>" : "") : (t.rec.home ? '<span class="mx-sep"> · </span><span class="mx-split">home ' + esc(recWL(t.rec.home)) + "</span>" : "")) + "</small></span></a>";
+    // v24.3: plain record wording + season ATS record and league rank
+    const tbOf = (lg, t) => { try { const tb = D.getTeamBetting(lg, t); return tb && tb.src === "real" ? tb : null; } catch (e) { return null; } };
+    const atsPhrase = L === "NHL" ? " on the puck line" : L === "MLB" ? " on the run line" : " against the spread";
+    const atsTip = (L === "NHL" ? "Puck line: did the team beat the 1.5-goal line." : L === "MLB" ? "Run line: did the team beat the 1.5-run line." : "Against the spread (ATS): did the team beat the point spread.") + " Rank is by win rate among " + L + " teams this season. Teams with the same rate share a rank.";
+    const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th");
+    const atsLine = (t) => {
+      const tb = tbOf(L, t); const r = tb && tb.ats && tb.ats.overall; if (!r) return "";
+      const w = +r[0] || 0, l = +r[1] || 0, pu = +r[2] || 0; if (w + l + pu === 0) return "";
+      const rate = (x) => { const a = +x[0] || 0, b = +x[1] || 0, c = +x[2] || 0; return a + b + c ? (a + 0.5 * c) / (a + b + c) : null; };
+      const mine = rate(r); let better = 0, counted = 0;
+      for (const o of teamsOf(L)) { const ob = tbOf(L, o); const orr = ob && ob.ats && ob.ats.overall; const v = orr ? rate(orr) : null; if (v == null) continue; counted++; if (v > mine + 1e-9) better++; }
+      const rank = counted > 1 ? " · " + ord(better + 1) + " in " + L : "";
+      return '<small class="mx-ats" data-tip="' + esc(atsTip) + '" tabindex="0">' + w + "-" + l + (pu ? "-" + pu : "") + atsPhrase + rank + "</small>";
+    };
+    const side = (t, s) => '<a class="mx-team ' + s + '" href="#/' + L + "/team/" + t.id + '"' + tcStyle(L, t) + ">" + logo(t) + '<span class="mx-tn"><b>' + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + " overall" + (s === "away" ? (t.rec.road ? '<span class="mx-sep"> · </span><span class="mx-split">' + esc(recWL(t.rec.road)) + " on the road</span>" : "") : (t.rec.home ? '<span class="mx-sep"> · </span><span class="mx-split">' + esc(recWL(t.rec.home)) + " at home</span>" : "")) + "</small>" + atsLine(t) + "</span></a>";
     const when = new Date(g.date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
     let h = '<div class="mxhead"><a class="back" href="#/' + L + '/odds">‹ Games</a>' + side(a.ta, "away") + '<div class="mx-mid">' + (g.state === "pre" ? "<b>" + when + " · " + tlabel(g.date) + "</b>" : '<b class="' + (g.state === "in" ? "livetxt" : "") + '">' + (g.state === "in" ? '<i class="livedot"></i>' : "") + esc(g.statusText) + "</b> <span>" + when + "</span>") +
       '<div class="muted">' + [g.venue ? esc(g.venue.name) + (g.venue.indoor ? " (indoor)" : "") : "", esc(g.broadcast || "")].filter(Boolean).join(" · ") + "</div>" + "</div>" + side(a.th, "home") + "</div>" + (g.state !== "pre" ? scoreBlock(L, g, "page") : "") + gameTabs(L, g, tab);
@@ -1968,7 +2012,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const rows = buildProps(L, g.id); h += rows.length ? propsTable(L, rows, false) : "<div class='empty'>No player data for this game.</div>"; }
     if (tab === "injuries") {
       if (!g.injuries) h += "<div class='empty'>Injury report not stored for this game.</div>";
-      else h += `<div class="two">${["away", "home"].map((s) => { const t = s === "home" ? a.th : a.ta; const list = g.injuries[s]; return `<div class="panel"><h3>${logo(t)} ${esc(t.name)} — ${list.length} listed (real)</h3><table class="grid"><thead><tr><th>Player</th><th>Pos</th><th>Status</th><th>Detail</th></tr></thead><tbody>${list.map((i) => `<tr><td>${esc(i.name)}</td><td>${POS(i.pos)}</td><td>${esc(i.status || "")}</td><td class="note">${esc(i.detail || "")}</td></tr>`).join("") || "<tr><td colspan=4 class='note'>No injuries listed.</td></tr>"}</tbody></table></div>`; }).join("")}</div>`;
+      else h += `<div class="two">${["away", "home"].map((s) => { const t = s === "home" ? a.th : a.ta; const list = g.injuries[s]; return `<div class="panel"><h3>${logo(t)} ${esc(t.name)} — ${list.length} listed (real)</h3><table class="grid"><thead><tr><th>Player</th><th>Pos</th><th>Status</th><th>Detail</th></tr></thead><tbody>${list.map((i) => `<tr><td>${esc(i.name)}</td><td>${POS(i.pos)}</td><td>${esc(i.status || "")}${i.date ? '<div class="note">' + esc(injUpd(i.date)) + '</div>' : ""}</td><td class="note">${esc(i.detail || "")}</td></tr>`).join("") || "<tr><td colspan=4 class='note'>No injuries listed.</td></tr>"}</tbody></table></div>`; }).join("")}</div>`;
     }
     if (tab === "trends") {
       if (window.TrendsUI) h += window.TrendsUI.renderGamePanel(L, g, a, 6);
@@ -2555,7 +2599,9 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const tops = rec.slice(1, 4);
     const boxRows = dayRowsAll(dayK);
     const chg = pickChanges(dayK);
-    const tw = chg.think.concat(thinkTwice(boxRows)).slice(0, 5);
+    const uwItems = [];
+    for (const x of boxRows) { if (x.g.state !== "pre" || !x.a) continue; for (const u of upsetWatch(x.L, x.g, x.a)) uwItems.push({ L: x.L, g: x.g, a: x.a, gap: 40, head: "Upset watch: " + u.abbr, line: u.reason + " A watch note, not a pick." }); }
+    const tw = uwItems.concat(chg.think.concat(thinkTwice(boxRows))).slice(0, 5 + uwItems.length);
     const bz = chg.buzz.concat(buzzItems(boxRows)).slice(0, 6);
     const view = gamesView();
     const lgs = [...new Set(rows.map((r) => r.L))];

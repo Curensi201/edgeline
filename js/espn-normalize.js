@@ -114,7 +114,7 @@
     const w = s.gameInfo && s.gameInfo.weather; if (w) g.weather = Object.assign({}, g.weather || {}, { temp: w.temperature ?? (g.weather && g.weather.temp) ?? null, high: w.highTemperature ?? null, low: w.lowTemperature ?? null, gust: w.gust ?? null, precip: w.precipitation ?? null });
     const by = (id) => id === g.home.id ? "home" : "away";
     g.injuries = { home: [], away: [] };
-    for (const t of s.injuries || []) for (const i of t.injuries || []) g.injuries[by(t.team.id)].push({ id: i.athlete?.id ? String(i.athlete.id) : null, name: i.athlete?.displayName, pos: i.athlete?.position?.abbreviation, status: i.status || i.type?.description, detail: i.details?.type || i.details?.detail || null });
+    for (const t of s.injuries || []) for (const i of t.injuries || []) g.injuries[by(t.team.id)].push({ id: i.athlete?.id ? String(i.athlete.id) : null, name: i.athlete?.displayName, pos: i.athlete?.position?.abbreviation, status: i.status || i.type?.description, detail: i.details?.type || i.details?.detail || null, date: i.date || null });
     g.last5 = { home: [], away: [] };
     for (const t of s.lastFiveGames || []) g.last5[by(t.team.id)] = (t.events || []).map((ev) => ({ date: ev.gameDate, atVs: ev.atVs, opp: ev.opponent?.abbreviation, score: ev.score, result: ev.gameResult }));
     g.leaders = { home: [], away: [] };

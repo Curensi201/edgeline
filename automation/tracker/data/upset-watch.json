@@ -1,0 +1,28 @@
+{
+ "rule": "Upset watch (info only, no star changes): a side with 10% or less of moneyline bets AND 10% or less of moneyline money, and the line moved toward it since open. Tracked only; it can move stars later only once it is over 60% on 10+ graded games.",
+ "flags": [
+  {
+   "key": "NFL|401873151|home",
+   "L": "NFL",
+   "gid": "401873151",
+   "date": "2026-12-27T18:00Z",
+   "away": "NE",
+   "home": "NYJ",
+   "team": "NYJ",
+   "flaggedAt": "2026-12-24T09:05:37.167Z",
+   "lastSeenAt": "2026-12-24T09:05:37.167Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "home",
+   "betsPct": 2,
+   "moneyPct": 2,
+   "movedBy": "spread",
+   "openSpreadHome": 6.5,
+   "spreadHome": -3,
+   "openMlAway": -285,
+   "openMlHome": 230,
+   "mlAway": 124,
+   "mlHome": -146
+  }
+ ]
+}

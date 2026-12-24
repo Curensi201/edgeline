@@ -36,9 +36,8 @@
 
   function shortStatus(status) {
     const t = statusTier(status);
-    if (t === "out") return /reserve|ir/i.test(String(status || "")) ? "IR" : "Out";
-    if (t === "doubtful") return "Doubtful";
-    if (t === "questionable") return /day/i.test(String(status || "")) ? "Day-to-Day" : "Questionable";
+    // v24.3: show the status exactly as the source gives it
+    if (String(status || "").trim()) return String(status).trim();
     return String(status || "").trim() || "Listed";
   }
 
@@ -162,6 +161,7 @@
         name: inj.name,
         pos: pos || null,
         status: shortStatus(inj.status),
+        date: inj.date || null,
         detail: inj.detail || null,
         isStar: isLeader || (L === "NFL" && pos === "QB" && roleNote === "starting QB"),
         roleNote,

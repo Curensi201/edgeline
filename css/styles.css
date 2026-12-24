@@ -2092,3 +2092,10 @@ body.today-page #scoreStrip{display:none}
 .pbx-bar{position:relative;overflow:visible}
 .pbx-bar i.l{border-radius:6px 0 0 6px}.pbx-bar i.r{border-radius:0 6px 6px 0}
 .pbx-sm{position:absolute;top:0;height:22px;display:flex;align-items:center;font-size:12px;font-weight:700;color:#f5f7fa}
+/* v24.3: matchup header ATS line + Upset watch tag */
+.mx-tn .mx-ats{display:block;color:var(--muted,#9aa4b0);font-size:12px;line-height:1.35;margin-top:2px;cursor:help}
+.mx-team.home .mx-tn .mx-ats{text-align:right}
+.uw-wrap{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.uw-tag{background:#1b1f26;border:1px solid rgba(255,181,71,.5);border-left:3px solid #ffb547;border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.45}
+.uw-tag b{color:#ffb547;margin-right:4px}
+.uw-tag span{color:#d5dbe2}
