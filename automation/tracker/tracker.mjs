@@ -216,11 +216,13 @@ function lockStarFails(rec) {
 }
 
 // v23.5: a Lock flag, once set, is never recomputed, so re-check stored Locks against the star rule on every
-// run. A stored Lock that breaks it is unflagged (only the Lock fields change; grading fields are untouched).
+// run. A stored Lock that breaks it is unflagged only if it is not graded yet (only the Lock fields change).
 function enforceLockRule(store) {
   const changed = [];
   for (const r of Object.values(store.picks || {})) {
     if (r.isLock !== true) continue;
+    // Already-graded picks are history: never unflag or recompute them (Jonathan, Dec 23, 2026).
+    if (r.result) continue;
     const fails = lockStarFails(r);
     if (!fails.length) continue;
     r.isLock = false;

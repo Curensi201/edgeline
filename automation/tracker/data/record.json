@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T01:21:11.909Z",
+  "generatedAt": "2026-12-24T01:22:57.743Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
   "lastSnapshotAt": "2026-12-23T22:54:26.865Z",
   "lastGradeAt": "2026-12-23T22:54:25.433Z",
@@ -1114,26 +1114,26 @@
     "flagged": 372,
     "notFlagged": 0,
     "overall": {
-      "total": 1,
-      "graded": 1,
+      "total": 2,
+      "graded": 2,
       "pending": 0,
       "voided": 0,
-      "w": 1,
+      "w": 2,
       "l": 0,
       "p": 0,
-      "units": 0.8,
+      "units": 1.69,
       "winPct": 100,
-      "roiPct": 80,
+      "roiPct": 84.5,
       "clv": {
-        "n": 1,
-        "beat": 1,
+        "n": 2,
+        "beat": 2,
         "same": 0,
         "missing": 0,
         "waiting": 0
       },
-      "breakEvenPct": 55.56,
+      "breakEvenPct": 54.19,
       "standardBreakEvenPct": 52.4,
-      "winPctVsBreakEven": 44.44
+      "winPctVsBreakEven": 45.81
     },
     "byLeague": {
       "NFL": {
@@ -1159,26 +1159,26 @@
         "winPctVsBreakEven": null
       },
       "NBA": {
-        "total": 0,
-        "graded": 0,
+        "total": 1,
+        "graded": 1,
         "pending": 0,
         "voided": 0,
-        "w": 0,
+        "w": 1,
         "l": 0,
         "p": 0,
-        "units": 0,
-        "winPct": null,
-        "roiPct": null,
+        "units": 0.89,
+        "winPct": 100,
+        "roiPct": 89,
         "clv": {
-          "n": 0,
-          "beat": 0,
+          "n": 1,
+          "beat": 1,
           "same": 0,
           "missing": 0,
           "waiting": 0
         },
-        "breakEvenPct": null,
+        "breakEvenPct": 52.83,
         "standardBreakEvenPct": 52.4,
-        "winPctVsBreakEven": null
+        "winPctVsBreakEven": 47.17
       },
       "NHL": {
         "total": 1,
@@ -1227,26 +1227,26 @@
     },
     "byMarket": {
       "spread": {
-        "total": 1,
-        "graded": 1,
+        "total": 2,
+        "graded": 2,
         "pending": 0,
         "voided": 0,
-        "w": 1,
+        "w": 2,
         "l": 0,
         "p": 0,
-        "units": 0.8,
+        "units": 1.69,
         "winPct": 100,
-        "roiPct": 80,
+        "roiPct": 84.5,
         "clv": {
-          "n": 1,
-          "beat": 1,
+          "n": 2,
+          "beat": 2,
           "same": 0,
           "missing": 0,
           "waiting": 0
         },
-        "breakEvenPct": 55.56,
+        "breakEvenPct": 54.19,
         "standardBreakEvenPct": 52.4,
-        "winPctVsBreakEven": 44.44
+        "winPctVsBreakEven": 45.81
       },
       "moneyline": {
         "total": 0,
@@ -1287,6 +1287,22 @@
         "restOpp": 2,
         "result": "W",
         "units": 0.8
+      },
+      {
+        "id": "NBA|401910132|spread",
+        "L": "NBA",
+        "localDate": "2026-12-17",
+        "date": "2026-12-18T02:00Z",
+        "game": "ATL @ DEN",
+        "label": "ATL +4.5",
+        "line": 4.5,
+        "odds": -112,
+        "stars": 3,
+        "modelEdge": 0.442,
+        "restPicked": 3,
+        "restOpp": 2,
+        "result": "W",
+        "units": 0.89
       }
     ]
   },
@@ -43953,8 +43969,8 @@
       },
       "closeChecked": true,
       "closeAt": "2026-12-18T16:18:56.337Z",
-      "isLock": false,
-      "lockReason": "Not a Lock under the current Lock rule: not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
+      "isLock": true,
+      "lockReason": "Lock: recommended side pick, projected score agrees, rest advantage 1 day(s)",
       "lockInputs": {
         "rule": "R5",
         "recommended": true,
@@ -43971,8 +43987,7 @@
         "prevGameAway": "2026-12-15T02:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       },
-      "lockFlaggedAt": "2026-12-17T23:09:14.277Z",
-      "lockRemovedAt": "2026-12-24T01:20:59.322Z"
+      "lockFlaggedAt": "2026-12-17T23:09:14.277Z"
     },
     {
       "id": "NBA|401910132|total",
