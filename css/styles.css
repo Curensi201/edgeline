@@ -2004,3 +2004,10 @@ body.today-page #scoreStrip{display:none}
 .mxhead .favstar{width:34px;height:34px}
 @media (max-width:720px){.mxhead .mx-cell.away{grid-column:1;grid-row:2}.mxhead .mx-cell.home{grid-column:2;grid-row:2}.mxhead .mx-cell{gap:6px}.mxhead .favstar{width:30px;height:30px;font-size:16px}}
 @media (max-width:600px){.today .sg .r1 .g{flex:1 1 auto;min-width:0}.today .sg .r1 .tm{display:block;margin-left:0;white-space:nowrap}.today .sg .r1 .pk{flex:none}}
+/* v23.8: facts-first pick explanations */
+.ff-head{margin:10px 0 8px;padding:10px 12px;border-left:3px solid var(--lime, #c6f432);border-radius:10px;background:var(--card2);font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ff-why{margin-top:8px}
+.ff-rt{margin-top:0}
+.pvp.ff-pvp{margin-top:10px;transform:scale(1);opacity:.92}
+.pvp.ff-pvp .pv-v{font-size:18px}
+.ff-proj{margin:6px 0}

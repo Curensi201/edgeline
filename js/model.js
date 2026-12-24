@@ -176,7 +176,7 @@
   const PROP_SRC = { projEdge: "model", hitL10: "real", hitSeason: "real", recentForm: "real", matchup: "derived", venueSplit: "real", vsOpp: "real", lineMove: "real" };
   const r1 = (x) => x == null ? "—" : (Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 10) / 10);
   // inp = { line, openLine, prices: {over, under} | null, priceSrc: "real"|"assumed", h: hitStats (see app.js), oppAbbr, oppAllowed, lgAllowed, venue: "home"|"away", unit }
-  function scoreProp(inp) {
+  let scoreProp = function (inp) {
     const h = inp.h; if (!h || h.season.n < 3) return null;
     const line = inp.line, sd = h.sd, u = inp.unit || "";
     const proj = 0.5 * h.season.avg + 0.3 * (h.l10.avg ?? h.season.avg) + 0.2 * (h.l5.avg ?? h.season.avg);
@@ -210,8 +210,10 @@
     return { side, line, odds, priceSrc: inp.priceSrc, prob, modelProb, rawOver, marketOver: mkOver, implied: ip, ev: evv, noEdge, confidence: conf, leanStars, valueCap: cap, stars: Math.min(cap, leanStars), score: over * sign, proj, sd, coverage, sampleShare: 0, factors,
       pros: factors.filter((x) => x.contribution > 0.004).sort((a, b) => b.contribution - a.contribution), cons: factors.filter((x) => x.contribution < -0.004).sort((a, b) => a.contribution - b.contribution) };
   }
+  const scorePropRaw = scoreProp;
+  scoreProp = function (inp) { const p = scorePropRaw(inp); if (p) capStarsByValue([p]); return p; }; // v23.7: props use the same Good-value rule for 4-5 stars
 
-  // v23.7 (Jonathan, Dec 23, 2026): a pick can be 4 or 5 stars only when its price is "Good value"
+  // v23.7 (Jonathan, Dec 23, 2026): same rule for player props (applied in scoreProp). A pick can be 4 or 5 stars only when its price is "Good value"
   // (our chance is at least 3 points above break-even, the same cut-off as the VERDICT label in app.js).
   // "Small value", "Fair price" and "No value" picks are capped at 3 stars. Runs after both stacking layers.
   const priceVerdict = (p) => p.prob == null || p.implied == null ? null : (p.noEdge || (p.prob - p.implied) <= 0) ? "No value" : (p.prob - p.implied) * 100 < 1 ? "Fair price" : (p.prob - p.implied) * 100 < 3 ? "Small value" : "Good value";

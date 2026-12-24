@@ -613,7 +613,7 @@
       if (fin === base) return cap1(joined) + ". Those balance out, so it stays at " + starWord(fin) + ".";
       if (fin < base) {
         if (p.noEdge) return "The price is too steep, and " + joined + ", so we lowered it to " + starWord(fin) + ".";
-        return "Our model liked this at " + starWord(base) + ", but " + joined + ", so we lowered it to " + starWord(fin) + ".";
+        return "Our reasons had this at " + starWord(base) + ", but " + joined + ", so we lowered it to " + starWord(fin) + ".";
       }
       return cap1(joined) + ", so we raised it from " + starWord(base) + " to " + starWord(fin) + ".";
     }
@@ -622,7 +622,7 @@
     const delta = dD;
     // 1) Player depth lowered the stars: name that, never the price (unless the price also held it down).
     if (delta < 0 && fin < base) {
-      let t = "Our model liked this at " + starWord(base) + ", but " + depthBecause(p, a) + ", so we lowered it to " + starWord(fin) + ".";
+      let t = "Our reasons had this at " + starWord(base) + ", but " + depthBecause(p, a) + ", so we lowered it to " + starWord(fin) + ".";
       if (p.noEdge) t = "The price is too steep, and " + depthBecause(p, a) + ", so we lowered it to " + starWord(fin) + ".";
       else if (priceCapped) t = "The price is not great, and " + depthBecause(p, a) + ", so it ends up at " + starWord(fin) + ".";
       if (qb.direction === "plus") t += " Public betting does agree: " + pbForText(p) + ".";
@@ -663,8 +663,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (p.prob == null || p.implied == null) return "";
     const edge = (p.prob - p.implied) * 100;
     const eq = pct(p.prob) === pct(p.implied), d1 = eq ? 1 : 0;
-    return '<div class="pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob, d1) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even</div><div class="pv-v">' + pct(p.implied, d1) + '</div></div></div>' +
-      '<div class="pv-note">' + edgeSentence(p, lab) + '</div>' + edgeBreakdown(p, a, lab);
+    return '<div class="pvp ff-pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob, d1) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even</div><div class="pv-v">' + pct(p.implied, d1) + '</div></div></div>' +
+      edgeBreakdown(p, a, lab);
   }
   const valueBox = (p) => VERDICT(p) ? '<div class="pk-verdict ' + VCLS[VERDICT(p)] + '" data-tip="' + VTIP[VERDICT(p)] + '" tabindex="0"><div class="pk-vk">Price</div><div class="pk-vv">' + VERDICT(p) + "</div></div>" : "";
   function depthChip(p) {
@@ -776,6 +776,198 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     };
     return '<section class="panel mxp pd-panel"><h3>Player depth &amp; lineups <span class="h3s">' + esc(depthSrcText(L, d)) + '</span></h3>' + stackLine + '<div class="pd-grid">' + renderTeam(d.away, a.ta) + renderTeam(d.home, a.th) + '</div></section>';
   }
+
+  // ======================= v23.8: facts-first pick explanations =======================
+  // Every fact below comes from data already loaded in the app. A fact is only used when it backs the pick's side.
+  const FF_SMALL = 4;
+  const ffName = (t) => (t && (t.short || (t.name || "").split(" ").pop())) || "";
+  const ffRate = (hits, n) => n ? hits / n : 0;
+  function ffRec(arr) { if (!Array.isArray(arr)) return null; const [w, l, p] = arr.map((x) => +x || 0); return { w, l, p: p || 0, n: w + l }; }
+  function ffScore(hits, n, bonus) { // how striking: how one-sided, how big the sample, plus a bonus for streaks/directness
+    if (!n) return 0;
+    const r = hits / n;
+    return (r - 0.5) * 2 * Math.min(1, Math.sqrt(n / 10)) * 100 + (bonus || 0) - (n < FF_SMALL ? 60 : 0);
+  }
+  function ffStreak(results, want) { let k = 0; for (const x of results) { if (x === want) k++; else break; } return k; }
+  function ffGameFacts(L, g, a, p) {
+    const out = [];
+    const add = (text, hits, n, bonus, kind) => { if (text && n >= 1) out.push({ text, hits, n, score: ffScore(hits, n, bonus), kind }); };
+    const atsWord = L === "NHL" ? "on the puck line" : L === "MLB" ? "on the run line" : "ATS";
+    const recTxt = (r) => r.w + "-" + r.l + (r.p ? "-" + r.p : "");
+    const sideT = p.side === "home" ? a.th : p.side === "away" ? a.ta : null;
+    const oppT = p.side === "home" ? a.ta : p.side === "away" ? a.th : null;
+    const tbOf = (t) => { try { const tb = D.getTeamBetting(L, t); return tb && tb.src === "real" ? tb : null; } catch (e) { return null; } };
+    const venueOf = (sd) => sd === "home" ? "home" : "road";
+    if (p.market === "spread" && sideT) {
+      const line = p.line;
+      for (const [t, forPick] of [[sideT, true], [oppT, false]]) {
+        const tb = tbOf(t); if (!tb || !tb.ats) continue;
+        const sd = t === a.th ? "home" : "away";
+        const cands = [["overall", tb.ats.overall, ""]];
+        cands.push([venueOf(sd), tb.ats[venueOf(sd)], " " + (sd === "home" ? "at home" : "on the road")]);
+        const tLine = t === sideT ? line : (line == null ? null : -line);
+        if (tLine != null && tLine !== 0) cands.push([tLine < 0 ? "fav" : "dog", tb.ats[tLine < 0 ? "fav" : "dog"], tLine < 0 ? " as favorites" : " as underdogs"]);
+        if (tLine != null && tLine !== 0) { const v = tb.ats[venueOf(sd) + (tLine < 0 ? "Fav" : "Dog")]; if (v) cands.push(["vd", v, " " + (sd === "home" ? "at home" : "on the road") + (tLine < 0 ? " as favorites" : " as underdogs")]); }
+        for (const [, arr, where] of cands) {
+          const r = ffRec(arr); if (!r || !r.n) continue;
+          const hits = forPick ? r.w : r.l;
+          if (hits / r.n < 0.6) continue;
+          if (forPick) add(ffName(t) + " are " + recTxt(r) + " " + atsWord + where + " this season", hits, r.n, where ? 6 : 0, "ats");
+          else add(ffName(t) + " are " + recTxt(r) + " " + atsWord + where + " this season, so betting against them has paid off", hits, r.n, where ? 6 : 0, "ats");
+        }
+      }
+    }
+    if (p.market === "moneyline" && sideT) {
+      for (const [t, forPick] of [[sideT, true], [oppT, false]]) {
+        const sd = t === a.th ? "home" : "away";
+        const l5 = (g.last5 && g.last5[sd]) || [];
+        const res = l5.map((x) => x.result).filter((x) => x === "W" || x === "L");
+        if (res.length) {
+          const w = res.filter((x) => x === "W").length, hits = forPick ? w : res.length - w;
+          if (hits / res.length >= 0.6) add(forPick ? ffName(t) + " won " + hits + " of their own last " + res.length + " games" : ffName(t) + " lost " + hits + " of their own last " + res.length + " games", hits, res.length, 4, "form");
+          const st = ffStreak(res, forPick ? "W" : "L");
+          if (st >= 3) add(forPick ? ffName(t) + " have won " + st + " straight" : ffName(t) + " have lost " + st + " straight", st, st, 15, "streak");
+        }
+        const rec = t.rec || {};
+        const vr = sd === "home" ? rec.home : rec.road;
+        const m = vr && String(vr).match(/^(\d+)-(\d+)(?:-(\d+))?/);
+        if (m) { const w = +m[1], l = +m[2], n = w + l, hits = forPick ? w : l; if (n && hits / n >= 0.6) add(ffName(t) + " are " + vr + (sd === "home" ? " at home" : " on the road") + " this season", hits, n, 3, "split"); }
+      }
+    }
+    if (p.market === "total") {
+      const want = p.side;
+      for (const t of [a.ta, a.th]) {
+        const tb = tbOf(t); if (!tb || !tb.ou) continue;
+        const sd = t === a.th ? "home" : "away";
+        for (const [arr, where] of [[tb.ou.overall, ""], [tb.ou[venueOf(sd)], sd === "home" ? " at home" : " on the road"]]) {
+          const r = ffRec(arr); if (!r || !r.n) continue;
+          const hits = want === "over" ? r.w : r.l;
+          if (hits / r.n < 0.6) continue;
+          add((want === "over" ? "Over" : "Under") + " is " + hits + "-" + (r.n - hits) + (r.p ? "-" + r.p : "") + " in " + ffName(t) + " games" + where + " this season", hits, r.n, where ? 5 : 0, "ou");
+        }
+      }
+    }
+    // current trends (only trends still holding this season, already filtered by the trends module)
+    for (const t of supportTrends(L, g, a, p)) {
+      const n = (t.w || 0) + (t.l || 0); if (!n) continue;
+      const hits = t.dir === "fail" || t.dir === "loss" ? t.l : t.w;
+      if (hits / n < 0.6) continue;
+      let txt;
+      if (t.market === "OU") txt = t.team + " games went " + (t.dir === "over" ? t.w + "-" + t.l : t.l + "-" + t.w) + " to the " + (t.dir === "over" ? "Over" : "Under") + " " + t.label + " (since " + t.since + ")";
+      else txt = t.team + " " + t.rec + " " + (t.market === "ATS" ? atsWord : "straight up") + " " + t.label + " (since " + t.since + ")";
+      add(txt, hits, n, 2, "trend");
+    }
+    // vs each other (head-to-head meetings already loaded)
+    try {
+      const hd = h2hData(L, g, a);
+      const rows = (hd && hd.rows) || [];
+      if (rows.length >= 2) {
+        let hits = 0, n = 0;
+        for (const x of rows) {
+          if (p.market === "total") { if (!x.ou || x.ou === "Push") continue; n++; if (x.ou.toLowerCase() === p.side) hits++; }
+          else if (p.market === "spread") { if (!x.cover || x.cover === "Push") continue; n++; if (x.cover === sideT.abbr) hits++; }
+          else { if (x.as == null || x.hs == null || +x.as === +x.hs) continue; n++; const w = +x.hs > +x.as ? x.home : x.away; if (w === sideT.abbr) hits++; }
+        }
+        if (n >= 2 && hits / n >= 0.6) {
+          const what = p.market === "total" ? (p.side === "over" ? "Over" : "Under") + " hit in " : p.market === "spread" ? ffName(sideT) + " covered " : ffName(sideT) + " won ";
+          add(what + hits + " of the last " + n + " meetings vs each other", hits, n, 5, "h2h");
+        }
+      }
+    } catch (e) {}
+    // rest
+    try {
+      if (p.market !== "total" && sideT) {
+        const rp = D.getRest(L, g, p.side), ro = D.getRest(L, g, p.side === "home" ? "away" : "home");
+        if (rp && ro && rp.days != null && ro.days != null && rp.days - ro.days >= 2) add(ffName(sideT) + " have " + rp.days + " days of rest, " + oppT.abbr + " have " + ro.days, 1, 1, 0, "rest"), out[out.length - 1].score = 20 + (rp.days - ro.days) * 3;
+      }
+    } catch (e) {}
+    // injuries / player depth
+    const pd = p.playerDepth;
+    if (pd && pd.direction === "plus" && pd.summary) add("Injuries and lineups favor this pick: " + String(pd.summary).replace(/^Player depth favors [A-Z]{2,4}:\s*/, "").replace(/^Player depth agrees[^:]*:\s*/i, "").replace(/^Boosted \+1 star:\s*/, "").replace(/\.$/, ""), 1, 1, 0, "depth"), out[out.length - 1].score = 28;
+    // public betting
+    const qb = p.publicBets;
+    if (qb && qb.available && qb.direction === "plus" && qb.moneyPct != null && qb.betsPct != null) { add("Bigger bettors lean this way: " + qb.moneyPct + "% of the money vs " + qb.betsPct + "% of the bets", 1, 1, 0, "public"), out[out.length - 1].score = 18 + Math.min(15, qb.moneyPct - qb.betsPct) / 2; }
+    return out.sort((x, y) => y.score - x.score);
+  }
+  function ffHeadline(facts) {
+    if (!facts.length) return null;
+    const good = facts.filter((f) => f.n >= FF_SMALL || ["depth", "public", "rest"].includes(f.kind));
+    return (good[0] || facts[0]).text;
+  }
+  // "Why" list: facts first (most striking first), then the model's projection and other model reasons.
+  function ffWhyList(p, facts, a) {
+    const seen = new Set();
+    const items = [];
+    for (const f of facts) { const k = f.text.toLowerCase(); if (!seen.has(k)) { seen.add(k); items.push(f.text); } }
+    const model = (p.pros || []).filter((f) => !["playerDepth", "publicBets"].includes(f.key) && ffNoteOk(String(f.note || ""), p) && (!a || ffFormOk(String(f.note || ""), p, a)));
+    const proj = model.filter((f) => f.key === "modelEdge");
+    const rest = model.filter((f) => f.key !== "modelEdge");
+    for (const f of rest.concat(proj)) { const t = String(f.note || "").replace(/\s+$/, ""); if (t && !seen.has(t.toLowerCase())) { seen.add(t.toLowerCase()); items.push(/[.!?]$/.test(t) ? t : t + "."); } }
+    return items;
+  }
+  const ffSentence = (t) => /[.!?)]$/.test(t) ? t : t + ".";
+  function ffWhyHtml(label, items, cons, open) {
+    if (!items.length && !cons.length) return "";
+    const li = (t, i, neg) => '<li class="rs' + (neg ? " neg" : "") + '"><span class="rn">' + (neg ? "!" : i + 1) + '</span><div class="rb"><div class="rt ff-rt">' + esc(ffSentence(t)) + "</div></div></li>";
+    const body = (items.length ? '<ol class="reasons-list">' + items.map((t, i) => li(t, i, false)).join("") + "</ol>" : "") +
+      (cons.length ? '<div class="rs-against">Against this pick</div><ol class="reasons-list">' + cons.slice(0, 4).map((f, i) => li(String(f.note || f.label || ""), i, true)).join("") + "</ol>" : "");
+    return '<details class="more reasons ff-why"' + (open ? " open" : "") + '><summary>Why ' + esc(label) + " · " + items.length + " reason" + (items.length === 1 ? "" : "s") + (cons.length ? ", " + cons.length + " against" : "") + '</summary><div class="inner">' + body + "</div></details>";
+  }
+  // Drop model notes that quote a different line than the saved pick, or recent-form notes that don't clearly back the picked team.
+  function ffNoteOk(t, p) {
+    if (p.line != null && p.market !== "moneyline") {
+      const shown = Math.abs(+p.line);
+      const found = [];
+      let m;
+      const re = /(?:vs a line of|The line is [A-Z]{2,4}|moved from .+? to(?: [A-Z]{2,4})?)\s*([+-]?\d+(?:\.\d+)?)/g;
+      while ((m = re.exec(t))) found.push(Math.abs(+m[1]));
+      if (found.some((n) => Math.abs(n - shown) > 0.01)) return false;
+    }
+    return true;
+  }
+  function ffFormOk(t, p, a) {
+    const m = t.match(/Each team's own last (\d+) games \(not vs each other\): ([A-Z]{2,4}) won (\d+) of (\d+), ([A-Z]{2,4}) won (\d+) of (\d+)/);
+    if (!m || p.market === "total") return true;
+    const side = p.side === "home" ? a.th.abbr : a.ta.abbr;
+    const pick = m[2] === side ? [+m[3], +m[4]] : m[5] === side ? [+m[6], +m[7]] : null;
+    const opp = m[2] === side ? [+m[6], +m[7]] : [+m[3], +m[4]];
+    if (!pick) return true;
+    return pick[0] / pick[1] >= 0.6 && pick[0] / pick[1] > opp[0] / opp[1];
+  }
+  function ffPropFacts(r) {
+    const p = r.p, h = r.h, out = [];
+    const over = p.side === "over";
+    const word = over ? "Over" : "Under";
+    const add = (text, hits, n, bonus, kind) => out.push({ text, hits, n, score: ffScore(hits, n, bonus), kind });
+    const cnt = (s) => over ? s.hits : s.n - s.hits;
+    const sur = String(r.log.name || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, "").trim().split(" ").slice(-1)[0] || "his";
+    if (h.l10 && h.l10.n) { const k = cnt(h.l10); if (k / h.l10.n >= 0.6) add(word + " in " + k + " of " + sur + "'s last " + h.l10.n + " games", k, h.l10.n, 6, "l10"); }
+    if (h.l5 && h.l5.n >= 3) { const k = cnt(h.l5); if (k === h.l5.n && h.l5.n >= 4) add(word + " in all " + h.l5.n + " of " + sur + "'s last " + h.l5.n + " games", k, h.l5.n, 14, "streak"); }
+    const venue = r.side === "home" ? h.home : h.away;
+    if (venue && venue.n >= 3) { const k = cnt(venue); if (k / venue.n >= 0.6) add(word + " in " + k + " of " + sur + "'s " + venue.n + " games " + (r.side === "home" ? "at home" : "on the road") + " this season", k, venue.n, 4, "venue"); }
+    if (h.opp && h.opp.n >= 3) { const k = cnt(h.opp); if (k / h.opp.n >= 0.6) add(word + " in " + k + " of " + sur + "'s " + h.opp.n + " games vs " + r.opp.abbr + " this season", k, h.opp.n, 5, "opp"); }
+    if (h.season && h.season.n >= 5) { const k = cnt(h.season); if (k / h.season.n >= 0.6) add(word + " in " + k + " of " + sur + "'s " + h.season.n + " games this season", k, h.season.n, 0, "season"); }
+    return out.sort((x, y) => y.score - x.score);
+  }
+  function ffPropWhy(r, facts) {
+    const items = facts.map((f) => f.text);
+    const hitKey = (t) => { const m = String(t).match(/^(Over|Under) [\d.]+ in (\d+) of (?:the )?(last )?(\d+)/); return m ? (m[3] ? "l" : "s") + m[4] + ":" + (m[1] === "Over" ? +m[2] : +m[4] - +m[2]) : null; };
+    const have = new Set(facts.map((f) => { const m = f.text.match(/^(Over|Under) in (\d+) of .*?(last )?(\d+) games/); return m ? (m[3] ? "l" : "s") + m[4] + ":" + m[2] : null; }).filter(Boolean));
+    const model = (r.p.pros || []).filter((f) => { const k = hitKey(f.note); if (k && have.has(k)) return false; const m2 = String(f.note || "").match(/^(Over|Under) [\d.]+ in (\d+) of (?:the )?(last )?(\d+)/); if (m2) { const hits = m2[1] === "Over" ? +m2[2] : +m2[4] - +m2[2]; const inv = (m2[3] ? "l" : "s") + m2[4] + ":" + (+m2[4] - hits); if (have.has(inv)) return false; } return true; }).map((f) => String(f.note || "")).filter(Boolean).map((t) => /[.!?]$/.test(t) ? t : t + ".");
+    const over = r.p.side === "over";
+    const backs = (t) => {
+      const lead = t.match(/^(Over|Under) [\d.]+ in /);
+      if (lead && (lead[1] === "Over") !== over) return false;
+      const m = t.match(/\b(?:over|under)(?: [\d.]+)? in (\d+) of (\d+)/i) ? (() => { const q = t.match(/\b(over|under)(?: [\d.]+)? in (\d+) of (\d+)/i); return [q[0], q[1], q[2], q[3]]; })() : null;
+      if (m) { const k = m[1].toLowerCase() === "over" ? +m[2] : +m[3] - +m[2]; const kk = over ? k : +m[3] - k; if (+m[3] < 3 || kk / +m[3] < 0.6) return false; }
+      const la = t.match(/^Last 5 avg ([\d.]+) vs season ([\d.]+)/);
+      if (la) { if (over ? +la[1] <= r.p.line : +la[1] >= r.p.line) return false; }
+      return true;
+    };
+    return items.concat(model.filter(backs));
+  }
+  const ffHeadHtml = (txt) => txt ? '<p class="ff-head">' + esc(ffSentence(txt)) + "</p>" : "";
+
   function pickCard(L, g, p, a, expanded) {
     const why = p.pros[0], vs = p.cons[0];
     const mk = p.market === "spread" ? spreadName(L) : p.market === "moneyline" ? "Moneyline" : "Total";
@@ -784,12 +976,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       <div class="pk-main"><div><div class="pk-market">${mk}</div><div class="pk-label">${esc(pickLabel(L, g, p, a))} <span class="pk-odds">${odds(p.odds)}</span></div>
         <div class="pk-sub">${stars(p.stars)} <b>${RATING(p)}</b> ${depthChip(p)} ${pbChip(p)}</div></div>
         ${valueBox(p)}</div>
+      ${ffHeadHtml(ffHeadline(ffGameFacts(L, g, a, p)))}
       ${ratingWhy(p, pickLabel(L, g, p, a), a) ? '<p class="rwhy">' + esc(ratingWhy(p, pickLabel(L, g, p, a), a)) + '</p>' : ""}
       ${pnoteHtml(priceNote(L, g, a, p))}
+      ${ffWhyHtml(pickLabel(L, g, p, a), ffWhyList(p, ffGameFacts(L, g, a, p), a), p.cons || [], false)}
       ${teamPvp(p, a, pickLabel(L, g, p, a))}
-      <div class="why-head">Why ${esc(pickLabel(L, g, p, a))} · ${p.pros.length} reason${p.pros.length === 1 ? "" : "s"}${p.cons.length ? ", " + p.cons.length + " against" : ""}</div>
-      ${p.pros.length ? '<ol class="reasons-list">' + p.pros.slice(0, 3).map((f, i) => reasonItem(f, i, false)).join("") + '</ol>' : '<p class="muted">No factor leans clearly toward this pick.</p>'}
-      ${p.pros.length > 3 || p.cons.length ? '<details class="more reasons"><summary>' + (p.pros.length > 3 ? (p.pros.length - 3) + ' more reason' + (p.pros.length - 3 === 1 ? '' : 's') : '') + (p.pros.length > 3 && p.cons.length ? ' and ' : '') + (p.cons.length ? p.cons.length + ' against' : '') + '</summary><div class="inner">' + (p.pros.length > 3 ? '<ol class="reasons-list" start="4">' + p.pros.slice(3).map((f, i) => reasonItem(f, i + 3, false)).join("") + '</ol>' : '') + (p.cons.length ? '<div class="rs-against">Against this pick</div><ol class="reasons-list">' + p.cons.slice(0, 4).map((f, i) => reasonItem(f, i, true)).join("") + '</ol>' : '') + '</div></details>' : ''}
       <details class="more"><summary>Full breakdown</summary><div class="inner">${reasoning(L, g, p, a)}
       <div class="kpis"><div class="kpi"><div class="k">Our estimate</div><div class="v">${pct(p.prob)}</div></div><div class="kpi"><div class="k">Factor lean</div><div class="v">${p.confidence}<small>/100</small></div></div><div class="kpi"><div class="k">Break-even</div><div class="v">${pct(p.implied)}</div></div><div class="kpi"><div class="k">Expected value / unit</div><div class="v">${evFmt(p.ev)}</div></div><div class="kpi"><div class="k">Best line</div><div class="v">${p.market === "moneyline" ? odds(p.odds) : p.market === "total" ? (p.side === "over" ? "o" : "u") + p.line : ln(p.line)}</div></div><div class="kpi"><div class="k">Data coverage</div><div class="v">${pct(p.coverage)}</div></div></div>
       <p class="note">Projected score: ${esc(a.ta.abbr)} ${f1(a.pr.projAway)} – ${esc(a.th.abbr)} ${f1(a.pr.projHome)} · projected total ${f1(rTot(a.pr))}</p>
@@ -1102,13 +1293,12 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return '<article class="pick prop-pick' + (expanded ? " wide" : "") + '"><div class="pk-top"><span>' + esc(r.a.ta.abbr) + ' @ ' + esc(r.a.th.abbr) + ' · ' + dlabel(dkey(r.g.date)) + ' ' + tlabel(r.g.date) + '</span><a href="#/' + L + '/game/' + r.g.id + '/props">Matchup ›</a></div>' +
       '<div class="pk-main"><div><div class="pk-market">' + esc(x.label) + ' · ' + esc(r.tm.abbr) + (r.log.pos ? ' · ' + POS(r.log.pos) : '') + '</div><div class="pk-player">' + esc(r.log.name) + '</div><div class="pk-label">' + pickTxt + ' <span class="pk-odds">' + priceLbl + '</span></div>' +
       '<div class="pk-sub">' + stars(p.stars) + ' <b>' + RATING(p) + '</b></div></div>' + (real ? valueBox(p) : "") + '</div>' +
+      ffHeadHtml(ffHeadline(ffPropFacts(r))) +
       ((real || !(p.leanStars != null && p.leanStars > (p.baseStars != null ? p.baseStars : p.stars))) && ratingWhy(p, pickTxt) ? '<p class="rwhy">' + esc(ratingWhy(p, pickTxt)) + '</p>' : "") +
-      (real ? '<div class="pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even' + "" + '</div><div class="pv-v">' + pct(p.implied) + '</div></div></div>' : '') +
-      '<div class="pv-note">' + (real ? edgeSentence(p, pickTxt) : "") + ' We project <b>' + f1(p.proj) + '</b> ' + esc(UNIT[x.key] || "") + '</div>' +
+      '<div class="pv-note ff-proj">We project <b>' + f1(p.proj) + '</b> ' + esc(UNIT[x.key] || "") + '</div>' +
       last10Strip(r) +
-      '<details class="more reasons"' + (expanded ? " open" : "") + '><summary>Why ' + pickTxt + ' · ' + p.pros.length + ' reason' + (p.pros.length === 1 ? "" : "s") + (p.cons.length ? ', ' + p.cons.length + ' against' : '') + '</summary><div class="inner">' +
-      (p.pros.length ? '<ol class="reasons-list">' + p.pros.map((f, i) => item(f, i, false)).join("") + '</ol>' : '<p class="muted">No factor leans clearly this way.</p>') +
-      (p.cons.length ? '<div class="rs-against">Against this pick</div><ol class="reasons-list">' + p.cons.slice(0, 3).map((f, i) => item(f, i, true)).join("") + '</ol>' : "") +
+      ffWhyHtml(pickTxt, ffPropWhy(r, ffPropFacts(r)), p.cons || [], false) +
+      (real ? '<div class="pvp ff-pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob) + '</div></div><div class="pv-bar" title="Model probability vs price-implied probability"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even' + "" + '</div><div class="pv-v">' + pct(p.implied) + '</div></div></div>' : '') +
       '<p class="note">' + priceNote + ' Game logs: real, ' + r.h.season.n + ' games this season.</p>' +
       '<details class="more"><summary>Full factor breakdown</summary><div class="scroll">' + factorTable(p, "Same system as team picks: each factor has a weight and a signal, and together they set the stars. The price can then cap the stars. Data coverage " + pct(p.coverage) + ".") + '</div></details></div></details></article>';
   }
@@ -1391,9 +1581,9 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const saved = savedPicksFor(L, g.id).some((r) => r.market === best.market);
     const pros = best.pros.slice(0, 3);
     return '<section class="mx-answer"><div class="mx-k">Our pick · ' + mk + '</div><div class="mx-pickrow"><div class="mx-big">' + esc(lab) + ' <span class="pk-odds">' + odds(best.odds) + '</span></div><div class="mx-rate">' + stars(best.stars) + " <b>" + RATING(best) + "</b> " + verdictChip(best) + " " + depthChip(best) + " " + pbChip(best) + "</div></div>" +
-      '<p class="mx-say">' + esc(valueSentence(best, lab)) + "</p>" +
+      ffHeadHtml(ffHeadline(ffGameFacts(L, g, a, best))) +
       (ratingWhy(best, lab, a) ? '<p class="rwhy mx-rwhy">' + esc(ratingWhy(best, lab, a)) + '</p>' : "") +
-      (pros.length ? '<div class="mx-why"><div class="mx-k">Top reasons</div><ol class="mx-reasons">' + pros.map((x) => "<li><b>" + esc(x.label) + "</b>" + (x.src === "real" ? "" : " " + B(x.src)) + ' <span class="muted">' + esc(x.note) + "</span></li>").join("") + "</ol></div>" : '<p class="muted">No factor leans clearly toward this pick.</p>') +
+      ffWhyHtml(lab, ffWhyList(best, ffGameFacts(L, g, a, best), a).slice(0, 4), [], false) +
       pnoteHtml(priceNote(L, g, a, best)) +
       '<div class="mx-links"><a class="btn sm" href="#/' + L + "/game/" + g.id + '/prediction">Full prediction ›</a>' + (saved ? '<span class="mx-tracked" data-tip="This pick is saved to the live track record and will be graded from the real final score." tabindex="0">✓ Saved to track record</span>' : "") + "</div></section>";
   }
@@ -1865,7 +2055,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const clampS = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
       const baseS = p.baseStars != null ? p.baseStars : (pd.baseStars != null ? pd.baseStars : p.stars);
       const pbApplied = p.publicBets && p.publicBets.appliedDelta ? p.publicBets.appliedDelta : 0;
-      const beforeS = clampS(baseS + clampS(pbApplied, -2, 2), 1, 5), afterS = p.stars;
+      let beforeS = clampS(baseS + clampS(pbApplied, -2, 2), 1, 5); const afterS = p.stars;
+      if (p.valueCapped && beforeS > 3) beforeS = 3; // v23.7: the price cap applies to the "before" stars too
       if (beforeS === afterS) continue;
       const up = afterS > beforeS;
       const ko = (sd) => ((a.depth[sd] && a.depth[sd].keyOut) || []);
