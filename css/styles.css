@@ -2027,3 +2027,8 @@ body.today-page #scoreStrip{display:none}
 .pullnote{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.08);color:#e3e8ed;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
 .pullnote b{color:#ffb547}
 .today .hero .pullnote{position:relative;z-index:1}
+
+/* v24.1: fit every screen width, same layout. Top bar may wrap onto a second row instead of pushing past the edge; homepage columns and Top picks may shrink below their content width. */
+.top .topin{flex-wrap:wrap}
+.today .cols > .main,.today .cols > .side{min-width:0}
+@media (min-width:901px){.today .cols{grid-template-columns:minmax(0,1fr) minmax(0,384px)}.today .tops{grid-template-columns:repeat(3,minmax(0,1fr))}.today .tp{min-width:0}}
