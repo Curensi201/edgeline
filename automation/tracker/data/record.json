@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:02:08.389Z",
+  "generatedAt": "2026-12-24T17:01:41.691Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-24T15:02:08.253Z",
-  "lastGradeAt": "2026-12-24T15:02:06.896Z",
+  "lastSnapshotAt": "2026-12-24T17:01:41.597Z",
+  "lastGradeAt": "2026-12-24T17:01:40.337Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
