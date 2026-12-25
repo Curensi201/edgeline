@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Supabase setup</title>
+<style>body{background:#121417;color:#e8eadf;font:16px system-ui;margin:0;padding:16px}button{background:#b6f23a;color:#111;border:0;border-radius:12px;font:700 18px system-ui;padding:14px;width:100%;margin:8px 0 14px}pre{white-space:pre-wrap;word-break:break-word;font:12px ui-monospace,monospace;background:#1c1f24;padding:12px;border-radius:10px}</style></head>
+<body><button id="b">Copy all SQL</button><pre id="s">-- EdgeLine Sports v21: My Teams (favorites) and the Pro waitlist.
+-- Run this once in the Supabase SQL Editor, after backend/schema.sql. Safe to run again.
+
+-- 1) My Teams: one row per starred team, per account.
+create table if not exists public.favorites (
+  user_id    uuid not null references auth.users (id) on delete cascade,
+  league     text not null check (league in (&#x27;NFL&#x27;, &#x27;NBA&#x27;, &#x27;MLB&#x27;, &#x27;NHL&#x27;)),
+  team       text not null check (char_length(team) between 1 and 10),
+  created_at timestamptz not null default now(),
+  primary key (user_id, league, team)
+);
+
+alter table public.favorites enable row level security;
+
+drop policy if exists &quot;favorites: read own&quot; on public.favorites;
+create policy &quot;favorites: read own&quot;
+  on public.favorites for select
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+drop policy if exists &quot;favorites: add own&quot; on public.favorites;
+create policy &quot;favorites: add own&quot;
+  on public.favorites for insert
+  to authenticated
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists &quot;favorites: remove own&quot; on public.favorites;
+create policy &quot;favorites: remove own&quot;
+  on public.favorites for delete
+  to authenticated
+  using ((select auth.uid()) = user_id);
+
+revoke all on public.favorites from anon;
+grant select, insert, delete on public.favorites to authenticated;
+
+-- 2) Pro waitlist: &quot;Notify me when Pro opens&quot;.
+create table if not exists public.waitlist (
+  id         bigserial primary key,
+  email      text not null check (char_length(email) between 3 and 254 and email like &#x27;%_@_%.__%&#x27;),
+  user_id    uuid references auth.users (id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create unique index if not exists waitlist_email_lower_key on public.waitlist (lower(email));
+
+alter table public.waitlist enable row level security;
+
+-- Anyone can join. A logged-in person can only join under their own account id.
+drop policy if exists &quot;waitlist: join&quot; on public.waitlist;
+create policy &quot;waitlist: join&quot;
+  on public.waitlist for insert
+  to anon, authenticated
+  with check (user_id is null or user_id = (select auth.uid()));
+
+-- Logged-in people can see only their own entry, so the button can say &quot;You&#x27;re on the list&quot;.
+drop policy if exists &quot;waitlist: read own&quot; on public.waitlist;
+create policy &quot;waitlist: read own&quot;
+  on public.waitlist for select
+  to authenticated
+  using (user_id is not null and (select auth.uid()) = user_id);
+
+-- Insert only: nobody can read the list, change it or delete from it through the app.
+revoke all on public.waitlist from anon, authenticated;
+grant insert on public.waitlist to anon, authenticated;
+grant select on public.waitlist to authenticated;
+grant usage, select on sequence public.waitlist_id_seq to anon, authenticated;
+</pre>
+<script>document.getElementById('b').onclick=async()=>{const t=document.getElementById('s').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}document.getElementById('b').textContent='Copied ✓'};</script></body></html>
