@@ -61,6 +61,7 @@ export function loadAppSandbox(appDir = DEFAULT_APP_DIR) {
     "js/espn-normalize.js",
     "js/model.js",
     "js/player-depth.js",
+    "js/props-core.js",
     "js/public-bets.js",
     "js/data-layer.js",
     "js/tracker.js",
@@ -78,6 +79,9 @@ export function loadAppSandbox(appDir = DEFAULT_APP_DIR) {
   const PB = ctx.PublicBets || null;
   let publicBetsData = null; // set by the tracker after fetching fresh splits
   try { const f = path.join(appDir, "data/real/public-bets.js"); if (readFileSync) { vm.runInContext(readFileSync(f, "utf8"), ctx, { filename: f }); publicBetsData = ctx.PUBLIC_BETS || null; } } catch {}
+  // v25.1: player prop lines, logs and context for saving recommended props (same shared build as the web app)
+  for (const rel of ["data/real/player-props.js", "data/real/player-context.js"]) { try { const f = path.join(appDir, rel); vm.runInContext(readFileSync(f, "utf8"), ctx, { filename: f }); } catch {} }
+  const PC = ctx.PropsCore;
   const setPublicBets = (d) => { publicBetsData = d || null; ctx.PUBLIC_BETS = publicBetsData; };
   const N = ctx.EspnNormalize;
   const T = ctx.Tracker;
@@ -270,6 +274,8 @@ export function loadAppSandbox(appDir = DEFAULT_APP_DIR) {
     getPublicBets: () => publicBetsData,
     N,
     T,
+    PC,
+    getPlayerContext: () => ctx.PLAYER_CONTEXT || null,
     analyze,
     bestPick,
     pickLabel,

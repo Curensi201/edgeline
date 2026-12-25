@@ -59,6 +59,17 @@ const CHECKS = {
       return null;
     },
   },
+  // v25.1: defense vs position, NFL snap % and target share. Run on its own, or by the player-props step when stale.
+  "player-context": {
+    script: "automation/tools/fetch-player-context.mjs",
+    files: [["data/real/player-context.js", "PLAYER_CONTEXT"]],
+    bad(nw) {
+      const d = nw[0]; if (!d || !d.dvp) return "unreadable";
+      for (const L of ["NFL", "NBA", "NHL"]) if (!d.dvp[L]) return L + " missing";
+      if (n(d.dvp.NFL.teams) < 28) return "NFL defenses missing";
+      return null;
+    },
+  },
   "team-betting": {
     script: "automation/tools/fetch-team-betting.mjs",
     files: [["data/real/team-betting.js", "TEAM_BETTING"]],
@@ -103,3 +114,10 @@ if (failed) {
   console.log(which + ": OK" + (changed ? ", file updated" : ", no change"));
 }
 rmSync(path.join(ROOT, ".keep-good"), { recursive: true, force: true });
+
+// v25.1: the workflow already calls the player-props step, so the once-a-day player context refresh hangs off it.
+if (which === "player-props") {
+  const c = load("data/real/player-context.js", "PLAYER_CONTEXT");
+  const age = c && c.fetchedAt ? Date.now() - new Date(c.fetchedAt).getTime() : Infinity;
+  if (age > 18 * 3600 * 1000) { try { execFileSync(process.execPath, ["automation/keep-good.mjs", "player-context"], { cwd: ROOT, stdio: "inherit", timeout: 12 * 60 * 1000 }); } catch (e) { console.log("::warning::player-context step failed: " + e.message); } }
+}

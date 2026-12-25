@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_APP_DIR, LEAGUES, loadAppSandbox } from "./lib/app-bridge.mjs";
 import { fetchPublicBets } from "./lib/fetch-public-bets.mjs";
+import { snapshotProps, gradeProps, propExport } from "./lib/prop-picks.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, "data");
@@ -424,7 +425,7 @@ function buildExports(store, app) {
   ensureDirs();
   const allStored = Object.values(store.picks).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   const all = allStored.filter((r) => !r.pulled); // v24.0: pulled picks count in no record
-  const pulledPicks = allStored.filter((r) => r.pulled).map((r) => ({ id: r.id, L: r.L, gid: r.gid, date: r.date, localDate: r.localDate, away: r.away, home: r.home, market: r.market, side: r.side, line: r.line, odds: r.odds, label: r.label, stars: r.stars, verdict: r.verdict, recommendedBeforePull: !!r.recommendedBeforePull, pulled: true, pulledAt: r.pulledAt, pulledReason: r.pulledReason, pulledLine: r.pulledLine }));
+  const pulledPicks = allStored.filter((r) => r.pulled).map((r) => ({ id: r.id, L: r.L, gid: r.gid, date: r.date, localDate: r.localDate, away: r.away, home: r.home, market: r.market, side: r.side, line: r.line, odds: r.odds, label: r.label, stars: r.stars, verdict: r.verdict, recommendedBeforePull: !!r.recommendedBeforePull, pulled: true, pulledAt: r.pulledAt, pulledReason: r.pulledReason, pulledLine: r.pulledLine, ...(r.pulledByInjury ? { pulledByInjury: true } : {}) }));
   const recommended = all.filter((r) => r.recommended);
   const bestOnly = all.filter((r) => r.isBestPick);
 
@@ -480,6 +481,7 @@ function buildExports(store, app) {
     pulledPicks,
     proofPicksMap,
   };
+  try { record.props = propExport(); } catch (e) { console.log("  [props] export failed: " + e.message); } // v25.1: recommended player props
 
   atomicWrite(RECORD_JSON, JSON.stringify(record, null, 2) + "\n");
   atomicWrite(
@@ -882,7 +884,7 @@ async function recheckSavedPicks(store, app) {
         if (worse >= ML_PULL_GAP) { reasons.push("Price moved from " + fmtOdds(r.odds) + " to " + fmtOdds(curOdds)); pulledLine = curOdds; }
       }
     } else {
-      const curLine = cur.side === r.side ? cur.line : cur.line == null ? null : -cur.line;
+      const curLine = cur.side === r.side || r.market === "total" ? cur.line : cur.line == null ? null : -cur.line; // v25.1: a total is the same number for both sides (was flipped to a minus)
       const against = lineAgainst(r, curLine);
       if (against >= 2) {
         reasons.push(r.market === "total" ? "Line moved from " + r.line + " to " + curLine : "Line moved from " + fmtLine(r.line) + " to " + fmtLine(curLine));
@@ -1135,6 +1137,7 @@ async function runSnapshot(app, opts) {
 
   await recheckSavedPicks(store, app);
   try { recordInjuryHistory(app); } catch (e) { console.log("  [injuries] history failed: " + e.message); }
+  try { snapshotProps(app, (g) => targetDates.has(localDateKey(g.date)), localDateKey); } catch (e) { console.log("  [props] snapshot failed: " + e.message); }
   try { recordUpsetWatch(app); } catch (e) { console.log("  [upset watch] failed: " + e.message); }
 
   // Backfill the Lock flag onto picks recorded before the Lock tier existed.
@@ -1180,6 +1183,7 @@ async function runSnapshot(app, opts) {
 }
 
 async function runGrade(app) {
+  try { await gradeProps(app, fetchJSON, ESPN_BASE); } catch (e) { console.log("  [props] grade failed: " + e.message); }
   try { await gradeUpsetWatch(); } catch (e) { console.log("  [upset watch] grade failed: " + e.message); }
   const now = new Date();
   console.log(`[grade] Starting at ${now.toISOString()}`);

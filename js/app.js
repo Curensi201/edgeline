@@ -139,12 +139,13 @@
         p.cons = pros.map((f) => p.factors.find((x) => x.key === f.key) || f).sort((x, y) => x.contribution - y.contribution);
       }
       p.side = r.side; p.line = r.line; p.odds = r.odds; p.stars = r.stars;
-      p.pulled = { reason: r.pulledReason || "", line: r.pulledLine, at: r.pulledAt, recommended: !!r.recommendedBeforePull };
+      p.pulled = { reason: r.pulledReason || "", line: r.pulledLine, at: r.pulledAt, recommended: !!r.recommendedBeforePull, inj: !!r.pulledByInjury || /ruled out|injury/i.test(r.pulledReason || "") };
       p.official = { savedAt: r.savedAt, recommended: false, isLock: false, starsBeforeValueCap: null };
     }
   }
-  const pulledTag = (p) => p && p.pulled ? '<span class="pulltag">Pulled · line moved</span>' : "";
-  const pulledNote = (p) => p && p.pulled ? '<div class="pullnote"><b>Pulled · line moved.</b> ' + esc(p.pulled.reason || "") + (p.pulled.recommended ? " This pick is no longer recommended and won't count in the record." : " This pick won't count in the record.") + "</div>" : "";
+  const pulledWord = (p) => p.pulled.inj ? "Pulled · injury" : "Pulled · line moved";
+  const pulledTag = (p) => p && p.pulled ? '<span class="pulltag">' + pulledWord(p) + "</span>" : "";
+  const pulledNote = (p) => p && p.pulled ? '<div class="pullnote"><b>' + pulledWord(p) + ".</b> " + esc(String(p.pulled.reason || "").replace(/^Pulled · /, "").replace(/([^.])$/, "$1.")) + (p.pulled.recommended ? " This pick is no longer recommended and won't count in the record." : " This pick won't count in the record.") + "</div>" : "";
   // Headline pick for a game: picks with value at the price first, then more stars, then bet score.
   const bestPick = (a) => a.picks.slice().sort((x, y) => (x.noEdge - y.noEdge) || (y.stars - x.stars) || (y.score - x.score))[0];
   function pickLabel(L, g, p, a) {
@@ -156,8 +157,8 @@
 
   // ---------- chrome ----------
   const LNAME = { NFL: "Football", NBA: "Basketball", MLB: "Baseball", NHL: "Hockey" };
-  const SECTIONS = [["Today", ["today"], "today"], ["Games", ["odds", "game"], "odds"], ["Picks", ["picks"], "picks"], ["Props", ["proppicks", "props"], "proppicks"], ["Proof", ["proof"], "proof"], ["Teams", ["standings", "rankings", "advanced", "team", "brief"], "standings"], ["Trends", ["trends", "records"], "trends"]];
-  const SUBNAV = { picks: [["picks", "Best bets"], ["proppicks", "Prop picks"]], standings: [["standings", "Standings"], ["brief", "My teams"], ["rankings", "Rankings"], ["advanced", "Advanced stats"]], trends: [["trends", "Insights & trends"], ["records", "Records"]] };
+  const SECTIONS = [["Today", ["today"], "today"], ["Games", ["odds", "game"], "odds"], ["Picks", ["picks"], "picks"], ["Props", ["proppicks", "props", "player"], "proppicks"], ["Proof", ["proof"], "proof"], ["Teams", ["standings", "rankings", "advanced", "team", "brief"], "standings"], ["Trends", ["trends", "records"], "trends"]];
+  const SUBNAV = { picks: [["picks", "Best bets"], ["proppicks", "Props board"]], standings: [["standings", "Standings"], ["brief", "My teams"], ["rankings", "Rankings"], ["advanced", "Advanced stats"]], trends: [["trends", "Insights & trends"], ["records", "Records"]] };
   const SUBKEY = { picks: "picks", proppicks: "picks", props: "picks", standings: "standings", rankings: "standings", advanced: "standings", team: "standings", brief: "standings", trends: "trends", records: "trends" };
   function subnav() {
     const k = SUBKEY[route.view]; if (!k) return "";
@@ -170,7 +171,7 @@
     const today = route.view === "today";
     document.body.classList.toggle("today-page", today);
     $("#leagueNav").innerHTML = LEAGUES.map((L) => `<button class="${L === route.L && !today ? "on" : ""}" data-l="${L}" aria-pressed="${L === route.L}"><b>${L}</b><span>${LNAME[L]}</span></button>`).join("");
-    $("#leagueNav").querySelectorAll("button").forEach((b) => b.onclick = () => { go("#/" + b.dataset.l + "/" + (route.view === "team" ? "standings" : route.view === "game" || route.view === "today" ? "odds" : route.view)); });
+    $("#leagueNav").querySelectorAll("button").forEach((b) => b.onclick = () => { go("#/" + b.dataset.l + "/" + (route.view === "team" ? "standings" : route.view === "game" || route.view === "today" ? "odds" : route.view === "player" ? "proppicks" : route.view)); if (ui.pb) { ui.pb.all = false; ui.pb.game = "all"; } });
     $("#tabNav").innerHTML = SECTIONS.map(([n, , first]) => `<a href="${first === "today" ? "#/today" : "#/" + route.L + "/" + first}" class="${n === sec[0] ? "on" : ""}">${n}</a>`).join("");
     $("#dataStatus").innerHTML = `<button class="demochip" data-about title="Picks come from our own model. No pick is guaranteed. Click to learn more.">Our model</button><span id="autoStatus" class="status">Loading…</span><button class="btn" id="refreshBtn" title="Fetch the latest data now (free, no key)">↻ Refresh</button>`;
     $("#refreshBtn").onclick = () => { if (window.EdgeLineVersion) window.EdgeLineVersion.onRefresh(route.L); else if (window.AutoUpdate) window.AutoUpdate.refreshNow(route.L); };
@@ -396,7 +397,7 @@
   // v8 home rail: top picks for the games in view, a short proof summary, and My teams.
   function railPicks(L, games) {
     const rows = [];
-    for (const g of games) { if (g.state !== "pre") continue; const a = analyze(L, g); if (!a) continue; const b = bestPick(a); if (b && !b.noEdge && b.stars >= 4) rows.push({ g, a, b }); }
+    for (const g of games) { if (g.state !== "pre") continue; const a = analyze(L, g); if (!a) continue; const b = bestPick(a); if (b && !b.pulled && !b.noEdge && b.stars >= 4) rows.push({ g, a, b }); }
     rows.sort((x, y) => y.b.stars - x.b.stars || y.b.score - x.b.score);
     const top = rows.slice(0, 5);
     const body = top.length ? top.map(({ g, a, b }) => '<a class="rp-row" href="#/' + L + '/game/' + g.id + '/prediction"><span class="rp-m">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + '<small>' + dshort(g.date) + " · " + tlabel(g.date) + '</small></span><span class="rp-p"><b>' + esc(pickLabel(L, g, b, a)) + '</b><span class="rp-s">' + stars(b.stars) + " " + RATING(b) + "</span></span></a>").join("")
@@ -879,7 +880,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const id = pl.id;
     const img = id && HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + '/players/full/' + esc(id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "";
     const stats = ppFaceStats(L, g, side, pl);
-    return '<a class="plink ppf ' + cls + '" href="#/' + L + '/props" data-player="' + esc(pl.name) + '" data-pl="' + L + '">' +
+    return '<a class="plink ppf ' + cls + '" href="' + playerHref(L, pl.name, pl.id) + '">' +
       '<span class="ppf-ph"><span class="ppf-in">' + esc(ppInitials(pl.name)) + '</span>' + img + '</span>' +
       '<b>' + esc(pl.name) + '</b>' +
       '<span class="ppf-pos">' + (pl.pos ? POS(pl.pos) + " · " : "") + '<i>' + esc(st) + '</i></span>' +
@@ -945,25 +946,14 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function ppPropsGrid(L, g, a) {
     const pk = sortPropPicks(buildPropPicks(L).filter((r) => String(r.g.id) === String(g.id)));
     if (!pk.length) return '<div class="ppg-h"><h3>Prop lines</h3></div><div class="note">No player prop lines are posted yet for this game. Sportsbooks usually post props a day or two before each game.</div>';
-    const tilesAll = pk.map((r) => {
-      const n = r.p.stars;
-      const st = ppStatusOf(L, g, r.log.name);
-      const q = st && !/^active$/i.test(st) ? ' · <span class="ppq">' + esc(st) + '</span>' : "";
-      const img = HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + '/players/full/' + esc(r.x.pid) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "";
-      return '<a class="plink ppt' + (n >= 3 ? " s3" : "") + '" href="#/' + L + '/props" data-player="' + esc(r.log.name) + '" data-pl="' + L + '">' +
-        '<span class="ppt-h"><span class="ppf-ph sm"><span class="ppf-in">' + esc(ppInitials(r.log.name)) + '</span>' + img + '</span><span class="ppt-n"><b>' + esc(r.log.name) + '</b><span>' + esc(r.tm.abbr) + (r.log.pos ? " · " + POS(r.log.pos) : "") + q + '</span></span></span>' +
-        '<span class="ppt-m">' + esc(r.x.label) + '</span>' +
-        '<span class="ppt-l">' + (r.p.side === "over" ? "Over " : "Under ") + esc(r.p.line) + '</span>' +
-        '<span class="ppt-p">We project <b>' + f1(r.p.proj) + '</b></span>' +
-        '<span class="ppt-f"><span class="stars">' + "★".repeat(n) + '<span class="off">' + "★".repeat(5 - n) + '</span></span><span>' + esc(RATING(r.p)) + '</span></span></a>';
-    });
+    const tilesAll = pk.map((r) => propTile(r, false));
     const tilesA = tilesAll.slice(0, 6).join(""), tilesB = tilesAll.slice(6).join("");
     return '<div class="ppg-h"><h3>Prop lines</h3><span>' + pk.length + ' line' + (pk.length === 1 ? "" : "s") + ' · strongest first · line, our projection, stars</span></div><div class="ppgrid">' + tilesA + '</div>' + (tilesB ? '<div class="ppx"><div class="ppx-in"><div class="ppgrid ppx-rest">' + tilesB + '</div></div></div><div class="ppmore-row"><button type="button" class="ppmore" data-more="See all ' + pk.length + ' props" aria-expanded="false">See all ' + pk.length + ' props</button></div>' : "") + '<div class="ppg-more"><a href="#/' + L + '/game/' + g.id + '/props">Open the Props tab ›</a></div>';
   }
   function playersPropsSection(L, g, a) {
     const depth = playerDepthPanel(L, g, a, true);
     const strips = [ppStrip(L, g, a, "away"), ppStrip(L, g, a, "home")].filter(Boolean).join("");
-    return '<div class="ovsh" id="ov-players"><span class="ovn">03</span><h2>Players &amp; props</h2><span class="ovsub">Tap a face for props</span></div>' +
+    return '<div class="ovsh" id="ov-players"><span class="ovn">03</span><h2>Players &amp; props</h2><span class="ovsub">Tap a face for the full player page</span></div>' +
       '<section class="panel mxp ppsec">' + depth + (strips ? '<div class="ppstrips">' + strips + '</div>' : "") + ppPropsGrid(L, g, a) + '</section>';
   }
   const ovJump = () => '<nav class="ovjump"><a href="javascript:void 0" data-ov="ov-pick"><i>01</i>Pick</a><a href="javascript:void 0" data-ov="ov-teams"><i>02</i>Teams</a><a href="javascript:void 0" data-ov="ov-players"><i>03</i>Players &amp; props</a></nav>';
@@ -1621,36 +1611,15 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
 
   // ---------- PROP PICKS (real game logs + real DraftKings lines; same model system as team picks) ----------
   const PKEY = { NFL: { passingYards: "passYds", rushingYards: "rushYds", receivingYards: "recYds" }, NBA: { pointsPerGame: "pts", reboundsPerGame: "reb", assistsPerGame: "ast" }, NHL: { goals: "g", assists: "ast", points: "pts" }, MLB: {} };
-  const UNIT = { passYds: "yds", rushYds: "yds", recYds: "yds", rec: "rec", passTD: "TD", carries: "carries", pts: "pts", reb: "reb", ast: "ast", threes: "threes", pra: "PRA", sog: "shots", g: "goals" };
+  const UNIT = PropsCore.UNIT, hitStats = PropsCore.hitStats; // v25.1: shared with the tracker (js/props-core.js)
   const HX = (r, txt) => r.pl.hitSrc === "real" ? txt : "—";
-  // Hit stats from a REAL game log (newest first) for one stat vs one line. Only games before this game's date.
-  function hitStats(log, key, line, oppAbbr, beforeDate) {
-    const rows = log.games.filter((g) => g.s[key] != null && (!beforeDate || g.d < beforeDate));
-    const agg = (rs) => { const vals = rs.map((g) => g.s[key]); const n = vals.length; return { n, hits: vals.filter((v) => v > line).length, avg: n ? vals.reduce((x, y) => x + y, 0) / n : null, vals: vals.map((v) => Math.round(v * 10) / 10) }; };
-    const season = agg(rows), mean = season.avg ?? 0;
-    const sdEmp = rows.length > 1 ? Math.sqrt(rows.reduce((s, g) => s + (g.s[key] - mean) ** 2, 0) / (rows.length - 1)) : 0;
-    return { season, l5: agg(rows.slice(0, 5)), l10: agg(rows.slice(0, 10)), home: agg(rows.filter((g) => g.ha === "H")), away: agg(rows.filter((g) => g.ha === "A")), opp: agg(rows.filter((g) => g.opp === oppAbbr)),
-      sd: Math.max(sdEmp, 0.35 * Math.sqrt(Math.max(mean, 0.5)), 0.5), last10: rows.slice(0, 10).reverse().map((g) => ({ d: g.d, opp: g.opp, ha: g.ha, v: g.s[key] })) };
-  }
-  function buildPropPicks(L) {
-    const out = [];
-    for (const g of D.getLeague(L).games) {
-      if (g.state !== "pre" || isPast(L, g)) continue;
-      const lines = D.getRealPropLines(L, g.id); if (!lines.length) continue;
-      const a = analyze(L, g); if (!a) continue;
-      for (const x of lines) {
-        const log = D.getPlayerLog(L, x.pid); if (!log) continue;
-        const side = log.team === g.home.abbr ? "home" : log.team === g.away.abbr ? "away" : null; if (!side) continue;
-        const tm = side === "home" ? a.th : a.ta, opp = side === "home" ? a.ta : a.th, oppIn = side === "home" ? a.inp.away : a.inp.home;
-        const h = hitStats(log, x.key, x.line, opp.abbr, g.date.slice(0, 10));
-        const priced = !!(x.prices && x.prices.length === 2 && x.prices[0] != null && x.prices[1] != null);
-        const p = M.scoreProp({ line: x.line, openLine: x.open, prices: priced ? { over: x.prices[0], under: x.prices[1] } : null, priceSrc: priced ? "real" : "assumed", h, oppAbbr: opp.abbr,
-          oppAllowed: oppIn ? oppIn.papg : null, lgAllowed: a.pr ? a.pr.lgAvg : null, allowUnit: L === "NHL" ? "goals" : "pts", venue: side, unit: UNIT[x.key] || "" });
-        if (p && !priced && p.stars > 3) { p.starsBeforeNoPriceCap = p.stars; p.stars = 3; p.noPriceCap = true; } // v24.4: no posted price = at most 3 stars
-        if (p) out.push({ g, a, tm, opp, x, log, h, p, side });
-      }
-    }
-    return out;
+  let propMemo = {};
+  function buildPropPicks(L) { // short memo: one page asks for this list several times
+    const m = propMemo[L]; if (m && Date.now() - m.at < 4000) return m.list.slice();
+    const list = PropsCore.build(L, { D, M, analyze, skip: isPast });
+    const R = window.EDGELINE_LIVE_RECORD, PU = (R && R.props && R.props.pulled) || [];
+    for (const s of PU) { if (s.L !== L) continue; const r = list.find((x) => String(x.g.id) === String(s.gid) && String(x.x.pid) === String(s.pid) && x.x.key === s.key); if (r && r.p.side === s.side) r.p.pulled = { reason: s.pulledReason || "", at: s.pulledAt, recommended: true, inj: !!s.pulledByInjury }; }
+    propMemo[L] = { at: Date.now(), list }; return list.slice();
   }
   const sortPropPicks = (list) => list.sort((x, y) => y.p.stars - x.p.stars || y.p.score - x.p.score);
   function last10Strip(r) {
@@ -1662,7 +1631,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       '<em class="ln" style="bottom:' + (r.p.line / max * 100) + '%"></em></div></div>';
   }
   // v24.4: player names link to that player's props (one rating system: Prop picks)
-  const plink = (L, name) => '<a class="plink" href="#/' + L + '/props" data-player="' + esc(name) + '" data-pl="' + L + '">' + esc(name) + '</a>';
+  const plink = (L, name) => '<a class="plink" href="' + playerHref(L, name) + '">' + esc(name) + '</a>';
   function propPickCard(L, r, expanded) {
     const p = r.p, x = r.x, real = p.priceSrc === "real";
     const pickTxt = (p.side === "over" ? "Over " : "Under ") + p.line;
@@ -1683,27 +1652,182 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       (x.lastConfirmed && !isNaN(new Date(x.lastConfirmed)) ? '<p class="note muted line-checked">Line checked ' + pbTime(x.lastConfirmed) + '</p>' : '') +
       '<details class="more"><summary>Full factor breakdown</summary><div class="scroll">' + factorTable(p, "Same system as team picks: each factor has a weight and a signal, and together they set the stars. The price can then cap the stars. Data coverage " + pct(p.coverage) + ".") + '</div></details></article>';
   }
+  // ---------- PLAYER PAGES + PROPS BOARD (v25.1) ----------
+  const KNAME = { passYds: "Passing Yards", passTD: "Passing TDs", carries: "Rush Attempts", rushYds: "Rushing Yards", recYds: "Receiving Yards", rec: "Receptions", pts: "Points", reb: "Rebounds", ast: "Assists", threes: "3-Pointers Made", pra: "Pts + Reb + Ast", sog: "Shots on Goal", g: "Goals" };
+  const KWORD = { passYds: "passing yards", passTD: "passing touchdowns", carries: "rush attempts", rushYds: "rushing yards", recYds: "receiving yards", rec: "catches", pts: "points", reb: "rebounds", ast: "assists", threes: "made threes", pra: "points, rebounds and assists", sog: "shots on goal", g: "goals" };
+  const PGW = { G: "guards", F: "forwards", C: "centers", D: "defensemen", QB: "quarterbacks", RB: "running backs", WR: "wide receivers", TE: "tight ends" };
+  const ordN = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th");
+  const shortNm = (n) => String(n || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, "").trim().split(" ").slice(-1)[0];
+  const mdOf = (d) => { const m = String(d).split("-"); return +m[1] + "/" + +m[2]; };
+  const stCls = (st) => /out|injured|doubtful|suspend/i.test(st) ? "o" : /questionable|day-to-day|probable|game time/i.test(st) && !/^active$/i.test(st) ? "q" : "a";
+  const ppLogs = (L) => (window.PLAYER_PROPS && window.PLAYER_PROPS.leagues && window.PLAYER_PROPS.leagues[L] && window.PLAYER_PROPS.leagues[L].players) || {};
+  const pSlug = (n) => "n-" + ppNorm(n).replace(/ /g, "-");
+  let pidMemo = {};
+  function pidMap(L) { // player name -> id, from logs, leaders, injuries, goalies and pitchers
+    const m = pidMemo[L]; if (m && Date.now() - m.at < 15000) return m.map;
+    const map = {}; const add = (id, name) => { const k = ppNorm(name); if (id && k && !map[k]) map[k] = String(id); };
+    for (const [id, p] of Object.entries(ppLogs(L))) add(id, p.name);
+    for (const g of (D.getLeague(L) || {}).games || []) for (const sd of ["away", "home"]) {
+      for (const l of (g.leaders && g.leaders[sd]) || []) add(l.playerId, l.player);
+      for (const f of ["injuries", "goalies", "probables"]) for (const i of (g[f] && g[f][sd]) || []) add(i.id, i.name);
+    }
+    pidMemo[L] = { at: Date.now(), map }; return map;
+  }
+  const playerHref = (L, name, pid, key) => "#/" + L + "/player/" + (pid || pidMap(L)[ppNorm(name)] || pSlug(name)) + (key ? "/" + key : "");
+  // Everything we know about one player: name, position, team, next game, injury report entry, game log.
+  function playerInfo(L, id) {
+    const log = ppLogs(L)[id] || null, isSlug = /^n-/.test(String(id));
+    const same = (pid, name) => (!isSlug && String(pid) === String(id)) || (isSlug && pSlug(name) === id);
+    const games = ((D.getLeague(L) || {}).games || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+    let hit = log ? { name: log.name, pos: log.pos, abbr: log.team } : null;
+    if (!hit) for (const g of games) { for (const sd of ["away", "home"]) {
+      const l = ((g.leaders && g.leaders[sd]) || []).find((x) => same(x.playerId, x.player)); if (l) hit = { name: l.player, pos: l.pos, abbr: g[sd].abbr };
+      for (const f of ["injuries", "goalies", "probables"]) { const i = !hit && ((g[f] && g[f][sd]) || []).find((x) => same(x.id, x.name)); if (i) hit = { name: i.name, pos: i.pos || (f === "goalies" ? "G" : null), abbr: g[sd].abbr }; }
+      const dp = (D.getLeague(L).games && g.mlbDepth && g.mlbDepth[sd]) || null; const lm = !hit && dp && (dp.lineup || []).concat(dp.pitcher ? [dp.pitcher] : []).find((x) => same(x.id, x.name)); if (lm) hit = { name: lm.name, pos: lm.pos || "P", abbr: g[sd].abbr };
+      if (hit) break; } if (hit) break; }
+    if (!hit) return null;
+    const mine = games.filter((g) => g.home.abbr === hit.abbr || g.away.abbr === hit.abbr);
+    const g = mine.find((x) => x.state !== "post" && !isPast(L, x)) || mine[mine.length - 1] || null;
+    const side = g ? (g.home.abbr === hit.abbr ? "home" : "away") : null, t = teamsOf(L).find((x) => x.abbr === hit.abbr) || null;
+    return { id: String(id), L, ...hit, log, g, side, t, opp: g ? g[side === "home" ? "away" : "home"].abbr : null, inj: g ? PropsCore.statusIn(g, hit.name, isSlug ? null : id) : null };
+  }
+  const bigFace = (L, id, name, cls) => '<span class="ppf ' + cls + ' plface"><span class="ppf-ph"><span class="ppf-in">' + esc(ppInitials(name)) + '</span>' + (/^n-/.test(id) || !HS_SPORT[L] ? "" : '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + '/players/full/' + esc(id) + '.png" alt="" onerror="this.remove()">') + '</span></span>';
+  // Hit rates. Each split shows only when the sample is big enough to mean something.
+  function plSplits(pi, key, line) {
+    const rows = ((pi.log && pi.log.games) || []).filter((x) => x.s[key] != null), out = [], used = new Set();
+    const add = (k, rs, min, sub) => { if (rs.length >= min) out.push({ k, n: rs.length, over: line == null ? null : rs.filter((x) => x.s[key] > line).length, avg: rs.reduce((s, x) => s + x.s[key], 0) / rs.length, sub }); };
+    const last = (n, min) => { const rs = rows.slice(0, n); if (rs.length >= min && !used.has(rs.length)) { used.add(rs.length); add("Last " + rs.length, rs, min); } };
+    last(5, 5); last(10, 8); last(20, 15);
+    if (!used.has(rows.length)) add("Season", rows, 5);
+    if (pi.g && pi.g.state !== "post") {
+      const h = rows.filter((x) => x.ha === "H"), a = rows.filter((x) => x.ha === "A");
+      add("At home", h, 4); add("On the road", a, 4);
+      const vs = rows.filter((x) => x.opp === pi.opp).concat(pi.log && pi.log.vs && pi.log.vs.opp === pi.opp ? pi.log.vs.games.filter((x) => x.s[key] != null) : []);
+      add("vs " + pi.opp, vs, 3, pi.log && pi.log.vs && pi.log.vs.opp === pi.opp && pi.log.vs.games.length ? "since last season" : "this season");
+    } else { add("At home", rows.filter((x) => x.ha === "H"), 4); add("On the road", rows.filter((x) => x.ha === "A"), 4); }
+    return out;
+  }
+  function plBars(pi, key, line, side) {
+    const pts = ((pi.log && pi.log.games) || []).filter((x) => x.s[key] != null).slice(0, 10).reverse(); if (pts.length < 3) return "";
+    const max = Math.max(line != null ? line * 1.5 : 0, ...pts.map((q) => q.s[key]), 1), good = (v) => line == null ? true : side === "under" ? v < line : v > line;
+    const hits = pts.filter((q) => good(q.s[key])).length;
+    return '<section class="panel plp"><div class="ppg-h"><h3>Last ' + pts.length + ' games</h3>' + (line != null ? '<span><b>' + hits + " of " + pts.length + "</b> " + side + " " + line + "</span>" : "") + '</div><div class="plc">' +
+      pts.map((q) => { const v = q.s[key]; return '<div class="plb' + (good(v) ? " hit" : "") + '"><div class="pla"><i style="height:' + Math.max(3, v / max * 100).toFixed(1) + '%"></i></div><b>' + (Math.round(v * 10) / 10) + '</b><span>' + (q.ha === "A" ? "@" : "") + esc(q.opp || "") + '</span><span>' + mdOf(q.d) + '</span></div>'; }).join("") +
+      (line != null ? '<div class="plln"><em style="bottom:' + (line / max * 100).toFixed(1) + '%"></em></div>' : "") + '</div></section>';
+  }
+  function plRole(pi) {
+    const L = pi.L, gs = (pi.log && pi.log.games) || [], out = [], pos = String(pi.pos || "").toUpperCase();
+    const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+    const add = (label, vals, unit, min) => { vals = vals.filter((v) => v != null); if (vals.length < 5) return; const s = mean(vals), l5 = mean(vals.slice(0, 5)); if (s < (min || 0)) return; out.push({ label, s, l5, unit: unit || "", d: s ? (l5 - s) / s : 0 }); };
+    const col = (k) => gs.map((x) => x.s[k]);
+    if (L === "NBA") { add("Minutes", col("min")); add("Shots taken", col("fga")); }
+    if (L === "NHL") { add("Ice time", col("toi"), " min"); add("Shots on goal", col("sog")); }
+    if (L === "NFL") {
+      const ro = window.PLAYER_CONTEXT && window.PLAYER_CONTEXT.roles && window.PLAYER_CONTEXT.roles.NFL && window.PLAYER_CONTEXT.roles.NFL[pi.id];
+      if (ro) add("Snaps played", ro.map((x) => x[1]), "%");
+      if (pos !== "QB") { if (ro) add("Target share", ro.map((x) => x[2]), "%", 5); add("Targets", col("tgt"), "", 1); }
+      add("Carries", col("carries"), "", 1);
+    }
+    if (!out.length) return "";
+    return '<section class="panel plp"><div class="ppg-h"><h3>' + (L === "NFL" ? "Snaps &amp; usage" : L === "NHL" ? "Ice time &amp; usage" : "Minutes &amp; usage") + '</h3><span>per game, last 5 vs season</span></div><div class="plro">' + out.map((x) => '<div class="plr"><span>' + esc(x.label) + '</span><b>' + f1(x.l5) + x.unit + (Math.abs(x.d) >= 0.08 ? ' <i class="' + (x.d > 0 ? "up" : "down") + '">' + (x.d > 0 ? "▲" : "▼") + '</i>' : "") + '</b><small>season ' + f1(x.s) + x.unit + "</small></div>").join("") + "</div></section>";
+  }
+  const DVK_ORDER = ["passYds", "passTD", "rushYds", "carries", "recYds", "rec", "pts", "reb", "ast", "threes", "g", "sog"];
+  function plDvp(pi, key) { // only when the defense stands out: top 10 or bottom 10 in the league
+    if (!pi.g || pi.g.state === "post") return "";
+    const rows = [];
+    for (const k of DVK_ORDER) { const c = PropsCore.dvp(window.PLAYER_CONTEXT, pi.L, pi.opp, pi.pos, k); if (!c || c.avg < (k === "threes" ? 3 : 1.5)) continue; // tiny numbers mean nothing const few = c.rank <= 10, many = c.rank > c.n - 10; if (!few && !many) continue; const r = many ? c.n - c.rank + 1 : c.rank;
+      rows.push({ k, few, txt: pi.opp + " give up <b>" + c.avg + "</b> " + KWORD[k] + " a game to " + PGW[c.pos], rk: (r === 1 ? "" : ordN(r) + " ") + (few ? "fewest" : "most") + " in the " + pi.L }); }
+    if (!rows.length) return "";
+    rows.sort((a, b) => (b.k === key) - (a.k === key));
+    return '<section class="panel plp"><div class="ppg-h"><h3>' + esc(pi.opp) + ' defense vs ' + PGW[PropsCore.dvp(window.PLAYER_CONTEXT, pi.L, pi.opp, pi.pos, rows[0].k).pos] + '</h3></div>' + rows.slice(0, 4).map((r) => '<div class="plf"><span>' + r.txt + '</span><em class="' + (r.few ? "tough" : "soft") + '">' + r.rk + "</em></div>").join("") + "</section>";
+  }
+  function plMates(pi, key) {
+    if (!pi.g || pi.g.state === "post") return "";
+    const L = pi.L, mine = ((pi.log && pi.log.games) || []).filter((x) => x.s[key] != null), rows = [];
+    const leads = new Set(((pi.g.leaders && pi.g.leaders[pi.side]) || []).map((x) => ppNorm(x.player)));
+    for (const i of (pi.g.injuries && pi.g.injuries[pi.side]) || []) {
+      if (!i.name || ppNorm(i.name) === ppNorm(pi.name) || stCls(i.status || "") === "a") continue;
+      const ip = String(i.pos || "").toUpperCase(); if ((L === "NFL" && !/^(QB|RB|FB|WR|TE|OT|OG|G|C|T|OL)$/.test(ip)) || (L === "NHL" && ip === "G")) continue; // only teammates who affect his numbers
+      const gs = ((ppLogs(L)[i.id] || {}).games) || [], role = L === "NBA" ? gs.reduce((s, x) => s + (x.s.min || 0), 0) / (gs.length || 1) >= 18 : L === "NHL" ? gs.reduce((s, x) => s + (x.s.toi || 0), 0) / (gs.length || 1) >= 13 : gs.length >= 4;
+      const lead = leads.has(ppNorm(i.name)); if (!lead && !(gs.length >= 5 && role)) continue;
+      let split = "";
+      const by = new Map(gs.map((x) => [x.d, x])), otherTeam = mine.some((x) => by.has(x.d) && by.get(x.d).opp !== x.opp);
+      if (gs.length >= 5 && !otherTeam && mine.length) {
+        const w = mine.filter((x) => by.has(x.d)), wo = mine.filter((x) => !by.has(x.d)), av = (a) => a.reduce((s, x) => s + x.s[key], 0) / a.length;
+        if (w.length >= 5 && wo.length >= 5 && Math.abs(av(wo) - av(w)) >= 0.1 * av(w)) split = shortNm(pi.name) + " averages <b>" + f1(av(wo)) + "</b> " + KWORD[key] + " in " + wo.length + " games without him, " + f1(av(w)) + " with him";
+      }
+      rows.push({ i, lead, split, w: (split ? 2 : 0) + (stCls(i.status) === "o" ? 1 : 0) + (lead ? 1 : 0) });
+    }
+    if (!rows.length) return "";
+    rows.sort((a, b) => b.w - a.w);
+    return '<section class="panel plp"><div class="ppg-h"><h3>Teammate injuries</h3></div>' + rows.slice(0, 5).map((r) => '<div class="plm"><div><a class="plink" href="' + playerHref(L, r.i.name, r.i.id) + '">' + esc(r.i.name) + "</a>" + (r.i.pos ? " " + POS(r.i.pos) : "") + '<em class="plst ' + stCls(r.i.status) + '">' + esc(r.i.status) + "</em></div>" + (r.split ? "<p>" + r.split + "</p>" : "") + "</div>").join("") + "</section>";
+  }
+  function viewPlayer() {
+    const L = route.L, pi = playerInfo(L, route.id);
+    if (!pi) return '<div class="empty">We don\'t have data on this player right now. <a href="#/' + L + '/proppicks">See the props board ›</a></div>';
+    const g = pi.g, up = g && g.state !== "post" && !isPast(L, g), st = (pi.inj && pi.inj.status) || (up ? "Active" : ""), cls = stCls(st || "Active");
+    const props = sortPropPicks(buildPropPicks(L).filter((r) => String(r.x.pid) === pi.id && (!g || String(r.g.id) === String(g.id))));
+    const pos = String(pi.pos || "").toUpperCase(), has = (k) => ((pi.log && pi.log.games) || []).filter((x) => x.s[k] != null).length >= 3;
+    const base = (L === "NFL" ? (pos === "QB" ? ["passYds", "passTD", "rushYds"] : pos === "RB" || pos === "FB" ? ["rushYds", "carries", "recYds", "rec"] : ["recYds", "rec"]) : L === "NBA" ? ["pts", "reb", "ast", "threes", "pra"] : L === "NHL" ? ["pts", "g", "ast", "sog"] : []).filter(has);
+    const keys = props.map((r) => r.x.key).concat(base.filter((k) => !props.some((r) => r.x.key === k)));
+    const key = keys.includes(route.tab) ? route.tab : keys[0], r = props.find((x) => x.x.key === key) || null;
+    const line = r ? r.x.line : null, side = r ? r.p.side : null, rows = ((pi.log && pi.log.games) || []);
+    let h = '<div class="pl">';
+    h += '<div class="plcr">' + (g ? '<a href="#/' + L + "/game/" + g.id + '/matchup">‹ ' + esc(g.away.abbr) + " @ " + esc(g.home.abbr) + "</a>" : "") + (pi.t ? '<a href="#/' + L + "/team/" + pi.t.id + '">' + esc(pi.t.name) + "</a>" : "") + '<a href="#/' + L + '/proppicks">Props board</a></div>';
+    h += '<section class="panel plhero"' + (pi.t ? tcStyle(L, pi.t) : "") + ">" + bigFace(L, pi.id, pi.name, cls) + '<div class="plh"><h1>' + esc(pi.name) + '</h1><div class="plhm">' + (pi.t ? logo(pi.t) : "") + "<span>" + esc(pi.abbr) + (pi.pos ? " · " + POS(pi.pos) : "") + "</span>" + (st ? '<em class="plst ' + cls + '">' + esc(st) + "</em>" : "") + "</div>" +
+      (pi.inj && (pi.inj.detail || pi.inj.date) ? '<div class="plhi">' + [pi.inj.detail ? esc(pi.inj.detail) : "", injUpd(pi.inj.date)].filter(Boolean).join(" · ") + "</div>" : "") +
+      (up ? '<div class="plhg">' + (g.state === "in" ? "Playing now" : "Next: " + ptDay(g.date) + " " + ptTime(g.date)) + " · " + (pi.side === "away" ? "@ " : "vs ") + esc(pi.opp) + "</div>" : "") + "</div></section>";
+    if (cls === "o" && up && !props.length) h += '<p class="plnote">' + esc(shortNm(pi.name)) + " is listed " + esc(String(st).toLowerCase()) + ", so he has no prop picks for this game.</p>";
+    if (keys.length > 1) h += '<nav class="plk" aria-label="Stat">' + keys.map((k) => { const q = props.find((x) => x.x.key === k), av = ppAvg(pi.log, k); return '<a href="' + playerHref(L, pi.name, pi.id, k) + '" class="' + (k === key ? "on" : "") + '"><span>' + esc(KNAME[k]) + "</span><b>" + (q ? (q.p.side === "over" ? "Over " : "Under ") + q.x.line : av != null ? f1(av) + " avg" : "") + "</b>" + (q ? '<i class="stars">' + "★".repeat(q.p.stars) + '<span class="off">' + "★".repeat(5 - q.p.stars) + "</span></i>" : "<i>no line posted</i>") + "</a>"; }).join("") + "</nav>";
+    if (r) {
+      const p = r.p, real = p.priceSrc === "real", op = r.x.open, rec = PropsCore.isRecProp(r) && !p.pulled, pk = (side === "over" ? "Over " : "Under ") + line, head = ffHeadline(ffPropFacts(r));
+      h += '<section class="panel plp plpick"><div class="plpt"><div><div class="pk-market">' + esc(r.x.label) + '</div><div class="plpv">' + pk + (real ? " <small>" + odds(p.odds) + "</small>" : "") + "</div></div><div class='plpr'>" + stars(p.stars) + "<b>" + RATING(p) + "</b>" + (rec ? '<em class="plrec">Recommended</em>' : "") + pulledTag(p) + "</div></div>" + pulledNote(p) + ffHeadHtml(head) +
+        '<div class="plq"><div><span>We project</span><b>' + f1(p.proj) + "</b></div>" + (op != null ? "<div><span>Line opened</span><b>" + op + "</b></div><div><span>Line now</span><b>" + line + (line !== op ? ' <i class="mv">' + (line > op ? "▲" : "▼") + "</i>" : "") + "</b></div>" : "") + (real ? "<div><span>Our chance</span><b>" + pct(p.prob) + "</b></div><div><span>Needed at this price</span><b>" + pct(p.implied) + "</b></div>" : "") + "</div>" +
+        ((real || !(p.leanStars != null && p.leanStars > (p.baseStars != null ? p.baseStars : p.stars))) && ratingWhy(p, pk) ? '<p class="rwhy">' + esc(ratingWhy(p, pk)) + "</p>" : "") + (real ? "" : '<p class="rwhy">No price is posted for this prop, so it can\'t be a recommended pick.</p>') +
+        ffWhyHtml(pk, ffPropWhy(r, ffPropFacts(r)), p.cons || [], false) + (r.x.lastConfirmed ? '<p class="note muted line-checked">Line checked ' + pbTime(r.x.lastConfirmed) + "</p>" : "") + "</section>";
+    }
+    if (key) {
+      const sp = plSplits(pi, key, line);
+      if (sp.length) h += '<section class="panel plp"><div class="ppg-h"><h3>' + (line != null ? "How often the " + side + " hits" : esc(KNAME[key]) + " by split") + "</h3><span>" + (line != null ? (side === "over" ? "Over " : "Under ") + line + " " + KWORD[key] : "average per game") + '</span></div><div class="pls">' + sp.map((s) => { const k = line == null ? null : side === "over" ? s.over : s.n - s.over, q = k == null ? null : k / s.n; return '<div class="plt' + (q == null ? "" : q >= 0.6 ? " hot" : q <= 0.4 ? " cold" : "") + '"><span>' + esc(s.k) + "</span><b>" + (k == null ? f1(s.avg) : k + " of " + s.n) + "</b>" + (q == null ? "" : '<u><i style="width:' + Math.round(q * 100) + '%"></i></u>') + "<small>" + (k == null ? s.n + " games" : "avg " + f1(s.avg)) + (s.sub ? ", " + s.sub : "") + "</small></div>"; }).join("") + "</div></section>";
+      h += '<div class="plcols">' + plBars(pi, key, line, side) + plRole(pi) + plDvp(pi, key) + plMates(pi, key) + "</div>";
+    } else {
+      const fs = g ? ppFaceStats(L, g, pi.side, { name: pi.name, pos: pi.pos, abbr: pi.abbr }) : [];
+      if (fs.length) h += '<section class="panel plp"><div class="ppg-h"><h3>This season</h3></div><div class="plro">' + fs.map((s) => '<div class="plr"><span>' + esc(s.t) + "</span><b>" + esc(s.v) + "</b></div>").join("") + "</div></section>";
+      else h += '<p class="plnote">No game-by-game stats are available for ' + esc(pi.name) + " in our free data yet.</p>";
+      h += '<div class="plcols">' + (rows.length ? "" : plDvp(pi, null)) + "</div>";
+    }
+    return h + "</div>";
+  }
+  // One prop tile, used on the game page and the props board. Tapping it opens the player on that stat.
+  function propTile(r, board) {
+    const L = r.L, n = r.p.stars, l = r.h.l10, k = r.p.side === "over" ? l.hits : l.n - l.hits, st = r.status, rec = PropsCore.isRecProp(r) && !r.p.pulled;
+    const img = HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + "/players/full/" + esc(r.x.pid) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "";
+    return '<a class="ppt' + (n >= 3 ? " s3" : "") + (rec ? " rec" : "") + '" href="' + playerHref(L, r.log.name, r.x.pid, r.x.key) + '"><span class="ppt-h"><span class="ppf-ph sm"><span class="ppf-in">' + esc(ppInitials(r.log.name)) + "</span>" + img + '</span><span class="ppt-n"><b>' + esc(r.log.name) + "</b><span>" + esc(r.tm.abbr) + (r.log.pos ? " · " + POS(r.log.pos) : "") + (st && !/^active$/i.test(st) ? ' · <span class="ppq">' + esc(st) + "</span>" : "") + "</span></span></span>" +
+      (board ? '<span class="ppt-g">' + esc(r.a.ta.abbr) + " @ " + esc(r.a.th.abbr) + " · " + ptDay(r.g.date) + "</span>" : "") +
+      '<span class="ppt-m">' + esc(r.x.label) + '</span><span class="ppt-l">' + (r.p.side === "over" ? "Over " : "Under ") + esc(r.p.line) + (r.p.priceSrc === "real" ? " <small>" + odds(r.p.odds) + "</small>" : "") + "</span>" +
+      (l.n >= 5 ? '<span class="ppt-p"><b>' + k + " of " + l.n + "</b> last " + l.n + " " + r.p.side + "</span>" : "") + '<span class="ppt-p">We project <b>' + f1(r.p.proj) + "</b></span>" +
+      '<span class="ppt-f"><span class="stars">' + "★".repeat(n) + '<span class="off">' + "★".repeat(5 - n) + "</span></span><span>" + (r.p.pulled ? "Pulled" : rec ? '<b class="ppr">Recommended</b>' : esc(RATING(r.p))) + "</span></span></a>";
+  }
   function viewPropPicks() {
-    const L = route.L; if (!D.getLeague(L).games.length) return offseason(L);
-    const all = buildPropPicks(L), meta = D.propsMeta();
-    const types = [...new Set(all.map((r) => r.x.label))];
-    if (ui.ppType !== "all" && !types.includes(ui.ppType)) ui.ppType = "all";
-    const pf = ui.propPlayer && ui.propPlayerL === L ? String(ui.propPlayer).toLowerCase() : null;
-    const list = sortPropPicks(all.filter((r) => (!pf || String(r.log.name).toLowerCase() === pf) && (ui.ppType === "all" || r.x.label === ui.ppType)));
-    const shown = list.slice(0, ui.ppLimit);
-    const priced = all.some((r) => r.p.priceSrc === "real");
-    let h = '<div class="pagehead"><div><h1>Prop picks · ' + L + '</h1><p class="sub">' + list.length + ' player prop pick' + (list.length === 1 ? "" : "s") + ', strongest first' + (meta ? ' · lines from ' + new Date(meta.fetchedAt).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "") + '</p></div></div>' +
-      '<details class="demo"><summary><span class="pill">Real lines</span> ' + (priced ? "Real sportsbook lines and prices" : "Real sportsbook lines") + ' + real game logs. Tap to read more.</summary><p>Each pick uses the <b>same system as the team picks</b>: weighted factor signals, the same stars, and the same value cap (no value at the price means at most 2 stars). Inputs: <b>real player game logs</b> (hit rates last 5 / last 10 / season, home/road, versus this opponent), <b>real sportsbook prop lines</b>, the opponent\'s real points/goals allowed, and line movement since open. ' + (L === "NFL" ? '' : 'The feed lists both prices without naming the side; we treat the first as Over (this matched the player\'s real hit rate on 47 of 49 lopsided lines we checked). ') + 'The Proof page shows our live track record.</p></details>';
-    if (pf) h += '<div class="searchnote">Showing props for <b>' + esc(ui.propPlayer) + '</b> <button type="button" class="btn sm" id="propPlayerClear">Show all players</button></div>';
-    if (types.length > 1) h += '<div class="toolbar"><div class="seg" id="ppkSeg">' + [["all", "All"]].concat(types.map((t) => [t, t])).map(([k, n]) => '<button data-k="' + esc(k) + '" class="' + (ui.ppType === k ? "on" : "") + '">' + esc(n) + '</button>').join("") + '</div></div>';
-    if (!list.length && pf) return h + '<div class="empty">No prop picks are posted for ' + esc(ui.propPlayer) + ' right now.</div>';
-    if (!list.length && pf) return h + '<div class="empty">No prop picks are posted for ' + esc(ui.propPlayer) + ' right now.</div>';
-    if (!list.length) return h + '<div class="empty">No player prop lines are posted yet for upcoming ' + L + ' games. Sportsbooks usually post props a day or two before each game.' + (L === "MLB" ? "" : ' ') + '</div>';
-    h += '<div class="cards">' + shown.map((r) => propPickCard(L, r, false)).join("") + '</div>';
-    if (list.length > shown.length) h += '<div class="center"><button class="btn big morebtn" data-lim="ppLimit">Show ' + Math.min(12, list.length - shown.length) + ' more of ' + (list.length - shown.length) + '</button></div>';
+    const L = route.L, f = ui.pb || (ui.pb = { all: false, game: "all", stat: "all", side: "all", stars: 1, rec: false });
+    const withProps = LEAGUES.filter((x) => (D.getLeague(x) || {}).games && D.getLeague(x).games.length && buildPropPicks(x).length);
+    if (!f.all && !withProps.includes(L)) return '<div class="pagehead"><div><h1>Props board</h1></div></div>' + (withProps.length ? '<div class="pbf"><label><span>League</span><select id="pbL"><option value="' + L + '" selected>' + L + '</option><option value="all">All leagues</option>' + withProps.map((x) => '<option value="' + x + '">' + x + "</option>").join("") + "</select></label></div>" : "") + '<div class="empty">No player prop lines are posted for ' + L + " right now. Sportsbooks usually post props a day or two before each game.</div>";
+    const all = (f.all ? withProps : [L]).flatMap((x) => buildPropPicks(x));
+    const gm = new Map(); for (const r of all) if (!gm.has(r.L + "|" + r.g.id)) gm.set(r.L + "|" + r.g.id, r);
+    const games = [...gm.entries()].sort((a, b) => a[1].g.date.localeCompare(b[1].g.date)), stats = [...new Set(all.map((r) => r.x.label))];
+    if (f.game !== "all" && !gm.has(f.game)) f.game = "all"; if (f.stat !== "all" && !stats.includes(f.stat)) f.stat = "all";
+    const list = sortPropPicks(all.filter((r) => (f.game === "all" || r.L + "|" + r.g.id === f.game) && (f.stat === "all" || r.x.label === f.stat) && (f.side === "all" || r.p.side === f.side) && r.p.stars >= f.stars && (!f.rec || (PropsCore.isRecProp(r) && !r.p.pulled))));
+    const lim = ui.pbLimit || 24, shown = list.slice(0, lim), nRec = all.filter((r) => PropsCore.isRecProp(r) && !r.p.pulled).length, meta = D.propsMeta();
+    const sel = (id, lab, opts, v) => '<label><span>' + lab + '</span><select id="' + id + '">' + opts.map(([k, n]) => '<option value="' + esc(k) + '"' + (String(k) === String(v) ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select></label>";
+    let h = '<div class="pagehead"><div><h1>Props board</h1><p class="sub">' + all.length + " props, strongest first" + (nRec ? " · " + nRec + " recommended" : "") + (meta ? " · lines checked " + pbTime(meta.fetchedAt) : "") + "</p></div></div>";
+    h += '<div class="pbf">' + sel("pbL", "League", [["all", "All leagues"]].concat(withProps.map((x) => [x, x])), f.all ? "all" : L) + sel("pbG", "Game", [["all", "All games"]].concat(games.map(([k, r]) => [k, r.a.ta.abbr + " @ " + r.a.th.abbr + " " + ptDay(r.g.date)])), f.game) + sel("pbS", "Stat", [["all", "All stats"]].concat(stats.map((s) => [s, s])), f.stat) + sel("pbO", "Side", [["all", "Over and under"], ["over", "Over"], ["under", "Under"]], f.side) + sel("pbR", "Stars", [[1, "All stars"], [2, "2★ and up"], [3, "3★ and up"], [4, "4★ and up"], [5, "5★ only"]], f.stars) +
+      '<button type="button" id="pbRec" class="pbrec' + (f.rec ? " on" : "") + '" aria-pressed="' + f.rec + '">Recommended only</button></div>';
+    if (!list.length) return h + '<div class="empty">' + (f.rec && !nRec ? "No recommended props right now. A prop needs 4+ stars and a good posted price." + (!f.all && L === "NFL" ? " NFL prop prices aren't posted in our free data, so NFL props can't be recommended." : "") : "No props match these filters.") + "</div>";
+    h += '<div class="pbn">' + (list.length === all.length ? "" : list.length + " match" + (list.length === 1 ? "es" : "")) + '</div><div class="ppgrid">' + shown.map((r) => propTile(r, true)).join("") + "</div>";
+    if (list.length > shown.length) h += '<div class="center"><button type="button" class="btn big" id="pbMore">Show more (' + (list.length - shown.length) + ")</button></div>";
     return h;
   }
-  // v24.4: "All props" merged into Prop picks (one star system). #/L/props shows Prop picks, optionally filtered to one player.
+  // #/L/props opens the same board.
   function viewProps() { return viewPropPicks(); }
 
   // ---------- STANDINGS (Spread / Moneyline / Totals) ----------
@@ -2252,7 +2376,6 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   }
   function bind() {
     document.querySelectorAll("#app .ovjump a[data-ov]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); const t = document.getElementById(el.dataset.ov); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
-    document.querySelectorAll("#app a.plink").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); window.App.showPlayer(el.dataset.pl, el.dataset.player); }));
     document.querySelectorAll("#app button.ppmore").forEach((b) => b.addEventListener("click", () => { const box = b.closest(".ppmore-row") ? b.closest(".ppmore-row").previousElementSibling : b.previousElementSibling; if (!box || !box.classList.contains("ppx")) return; const open = !box.classList.contains("open"); box.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "Show less" : b.dataset.more; }));
     const segBind = (id, key) => { const el = document.getElementById(id); if (el) el.querySelectorAll("button").forEach((b) => b.onclick = () => { ui[key] = b.dataset.k; render(); }); };
     segBind("mktSeg", "market"); segBind("gvSeg", "gview");
@@ -2265,7 +2388,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const sel = (id, key, numeric) => { const el = document.getElementById(id); if (el) el.onchange = () => { ui[key] = numeric ? +el.value : el.value; render(); }; };
     sel("pSort", "pickSort"); sel("pStars", "minStars", true); sel("ppGame", "propGame"); sel("ppType", "propType"); sel("ppStars", "propStars", true);
     const db = document.getElementById("dayAllBack"); if (db) db.onclick = () => { ui.dayAll = null; render(); window.scrollTo(0, 0); };
-    const pc = document.getElementById("propPlayerClear"); if (pc) pc.onclick = () => { ui.propPlayer = null; render(); };
+    const pbSet = (id, fn) => { const el = document.getElementById(id); if (el) el.onchange = () => { fn(el.value); ui.pbLimit = 24; const y = window.scrollY; render(); window.scrollTo(0, y); }; };
+    pbSet("pbL", (v) => { if (!ui.pb) return; ui.pb.game = "all"; ui.pb.all = v === "all"; if (v !== "all" && v !== route.L) history.replaceState(null, "", "#/" + v + "/proppicks"); });
+    pbSet("pbG", (v) => { ui.pb.game = v; }); pbSet("pbS", (v) => { ui.pb.stat = v; }); pbSet("pbO", (v) => { ui.pb.side = v; }); pbSet("pbR", (v) => { ui.pb.stars = +v; });
+    const pbr = document.getElementById("pbRec"); if (pbr) pbr.onclick = () => { ui.pb.rec = !ui.pb.rec; ui.pbLimit = 24; const y = window.scrollY; render(); window.scrollTo(0, y); };
+    const pbm = document.getElementById("pbMore"); if (pbm) pbm.onclick = () => { const y = window.scrollY; ui.pbLimit = (ui.pbLimit || 24) + 24; render(); window.scrollTo(0, y); };
     const sa = document.getElementById("stAll"); if (sa) sa.onclick = () => { ui.standAll = !ui.standAll; render(); };
     document.querySelectorAll(".morebtn").forEach((b) => b.onclick = () => { const y = window.scrollY; ui[b.dataset.lim] += 12; render(); window.scrollTo(0, y); });
     const tj = document.getElementById("teamJump"); if (tj) tj.onchange = () => { if (tj.value) go("#/" + route.L + "/team/" + tj.value); };
@@ -2315,11 +2442,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const mlbAt = window.MLB_STATSAPI && window.MLB_STATSAPI.fetchedAt;
     const recAt = window.EDGELINE_LIVE_RECORD && window.EDGELINE_LIVE_RECORD.generatedAt;
     const rows = [
-      ["ESPN", "https://www.espn.com", "Scores, schedules, standings, team records, injuries, game stats, play-by-play, weather forecasts, betting lines and player props in its free feed, plus past and current-season NBA and NHL game results and closing lines used for trends, and closing lines on finished NBA, NHL and MLB games used for team against-the-spread and over/under records.", "Saved with each app update. While the app is open it re-checks scores about every 60 seconds during live games.", snapAt],
+      ["ESPN", "https://www.espn.com", "Scores, schedules, standings, team records, injuries, game stats, play-by-play, weather forecasts, betting lines and player props in its free feed, plus past and current-season NBA and NHL game results and closing lines used for trends, closing lines on finished NBA, NHL and MLB games used for team against-the-spread and over/under records, plus player game logs, team rosters and box scores used for player pages, defense vs position and grading props.", "Saved with each app update. While the app is open it re-checks scores about every 60 seconds during live games.", snapAt],
       ["DraftKings Sportsbook", "https://sportsbook.draftkings.com", "The betting lines, prices and player prop lines, and the closing lines used to grade picks.", "Lines refresh with the scores. Prop lines are saved with each app update.", propsAt],
       ["DK Network (DraftKings betting splits)", "https://dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/", "Public betting: the share of bets and the share of money on each side. These numbers come from a single sportsbook, DraftKings.", "Saved with each app update.", pbAt],
       ["Action Network", "https://www.actionnetwork.com/public-betting", "Backup for public betting only, used when the main splits are not available. It shows a consensus across several sportsbooks.", "Only when needed, saved with each app update.", null],
-      ["nflverse", "https://github.com/nflverse/nfldata", "Free public NFL data: past scores, schedules, weather, and closing lines for NFL against-the-spread and over/under records, key numbers, and NFL trends.", "Updated now and then, saved with each app update.", nvAt || (window.EDGELINE_TRENDS && window.EDGELINE_TRENDS.generatedAt)],
+      ["nflverse", "https://github.com/nflverse/nfldata", "Free public NFL data: past scores, schedules, weather, and closing lines for NFL against-the-spread and over/under records, key numbers, and NFL trends, plus player snap counts, target share and what each defense allows by position.", "Updated now and then, saved with each app update.", nvAt || (window.EDGELINE_TRENDS && window.EDGELINE_TRENDS.generatedAt)],
       ["MLB Stats API", "https://statsapi.mlb.com", "MLB probable pitchers, lineups, team pitching and hitting stats, and past regular-season game results used for MLB trends.", "Updated now and then, saved with each app update.", mlbAt || (window.EDGELINE_TRENDS && window.EDGELINE_TRENDS.generatedAt)],
       ["Open-Meteo", "https://open-meteo.com", "Past weather at NFL stadiums (temperature and wind at game time), used for cold, hot and windy NFL trends when the recorded game weather is missing.", "Saved with each trends update.", window.EDGELINE_TRENDS && window.EDGELINE_TRENDS.generatedAt],
       ["EdgeLine tracker", "", "Our own saved picks and results behind the official track record. It grades picks from real final scores.", "Updated when picks are saved or graded.", recAt],
@@ -2582,7 +2709,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const lg = D.getLeague(r.L); const g = lg && (lg.games || []).find((x) => String(x.id) === String(r.gid));
       if (!g) continue;
       const a = analyze(r.L, g); if (!a) continue;
-      const p = Object.assign(savedPickObj(r), { pulled: { reason: r.pulledReason || "", line: r.pulledLine, at: r.pulledAt, recommended: true } });
+      const p = Object.assign(savedPickObj(r), { pulled: { reason: r.pulledReason || "", line: r.pulledLine, at: r.pulledAt, recommended: true, inj: !!r.pulledByInjury || /ruled out|injury/i.test(r.pulledReason || "") } });
       out.push({ L: r.L, g, a, p, saved: r, pulled: true });
     }
     return out.sort((x, y) => y.p.stars - x.p.stars || valOf(y.p) - valOf(x.p) || (y.p.score || 0) - (x.p.score || 0) || x.g.date.localeCompare(y.g.date));
@@ -2674,7 +2801,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const tr = supportTrends(L, g, a, p)[0];
       const fst = featuredStatus(h);
       return '<a class="tp" href="' + gHref(L, g, "prediction") + '"><div class="lg">' + teamLogoT(a.ta) + teamLogoT(a.th) + '</div><div class="m"><div class="g">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + " · " + L + '<span class="tpd">' + topDayLabel(g.date) + " · " + ptTime(g.date).replace(/ /g, "\u00a0") + "</span>" + (isLockPick(L, g, p) ? ' · <b class="locktag">Lock</b>' : "") + '</div><div class="p">' + esc(pickLabel(L, g, p, a)) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="w">' + esc(projSentence(L, g, p, a)) + "</div>"
-        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + (p.pulled ? '<div class="fstat"><span class="pulltag">Pulled · line moved</span></div>' : "") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(RATING(p)) + "</small>" + (oddsShown(p) ? verdictChip(p) : "") + "</div></a>";;
+        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + (p.pulled ? '<div class="fstat">' + pulledTag(p) + "</div>" : "") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(RATING(p)) + "</small>" + (oddsShown(p) ? verdictChip(p) : "") + "</div></a>";;
     }).join("") + "</div>";
   }
 
@@ -2821,7 +2948,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     for (const L of LEAGUES) {
       let pp = []; try { pp = buildPropPicks(L); } catch (e) { pp = []; }
       for (const r of pp) {
-        if (r.g.state !== "pre" || r.p.stars < 4 || r.p.priceSrc !== "real" || VERDICT(r.p) !== "Good value") continue;
+        if (r.g.state !== "pre" || r.p.pulled || r.p.stars < 4 || r.p.priceSrc !== "real" || VERDICT(r.p) !== "Good value") continue;
         if (!notStarted(r.g)) continue; // v24.5: any upcoming game, not only the slate day
         list.push(Object.assign({ L }, r));
       }
@@ -2829,7 +2956,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (!list.length) return "";
     list.sort((x, y) => y.p.stars - x.p.stars || x.g.date.localeCompare(y.g.date) || y.p.score - x.p.score);
     const top = list.slice(0, 4);
-    return '<div class="sec tprops-h"><h2>Top prop picks</h2><span>Recommended · 4★+ · Good price</span></div><div class="tprops">' + top.map((r) => '<a class="tpp" href="#/' + r.L + '/game/' + r.g.id + '/props"><span class="tpp-p">' + esc(r.log.name) + '</span> <span class="tpp-l">' + (r.p.side === "over" ? "Over " : "Under ") + r.p.line + " " + esc(UNIT[r.x.key] || "") + ' <small>(' + odds(r.p.odds) + ')</small></span><span class="tpp-m">' + esc(r.tm.abbr) + " · " + r.L + " · " + topDayLabel(r.g.date) + " · " + esc(r.x.label) + '</span><span class="tpp-s">' + stars(r.p.stars) + verdictChip(r.p) + "</span></a>").join("") + '</div><div class="tprops-more"><a href="#/' + top[0].L + '/proppicks">See all prop picks ›</a></div>';
+    return '<div class="sec tprops-h"><h2>Top prop picks</h2><span>Recommended · 4★+ · Good price</span></div><div class="tprops">' + top.map((r) => '<a class="tpp" href="' + playerHref(r.L, r.log.name, r.x.pid, r.x.key) + '"><span class="tpp-p">' + esc(r.log.name) + '</span> <span class="tpp-l">' + (r.p.side === "over" ? "Over " : "Under ") + r.p.line + " " + esc(UNIT[r.x.key] || "") + ' <small>(' + odds(r.p.odds) + ')</small></span><span class="tpp-m">' + esc(r.tm.abbr) + " · " + r.L + " · " + topDayLabel(r.g.date) + " · " + esc(r.x.label) + '</span><span class="tpp-s">' + stars(r.p.stars) + verdictChip(r.p) + "</span></a>").join("") + '</div><div class="tprops-more"><a href="#/' + top[0].L + '/proppicks">See all prop picks ›</a></div>';
   }
   function slateHas(dayK, L, g) { try { return slateGames(dayK, true).some((x) => x.L === L && x.g.id === g.id); } catch (e) { return false; } }
 
@@ -2871,7 +2998,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return h + "</div></div>";
   }
 
-  const VIEWS = { today: viewToday, odds: viewOdds, sources: viewSources, picks: viewPicks, proppicks: viewPropPicks, props: viewProps, standings: viewStandings, rankings: viewRankings, advanced: viewAdvanced, trends: viewTrends, records: viewRecords, team: viewTeam, game: viewGame, proof: viewProof, brief: viewBrief };
+  const VIEWS = { today: viewToday, odds: viewOdds, sources: viewSources, picks: viewPicks, proppicks: viewPropPicks, props: viewProps, player: viewPlayer, standings: viewStandings, rankings: viewRankings, advanced: viewAdvanced, trends: viewTrends, records: viewRecords, team: viewTeam, game: viewGame, proof: viewProof, brief: viewBrief };
   let lastHash = null;
   function capture() { /* v15: official tracker record only; no browser storage writes for picks */ }
   function render() {
@@ -2911,12 +3038,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     buildProps: (L) => buildProps(L),
     // v23: search hooks
     showDay: (L, k) => { ui.dayAll = { L, k }; const h = "#/" + L + "/odds"; if (location.hash === h) render(); else location.hash = h; window.scrollTo(0, 0); },
-    showPlayer: (L, name) => { ui.propPlayer = name; ui.propPlayerL = L; ui.propGame = "all"; ui.propType = "all"; ui.propStars = 1; ui.propLimit = 16; ui.ppLimit = 8; const h = "#/" + L + "/props"; if (location.hash === h) render(); else location.hash = h; window.scrollTo(0, 0); }, propPicks: (L) => buildPropPicks(L || route.L), allPicks: (L) => allPicks(L || route.L), clearCache: () => Object.keys(acache).forEach((k) => delete acache[k]) };
+    showPlayer: (L, name) => { const h = playerHref(L, name); if (location.hash === h) render(); else location.hash = h; window.scrollTo(0, 0); }, playerHref, propPicks: (L) => buildPropPicks(L || route.L), allPicks: (L) => allPicks(L || route.L), clearCache: () => { propMemo = {}; pidMemo = {}; Object.keys(acache).forEach((k) => delete acache[k]); } };
   // v23: leaving the searched day or player clears that search filter
   window.addEventListener("hashchange", () => {
     parseRoute();
     if (ui.dayAll && !(route.view === "odds" && route.L === ui.dayAll.L)) ui.dayAll = null;
-    if (ui.propPlayer && !((route.view === "props" || route.view === "proppicks") && route.L === ui.propPlayerL)) ui.propPlayer = null;
     window.scrollTo(0, 0); render();
   });
   window.addEventListener("resize", () => syncStripEdges());

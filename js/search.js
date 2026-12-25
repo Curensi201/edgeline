@@ -146,9 +146,7 @@
     var A = window.App;
     if (r.type === "Team") { location.hash = "#/" + r.L + "/team/" + r.id; return; }
     if (r.type === "Player") {
-      var hasProps = false;
-      try { hasProps = !!(A && A.buildProps && A.buildProps(r.L).some(function (x) { return norm(x.ld.player) === norm(r.label); })); } catch (e) {}
-      if (hasProps && A.showPlayer) { A.showPlayer(r.L, r.label); return; }
+      if (A && A.showPlayer) { A.showPlayer(r.L, r.label); return; }
       var t = r.teamId ? { id: r.teamId } : (r.team ? teamByAbbr(r.L, r.team) : null);
       location.hash = t ? "#/" + r.L + "/team/" + t.id : "#/" + r.L + "/props";
       return;

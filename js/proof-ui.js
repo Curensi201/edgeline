@@ -268,6 +268,15 @@
       + "</section>";
   }
 
+  // v25.1: recommended player props record. Hidden until at least one prop has been graded.
+  function renderProps(R) {
+    const P = R.props, o = P && P.overall; if (!o || !(o.w + o.l + o.p)) return "";
+    const done = (P.picks || []).filter((r) => r.result && r.result !== "V").slice(0, 20), w = { W: ["win", "Win"], L: ["loss", "Loss"], P: ["push", "Push"] };
+    const lg = LEAGUES.filter((L) => P.byLeague[L] && P.byLeague[L].graded).map((L) => L + " " + P.byLeague[L].w + "-" + P.byLeague[L].l).join(" · ");
+    return '<section class="panel pf-props"><h3>Player props record</h3><p class="pf-gsub">Recommended props only, saved before the game and graded from the real box score. Players who did not play are not counted.</p><div class="pf-big">' + bigRecord(o) + '</div><div class="pf-dec">' + esc(decidedLine(o)) + (lg ? " · " + esc(lg) : "") + '</div><div class="pf-prof">' + profitLine(o) + '</div><div class="pfp-rows">' +
+      done.map((r) => '<a class="pfp" href="#/' + esc(r.L) + "/player/" + esc(r.pid) + "/" + esc(r.key) + '"><span><b>' + esc(r.player) + "</b> " + esc(r.label) + (r.odds ? " (" + esc(fmtOdds(r.odds)) + ")" : "") + "<small>" + esc(fmtDatePT(r.date)) + " · " + esc(r.away + " @ " + r.home) + " · finished with " + esc(r.actual) + '</small></span><span class="pf-res ' + w[r.result][0] + '">' + w[r.result][1] + "</span></a>").join("") + "</div></section>";
+  }
+
   function renderView(ui) {
     const R = getRecord();
     if (!R) return '<div class="pagehead"><div><h1>Proof</h1></div></div><section class="panel"><div class="empty">Official record file is not loaded.</div></section>';
@@ -280,6 +289,7 @@
       + renderTierCard(R, "locks", ui)
       + renderTierCard(R, "allPicks", ui)
       + "</div>"
+      + renderProps(R)
       + renderPicksList(R, ui);
   }
 
