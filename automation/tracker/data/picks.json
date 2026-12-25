@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-25T01:25:13.426Z",
-  "lastGradeAt": "2026-12-25T01:25:11.470Z",
+  "lastSnapshotAt": "2026-12-25T03:04:11.278Z",
+  "lastGradeAt": "2026-12-25T03:04:08.372Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -48769,7 +48769,11 @@
         "prevGameHome": "2026-12-24T03:30Z",
         "prevGameAway": "2026-12-24T03:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
+      },
+      "pulled": true,
+      "pulledAt": "2026-12-25T03:04:11.261Z",
+      "pulledReason": "Line moved from 235.5 to 233.5.",
+      "pulledLine": 233.5
     }
   },
   "runs": [
@@ -54757,6 +54761,88 @@
     {
       "type": "snapshot",
       "at": "2026-12-25T01:25:11.559Z",
+      "targetDates": [
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 4,
+          "upcomingInWindow": 3,
+          "startedOrFinalInWindow": 1,
+          "gamesWithOdds": 3,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 9,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 5,
+          "upcomingInWindow": 5,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 5,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 15,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 24,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-25T03:04:08.372Z",
+      "checkedGames": 1,
+      "skippedFuture": 8,
+      "newlyGraded": 0,
+      "newlyVoided": 0,
+      "closesCaptured": 0,
+      "stillPending": 27
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-25T03:04:08.508Z",
       "targetDates": [
         "2026-12-24",
         "2026-12-25"

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T01:25:13.525Z",
+  "generatedAt": "2026-12-25T03:04:11.424Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-25T01:25:13.426Z",
-  "lastGradeAt": "2026-12-25T01:25:11.470Z",
+  "lastSnapshotAt": "2026-12-25T03:04:11.278Z",
+  "lastGradeAt": "2026-12-25T03:04:08.372Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 394,
+      "total": 393,
       "graded": 369,
-      "pending": 25,
+      "pending": 24,
       "voided": 0,
       "w": 205,
       "l": 162,
@@ -601,9 +601,9 @@
         }
       },
       "NBA": {
-        "total": 185,
+        "total": 184,
         "graded": 171,
-        "pending": 14,
+        "pending": 13,
         "voided": 0,
         "w": 90,
         "l": 81,
@@ -698,9 +698,9 @@
         }
       },
       "total": {
-        "total": 130,
+        "total": 129,
         "graded": 123,
-        "pending": 7,
+        "pending": 6,
         "voided": 0,
         "w": 66,
         "l": 57,
@@ -757,9 +757,9 @@
         }
       },
       "3★": {
-        "total": 39,
+        "total": 38,
         "graded": 36,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 22,
         "l": 14,
@@ -835,9 +835,9 @@
         }
       },
       "Solid": {
-        "total": 39,
+        "total": 38,
         "graded": 36,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 22,
         "l": 14,
@@ -894,9 +894,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 77,
+        "total": 76,
         "graded": 68,
-        "pending": 9,
+        "pending": 8,
         "voided": 0,
         "w": 36,
         "l": 31,
@@ -991,9 +991,9 @@
         }
       },
       "neutral": {
-        "total": 155,
+        "total": 154,
         "graded": 140,
-        "pending": 15,
+        "pending": 14,
         "voided": 0,
         "w": 77,
         "l": 62,
@@ -1069,9 +1069,9 @@
         }
       },
       "minus": {
-        "total": 17,
+        "total": 16,
         "graded": 13,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 5,
         "l": 8,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 394,
+    "flagged": 393,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -1308,9 +1308,9 @@
   },
   "bestPicksOnly": {
     "overall": {
-      "total": 131,
+      "total": 130,
       "graded": 123,
-      "pending": 8,
+      "pending": 7,
       "voided": 0,
       "w": 70,
       "l": 51,
@@ -1347,9 +1347,9 @@
         }
       },
       "NBA": {
-        "total": 61,
+        "total": 60,
         "graded": 57,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 36,
         "l": 21,
@@ -1444,9 +1444,9 @@
         }
       },
       "total": {
-        "total": 66,
+        "total": 65,
         "graded": 62,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 31,
         "l": 31,
@@ -1503,9 +1503,9 @@
         }
       },
       "3★": {
-        "total": 33,
+        "total": 32,
         "graded": 30,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 20,
         "l": 10,
@@ -1581,9 +1581,9 @@
         }
       },
       "Solid": {
-        "total": 33,
+        "total": 32,
         "graded": 30,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 20,
         "l": 10,
@@ -1640,9 +1640,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 52,
+        "total": 51,
         "graded": 46,
-        "pending": 6,
+        "pending": 5,
         "voided": 0,
         "w": 28,
         "l": 17,
@@ -1737,9 +1737,9 @@
         }
       },
       "neutral": {
-        "total": 54,
+        "total": 53,
         "graded": 49,
-        "pending": 5,
+        "pending": 4,
         "voided": 0,
         "w": 26,
         "l": 22,
@@ -1815,9 +1815,9 @@
         }
       },
       "minus": {
-        "total": 3,
+        "total": 2,
         "graded": 2,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 1,
         "l": 1,
@@ -2111,137 +2111,6 @@
         "restPicked": 2,
         "restOpp": 2,
         "restAdv": 0,
-        "prevGameHome": "2026-12-24T03:30Z",
-        "prevGameAway": "2026-12-24T03:00Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401909101|total",
-      "L": "NBA",
-      "gid": "401909101",
-      "date": "2026-12-26T03:30Z",
-      "localDate": "2026-12-25",
-      "away": "DEN",
-      "home": "GS",
-      "awayName": "Denver Nuggets",
-      "homeName": "Golden State Warriors",
-      "market": "total",
-      "side": "under",
-      "line": 235.5,
-      "odds": -108,
-      "provider": "DraftKings",
-      "label": "Under 235.5",
-      "baseStars": 3,
-      "stars": 3,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "baseStars": 3,
-        "finalStars": 3,
-        "alignedScore": 0.17,
-        "summary": "Player depth is neutral on the total.",
-        "note": "Player depth does not strongly push this total Over or Under.",
-        "awayFactors": [
-          "Trevon Brazile (F) — Out (Thumb)"
-        ],
-        "homeFactors": [
-          "De'Anthony Melton (G) — Out (Knee)",
-          "Moses Moody (G) — Out (Knee)",
-          "Jimmy Butler III (F) — Out (Knee)",
-          "+1 more GS out — 4 total players out or doubtful"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "minus",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": 0,
-        "starsBeforePublic": 3,
-        "betsPct": 33,
-        "moneyPct": 25,
-        "sides": {
-          "over": {
-            "bets": 67,
-            "money": 75,
-            "odds": "-112",
-            "line": 235.5
-          },
-          "under": {
-            "bets": 33,
-            "money": 25,
-            "odds": "-108",
-            "line": 235.5
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-24T09:02:13+00:00",
-        "summary": "the public is clearly against Under 235.5: only 33% of bets and 25% of money are on it",
-        "note": "Public betting is against our side: the public is clearly against Under 235.5: only 33% of bets and 25% of money are on it."
-      },
-      "leanStars": 3,
-      "valueCap": 5,
-      "rating": "Solid",
-      "verdict": "Good value",
-      "recommended": false,
-      "isBestPick": true,
-      "noEdge": false,
-      "conf": 64,
-      "score": 0.27676999999999996,
-      "prob": 0.5834,
-      "modelProb": 0.5557,
-      "implied": 0.5192,
-      "ev": 0.1236,
-      "coverage": 0.86,
-      "proj": {
-        "away": 113.93,
-        "home": 115.51,
-        "margin": 1.58,
-        "total": 229.44
-      },
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        }
-      ],
-      "first": {
-        "line": 235.5,
-        "odds": -108,
-        "at": "2026-12-24T09:06:48.482Z"
-      },
-      "savedAt": "2026-12-24T09:06:48.482Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": false,
-        "market": "total",
-        "side": "under",
-        "modelEdge": 0.557,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 2,
-        "restAway": 2,
-        "restPicked": null,
-        "restOpp": null,
-        "restAdv": null,
         "prevGameHome": "2026-12-24T03:30Z",
         "prevGameAway": "2026-12-24T03:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
@@ -50351,6 +50220,27 @@
     }
   ],
   "pulledPicks": [
+    {
+      "id": "NBA|401909101|total",
+      "L": "NBA",
+      "gid": "401909101",
+      "date": "2026-12-26T03:30Z",
+      "localDate": "2026-12-25",
+      "away": "DEN",
+      "home": "GS",
+      "market": "total",
+      "side": "under",
+      "line": 235.5,
+      "odds": -108,
+      "label": "Under 235.5",
+      "stars": 3,
+      "verdict": "Good value",
+      "recommendedBeforePull": false,
+      "pulled": true,
+      "pulledAt": "2026-12-25T03:04:11.261Z",
+      "pulledReason": "Line moved from 235.5 to 233.5.",
+      "pulledLine": 233.5
+    },
     {
       "id": "NFL|401873143|total",
       "L": "NFL",
