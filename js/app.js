@@ -1685,6 +1685,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       for (const f of ["injuries", "goalies", "probables"]) { const i = !hit && ((g[f] && g[f][sd]) || []).find((x) => same(x.id, x.name)); if (i) hit = { name: i.name, pos: i.pos || (f === "goalies" ? "G" : null), abbr: g[sd].abbr }; }
       const dp = (D.getLeague(L).games && g.mlbDepth && g.mlbDepth[sd]) || null; const lm = !hit && dp && (dp.lineup || []).concat(dp.pitcher ? [dp.pitcher] : []).find((x) => same(x.id, x.name)); if (lm) hit = { name: lm.name, pos: lm.pos || "P", abbr: g[sd].abbr };
       if (hit) break; } if (hit) break; }
+    if (!hit && !isSlug && window.__tpPlayers && window.__tpPlayers[L + "|" + id]) hit = { ...window.__tpPlayers[L + "|" + id] }; // v25.2: players seen in a live box score
     if (!hit) return null;
     const mine = games.filter((g) => g.home.abbr === hit.abbr || g.away.abbr === hit.abbr);
     const g = mine.find((x) => x.state !== "post" && !isPast(L, x)) || mine[mine.length - 1] || null;
@@ -2064,6 +2065,160 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const src = d.src === "nflverse" ? "Scores and closing lines: free public NFL data." : "Scores, spreads and totals: real results and closing lines.";
     return '<section class="panel mxp"><h3>Head-to-head <small class="h3x">vs each other</small>' + (sum ? ' <span class="h3s">' + esc(sum) + "</span>" : "") + "</h3>" + body + nextTxt + "</section>";
   }
+
+  // ===== v25.2: Top performers (live/final games, Overview tab, under the result card) =====
+  // Real box score from the free ESPN summary endpoint, fetched in the browser. Hidden until data arrives; hidden if there is none.
+  const TP_PATH = { NFL: "football/nfl", NBA: "basketball/nba", NHL: "hockey/nhl", MLB: "baseball/mlb" };
+  const tpCache = {}; // L|id -> { at, data, busy, fails }
+  window.__tpPlayers = window.__tpPlayers || {};
+  const tpNum = (v) => { if (v == null || v === "" || v === "-") return null; const n = Number(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : null; };
+  const tpAb = (k, full) => '<abbr class="gl" title="' + full + '" data-tip="' + full + '">' + k + "</abbr>";
+  const TPW = { PTS: "Points", REB: "Rebounds", AST: "Assists", "C/ATT": "Completions / attempts", YDS: "Yards", TD: "Touchdowns", CAR: "Carries", REC: "Receptions", G: "Goals", A: "Assists", S: "Shots", SV: "Saves", "SV%": "Save percentage", "H-AB": "Hits-at bats", HR: "Home runs", RBI: "Runs batted in", IP: "Innings pitched", K: "Strikeouts", ER: "Earned runs", PRA: "Points + rebounds + assists", "3PM": "Three-pointers made", SOG: "Shots on goal" };
+  const tpStat = (v, k) => esc(String(v)) + " " + tpAb(k, TPW[k] || k);
+  function tpPosOf(L, id, ath) {
+    const p = ath && ath.position && ath.position.abbreviation; if (p) return p;
+    const lg = ppLogs(L)[String(id)]; return lg && lg.pos ? String(lg.pos).toUpperCase() : "";
+  }
+  function tpParse(L, g, j) {
+    const bp = j && j.boxscore && j.boxscore.players; if (!bp || !bp.length) return null;
+    const out = {}, posById = {}; // NFL box scores carry no position: take it from this game's leaders and injury report when listed
+    for (const t of j.leaders || []) for (const c of t.leaders || []) for (const l of c.leaders || []) { const ab = l.athlete && l.athlete.position && l.athlete.position.abbreviation; if (ab && l.athlete.id) posById[String(l.athlete.id)] = ab; }
+    for (const t of j.injuries || []) for (const i of t.injuries || []) { const ab = i.athlete && i.athlete.position && i.athlete.position.abbreviation; if (ab && i.athlete.id && !posById[String(i.athlete.id)]) posById[String(i.athlete.id)] = ab; }
+    for (const gm of ((D.getLeague(L) || {}).games || [])) for (const sd of ["away", "home"]) { for (const l of (gm.leaders && gm.leaders[sd]) || []) if (l.playerId && l.pos && !posById[String(l.playerId)]) posById[String(l.playerId)] = l.pos; for (const i of (gm.injuries && gm.injuries[sd]) || []) if (i.id && i.pos && !posById[String(i.id)]) posById[String(i.id)] = i.pos; }
+    for (const side of ["away", "home"]) {
+      const t = g[side], tb = bp.find((x) => x.team && (String(x.team.id) === String(t.id) || x.team.abbreviation === t.abbr));
+      if (!tb) continue;
+      const P = {}; // id -> player
+      const get = (a, role) => { const id = String(a.athlete.id); const p = P[id] || (P[id] = { id, name: a.athlete.displayName || a.athlete.shortName || "", pos: tpPosOf(L, id, a.athlete) || posById[id] || "", roles: {}, stats: {} }); if (!p.pos) p.pos = tpPosOf(L, id, a.athlete) || posById[id] || ""; if (role) p.roles[role] = 1; return p; };
+      const kv = (st, a) => { const m = {}; (st.keys || []).forEach((k, i) => { m[k] = a.stats ? a.stats[i] : undefined; }); (st.labels || []).forEach((k, i) => { if (!(k in m)) m["L:" + k] = a.stats ? a.stats[i] : undefined; }); return m; };
+      for (const st of tb.statistics || []) {
+        const cat = st.name || st.type || "";
+        for (const a of st.athletes || []) {
+          if (!a.athlete || a.didNotPlay) continue;
+          const m = kv(st, a);
+          if (L === "NBA") {
+            if (a.stats == null || m.minutes === "-" || m.minutes == null) continue;
+            const p = get(a); p.stats.pts = tpNum(m.points); p.stats.reb = tpNum(m.rebounds); p.stats.ast = tpNum(m.assists); p.stats.stl = tpNum(m.steals); p.stats.blk = tpNum(m.blocks); p.stats.to = tpNum(m.turnovers);
+            const tp3 = String(m["threePointFieldGoalsMade-threePointFieldGoalsAttempted"] || "").split("-")[0]; p.stats.threes = tpNum(tp3);
+          } else if (L === "NFL") {
+            if (cat === "passing") { const p = get(a, "pass"); const ca = String(m["completions/passingAttempts"] || ""); p.stats.ca = /^\d+\/\d+$/.test(ca) ? ca : null; p.stats.passYds = tpNum(m.passingYards); p.stats.passTD = tpNum(m.passingTouchdowns); p.stats.int = tpNum(m.interceptions); }
+            else if (cat === "rushing") { const p = get(a, "rush"); p.stats.carries = tpNum(m.rushingAttempts); p.stats.rushYds = tpNum(m.rushingYards); p.stats.rushTD = tpNum(m.rushingTouchdowns); }
+            else if (cat === "receiving") { const p = get(a, "rec"); p.stats.rec = tpNum(m.receptions); p.stats.recYds = tpNum(m.receivingYards); p.stats.recTD = tpNum(m.receivingTouchdowns); }
+          } else if (L === "NHL") {
+            if (cat === "forwards" || cat === "defenses" || cat === "skaters") { const p = get(a, "skater"); p.stats.g = tpNum(m.goals); p.stats.ast = tpNum(m.assists); p.stats.sog = tpNum(m.shotsTotal != null ? m.shotsTotal : m["L:S"]); if (!p.pos && cat === "defenses") p.pos = "D"; }
+            else if (cat === "goalies") { if (m.timeOnIce === "0:00" || m.timeOnIce == null) continue; const p = get(a, "goalie"); p.pos = p.pos || "G"; p.stats.sv = tpNum(m.saves); p.stats.sa = tpNum(m.shotsAgainst); p.stats.svPct = m.savePct != null && m.savePct !== "" && m.savePct !== "-" ? String(m.savePct) : null; }
+          } else if (L === "MLB") {
+            if (cat === "batting") { const p = get(a, "bat"); const hab = String(m["hits-atBats"] || ""); p.stats.hab = /^\d+-\d+$/.test(hab) ? hab : null; p.stats.h = tpNum(m.hits); p.stats.hr = tpNum(m.homeRuns); p.stats.rbi = tpNum(m.RBIs); p.stats.r = tpNum(m.runs); }
+            else if (cat === "pitching") { const p = get(a, "pitch"); p.stats.ip = m["fullInnings.partInnings"] != null && m["fullInnings.partInnings"] !== "" ? String(m["fullInnings.partInnings"]) : null; p.stats.k = tpNum(m.strikeouts); p.stats.er = tpNum(m.earnedRuns); }
+          }
+        }
+      }
+      out[side] = tpRank(L, Object.values(P));
+    }
+    return out.away || out.home ? out : null;
+  }
+  const z = (v) => (v == null ? 0 : v);
+  function tpRank(L, list) {
+    let rows = [];
+    if (L === "NBA") {
+      rows = list.filter((p) => p.stats.pts != null).map((p) => { const s = p.stats; p.score = z(s.pts) + 1.2 * z(s.reb) + 1.5 * z(s.ast) + 2 * z(s.stl) + 2 * z(s.blk) - z(s.to); p.line = [["pts", "PTS"], ["reb", "REB"], ["ast", "AST"]].filter(([k]) => s[k] != null).map(([k, l]) => tpStat(s[k], l)); return p; });
+    } else if (L === "NFL") {
+      const imp = (p) => { const s = p.stats; return z(s.passYds) + 25 * z(s.passTD) - 15 * z(s.int) + z(s.rushYds) + 6 * z(s.rushTD) + z(s.recYds) + 6 * z(s.recTD); };
+      const cats = [["pass", (p) => p.roles.pass && p.stats.passYds != null, (p) => z(p.stats.passYds)], ["rush", (p) => p.roles.rush && p.stats.rushYds != null, (p) => z(p.stats.rushYds)], ["rec", (p) => p.roles.rec && p.stats.recYds != null, (p) => z(p.stats.recYds)]];
+      const used = new Set();
+      for (const [role, ok, val] of cats) {
+        const c = list.filter((p) => ok(p) && !used.has(p.id)).sort((a, b) => val(b) - val(a) || imp(b) - imp(a))[0];
+        if (!c) continue; used.add(c.id); c.role = role; rows.push(c);
+      }
+      if (rows.length < 3) for (const p of list.filter((p) => !used.has(p.id) && (p.roles.pass || p.roles.rush || p.roles.rec)).sort((a, b) => imp(b) - imp(a))) { if (rows.length >= 3) break; p.role = p.roles.rush && !p.roles.rec ? "rush" : p.roles.rec ? "rec" : "pass"; used.add(p.id); rows.push(p); }
+      for (const p of rows) {
+        const s = p.stats, parts = [];
+        if (p.role === "pass") { if (s.ca) parts.push(esc(s.ca) + " " + tpAb("C/ATT", TPW["C/ATT"])); if (s.passYds != null) parts.push(tpStat(s.passYds, "YDS")); if (s.passTD) parts.push(tpStat(s.passTD, "TD")); }
+        else if (p.role === "rush") { if (s.carries != null) parts.push(tpStat(s.carries, "CAR")); if (s.rushYds != null) parts.push(tpStat(s.rushYds, "YDS")); if (s.rushTD) parts.push(tpStat(s.rushTD, "TD")); }
+        else { if (s.rec != null) parts.push(tpStat(s.rec, "REC")); if (s.recYds != null) parts.push(tpStat(s.recYds, "YDS")); if (s.recTD) parts.push(tpStat(s.recTD, "TD")); }
+        p.line = parts; p.score = imp(p);
+      }
+      return rows.filter((p) => p.line.length); // keep passing, rushing, receiving order
+    } else if (L === "NHL") {
+      rows = list.filter((p) => (p.roles.skater && (p.stats.g != null || p.stats.ast != null)) || (p.roles.goalie && p.stats.sv != null)).map((p) => {
+        const s = p.stats;
+        if (p.roles.goalie) { const pct = tpNum(s.svPct); p.score = z(s.sv) * 0.3 + (pct != null ? (pct - 0.9) * 20 : 0); p.line = [tpStat(s.sv, "SV")].concat(s.svPct ? [esc(s.svPct) + " " + tpAb("SV%", TPW["SV%"])] : []); }
+        else { p.score = z(s.g) * 4 + z(s.ast) * 2.5 + z(s.sog) * 0.35; p.line = [["g", "G"], ["ast", "A"], ["sog", "S"]].filter(([k]) => s[k] != null).map(([k, l]) => tpStat(s[k], l)); }
+        return p;
+      }).filter((p) => p.line.length);
+    } else if (L === "MLB") {
+      const ipOuts = (ip) => { if (ip == null) return 0; const [a, b] = String(ip).split("."); return z(tpNum(a)) * 3 + z(tpNum(b)); };
+      rows = list.filter((p) => (p.roles.bat && p.stats.hab) || (p.roles.pitch && p.stats.ip != null)).map((p) => {
+        const s = p.stats;
+        if (p.roles.pitch && !(p.roles.bat && p.stats.hab)) { p.score = (ipOuts(s.ip) / 3) * 1.2 + z(s.k) * 0.7 - z(s.er) * 1.3; p.line = [esc(s.ip) + " " + tpAb("IP", TPW.IP)].concat(s.k != null ? [tpStat(s.k, "K")] : [], s.er != null ? [tpStat(s.er, "ER")] : []); p.pitch = true; }
+        else { p.score = z(s.h) + 2 * z(s.hr) + 1.5 * z(s.rbi) + 0.5 * z(s.r); p.line = [esc(s.hab) + " " + tpAb("H-AB", TPW["H-AB"])].concat(s.hr ? [tpStat(s.hr, "HR")] : [], s.rbi ? [tpStat(s.rbi, "RBI")] : []); }
+        return p;
+      });
+      rows.sort((a, b) => b.score - a.score);
+      // keep the team's main pitcher in view when he pitched well: swap him in for the 3rd hitter if he ranks higher than that hitter
+      const top = rows.slice(0, 3), pit = rows.find((p) => p.pitch);
+      if (pit && !top.includes(pit) && top.length === 3 && pit.score > top[2].score) top[2] = pit;
+      return top;
+    }
+    return rows.sort((a, b) => b.score - a.score).slice(0, 3);
+  }
+  // Saved recommended props for this game (live record export), progress from the real box score.
+  const TP_PK = { pts: ["pts", "PTS"], reb: ["reb", "REB"], ast: ["ast", "AST"], pra: ["pra", "PRA"], threes: ["threes", "3PM"], passYds: ["passYds", "YDS"], rushYds: ["rushYds", "YDS"], recYds: ["recYds", "YDS"], rec: ["rec", "REC"], carries: ["carries", "CAR"], passTD: ["passTD", "TD"], sog: ["sog", "SOG"], g: ["g", "G"] };
+  function tpPropLines(L, g, p) {
+    const R = window.EDGELINE_LIVE_RECORD, picks = (R && R.props && R.props.picks) || [];
+    const mine = picks.filter((x) => x.L === L && String(x.gid) === String(g.id) && !x.pulled && x.recommended !== false && (String(x.pid) === String(p.id) || ppNorm(x.player) === ppNorm(p.name))).sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    const s = p.stats, out = [];
+    for (const x of mine.slice(0, 2)) {
+      const m = TP_PK[x.key]; if (!m || x.line == null) continue;
+      let v = m[0] === "pra" ? (s.pts != null && s.reb != null && s.ast != null ? s.pts + s.reb + s.ast : null) : s[m[0]];
+      if (v == null) continue;
+      const lab = (x.side === "under" ? "Under " : "Over ") + x.line + " " + tpAb(m[1], TPW[m[1]] || m[1]);
+      let tail = "has " + v;
+      if (g.state === "post") { const hit = x.side === "under" ? v < x.line : v > x.line; tail += v === x.line ? " · Push" : hit ? " · Hit" : " · Missed"; }
+      out.push('<span class="tp-prop">' + lab + " · " + tail + "</span>");
+    }
+    return out.join("");
+  }
+  function tpHtml(L, g, a, data) {
+    const sides = ["away", "home"].filter((sd) => data[sd] && data[sd].length);
+    if (!sides.length) return "";
+    let best = null; for (const sd of sides) for (const p of data[sd]) if (!best || p.score > best.score) best = p;
+    const live = g.state === "in";
+    const col = (sd) => {
+      const t = sd === "home" ? a.th : a.ta, rows = data[sd] || [];
+      if (!rows.length) return '<div class="tp-col ' + sd + '"></div>';
+      return '<div class="tp-col ' + sd + '"><div class="tp-team">' + logo(t) + "<b>" + esc(t.abbr) + "</b></div>" + rows.map((p) => {
+        window.__tpPlayers[L + "|" + p.id] = { name: p.name, pos: p.pos, abbr: t.abbr };
+        const face = '<span class="ppf-ph tp-face"><span class="ppf-in">' + esc(ppInitials(p.name)) + '</span>' + (HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + "/players/full/" + esc(p.id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>";
+        const props = tpPropLines(L, g, p);
+        return '<a class="tp-p' + (p === best ? " best" : "") + '" href="' + playerHref(L, p.name, p.id) + '">' + face + '<span class="tp-txt"><b class="tp-n">' + esc(p.name) + "</b>" + (p.pos ? '<small class="tp-pos">' + esc(p.pos) + "</small>" : "") + '<span class="tp-s">' + p.line.map((x) => '<span class="tp-u">' + x + "</span>").join('<i class="tp-dot">·</i>') + "</span>" + props + "</span></a>";
+      }).join("") + "</div>";
+    };
+    return '<section class="panel tp-card"><h3 class="tp-h">' + (live ? '<i class="livedot"></i>' : "") + "Top performers" + (g.state === "post" ? ' <small class="tp-final">· Final</small>' : "") + '</h3><div class="tp-cols' + (sides.length === 1 ? " one" : "") + '">' + (sides.length === 1 ? col(sides[0]) : col("away") + col("home")) + "</div></section>";
+  }
+  async function tpFetch(L, id) {
+    // same free ESPN summary on its two public hosts; the second is tried when the first fails or answers with an error
+    const hosts = ["https://site.api.espn.com/apis/site/v2/sports/", "https://site.web.api.espn.com/apis/site/v2/sports/"];
+    for (let i = 0; i < 4; i++) {
+      const url = hosts[i % 2] + TP_PATH[L] + "/summary?event=" + encodeURIComponent(id);
+      try { const r = await fetch(url, { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (j && j.boxscore) return j; } } catch (e) {}
+      if (i < 3) await new Promise((res) => setTimeout(res, 700));
+    }
+    return null;
+  }
+  function tpMount() {
+    const el = document.getElementById("topPerf"); if (!el) return;
+    const L = el.dataset.l, id = el.dataset.g; let g = D.getGame(L, id); if (!g || g.state === "pre" || !TP_PATH[L]) return;
+    const a = analyze(L, g); if (!a) return;
+    const key = L + "|" + id, c = tpCache[key] || (tpCache[key] = { at: 0, data: null, busy: false });
+    const paint = () => { const e2 = document.getElementById("topPerf"); if (!e2 || e2.dataset.g !== id || !c.data) return; const h = tpHtml(L, D.getGame(L, id) || g, a, c.data); if (h && e2.innerHTML !== h) { e2.innerHTML = h; e2.hidden = false; if (window.Glossary) window.Glossary.apply(e2); } };
+    paint();
+    const fresh = g.state === "post" ? 30 * 60e3 : 45e3;
+    if (c.busy || Date.now() - c.at < fresh) return;
+    c.busy = true;
+    tpFetch(L, id).then((j) => { c.busy = false; c.at = Date.now(); if (!j) return; const d = tpParse(L, g, j); if (d) c.data = d; paint(); }).catch(() => { c.busy = false; c.at = Date.now(); });
+  }
+
   // The key answer: our pick, verdict, top three reasons (or the result once the game starts).
   // v9: one plain line for the projected margin (from the rounded scores shown) and one for what the odds say
   function seeLine(a, pr) { const m = rMar(pr); if (Math.abs(m) < 0.5) return "We see a toss-up"; const t = m > 0 ? a.th : a.ta, u = UNITW(route.L); const n = Math.abs(m); return "We see " + esc(t.abbr) + " winning by about " + (n < 1.5 && u !== "points" ? n.toFixed(1) : Math.round(n)) + " " + (u === "points" ? (Math.round(n) === 1 ? "point" : "points") : u); }
@@ -2274,7 +2429,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const bs = D.betSrc(L), atsRows = bs === "real" ? pair("ATS overall", rec(a.tbA.ats.overall), rec(a.tbH.ats.overall)) + pair("ATS home / road", rec(a.tbA.ats.home) + " / " + rec(a.tbA.ats.road), rec(a.tbH.ats.home) + " / " + rec(a.tbH.ats.road)) + pair("ATS as favorite / underdog", rec(a.tbA.ats.fav) + " / " + rec(a.tbA.ats.dog), rec(a.tbH.ats.fav) + " / " + rec(a.tbH.ats.dog)) + pair("Over-under-push", rec(a.tbA.ou.overall), rec(a.tbH.ou.overall)) : "";
       const restTxt = (r) => r ? r.days + (r.b2b ? " (B2B)" : "") : null;
       if (g.state === "pre") h += ovJump();
-      h += '<div class="mx-top" id="ov-pick">' + mxAnswer(L, g, a) + mxSide(L, g, a) + "</div>";
+      h += '<div class="mx-top" id="ov-pick"><div class="mx-acol">' + mxAnswer(L, g, a) + (g.state !== "pre" ? '<div id="topPerf" class="tp-slot" data-l="' + L + '" data-g="' + esc(String(g.id)) + '" hidden></div>' : "") + '</div>' + mxSide(L, g, a) + "</div>"; // v25.2: Top performers under the result card
       if (g.state === "pre") {
         h += ovHead("ov-teams", "02", "Teams", "Form, trends and vs each other");
         h += '<div class="two mx-two">' + formPanel(L, g, a.ta) + formPanel(L, g, a.th) + "</div>";
@@ -3014,6 +3169,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     syncSubnav(); // v23.1
     if (window.Glossary) { window.Glossary.setTeams(route.L, teamsOf(route.L)); window.Glossary.apply($("#app")); window.Glossary.apply($("#scoreStrip")); window.Glossary.apply(document.querySelector(".foot")); }
     if (window.AutoUpdate && window.AutoUpdate.paint) window.AutoUpdate.paint();
+    try { tpMount(); } catch (e) { console.error(e); } // v25.2
     fitText(); setTimeout(fitText, 60); // v23.3 (second pass catches cards added right after render, like Locks)
   }
   // v23.3: keep hyphenated records, dates and words (10-5, 8-7-3, 2026-12-21, back-to-back) on one line,
