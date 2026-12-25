@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T22:52:32.662Z",
+  "generatedAt": "2026-12-25T23:38:51.353Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-25T22:52:32.423Z",
-  "lastGradeAt": "2026-12-25T22:52:30.608Z",
+  "lastSnapshotAt": "2026-12-25T23:38:50.876Z",
+  "lastGradeAt": "2026-12-25T23:38:51.298Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -57966,7 +57966,7 @@
       "l": 0,
       "p": 0,
       "voided": 0,
-      "pending": 4,
+      "pending": 5,
       "units": 0,
       "graded": 0,
       "winPct": null
@@ -57987,7 +57987,7 @@
         "l": 0,
         "p": 0,
         "voided": 0,
-        "pending": 3,
+        "pending": 4,
         "units": 0,
         "graded": 0,
         "winPct": null
@@ -58010,6 +58010,16 @@
         "p": 0,
         "voided": 0,
         "pending": 2,
+        "units": 0,
+        "graded": 0,
+        "winPct": null
+      },
+      "3-Pointers Made": {
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "voided": 0,
+        "pending": 1,
         "units": 0,
         "graded": 0,
         "winPct": null
@@ -58101,6 +58111,48 @@
         "result": null,
         "units": null,
         "label": "Under 44.5 Pts + Reb + Ast"
+      },
+      {
+        "id": "NBA|401909100|3934673|threes",
+        "L": "NBA",
+        "gid": "401909100",
+        "date": "2026-12-26T01:00Z",
+        "localDate": "2026-12-25",
+        "away": "OKC",
+        "home": "MIN",
+        "pid": "3934673",
+        "player": "Donte DiVincenzo",
+        "pos": "G",
+        "team": "MIN",
+        "opp": "OKC",
+        "key": "threes",
+        "stat": "3-Pointers Made",
+        "side": "over",
+        "line": 1.5,
+        "odds": -155,
+        "stars": 4,
+        "prob": 0.657,
+        "implied": 0.608,
+        "proj": 2.968,
+        "status": null,
+        "l10": [
+          8,
+          10
+        ],
+        "season": [
+          63,
+          82
+        ],
+        "dvp": {
+          "avg": 8.2,
+          "rank": 23,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-25T23:38:50.839Z",
+        "result": null,
+        "units": null,
+        "label": "Over 1.5 3-Pointers Made"
       },
       {
         "id": "NBA|401909099|4277811|pra",
