@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T20:53:50.923Z",
+  "generatedAt": "2026-12-25T21:04:09.787Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-25T20:53:50.779Z",
+  "lastSnapshotAt": "2026-12-25T21:04:09.637Z",
   "lastGradeAt": "2026-12-25T20:53:48.755Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
@@ -13,9 +13,9 @@
   },
   "recommended": {
     "overall": {
-      "total": 54,
+      "total": 52,
       "graded": 51,
-      "pending": 3,
+      "pending": 1,
       "voided": 0,
       "w": 27,
       "l": 22,
@@ -52,9 +52,9 @@
         }
       },
       "NBA": {
-        "total": 29,
+        "total": 27,
         "graded": 27,
-        "pending": 2,
+        "pending": 0,
         "voided": 0,
         "w": 13,
         "l": 14,
@@ -111,9 +111,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 13,
+        "total": 12,
         "graded": 12,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 8,
         "l": 3,
@@ -130,9 +130,9 @@
         }
       },
       "moneyline": {
-        "total": 5,
+        "total": 4,
         "graded": 4,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 2,
         "l": 1,
@@ -170,9 +170,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 10,
+        "total": 8,
         "graded": 7,
-        "pending": 3,
+        "pending": 1,
         "voided": 0,
         "w": 4,
         "l": 2,
@@ -267,9 +267,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 27,
+        "total": 25,
         "graded": 24,
-        "pending": 3,
+        "pending": 1,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -345,9 +345,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 40,
+        "total": 38,
         "graded": 37,
-        "pending": 3,
+        "pending": 1,
         "voided": 0,
         "w": 21,
         "l": 15,
@@ -423,9 +423,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 7,
+        "total": 5,
         "graded": 5,
-        "pending": 2,
+        "pending": 0,
         "voided": 0,
         "w": 3,
         "l": 2,
@@ -501,9 +501,9 @@
         }
       },
       "neutral": {
-        "total": 16,
+        "total": 14,
         "graded": 13,
-        "pending": 3,
+        "pending": 1,
         "voided": 0,
         "w": 8,
         "l": 4,
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 431,
+      "total": 429,
       "graded": 375,
-      "pending": 56,
+      "pending": 54,
       "voided": 0,
       "w": 208,
       "l": 165,
@@ -601,9 +601,9 @@
         }
       },
       "NBA": {
-        "total": 183,
+        "total": 181,
         "graded": 174,
-        "pending": 9,
+        "pending": 7,
         "voided": 0,
         "w": 91,
         "l": 83,
@@ -660,9 +660,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 145,
+        "total": 144,
         "graded": 125,
-        "pending": 20,
+        "pending": 19,
         "voided": 0,
         "w": 71,
         "l": 53,
@@ -679,9 +679,9 @@
         }
       },
       "moneyline": {
-        "total": 145,
+        "total": 144,
         "graded": 125,
-        "pending": 20,
+        "pending": 19,
         "voided": 0,
         "w": 71,
         "l": 53,
@@ -719,9 +719,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 10,
+        "total": 8,
         "graded": 7,
-        "pending": 3,
+        "pending": 1,
         "voided": 0,
         "w": 4,
         "l": 2,
@@ -816,9 +816,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 27,
+        "total": 25,
         "graded": 24,
-        "pending": 3,
+        "pending": 1,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -894,9 +894,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 79,
+        "total": 77,
         "graded": 70,
-        "pending": 9,
+        "pending": 7,
         "voided": 0,
         "w": 36,
         "l": 33,
@@ -972,9 +972,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 90,
+        "total": 88,
         "graded": 71,
-        "pending": 19,
+        "pending": 17,
         "voided": 0,
         "w": 42,
         "l": 29,
@@ -1050,9 +1050,9 @@
         }
       },
       "neutral": {
-        "total": 114,
+        "total": 112,
         "graded": 85,
-        "pending": 29,
+        "pending": 27,
         "voided": 0,
         "w": 52,
         "l": 32,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 431,
+    "flagged": 429,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -1308,9 +1308,9 @@
   },
   "bestPicksOnly": {
     "overall": {
-      "total": 143,
+      "total": 142,
       "graded": 125,
-      "pending": 18,
+      "pending": 17,
       "voided": 0,
       "w": 70,
       "l": 53,
@@ -1347,9 +1347,9 @@
         }
       },
       "NBA": {
-        "total": 60,
+        "total": 59,
         "graded": 58,
-        "pending": 2,
+        "pending": 1,
         "voided": 0,
         "w": 36,
         "l": 22,
@@ -1425,9 +1425,9 @@
         }
       },
       "moneyline": {
-        "total": 40,
+        "total": 39,
         "graded": 30,
-        "pending": 10,
+        "pending": 9,
         "voided": 0,
         "w": 18,
         "l": 11,
@@ -1465,9 +1465,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 8,
+        "total": 7,
         "graded": 6,
-        "pending": 2,
+        "pending": 1,
         "voided": 0,
         "w": 4,
         "l": 1,
@@ -1562,9 +1562,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 24,
+        "total": 23,
         "graded": 22,
-        "pending": 2,
+        "pending": 1,
         "voided": 0,
         "w": 12,
         "l": 8,
@@ -1640,9 +1640,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 53,
+        "total": 52,
         "graded": 48,
-        "pending": 5,
+        "pending": 4,
         "voided": 0,
         "w": 28,
         "l": 19,
@@ -1718,9 +1718,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 32,
+        "total": 31,
         "graded": 23,
-        "pending": 9,
+        "pending": 8,
         "voided": 0,
         "w": 14,
         "l": 9,
@@ -1796,9 +1796,9 @@
         }
       },
       "neutral": {
-        "total": 39,
+        "total": 38,
         "graded": 27,
-        "pending": 12,
+        "pending": 11,
         "voided": 0,
         "w": 15,
         "l": 11,
@@ -7956,296 +7956,6 @@
         "restAdv": 0,
         "prevGameHome": "2026-12-24T01:00Z",
         "prevGameAway": "2026-12-24T01:00Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401909099|moneyline",
-      "L": "NBA",
-      "gid": "401909099",
-      "date": "2026-12-25T22:00Z",
-      "localDate": "2026-12-25",
-      "away": "PHI",
-      "home": "LAL",
-      "awayName": "Philadelphia 76ers",
-      "homeName": "Los Angeles Lakers",
-      "market": "moneyline",
-      "side": "home",
-      "line": null,
-      "odds": -149,
-      "provider": "DraftKings",
-      "label": "LAL ML",
-      "baseStars": 5,
-      "stars": 5,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "plus",
-        "ratingDelta": 0,
-        "baseStars": 5,
-        "finalStars": 5,
-        "alignedScore": 1,
-        "summary": "Player depth favors LAL: PHI is missing LeBron James (Out).",
-        "note": "Player depth agrees with this top-rated pick: Player depth favors LAL: PHI is missing LeBron James (Out).",
-        "awayFactors": [
-          "LeBron James (F) — Out — team leader (6.5 APG)",
-          "Joel Embiid (C) — Out — team leader (8.8 RPG)",
-          "Ariel Hukporti (C) — Out (Achilles)"
-        ],
-        "homeFactors": [
-          "Luka Doncic (G) — Key leader active, clean injury report"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": 0,
-        "starsBeforePublic": 5,
-        "betsPct": 52,
-        "moneyPct": 14,
-        "sides": {
-          "home": {
-            "bets": 52,
-            "money": 14,
-            "odds": "-149"
-          },
-          "away": {
-            "bets": 48,
-            "money": 86,
-            "odds": "+125"
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-24T09:02:13+00:00",
-        "summary": "Public betting is not clearly for or against this pick: 52% of bets and 14% of money on LAL.",
-        "note": "Public betting is not clearly for or against this pick: 52% of bets and 14% of money on LAL."
-      },
-      "leanStars": 5,
-      "valueCap": 5,
-      "rating": "Strong",
-      "verdict": "Good value",
-      "recommended": true,
-      "isBestPick": true,
-      "noEdge": false,
-      "conf": 75,
-      "score": 0.50555,
-      "prob": 0.629,
-      "modelProb": 0.5784,
-      "implied": 0.5984,
-      "ev": 0.0511,
-      "coverage": 0.93,
-      "proj": {
-        "away": 110.03,
-        "home": 116.45,
-        "margin": 6.42,
-        "total": 226.48
-      },
-      "reasons": [
-        {
-          "k": "playerDepth",
-          "l": "Player depth (+)"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "injuries",
-          "l": "Injury count"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        }
-      ],
-      "first": {
-        "line": null,
-        "odds": -149,
-        "at": "2026-12-24T09:06:48.033Z"
-      },
-      "savedAt": "2026-12-24T09:06:48.033Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "picked team does not have at least 1 more day of rest (2 vs 2)",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": true,
-        "market": "moneyline",
-        "side": "home",
-        "modelEdge": 0.784,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 2,
-        "restAway": 2,
-        "restPicked": 2,
-        "restOpp": 2,
-        "restAdv": 0,
-        "prevGameHome": "2026-12-24T03:00Z",
-        "prevGameAway": "2026-12-24T00:30Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401909099|spread",
-      "L": "NBA",
-      "gid": "401909099",
-      "date": "2026-12-25T22:00Z",
-      "localDate": "2026-12-25",
-      "away": "PHI",
-      "home": "LAL",
-      "awayName": "Philadelphia 76ers",
-      "homeName": "Los Angeles Lakers",
-      "market": "spread",
-      "side": "home",
-      "line": -3.5,
-      "odds": -113,
-      "provider": "DraftKings",
-      "label": "LAL -3.5",
-      "baseStars": 4,
-      "stars": 5,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "plus",
-        "ratingDelta": 1,
-        "baseStars": 4,
-        "finalStars": 5,
-        "alignedScore": 1,
-        "summary": "Player depth favors LAL: PHI is missing LeBron James (Out).",
-        "note": "Boosted +1 star: Player depth favors LAL: PHI is missing LeBron James (Out).",
-        "awayFactors": [
-          "LeBron James (F) — Out — team leader (6.5 APG)",
-          "Joel Embiid (C) — Out — team leader (8.8 RPG)",
-          "Ariel Hukporti (C) — Out (Achilles)"
-        ],
-        "homeFactors": [
-          "Luka Doncic (G) — Key leader active, clean injury report"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 1,
-        "netDelta": 1,
-        "starsBeforePublic": 5,
-        "betsPct": 11,
-        "moneyPct": 33,
-        "sides": {
-          "home": {
-            "bets": 11,
-            "money": 33,
-            "odds": "-113",
-            "line": -3.5
-          },
-          "away": {
-            "bets": 89,
-            "money": 67,
-            "odds": "-107",
-            "line": 3.5
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-24T09:02:13+00:00",
-        "summary": "Public betting is not clearly for or against this pick: 11% of bets and 33% of money on LAL -3.5.",
-        "note": "Public betting is not clearly for or against this pick: 11% of bets and 33% of money on LAL -3.5."
-      },
-      "leanStars": 4,
-      "valueCap": 5,
-      "rating": "Strong",
-      "verdict": "Good value",
-      "recommended": true,
-      "isBestPick": false,
-      "noEdge": false,
-      "conf": 66,
-      "score": 0.32752,
-      "prob": 0.5696,
-      "modelProb": 0.5369,
-      "implied": 0.5305,
-      "ev": 0.0737,
-      "coverage": 0.8,
-      "proj": {
-        "away": 110.03,
-        "home": 116.45,
-        "margin": 6.42,
-        "total": 226.48
-      },
-      "reasons": [
-        {
-          "k": "playerDepth",
-          "l": "Player depth (+)"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "injuries",
-          "l": "Injury count"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        }
-      ],
-      "first": {
-        "line": -3.5,
-        "odds": -113,
-        "at": "2026-12-24T09:06:47.766Z"
-      },
-      "savedAt": "2026-12-24T09:06:47.766Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "picked team does not have at least 1 more day of rest (2 vs 2)",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": true,
-        "market": "spread",
-        "side": "home",
-        "modelEdge": 0.369,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 2,
-        "restAway": 2,
-        "restPicked": 2,
-        "restOpp": 2,
-        "restAdv": 0,
-        "prevGameHome": "2026-12-24T03:00Z",
-        "prevGameAway": "2026-12-24T00:30Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       }
     },
@@ -55453,6 +55163,48 @@
       "pulledLine": 223.5
     },
     {
+      "id": "NBA|401909099|moneyline",
+      "L": "NBA",
+      "gid": "401909099",
+      "date": "2026-12-25T22:00Z",
+      "localDate": "2026-12-25",
+      "away": "PHI",
+      "home": "LAL",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -149,
+      "label": "LAL ML",
+      "stars": 5,
+      "verdict": "Good value",
+      "recommendedBeforePull": true,
+      "pulled": true,
+      "pulledAt": "2026-12-25T21:04:09.616Z",
+      "pulledReason": "Pulled · Luka Doncic ruled out",
+      "pulledLine": null
+    },
+    {
+      "id": "NBA|401909099|spread",
+      "L": "NBA",
+      "gid": "401909099",
+      "date": "2026-12-25T22:00Z",
+      "localDate": "2026-12-25",
+      "away": "PHI",
+      "home": "LAL",
+      "market": "spread",
+      "side": "home",
+      "line": -3.5,
+      "odds": -113,
+      "label": "LAL -3.5",
+      "stars": 5,
+      "verdict": "Good value",
+      "recommendedBeforePull": true,
+      "pulled": true,
+      "pulledAt": "2026-12-25T21:04:09.615Z",
+      "pulledReason": "Pulled · Luka Doncic ruled out",
+      "pulledLine": null
+    },
+    {
       "id": "NBA|401909098|total",
       "L": "NBA",
       "gid": "401909098",
@@ -55512,106 +55264,6 @@
       },
       "savedAt": "2026-12-25T09:01:54.687Z",
       "updatedAt": "2026-12-25T09:01:54.687Z"
-    },
-    "NBA|401909099|moneyline": {
-      "id": "NBA|401909099|moneyline",
-      "L": "NBA",
-      "gid": "401909099",
-      "date": "2026-12-25T22:00Z",
-      "away": "PHI",
-      "home": "LAL",
-      "market": "moneyline",
-      "side": "home",
-      "line": null,
-      "odds": -149,
-      "conf": 75,
-      "stars": 5,
-      "label": "LAL ML",
-      "prob": 0.629,
-      "implied": 0.5984,
-      "reasons": [
-        {
-          "k": "playerDepth",
-          "l": "Player depth (+)"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "injuries",
-          "l": "Injury count"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        }
-      ],
-      "first": {
-        "line": null,
-        "odds": -149,
-        "at": "2026-12-24T09:06:48.033Z"
-      },
-      "savedAt": "2026-12-24T09:06:48.033Z",
-      "updatedAt": "2026-12-24T09:06:48.033Z"
-    },
-    "NBA|401909099|spread": {
-      "id": "NBA|401909099|spread",
-      "L": "NBA",
-      "gid": "401909099",
-      "date": "2026-12-25T22:00Z",
-      "away": "PHI",
-      "home": "LAL",
-      "market": "spread",
-      "side": "home",
-      "line": -3.5,
-      "odds": -113,
-      "conf": 66,
-      "stars": 5,
-      "label": "LAL -3.5",
-      "prob": 0.5696,
-      "implied": 0.5305,
-      "reasons": [
-        {
-          "k": "playerDepth",
-          "l": "Player depth (+)"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "injuries",
-          "l": "Injury count"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        }
-      ],
-      "first": {
-        "line": -3.5,
-        "odds": -113,
-        "at": "2026-12-24T09:06:47.766Z"
-      },
-      "savedAt": "2026-12-24T09:06:47.766Z",
-      "updatedAt": "2026-12-24T09:06:47.766Z"
     },
     "NBA|401910184|total": {
       "id": "NBA|401910184|total",

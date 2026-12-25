@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-25T20:53:50.779Z",
+  "lastSnapshotAt": "2026-12-25T21:04:09.637Z",
   "lastGradeAt": "2026-12-25T20:53:48.755Z",
   "picks": {
     "NFL|401873124|spread": {
@@ -47640,7 +47640,7 @@
       "valueCap": 5,
       "rating": "Strong",
       "verdict": "Good value",
-      "recommended": true,
+      "recommended": false,
       "isBestPick": false,
       "noEdge": false,
       "conf": 66,
@@ -47715,7 +47715,21 @@
         "prevGameHome": "2026-12-24T03:00Z",
         "prevGameAway": "2026-12-24T00:30Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
+      },
+      "pulled": true,
+      "pulledAt": "2026-12-25T21:04:09.615Z",
+      "pulledReason": "Pulled · Luka Doncic ruled out",
+      "pulledByInjury": true,
+      "pulledInjuryPlayers": [
+        {
+          "name": "Luka Doncic",
+          "team": "LAL",
+          "status": "Out",
+          "role": "team leader"
+        }
+      ],
+      "pulledLine": null,
+      "recommendedBeforePull": true
     },
     "NBA|401909099|moneyline": {
       "id": "NBA|401909099|moneyline",
@@ -47784,7 +47798,7 @@
       "valueCap": 5,
       "rating": "Strong",
       "verdict": "Good value",
-      "recommended": true,
+      "recommended": false,
       "isBestPick": true,
       "noEdge": false,
       "conf": 75,
@@ -47859,7 +47873,21 @@
         "prevGameHome": "2026-12-24T03:00Z",
         "prevGameAway": "2026-12-24T00:30Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
+      },
+      "pulled": true,
+      "pulledAt": "2026-12-25T21:04:09.616Z",
+      "pulledReason": "Pulled · Luka Doncic ruled out",
+      "pulledByInjury": true,
+      "pulledInjuryPlayers": [
+        {
+          "name": "Luka Doncic",
+          "team": "LAL",
+          "status": "Out",
+          "role": "team leader"
+        }
+      ],
+      "pulledLine": null,
+      "recommendedBeforePull": true
     },
     "NBA|401909099|total": {
       "id": "NBA|401909099|total",
@@ -60940,6 +60968,87 @@
     {
       "type": "snapshot",
       "at": "2026-12-25T20:53:48.884Z",
+      "targetDates": [
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 5,
+          "upcomingInWindow": 4,
+          "startedOrFinalInWindow": 1,
+          "gamesWithOdds": 4,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 12,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 13,
+          "upcomingInWindow": 11,
+          "startedOrFinalInWindow": 2,
+          "gamesWithOdds": 3,
+          "gamesMissingOdds": [
+            "POR @ WSH (2026-12-26, id 401910187)",
+            "CHA @ ATL (2026-12-26, id 401910188)",
+            "IND @ UTAH (2026-12-26, id 401910189)",
+            "NO @ BKN (2026-12-26, id 401910190)",
+            "TOR @ ORL (2026-12-26, id 401910191)",
+            "DET @ CHI (2026-12-26, id 401910192)",
+            "PHX @ DAL (2026-12-26, id 401910193)",
+            "MEM @ LAC (2026-12-26, id 401910194)"
+          ],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 9,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 11,
+          "upcomingInWindow": 11,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 11,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 33,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 54,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-25T21:04:06.894Z",
       "targetDates": [
         "2026-12-25",
         "2026-12-26"
