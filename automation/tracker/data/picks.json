@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-25T03:04:11.278Z",
-  "lastGradeAt": "2026-12-25T03:04:08.372Z",
+  "lastSnapshotAt": "2026-12-25T05:11:49.343Z",
+  "lastGradeAt": "2026-12-25T05:11:47.064Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -45162,16 +45162,21 @@
         "at": "2026-12-23T09:05:00.307Z"
       },
       "savedAt": "2026-12-23T09:05:00.307Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.93,
+      "final": "HOU 17 – PHI 13",
+      "homeScore": 13,
+      "awayScore": 17,
+      "gradedAt": "2026-12-25T05:11:47.064Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 6.5,
+        "odds": -114,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-25T05:11:47.064Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 3+ stars and positive value); player depth works against this pick (Player depth favors HOU: PHI is missing Joe Milton III (Doubtful).)",
       "lockInputs": {
@@ -45301,16 +45306,21 @@
         "at": "2026-12-23T09:05:00.373Z"
       },
       "savedAt": "2026-12-23T09:05:00.373Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.27,
+      "final": "HOU 17 – PHI 13",
+      "homeScore": 13,
+      "awayScore": 17,
+      "gradedAt": "2026-12-25T05:11:47.064Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": null,
+        "odds": -300,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-25T05:11:47.064Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 3+ stars and positive value); picked team does not have at least 1 more day of rest (4 vs 5)",
       "lockInputs": {
@@ -45430,16 +45440,21 @@
         "at": "2026-12-23T09:05:00.373Z"
       },
       "savedAt": "2026-12-23T09:05:00.373Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "L",
+      "units": -1,
+      "final": "HOU 17 – PHI 13",
+      "homeScore": 13,
+      "awayScore": 17,
+      "gradedAt": "2026-12-25T05:11:47.064Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 35.5,
+        "odds": -114,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-25T05:11:47.064Z",
       "isLock": false,
       "lockReason": "player depth works against this pick (Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).); totals are never Locks",
       "lockInputs": {
@@ -54843,6 +54858,88 @@
     {
       "type": "snapshot",
       "at": "2026-12-25T03:04:08.508Z",
+      "targetDates": [
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 4,
+          "upcomingInWindow": 3,
+          "startedOrFinalInWindow": 1,
+          "gamesWithOdds": 3,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 9,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 5,
+          "upcomingInWindow": 5,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 5,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 15,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 24,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-25T05:11:47.064Z",
+      "checkedGames": 1,
+      "skippedFuture": 8,
+      "newlyGraded": 3,
+      "newlyVoided": 0,
+      "closesCaptured": 3,
+      "stillPending": 24
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-25T05:11:47.161Z",
       "targetDates": [
         "2026-12-24",
         "2026-12-25"
