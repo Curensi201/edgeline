@@ -885,7 +885,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         if (qs.length > 3) rows.push('<div class="pd-row"><span class="pd-sign neutral">?</span><div class="pd-txt muted">+' + (qs.length - 3) + ' more questionable</div></div>');
       }
       const activeNames = (sd.starsActive || []).filter((x) => x.status === "Active").slice(0, 3).map((x) => plink(L, x.name) + (x.pos ? " (" + esc(x.pos) + ")" : ""));
-      if (activeNames.length) rows.push('<div class="pd-row pd-active"><span class="pd-sign plus">+</span><div class="pd-txt"><b>Key leaders active:</b> <span class="muted">' + esc(activeNames.join(", ")) + '</span></div></div>');
+      if (activeNames.length) rows.push('<div class="pd-row pd-active"><span class="pd-sign plus">+</span><div class="pd-txt"><b>Key leaders active:</b> <span class="muted">' + activeNames.join(", ") + '</span></div></div>');
       if (!rows.length) rows.push('<div class="pd-row"><span class="pd-sign neutral">0</span><div class="pd-txt muted">No key absences reported.</div></div>');
       return '<div class="pd-team pdx-team"' + tcStyle(L, t) + '><div class="pd-th">' + logo(t) + '<b>' + esc(t.name) + '</b>' + ((sd.keyOut || []).length ? '<span class="pd-cnt">' + sd.keyOut.length + ' out</span>' : '<span class="pd-cnt clean">No one out</span>') + '</div>' + rows.join("") + '</div>';
     };
