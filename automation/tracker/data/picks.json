@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-25T21:43:37.369Z",
-  "lastGradeAt": "2026-12-25T21:43:37.772Z",
+  "lastSnapshotAt": "2026-12-25T22:42:48.826Z",
+  "lastGradeAt": "2026-12-25T22:42:49.252Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -47287,16 +47287,21 @@
         "at": "2026-12-24T09:06:47.692Z"
       },
       "savedAt": "2026-12-24T09:06:47.692Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.89,
+      "final": "MIA 85 – BOS 131",
+      "homeScore": 131,
+      "awayScore": 85,
+      "gradedAt": "2026-12-25T22:42:49.229Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": -6.5,
+        "odds": -110,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-25T22:42:49.229Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (2 vs 2)",
       "lockInputs": {
@@ -47421,16 +47426,21 @@
         "at": "2026-12-24T09:06:47.766Z"
       },
       "savedAt": "2026-12-24T09:06:47.766Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.43,
+      "final": "MIA 85 – BOS 131",
+      "homeScore": 131,
+      "awayScore": 85,
+      "gradedAt": "2026-12-25T22:42:49.229Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": null,
+        "odds": -230,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-25T22:42:49.229Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (2 vs 2)",
       "lockInputs": {
@@ -61404,6 +61414,97 @@
       "newlyVoided": 0,
       "closesCaptured": 0,
       "stillPending": 57
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-25T22:42:46.406Z",
+      "targetDates": [
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 5,
+          "upcomingInWindow": 3,
+          "startedOrFinalInWindow": 2,
+          "gamesWithOdds": 3,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 9,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 13,
+          "upcomingInWindow": 10,
+          "startedOrFinalInWindow": 3,
+          "gamesWithOdds": 2,
+          "gamesMissingOdds": [
+            "POR @ WSH (2026-12-26, id 401910187)",
+            "CHA @ ATL (2026-12-26, id 401910188)",
+            "IND @ UTAH (2026-12-26, id 401910189)",
+            "NO @ BKN (2026-12-26, id 401910190)",
+            "TOR @ ORL (2026-12-26, id 401910191)",
+            "DET @ CHI (2026-12-26, id 401910192)",
+            "PHX @ DAL (2026-12-26, id 401910193)",
+            "MEM @ LAC (2026-12-26, id 401910194)"
+          ],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 6,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 11,
+          "upcomingInWindow": 11,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 11,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 33,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 48,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-25T22:42:49.252Z",
+      "checkedGames": 3,
+      "skippedFuture": 16,
+      "newlyGraded": 2,
+      "newlyVoided": 0,
+      "closesCaptured": 2,
+      "stillPending": 54
     }
   ]
 }
