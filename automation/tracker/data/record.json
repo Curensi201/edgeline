@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T16:56:24.490Z",
+  "generatedAt": "2026-12-25T19:00:41.446Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-25T16:56:24.346Z",
-  "lastGradeAt": "2026-12-25T16:56:22.464Z",
+  "lastSnapshotAt": "2026-12-25T19:00:41.326Z",
+  "lastGradeAt": "2026-12-25T19:00:39.464Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 432,
+      "total": 431,
       "graded": 372,
-      "pending": 60,
+      "pending": 59,
       "voided": 0,
       "w": 207,
       "l": 163,
@@ -601,9 +601,9 @@
         }
       },
       "NBA": {
-        "total": 184,
+        "total": 183,
         "graded": 171,
-        "pending": 13,
+        "pending": 12,
         "voided": 0,
         "w": 90,
         "l": 81,
@@ -698,9 +698,9 @@
         }
       },
       "total": {
-        "total": 142,
+        "total": 141,
         "graded": 124,
-        "pending": 18,
+        "pending": 17,
         "voided": 0,
         "w": 66,
         "l": 58,
@@ -795,9 +795,9 @@
         }
       },
       "1★": {
-        "total": 172,
+        "total": 171,
         "graded": 150,
-        "pending": 22,
+        "pending": 21,
         "voided": 0,
         "w": 84,
         "l": 66,
@@ -873,9 +873,9 @@
         }
       },
       "No value": {
-        "total": 281,
+        "total": 280,
         "graded": 238,
-        "pending": 43,
+        "pending": 42,
         "voided": 0,
         "w": 138,
         "l": 100,
@@ -951,9 +951,9 @@
         }
       },
       "No value": {
-        "total": 281,
+        "total": 280,
         "graded": 238,
-        "pending": 43,
+        "pending": 42,
         "voided": 0,
         "w": 138,
         "l": 100,
@@ -991,9 +991,9 @@
         }
       },
       "neutral": {
-        "total": 166,
+        "total": 165,
         "graded": 140,
-        "pending": 26,
+        "pending": 25,
         "voided": 0,
         "w": 77,
         "l": 62,
@@ -1069,9 +1069,9 @@
         }
       },
       "minus": {
-        "total": 23,
+        "total": 22,
         "graded": 13,
-        "pending": 10,
+        "pending": 9,
         "voided": 0,
         "w": 5,
         "l": 8,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 432,
+    "flagged": 431,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -9057,138 +9057,6 @@
         "restPicked": 2,
         "restOpp": 2,
         "restAdv": 0,
-        "prevGameHome": "2026-12-24T00:30Z",
-        "prevGameAway": "2026-12-24T00:30Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401909098|total",
-      "L": "NBA",
-      "gid": "401909098",
-      "date": "2026-12-25T19:30Z",
-      "localDate": "2026-12-25",
-      "away": "MIA",
-      "home": "BOS",
-      "awayName": "Miami Heat",
-      "homeName": "Boston Celtics",
-      "market": "total",
-      "side": "under",
-      "line": 227.5,
-      "odds": -110,
-      "provider": "DraftKings",
-      "label": "Under 227.5",
-      "baseStars": 1,
-      "stars": 1,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "baseStars": 1,
-        "finalStars": 1,
-        "alignedScore": 0.03,
-        "summary": "Player depth is neutral on the total.",
-        "note": "Player depth does not strongly push this total Over or Under.",
-        "awayFactors": [
-          "Giannis Antetokounmpo (F) — Key leader active, clean injury report"
-        ],
-        "homeFactors": [
-          "Amari Williams (F) — Out (Teeth)"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "minus",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": 0,
-        "starsBeforePublic": 1,
-        "betsPct": 29,
-        "moneyPct": 12,
-        "sides": {
-          "over": {
-            "bets": 71,
-            "money": 88,
-            "odds": "-110",
-            "line": 227.5
-          },
-          "under": {
-            "bets": 29,
-            "money": 12,
-            "odds": "-110",
-            "line": 227.5
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-24T09:02:13+00:00",
-        "summary": "the public is clearly against Under 227.5: only 29% of bets and 12% of money are on it",
-        "note": "Public betting is against our side: the public is clearly against Under 227.5: only 29% of bets and 12% of money are on it."
-      },
-      "leanStars": 1,
-      "valueCap": 2,
-      "rating": "No value",
-      "verdict": "No value",
-      "recommended": false,
-      "isBestPick": false,
-      "noEdge": true,
-      "conf": 52,
-      "score": 0.048119999999999996,
-      "prob": 0.508,
-      "modelProb": 0.5032,
-      "implied": 0.5238,
-      "ev": -0.0301,
-      "coverage": 0.86,
-      "proj": {
-        "away": 110.17,
-        "home": 116.99,
-        "margin": 6.83,
-        "total": 227.16
-      },
-      "reasons": [
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        }
-      ],
-      "first": {
-        "line": 227.5,
-        "odds": -110,
-        "at": "2026-12-24T09:06:47.766Z"
-      },
-      "savedAt": "2026-12-24T09:06:47.766Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": false,
-        "market": "total",
-        "side": "under",
-        "modelEdge": 0.032,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 2,
-        "restAway": 2,
-        "restPicked": null,
-        "restOpp": null,
-        "restAdv": null,
         "prevGameHome": "2026-12-24T00:30Z",
         "prevGameAway": "2026-12-24T00:30Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
@@ -55568,6 +55436,27 @@
       "pulledAt": "2026-12-25T01:25:13.416Z",
       "pulledReason": "Line moved from 225.5 to 223.5.",
       "pulledLine": 223.5
+    },
+    {
+      "id": "NBA|401909098|total",
+      "L": "NBA",
+      "gid": "401909098",
+      "date": "2026-12-25T19:30Z",
+      "localDate": "2026-12-25",
+      "away": "MIA",
+      "home": "BOS",
+      "market": "total",
+      "side": "under",
+      "line": 227.5,
+      "odds": -110,
+      "label": "Under 227.5",
+      "stars": 1,
+      "verdict": "No value",
+      "recommendedBeforePull": false,
+      "pulled": true,
+      "pulledAt": "2026-12-25T19:00:41.307Z",
+      "pulledReason": "Line moved from 227.5 to -225.5.",
+      "pulledLine": -225.5
     }
   ],
   "proofPicksMap": {
