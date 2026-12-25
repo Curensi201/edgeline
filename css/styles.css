@@ -2374,7 +2374,7 @@ a.plink:hover{color:var(--accent)}
 .tp-final{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:none}
 .tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tp-cols.one{grid-template-columns:minmax(0,1fr)}
-.tp-col{min-width:0;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px}
+.tp-col{min-width:0;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:stretch;gap:6px}/* v25.2.1: stretch beats .home align-items:start so every card fills its column */
 .tp-col+.tp-col{border-left:1px solid var(--line)}
 .tp-team{display:flex;align-items:center;gap:6px;padding:2px 4px 4px;font-family:var(--head);font-size:14px;letter-spacing:.5px}
 .tp-team img{width:22px;height:22px;object-fit:contain}
