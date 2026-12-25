@@ -725,6 +725,123 @@ function upsetSummary() {
   for (const f of store.flags) console.log("  " + f.L + " " + f.away + " @ " + f.home + " " + f.team + ": " + f.betsPct + "% bets, " + f.moneyPct + "% money; ML " + (f.mlResult || "pending") + ", spread " + (f.atsResult || "pending") + (f.final ? " (" + f.final + ")" : ""));
 }
 
+// SPAB-55 (Jonathan, Dec 25, 2026): key-injury pull. "only pull if against us and means something."
+// A saved recommended pick is pulled before tip-off when a player on the side we backed is newly confirmed
+// Out / Injured Reserve / Doubtful AND that player is a key player: a team leader in the game's ESPN leaders
+// list, the starting QB (NFL), or the expected starting goalie (NHL). For totals, only a newly Out/Doubtful
+// key scorer (offensive leader or starting QB) pulls, and only an Over, because a missing scorer works
+// against the Over and helps the Under. An opponent's injury helps our side pick, so it never pulls.
+// Questionable / Day-To-Day never pulls. A player already Out/Doubtful when the pick was saved never pulls.
+// The status must agree between the data the tracker loaded and data/real/espn-snapshot.js.
+const SNAPSHOT_FILE = path.join(__dirname, "..", "..", "data", "real", "espn-snapshot.js");
+const SNAPSHOT_MAX_AGE_MS = 6 * 3600 * 1000;
+const injNorm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+function injTier2(st) {
+  const s = String(st || "").toLowerCase().trim();
+  if (!s) return "other";
+  if (/^(out|injured reserve|ir\b)/.test(s) || /\binjured reserve\b/.test(s)) return "out";
+  if (/^doubtful/.test(s)) return "doubtful";
+  if (/^(questionable|day-to-day|dtd|probable|game[- ]time)/.test(s)) return "questionable";
+  return "other";
+}
+const isOutOrDoubtful = (st) => { const t = injTier2(st); return t === "out" || t === "doubtful"; };
+let snapshotCache;
+function loadSnapshotForInjuries() {
+  if (snapshotCache !== undefined) return snapshotCache;
+  snapshotCache = null;
+  try {
+    const txt = readFileSync(SNAPSHOT_FILE, "utf8");
+    const at = txt.indexOf("window.ESPN_SNAPSHOT");
+    const snap = JSON.parse(txt.slice(txt.indexOf("=", at) + 1).trim().replace(/;\s*$/, ""));
+    snapshotCache = snap;
+  } catch (e) { console.log("  [injury pull] snapshot unreadable: " + e.message); }
+  return snapshotCache;
+}
+function snapshotGame(L, gid) {
+  const snap = loadSnapshotForInjuries();
+  if (!snap || !snap.leagues || !snap.leagues[L]) return null;
+  const t = new Date(snap.fetchedAt || 0).getTime();
+  if (!t || Date.now() - t > SNAPSHOT_MAX_AGE_MS) return null; // stale snapshot: cannot verify
+  return (snap.leagues[L].games || []).find((g) => String(g.id) === String(gid)) || null;
+}
+// status of a player on a team at the time the pick was saved, from the injury history (null = not listed)
+function statusAtSave(L, abbr, name, savedAt) {
+  let hist = null;
+  try { hist = JSON.parse(readFileSync(INJ_HIST_FILE, "utf8")); } catch { return { known: false }; }
+  const runs = (hist.runs || []).filter((x) => new Date(x.at).getTime() <= new Date(savedAt).getTime());
+  if (!runs.length) return { known: false };
+  const k = L + "|" + abbr;
+  const state = new Map();
+  for (const run of runs) {
+    const c = run.changes && run.changes[k];
+    if (!c) continue;
+    if (Array.isArray(c.list)) { state.clear(); for (const i of c.list) state.set(injNorm(i.name), i.status); }
+  }
+  // a team never listed in changes before savedAt had an empty list only if it appears later; treat as known-empty
+  return { known: true, status: state.has(injNorm(name)) ? state.get(injNorm(name)) : null };
+}
+function savedFactorsSayOut(r, name) {
+  const saved = [].concat((r.playerDepth && r.playerDepth.awayFactors) || [], (r.playerDepth && r.playerDepth.homeFactors) || []);
+  const n = injNorm(name);
+  return saved.some((f) => injNorm(String(f).split(" (")[0]) === n && /—\s*(Out|IR|Injured Reserve|Doubtful)\b/i.test(String(f)) && !/Questionable|Day-To-Day/i.test(String(f)));
+}
+const OFFENSE_CATS = new Set(["pointspergame", "passingyards", "rushingyards", "receivingyards", "goals", "points", "assists"]);
+function keyRole(L, g, sd, inj, forTotal) {
+  const leaders = (g.leaders && g.leaders[sd]) || [];
+  const pos = String(inj.pos || "").toUpperCase();
+  const hit = leaders.filter((l) => (inj.id && l.playerId && String(l.playerId) === String(inj.id)) || injNorm(l.player) === injNorm(inj.name));
+  if (forTotal) {
+    if (hit.some((l) => OFFENSE_CATS.has(String(l.cat || "").toLowerCase()))) return "team scoring leader";
+    if (L === "NFL" && pos === "QB" && leaders.some((l) => String(l.cat || "").toLowerCase() === "passingyards" && injNorm(l.player) === injNorm(inj.name))) return "starting QB";
+    return null;
+  }
+  if (hit.length) return "team leader";
+  if (L === "NFL" && pos === "QB") {
+    const passLeader = leaders.find((l) => String(l.cat || "").toLowerCase() === "passingyards");
+    if (!passLeader) return "starting QB";
+  }
+  if (L === "NHL" && pos === "G") {
+    const gl = (g.goalies && g.goalies[sd]) || [];
+    const exp = gl.find((x) => /expected|confirmed|probable|starter/i.test(String(x.status || "")));
+    const top = exp || gl.slice().sort((a, b) => (b.gp || 0) - (a.gp || 0))[0];
+    if (top && injNorm(top.name) === injNorm(inj.name)) return "starting goalie";
+  }
+  return null;
+}
+// returns [{name, team, status, role}] of newly Out/Doubtful key players that hurt this pick
+function keyInjuryAgainst(r, g) {
+  if (!r.recommended) return [];
+  const sg = snapshotGame(r.L, r.gid);
+  if (!sg || !sg.injuries) return [];
+  const out = [];
+  let sides;
+  if (r.market === "total") { if (r.side !== "over") return []; sides = ["away", "home"]; }
+  else sides = [r.side === "home" ? "home" : "away"];
+  for (const sd of sides) {
+    const team = g[sd] && g[sd].abbr;
+    const live = (g.injuries && g.injuries[sd]) || [];
+    const snapList = (sg.injuries && sg.injuries[sd]) || [];
+    for (const inj of live) {
+      if (!inj || !inj.name || !isOutOrDoubtful(inj.status)) continue;
+      const snapInj = snapList.find((x) => (inj.id && x.id && String(x.id) === String(inj.id)) || injNorm(x.name) === injNorm(inj.name));
+      if (!snapInj || !isOutOrDoubtful(snapInj.status)) continue; // not confirmed by the snapshot
+      const role = keyRole(r.L, sg.leaders ? sg : g, sd, inj, r.market === "total");
+      if (!role) continue;
+      // already out when saved?
+      if (savedFactorsSayOut(r, inj.name)) continue;
+      const at = statusAtSave(r.L, team, inj.name, r.savedAt);
+      if (at.known) { if (at.status && isOutOrDoubtful(at.status)) continue; }
+      else if (inj.date && new Date(inj.date).getTime() <= new Date(r.savedAt).getTime()) continue; // no history: an older Out listing counts as already out
+      out.push({ name: inj.name, team, status: snapInj.status, role });
+    }
+  }
+  return out;
+}
+function keyInjuryReason(list) {
+  const parts = list.slice(0, 2).map((x) => x.name + (/^doubtful/i.test(String(x.status)) ? " listed doubtful" : /reserve/i.test(String(x.status)) ? " placed on injured reserve" : " ruled out"));
+  return "Pulled · " + parts.join(" and ") + (list.length > 2 ? " and others" : "");
+}
+
 // v24.0 (Jonathan, Dec 23, 2026): pre-game re-check. Up until a game starts, every saved ungraded pick is
 // re-run on the current line and odds. A recommended pick is pulled when the line moved 2+ points against
 // our side (spreads and totals), when the moneyline price got at least 6 percentage points worse (about the
@@ -784,11 +901,22 @@ async function recheckSavedPicks(store, app) {
         } else reasons.push(cur.side !== r.side ? "Re-check now leans the other side" : "Re-check no longer rates it a recommended pick with good value");
       }
     }
-    if (!reasons.length && !injuryPull) continue;
+    let keyInj = [];
+    if (!reasons.length && !injuryPull) {
+      try { keyInj = keyInjuryAgainst(r, g); } catch (e) { keyInj = []; console.log("  [injury pull] check failed for " + r.id + ": " + e.message); }
+      if (!keyInj.length) continue;
+    }
+    if ((reasons.length || injuryPull) && r.recommended) { try { keyInj = keyInjuryAgainst(r, g); } catch { keyInj = []; } }
     r.pulled = true;
     r.pulledAt = new Date().toISOString();
     r.pulledReason = injuryPull ? injuryPull + (reasons.length ? " " + reasons.join(". ") + "." : "") : reasons.join(". ") + ".";
     if (injuryPull) r.pulledByInjury = true;
+    if (keyInj.length) {
+      const kr = keyInjuryReason(keyInj);
+      r.pulledReason = !reasons.length && !injuryPull ? kr : kr + ". " + r.pulledReason;
+      r.pulledByInjury = true;
+      r.pulledInjuryPlayers = keyInj.map((x) => ({ name: x.name, team: x.team, status: x.status, role: x.role }));
+    }
     r.pulledLine = pulledLine;
     if (r.recommended) { r.recommendedBeforePull = true; r.recommended = false; }
     if (r.isLock) { r.isLock = false; }
