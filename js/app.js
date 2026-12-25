@@ -1735,7 +1735,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function plDvp(pi, key) { // only when the defense stands out: top 10 or bottom 10 in the league
     if (!pi.g || pi.g.state === "post") return "";
     const rows = [];
-    for (const k of DVK_ORDER) { const c = PropsCore.dvp(window.PLAYER_CONTEXT, pi.L, pi.opp, pi.pos, k); if (!c || c.avg < (k === "threes" ? 3 : 1.5)) continue; // tiny numbers mean nothing const few = c.rank <= 10, many = c.rank > c.n - 10; if (!few && !many) continue; const r = many ? c.n - c.rank + 1 : c.rank;
+    for (const k of DVK_ORDER) { const c = PropsCore.dvp(window.PLAYER_CONTEXT, pi.L, pi.opp, pi.pos, k); if (!c || c.avg < (k === "threes" ? 3 : 1.5)) continue; const few = c.rank <= 10, many = c.rank > c.n - 10; if (!few && !many) continue; const r = many ? c.n - c.rank + 1 : c.rank;
       rows.push({ k, few, txt: pi.opp + " give up <b>" + c.avg + "</b> " + KWORD[k] + " a game to " + PGW[c.pos], rk: (r === 1 ? "" : ordN(r) + " ") + (few ? "fewest" : "most") + " in the " + pi.L }); }
     if (!rows.length) return "";
     rows.sort((a, b) => (b.k === key) - (a.k === key));
@@ -1747,7 +1747,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const leads = new Set(((pi.g.leaders && pi.g.leaders[pi.side]) || []).map((x) => ppNorm(x.player)));
     for (const i of (pi.g.injuries && pi.g.injuries[pi.side]) || []) {
       if (!i.name || ppNorm(i.name) === ppNorm(pi.name) || stCls(i.status || "") === "a") continue;
-      const ip = String(i.pos || "").toUpperCase(); if ((L === "NFL" && !/^(QB|RB|FB|WR|TE|OT|OG|G|C|T|OL)$/.test(ip)) || (L === "NHL" && ip === "G")) continue; // only teammates who affect his numbers
+      const ip = String(i.pos || "").toUpperCase(); if ((L === "NFL" && !/^(QB|RB|FB|WR|TE|OT|OG|G|C|T|OL)$/.test(ip)) || (L === "NHL" && ip === "G")) continue;
       const gs = ((ppLogs(L)[i.id] || {}).games) || [], role = L === "NBA" ? gs.reduce((s, x) => s + (x.s.min || 0), 0) / (gs.length || 1) >= 18 : L === "NHL" ? gs.reduce((s, x) => s + (x.s.toi || 0), 0) / (gs.length || 1) >= 13 : gs.length >= 4;
       const lead = leads.has(ppNorm(i.name)); if (!lead && !(gs.length >= 5 && role)) continue;
       let split = "";
