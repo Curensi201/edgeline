@@ -1,8 +1,8 @@
 // v21: EdgeLine service worker. Caches the app shell; data files are always fetched from the network first
 // so picks, scores and the record are never stale. Old caches are removed when the version changes.
-var VERSION = "v24.5";
+var VERSION = "v25.0";
 var CACHE = "edgeline-" + VERSION;
-var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/styles.css?v=24.5", "./icons/icon-192.png", "./icons/icon-512.png"];
+var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/styles.css?v=25.0", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
 });

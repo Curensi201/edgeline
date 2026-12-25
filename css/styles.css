@@ -2208,3 +2208,92 @@ a.plink:hover{color:var(--accent)}
   .ppgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (min-width:1100px){.ppgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+
+/* v25.0: matchup header, each stat on its own line, no dot separators, both sides mirrored and centered */
+.mxhead .mx-cell .mx-team,.mxhead .mx-cell .mx-team.home{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;border-left:0;border-right:0;padding:0 4px;position:relative}
+.mxhead .mx-cell .mx-team.away{border-left:3px solid var(--tc,var(--line));padding-left:8px}
+.mxhead .mx-cell .mx-team.home{border-right:3px solid var(--tc,var(--line));padding-right:8px}
+.mxhead .mx-tn{align-items:center;text-align:center;width:100%;gap:2px}
+.mxhead .mx-tn b{text-align:center;line-height:1.15;text-wrap:balance}
+.mxhead .mx-tn .mx-recs,.mxhead .mx-tn .mx-ats{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:1px;width:100%;text-align:center;color:var(--muted);line-height:1.35}
+.mxhead .mx-tn .mx-ats{margin-top:0}
+.mxhead .mx-tn .mx-rec,.mxhead .mx-tn .mx-rank,.mxhead .mx-tn .mx-atsw{white-space:nowrap}
+.mxhead .mx-abbr{text-decoration:none;border-bottom:1px dotted currentColor;cursor:help}
+@media (max-width:720px){.mxhead .mx-cell{gap:4px;align-items:center}.mxhead .mx-team img{width:36px;height:36px}.mxhead .mx-cell .mx-team,.mxhead .mx-cell .mx-team.home{padding-left:5px;padding-right:5px}.mxhead .mx-tn b{font-size:15px}}
+
+
+/* v25.0: players, top 3 per team with bigger faces and status glow; the rest and extra props expand inline */
+.ppstrip.ppgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:6px 8px 8px}
+.ppgrid3 .ppf{flex:none;width:auto;padding:8px 3px 7px;background:linear-gradient(180deg,var(--card),var(--card2))}
+.ppgrid3 .ppf-ph{width:64px;height:64px;border-width:2.5px;overflow:hidden}
+.ppgrid3 .ppf-in{font-size:18px}
+.ppgrid3 .ppf.a .ppf-ph{border-color:var(--pos);box-shadow:0 0 0 3px rgba(52,214,127,.16),0 0 14px 2px rgba(52,214,127,.38)}
+.ppgrid3 .ppf.q .ppf-ph{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,181,71,.18),0 0 14px 2px rgba(255,181,71,.42)}
+.ppgrid3 .ppf.o .ppf-ph{border-color:var(--neg);box-shadow:0 0 0 3px rgba(255,92,108,.18),0 0 14px 2px rgba(255,92,108,.42)}
+.ppgrid3 .ppf>b{font-size:12.5px;line-height:1.2;margin-top:6px}
+.ppgrid3 .ppf-s{margin-top:4px}
+.ppgrid3 .ppf-s b{font-size:16px;line-height:1.1;font-family:var(--num)}
+.ppgrid3 .ppf-s small{font-size:9.5px;letter-spacing:.2px}
+.ppgrid3 .ppf-s.sub b{font-size:13px}
+.ppx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.ppx.open{grid-template-rows:1fr}
+.ppx>.ppx-in{overflow:hidden;min-height:0}
+.ppx-rest{padding-top:0}
+.ppgrid.ppx-rest{padding-top:6px}
+.ppmore{display:block;margin:0 auto 9px;padding:5px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:800;cursor:pointer;line-height:1.3}
+.ppmore-row{display:flex;justify-content:center;margin-top:8px}
+.ppmore-row .ppmore{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.ppx{transition:none}}
+.ppgrid3.n1{grid-template-columns:minmax(0,1fr);max-width:40%;margin:0 auto}
+.ppgrid3.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:67%;margin:0 auto}
+
+/* v25.0: live game cards stand out; final cards stay quiet */
+@property --lv-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes lvSpin{to{--lv-a:360deg}}
+@keyframes lvPulse{0%{box-shadow:0 0 0 0 rgba(255,92,108,.65)}70%{box-shadow:0 0 0 6px rgba(255,92,108,0)}100%{box-shadow:0 0 0 0 rgba(255,92,108,0)}}
+.gcard.live,.today .gc.live{position:relative;border-color:rgba(255,92,108,.55);box-shadow:0 0 0 1px rgba(255,92,108,.18),0 0 22px -6px rgba(255,92,108,.45),var(--shadow)}
+.gcard.live::before,.today .gc.live::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--lv-a),rgba(255,92,108,0) 0deg,rgba(255,92,108,.95) 40deg,rgba(255,140,150,.35) 80deg,rgba(255,92,108,0) 140deg,rgba(255,92,108,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;animation:lvSpin 5s linear infinite;z-index:1}
+.gcard.live .livedot,.today .gc.live .livedot,.scorebox.live .livedot{background:#ff4d5e;animation:lvPulse 1.6s ease-out infinite}
+.scorebox.live.card{background:linear-gradient(90deg,rgba(255,92,108,.10),rgba(255,255,255,.03) 60%);border-color:rgba(255,92,108,.35);padding:8px 12px}
+.scorebox.live .sc-tag.live{background:rgba(255,92,108,.16);color:#ff8a96;border:1px solid rgba(255,92,108,.45)}
+.scorebox.live.card .sc-n{font-size:44px;font-weight:900;line-height:1;letter-spacing:-.5px;font-variant-numeric:tabular-nums;font-family:var(--num)}
+.scorebox.live .sc-n.lead{color:var(--accent);text-shadow:0 0 18px rgba(184,242,58,.35)}
+.scorebox.live .sc-n.trail{color:#8b95a1}
+.scorebox.live.card .sc-line{gap:8px;align-items:center}
+.scorebox.live.card .sc-line b{font-size:17px;letter-spacing:.4px}
+.scorebox .sc-clock,.today .gp b.sc-clock{display:inline-block;white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:.3px;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,92,108,.45);background:rgba(255,92,108,.10);color:#ffb3ba;font-variant-numeric:tabular-nums}
+.today .gc.live .gt{color:#ff8a96}
+.today .gg .sc.live-sc{font-size:38px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.5px}
+.today .gg .sc.live-sc.lead{color:var(--accent);text-shadow:0 0 18px rgba(184,242,58,.35)}
+.today .gg .sc.live-sc.trail{color:#8b95a1}
+.gcard.final .scorebox,.scorebox.final{opacity:.92}
+@media (prefers-reduced-motion:reduce){.gcard.live::before,.today .gc.live::before{animation:none;background:rgba(255,92,108,.6)}.livedot,.gcard.live .livedot,.today .gc.live .livedot,.scorebox.live .livedot{animation:none}}
+
+/* v25.0: pick rows keep "Under 225.5" and the Pulled pill on one line */
+.today .gp{flex-wrap:wrap;row-gap:4px}
+.today .gp>b,.today .gp .lbl{white-space:nowrap}
+.today .gp .lbl{flex:none}
+.pulltag{white-space:nowrap;flex:none}
+.today .gp .pulltag{margin-left:auto}
+
+/* v25.0: prop cards, compact fixed-height last-10 bars with value labels under each bar (never overlapping the line or bars) */
+.prop-pick .l10wrap{max-width:380px}
+.prop-pick .l10{height:56px;padding-top:0;margin-bottom:17px;gap:6px;justify-content:flex-start}
+.prop-pick .l10 i{flex:1 1 0;max-width:30px}
+.prop-pick .l10 i span{bottom:auto;top:100%;margin-top:3px;font-size:10.5px;line-height:1.2;white-space:nowrap}
+
+/* v25.0: simplified Lines and prices panel */
+.lp h3{margin:0 0 4px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.lp-match{color:var(--muted);font-size:13px;margin-bottom:10px;line-height:1.45}
+.lp-match b{color:var(--ink)}
+.lp-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.lp-t th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);font-weight:700;overflow-wrap:anywhere}
+.lp-t td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.lp-t tbody tr:last-child td{border-bottom:0}
+.lp-t th:first-child,.lp-t td:first-child{width:30%;padding-left:2px}
+.lp-mk{font-weight:800;color:var(--accent);white-space:nowrap}
+.lp-line{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.lp-px{color:var(--muted);font-size:13px;white-space:nowrap}
+.lp-op{display:block;color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap}
+.lp-sub th{padding-top:12px}
