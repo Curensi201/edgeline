@@ -2138,3 +2138,73 @@ a.plink:hover{color:var(--accent)}
 .today .gr .s.stcell .conf-k{margin-right:0;font-size:9.5px;letter-spacing:0}
 /* v24.5: Top picks shows upcoming picks from any day; keep the same one-column rows on desktop as on phones */
 .today .tp .g .tpd{display:block}
+
+/* v24.7: overview jump row + Players & props (face strips and dense props grid) */
+.ovjump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 12px}
+.ovjump a{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:12.5px;color:var(--ink);text-align:center;line-height:1.2}
+.ovjump a:hover{text-decoration:none;border-color:var(--accent)}
+.ovjump i{font-style:normal;color:var(--accent);font-size:11px;font-weight:900}
+.ovsh{display:flex;align-items:baseline;gap:8px;margin:18px 2px 8px;scroll-margin-top:70px}
+.ovsh .ovn{font-size:12px;font-weight:900;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:1px 6px}
+.ovsh h2{margin:0;font-size:19px;letter-spacing:-.2px}
+.ovsh .ovsub{margin-left:auto;font-size:11.5px;color:var(--muted);text-align:right}
+#ov-pick{scroll-margin-top:70px}
+.ppsec{padding:10px 12px 12px}
+.ppdepth .pbx-h{margin-bottom:6px}
+.ppstrips{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.ppstrip-t{border:1px solid var(--line);border-top:2px solid var(--tc,var(--line));border-radius:12px;background:var(--card2);overflow:hidden;min-width:0}
+.ppstrip-h{display:flex;align-items:center;gap:6px;padding:6px 9px 2px;min-width:0}
+.ppstrip-h img{width:18px;height:18px;object-fit:contain;flex:none}
+.ppstrip-h b{font-size:12.5px;min-width:0}
+.ppstrip-h .pd-cnt{margin-left:auto}
+.ppstrip-sw{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;margin-left:6px}
+.ppstrip{display:flex;gap:6px;overflow-x:auto;padding:4px 8px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.ppstrip::-webkit-scrollbar{display:none}
+.ppf{scroll-snap-align:none;flex:0 0 calc((100% - 12px) / 3);display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:6px 3px 5px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);min-width:0}
+.ppf.snap{scroll-snap-align:start}
+.ppf:hover{text-decoration:none;border-color:var(--accent)}
+.ppf-ph{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#343b42,#1d2126);overflow:hidden;border:2px solid var(--accent);box-shadow:0 0 0 3px rgba(184,242,58,.10);flex:none}
+.ppf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.35);transform-origin:50% 20%}
+.ppf-in{font-size:13px;font-weight:900;color:#c9d0d6;letter-spacing:.5px}
+.ppf.q .ppf-ph,.ppt .ppf-ph.q{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,181,71,.12)}
+.ppf.o .ppf-ph{border-color:var(--neg);box-shadow:0 0 0 3px rgba(255,92,108,.12)}
+.ppf>b{font-size:11.5px;line-height:1.15;margin-top:3px;overflow-wrap:anywhere}
+.ppf-pos{font-size:10px;color:var(--muted);line-height:1.25}
+.ppf-pos i{font-style:normal;font-weight:800;color:var(--accent)}
+.ppf.q .ppf-pos i{color:var(--amber)}
+.ppf.o .ppf-pos i{color:var(--neg)}
+.ppf-s{font-size:11.5px;margin-top:2px;line-height:1.2}
+.ppf-s b{font-weight:800;display:block}
+.ppf-s small{display:block;font-size:10px;color:var(--muted);line-height:1.2}
+.ppf-s.sub{font-size:10.5px;color:var(--muted);margin-top:0}
+.ppf-more{justify-content:center;border-style:dashed;color:var(--muted);font-size:11px;font-weight:700;line-height:1.25}
+.ppg-h{display:flex;align-items:baseline;gap:8px;margin:12px 2px 6px}
+.ppg-h h3{margin:0;font-size:14px}
+.ppg-h span{margin-left:auto;font-size:11px;color:var(--muted);text-align:right}
+.ppgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ppt{display:flex;flex-direction:column;gap:2px;padding:6px 7px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,var(--card2),var(--card));color:var(--ink);min-width:0}
+.ppt.s3{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.ppt:hover{text-decoration:none;border-color:var(--accent)}
+.ppt-h{display:flex;align-items:center;gap:6px;min-width:0}
+.ppf-ph.sm{width:28px;height:28px;border-width:1.5px}
+.ppf-ph.sm .ppf-in{font-size:10px}
+.ppt-n{min-width:0;display:flex;flex-direction:column}
+.ppt-n b{font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+.ppt-n span{font-size:10px;color:var(--muted);line-height:1.25}
+.ppq{color:var(--amber);font-weight:800}
+.ppt-m{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin-top:2px}
+.ppt-l{font-size:15.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
+.ppt-p{font-size:11px;color:var(--muted)}
+.ppt-p b{font-size:12px;color:var(--accent)}
+.ppt-f{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10.5px;border-top:1px solid var(--line);padding-top:3px;margin-top:1px;color:var(--muted)}
+.ppt-f .stars{color:var(--gold);letter-spacing:1px;font-size:10.5px}
+.ppt-f .stars .off{color:var(--line2)}
+.ppg-more{margin-top:8px;font-weight:800;font-size:13px}
+@media (min-width:760px){
+  .ppstrips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ppstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .ppf{flex:none}
+  .ppstrip-sw{display:none}
+  .ppgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1100px){.ppgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}

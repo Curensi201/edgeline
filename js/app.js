@@ -790,6 +790,170 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       (function () { const uw = upsetWatch(L, g, a); return uw.length ? '<div class="uw-wrap">' + uw.map((u) => '<div class="uw-tag"><b>Upset watch · ' + esc(u.abbr) + '</b> <span>' + esc(u.reason) + ' A watch note, not a pick.</span></div>').join('') + '</div>' : ''; })() +
       (a.pr && a.pr.homeWinProb != null ? '<div class="pbx-chance">Our chance to win: ' + esc(a.ta.abbr) + " " + pct(1 - a.pr.homeWinProb) + " · " + esc(a.th.abbr) + " " + pct(a.pr.homeWinProb) + "</div>" : "") + "</section>";
   }
+  // v24.7: Players & props on the game overview. Face strips per team + one dense props grid.
+  const HS_SPORT = { NFL: "nfl", NBA: "nba", NHL: "nhl", MLB: "mlb" };
+  const ppNorm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/g, "").replace(/\b(jr|sr|ii|iii|iv)\b/g, "").replace(/\s+/g, " ").trim();
+  const ppInitials = (n) => String(n || "").split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  const pp1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
+  function ppIdIndex(L, g) {
+    const byId = {}, byName = {};
+    const add = (id, name) => { if (!id || !name) return; byId[String(id)] = 1; const k = ppNorm(name); if (!byName[k]) byName[k] = String(id); };
+    for (const sd of ["away", "home"]) {
+      for (const l of (g.leaders && g.leaders[sd]) || []) add(l.playerId, l.player);
+      for (const i of (g.injuries && g.injuries[sd]) || []) add(i.id, i.name);
+      for (const p of (g.probables && g.probables[sd]) || []) add(p.id, p.name);
+      for (const p of (g.goalies && g.goalies[sd]) || []) add(p.id, p.name);
+    }
+    const PP = window.PLAYER_PROPS && window.PLAYER_PROPS.leagues && window.PLAYER_PROPS.leagues[L];
+    if (PP && PP.players) for (const [pid, p] of Object.entries(PP.players)) add(pid, p.name);
+    return { byName };
+  }
+  function ppLogByName(L, name, abbr) {
+    const PP = window.PLAYER_PROPS && window.PLAYER_PROPS.leagues && window.PLAYER_PROPS.leagues[L];
+    if (!PP || !PP.players) return null;
+    const k = ppNorm(name);
+    for (const [pid, p] of Object.entries(PP.players)) if (ppNorm(p.name) === k && (!abbr || p.team === abbr)) return { pid, log: p };
+    return null;
+  }
+  function ppAvg(log, key) {
+    const gs = (log && log.games) || [];
+    const vals = gs.map((x) => x.s && x.s[key]).filter((v) => v != null && isFinite(v));
+    if (vals.length < 3) return null; // small sample hidden
+    return vals.reduce((s, v) => s + v, 0) / vals.length;
+  }
+  // Returns [{v, t}] lines; empty when the data has nothing real.
+  function ppFaceStats(L, g, side, pl) {
+    const out = [];
+    const pos = String(pl.pos || "").toUpperCase();
+    const found = ppLogByName(L, pl.name, pl.abbr);
+    const log = found && found.log;
+    const addAvg = (key, label) => { const v = ppAvg(log, key); if (v != null) out.push({ v: pp1(v), t: label }); };
+    if (L === "NHL" && pos === "G") {
+      const gl = ((g.goalies && g.goalies[side]) || []).find((x) => ppNorm(x.name) === ppNorm(pl.name));
+      if (gl && gl.gp >= 3) {
+        if (gl.svPct != null) out.push({ v: Number(gl.svPct).toFixed(3).replace(/^0/, ""), t: "save pct" });
+        if (gl.gaa != null) out.push({ v: Number(gl.gaa).toFixed(2), t: "goals against avg" });
+      }
+      return out;
+    }
+    if (log) {
+      if (L === "NFL") {
+        if (pos === "QB") { addAvg("passYds", "pass yds/game"); addAvg("rushYds", "rush yds/game"); }
+        else if (pos === "RB" || pos === "FB") { addAvg("rushYds", "rush yds/game"); addAvg("recYds", "rec yds/game"); }
+        else { addAvg("recYds", "rec yds/game"); addAvg("rec", "catches/game"); }
+      } else if (L === "NBA") {
+        addAvg("pts", "pts/game");
+        const rb = ppAvg(log, "reb"), as = ppAvg(log, "ast");
+        if (pos === "C" && rb != null) out.push({ v: pp1(rb), t: "reb/game" });
+        else if (as != null && (rb == null || as >= rb)) out.push({ v: pp1(as), t: "ast/game" });
+        else if (rb != null) out.push({ v: pp1(rb), t: "reb/game" });
+      } else if (L === "NHL") {
+        addAvg("pts", "pts/game"); addAvg("sog", "shots/game");
+      } else if (L === "MLB") {
+        const keys = Object.keys(((log.games || [])[0] || {}).s || {});
+        for (const k of keys.slice(0, 2)) addAvg(k, k + "/game");
+      }
+      if (out.length) return out.slice(0, 2);
+    }
+    // No game log: use the season totals the snapshot lists for team leaders, labeled as season totals.
+    const leads = ((g.leaders && g.leaders[side]) || []).filter((l) => ppNorm(l.player) === ppNorm(pl.name));
+    const lab = { sacks: "sacks", totalTackles: "tackles", goals: "goals", assists: "assists", points: "points", passingYards: "pass yds", rushingYards: "rush yds", receivingYards: "rec yds" };
+    for (const l of leads) {
+      if (l.value == null || !lab[l.cat]) continue;
+      const perGame = /PerGame$/.test(l.cat);
+      out.push({ v: String(Math.round(l.value * 10) / 10), t: lab[l.cat] + (perGame ? "/game" : " · season") });
+    }
+    if (!out.length && L === "NBA") {
+      for (const l of leads) if (l.value != null && /PerGame$/.test(l.cat)) out.push({ v: pp1(l.value), t: String(l.label || "").toLowerCase() + "/game" });
+    }
+    return out.slice(0, 2);
+  }
+  function ppFace(L, g, side, pl) {
+    const st = pl.status || "Active";
+    const cls = /out|injured|doubtful|suspend/i.test(st) ? "o" : /questionable|day-to-day|probable|game time/i.test(st) && !/^active$/i.test(st) ? "q" : "a";
+    const id = pl.id;
+    const img = id && HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + '/players/full/' + esc(id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "";
+    const stats = ppFaceStats(L, g, side, pl);
+    return '<a class="plink ppf ' + cls + '" href="#/' + L + '/props" data-player="' + esc(pl.name) + '" data-pl="' + L + '">' +
+      '<span class="ppf-ph"><span class="ppf-in">' + esc(ppInitials(pl.name)) + '</span>' + img + '</span>' +
+      '<b>' + esc(pl.name) + '</b>' +
+      '<span class="ppf-pos">' + (pl.pos ? POS(pl.pos) + " · " : "") + '<i>' + esc(st) + '</i></span>' +
+      stats.map((s, i) => '<span class="ppf-s' + (i ? " sub" : "") + '"><b>' + esc(s.v) + '</b><small>' + esc(s.t) + '</small></span>').join("") +
+      '</a>';
+  }
+  function ppStrip(L, g, a, side) {
+    const d = a.depth && a.depth[side];
+    const t = side === "home" ? a.th : a.ta;
+    const idx = ppIdIndex(L, g);
+    const idOf = (name) => idx.byName[ppNorm(name)] || null;
+    const list = [], seen = new Set();
+    const push = (p) => { const k = ppNorm(p.name); if (!p.name || seen.has(k)) return; seen.add(k); list.push({ ...p, abbr: t.abbr, id: p.id || idOf(p.name) }); };
+    if (L === "NHL") {
+      const pg = ((g.probables && g.probables[side]) || [])[0];
+      if (pg && pg.name) push({ id: pg.id, name: pg.name, pos: "G", status: "Active" });
+    }
+    const injAll = (g.injuries && g.injuries[side]) || [];
+    const injStatus = (name) => { const i = injAll.find((x) => ppNorm(x.name) === ppNorm(name)); return i ? i.status : null; };
+    let nLead = 0;
+    for (const s of (d && d.starsActive) || []) {
+      if (nLead >= 3) break;
+      const raw = injStatus(s.name);
+      if (raw && !/questionable/i.test(raw)) continue;
+      if (s.status === "Active") { push({ name: s.name, pos: s.pos, status: "Active" }); nLead++; }
+    }
+    // Fill with players who have prop lines for this game, most lines first, if fewer than 3 active leaders.
+    if (list.filter((p) => p.status === "Active").length < 3) {
+      const lines = D.getRealPropLines(L, g.id) || [];
+      const cnt = {};
+      for (const x of lines) { const lg = D.getPlayerLog(L, x.pid); if (lg && lg.team === t.abbr) cnt[x.pid] = (cnt[x.pid] || 0) + 1; }
+      for (const pid of Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])) {
+        if (list.filter((p) => p.status === "Active").length >= 3) break;
+        const lg = D.getPlayerLog(L, pid);
+        const raw = injStatus(lg.name);
+        if (raw) continue;
+        push({ id: pid, name: lg.name, pos: lg.pos, status: "Active" });
+      }
+    }
+    const qs = ((d && d.questionable) || []).slice().sort((x, y) => (y.weight || 0) - (x.weight || 0));
+    for (const q of qs.slice(0, 3)) push({ name: q.name, pos: q.pos, status: q.status || "Questionable" });
+    const ko = ((d && d.keyOut) || []).slice().sort((x, y) => (y.weight || 0) - (x.weight || 0));
+    for (const o of ko.slice(0, 3)) push({ name: o.name, pos: o.pos, status: o.status || "Out" });
+    if (!list.length) return "";
+    const extra = Math.max(0, qs.length - 3) + Math.max(0, ko.length - 3);
+    const more = extra ? '<span class="ppf ppf-more">+' + extra + ' more listed</span>' : "";
+    const nOut = ko.length;
+    return '<div class="ppstrip-t"' + tcStyle(L, t) + '><div class="ppstrip-h">' + logo(t) + '<b>' + esc(t.name) + '</b>' + (nOut ? '<span class="pd-cnt">' + nOut + ' out</span>' : '<span class="pd-cnt clean">No one out</span>') + (list.length > 3 ? '<span class="ppstrip-sw">Swipe ›</span>' : '') + '</div>' +
+      '<div class="ppstrip">' + list.map((p, i) => ppFace(L, g, side, p).replace('class="ppf ', i % 3 === 0 ? 'class="ppf snap ' : 'class="ppf ')).join("") + more + '</div></div>';
+  }
+  function ppStatusOf(L, g, name) {
+    for (const sd of ["away", "home"]) for (const i of (g.injuries && g.injuries[sd]) || []) if (ppNorm(i.name) === ppNorm(name)) return i.status;
+    return null;
+  }
+  function ppPropsGrid(L, g, a) {
+    const pk = sortPropPicks(buildPropPicks(L).filter((r) => String(r.g.id) === String(g.id)));
+    if (!pk.length) return '<div class="ppg-h"><h3>Prop lines</h3></div><div class="note">No player prop lines are posted yet for this game. Sportsbooks usually post props a day or two before each game.</div>';
+    const tiles = pk.map((r) => {
+      const n = r.p.stars;
+      const st = ppStatusOf(L, g, r.log.name);
+      const q = st && !/^active$/i.test(st) ? ' · <span class="ppq">' + esc(st) + '</span>' : "";
+      const img = HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + '/players/full/' + esc(r.x.pid) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "";
+      return '<a class="plink ppt' + (n >= 3 ? " s3" : "") + '" href="#/' + L + '/props" data-player="' + esc(r.log.name) + '" data-pl="' + L + '">' +
+        '<span class="ppt-h"><span class="ppf-ph sm"><span class="ppf-in">' + esc(ppInitials(r.log.name)) + '</span>' + img + '</span><span class="ppt-n"><b>' + esc(r.log.name) + '</b><span>' + esc(r.tm.abbr) + (r.log.pos ? " · " + POS(r.log.pos) : "") + q + '</span></span></span>' +
+        '<span class="ppt-m">' + esc(r.x.label) + '</span>' +
+        '<span class="ppt-l">' + (r.p.side === "over" ? "Over " : "Under ") + esc(r.p.line) + '</span>' +
+        '<span class="ppt-p">We project <b>' + f1(r.p.proj) + '</b></span>' +
+        '<span class="ppt-f"><span class="stars">' + "★".repeat(n) + '<span class="off">' + "★".repeat(5 - n) + '</span></span><span>' + esc(RATING(r.p)) + '</span></span></a>';
+    }).join("");
+    return '<div class="ppg-h"><h3>Prop lines</h3><span>' + pk.length + ' line' + (pk.length === 1 ? "" : "s") + ' · strongest first · line, our projection, stars</span></div><div class="ppgrid">' + tiles + '</div><div class="ppg-more"><a href="#/' + L + '/game/' + g.id + '/props">Open the Props tab ›</a></div>';
+  }
+  function playersPropsSection(L, g, a) {
+    const depth = playerDepthPanel(L, g, a, true);
+    const strips = [ppStrip(L, g, a, "away"), ppStrip(L, g, a, "home")].filter(Boolean).join("");
+    return '<div class="ovsh" id="ov-players"><span class="ovn">03</span><h2>Players &amp; props</h2><span class="ovsub">Tap a face for props</span></div>' +
+      '<section class="panel mxp ppsec">' + depth + (strips ? '<div class="ppstrips">' + strips + '</div>' : "") + ppPropsGrid(L, g, a) + '</section>';
+  }
+  const ovJump = () => '<nav class="ovjump"><a href="javascript:void 0" data-ov="ov-pick"><i>01</i>Pick</a><a href="javascript:void 0" data-ov="ov-teams"><i>02</i>Teams</a><a href="javascript:void 0" data-ov="ov-players"><i>03</i>Players &amp; props</a></nav>';
+  const ovHead = (id, n, title, sub) => '<div class="ovsh" id="' + id + '"><span class="ovn">' + n + '</span><h2>' + title + '</h2>' + (sub ? '<span class="ovsub">' + sub + '</span>' : "") + '</div>';
   // v24.2: Player depth & lineups, styled as one set with Public betting and Trends.
   const pdRole = (r) => r && r.roleNote ? String(r.roleNote).replace(/^starting QB$/, "team's passing leader").replace(/^backup QB$/, "").replace(/^team leader \(.*\)$/, "team leader") : "";
   function pdTopLine(L, g, a, best) {
@@ -838,7 +1002,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   }
   // v24.3: "updated Wed 12/23 9:47 PM PT" from the source's injury timestamp
   const injUpd = (iso) => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; const tz = "America/Los_Angeles"; return "updated " + d.toLocaleDateString("en-US", { weekday: "short", timeZone: tz }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: tz }) + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }) + " PT"; };
-  function playerDepthPanel(L, g, a) {
+  function playerDepthPanel(L, g, a, compact) {
     const d = a && a.depth;
     if (!d || !d.available) return "";
     const best = bestPick(a);
@@ -889,6 +1053,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (!rows.length) rows.push('<div class="pd-row"><span class="pd-sign neutral">0</span><div class="pd-txt muted">No key absences reported.</div></div>');
       return '<div class="pd-team pdx-team"' + tcStyle(L, t) + '><div class="pd-th">' + logo(t) + '<b>' + esc(t.name) + '</b>' + ((sd.keyOut || []).length ? '<span class="pd-cnt">' + sd.keyOut.length + ' out</span>' : '<span class="pd-cnt clean">No one out</span>') + '</div>' + rows.join("") + '</div>';
     };
+    if (compact) return '<div class="ppdepth"><div class="pbx-h"><h3>Player depth &amp; lineups</h3><span>' + esc(depthSrcText(L, d)) + '</span></div>'
+      + '<div class="tg-story pdx-top' + topCls + '">' + esc(top) + '</div></div>';
     return '<section class="panel mxp pd-panel pdx-panel"><div class="pbx-h"><h3>Player depth &amp; lineups</h3><span>' + esc(depthSrcText(L, d)) + '</span></div>'
       + '<div class="tg-story pdx-top' + topCls + '">' + esc(top) + '</div>'
       + '<div class="pd-grid pdx-grid">' + renderTeam(d.away, a.ta) + renderTeam(d.home, a.th) + '</div></section>';
@@ -1501,6 +1667,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       ffWhyHtml(pickTxt, ffPropWhy(r, ffPropFacts(r)), p.cons || [], false) +
       (real ? '<div class="pvp ff-pvp"><div class="pv"><div class="pv-k">Our chance</div><div class="pv-v">' + pct(p.prob) + '</div></div><div class="pv-bar" title="Our chance compared with the chance the betting odds imply"><i style="width:' + (p.prob * 100).toFixed(1) + '%"></i><em style="left:' + (p.implied * 100).toFixed(1) + '%"></em></div><div class="pv right"><div class="pv-k">Needed to break even' + "" + '</div><div class="pv-v">' + pct(p.implied) + '</div></div></div>' : '') +
       '<p class="note">' + priceNote + ' Game logs: real, ' + r.h.season.n + ' games this season.</p>' +
+      (x.lastConfirmed && !isNaN(new Date(x.lastConfirmed)) ? '<p class="note muted line-checked">Line checked ' + pbTime(x.lastConfirmed) + '</p>' : '') +
       '<details class="more"><summary>Full factor breakdown</summary><div class="scroll">' + factorTable(p, "Same system as team picks: each factor has a weight and a signal, and together they set the stars. The price can then cap the stars. Data coverage " + pct(p.coverage) + ".") + '</div></details></div></details></article>';
   }
   function viewPropPicks() {
@@ -1968,13 +2135,24 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const rA = D.getRest(L, g, "away"), rH = D.getRest(L, g, "home");
       const bs = D.betSrc(L), atsRows = bs === "real" ? pair("ATS overall", rec(a.tbA.ats.overall), rec(a.tbH.ats.overall)) + pair("ATS home / road", rec(a.tbA.ats.home) + " / " + rec(a.tbA.ats.road), rec(a.tbH.ats.home) + " / " + rec(a.tbH.ats.road)) + pair("ATS as favorite / underdog", rec(a.tbA.ats.fav) + " / " + rec(a.tbA.ats.dog), rec(a.tbH.ats.fav) + " / " + rec(a.tbH.ats.dog)) + pair("Over-under-push", rec(a.tbA.ou.overall), rec(a.tbH.ou.overall)) : "";
       const restTxt = (r) => r ? r.days + (r.b2b ? " (B2B)" : "") : null;
-      h += '<div class="mx-top">' + mxAnswer(L, g, a) + mxSide(L, g, a) + "</div>";
-      if (g.state === "pre") h += playerDepthPanel(L, g, a);
-      if (g.state === "pre") h += publicBetsPanel(L, g, a);
-      if (g.state !== "post" && window.TrendsUI) h += window.TrendsUI.renderGamePanel(L, g, a, 3);
-      h += '<div class="two mx-two">' + formPanel(L, g, a.ta) + formPanel(L, g, a.th) + "</div>";
-      h += '<div class="two mx-two">' + trendSentences(L, g, a) + '<div class="mx-col">' + h2hPanel(L, g, a);
-      h += '</div></div>';
+      if (g.state === "pre") h += ovJump();
+      h += '<div class="mx-top" id="ov-pick">' + mxAnswer(L, g, a) + mxSide(L, g, a) + "</div>";
+      if (g.state === "pre") {
+        h += ovHead("ov-teams", "02", "Teams", "Form, trends and vs each other");
+        h += '<div class="two mx-two">' + formPanel(L, g, a.ta) + formPanel(L, g, a.th) + "</div>";
+        h += '<div class="two mx-two">' + trendSentences(L, g, a) + '<div class="mx-col">' + h2hPanel(L, g, a);
+        h += '</div></div>';
+        h += playersPropsSection(L, g, a);
+        h += publicBetsPanel(L, g, a);
+        if (window.TrendsUI) h += window.TrendsUI.renderGamePanel(L, g, a, 3);
+      } else {
+        if (g.state === "pre") h += playerDepthPanel(L, g, a);
+        if (g.state === "pre") h += publicBetsPanel(L, g, a);
+        if (g.state !== "post" && window.TrendsUI) h += window.TrendsUI.renderGamePanel(L, g, a, 3);
+        h += '<div class="two mx-two">' + formPanel(L, g, a.ta) + formPanel(L, g, a.th) + "</div>";
+        h += '<div class="two mx-two">' + trendSentences(L, g, a) + '<div class="mx-col">' + h2hPanel(L, g, a);
+        h += '</div></div>';
+      }
       const mxHead = '<thead><tr><th></th><th class="c">' + logo(a.ta) + esc(a.ta.abbr) + '</th><th class="c">' + logo(a.th) + esc(a.th.abbr) + '</th></tr></thead>';
       const mxGrp = (title, rows) => rows ? '<div class="mxrg"><div class="mxrg-t">' + title + '</div><div class="scroll"><table class="grid mxrec">' + mxHead + '<tbody>' + rows + '</tbody></table></div></div>' : '';
       h += '<details class="panel fold mxrecs"><summary><h3>Records, splits & team stats</h3></summary><div class="mxrgs">' +
@@ -2052,6 +2230,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return `<div class="subnav">${main.concat(more).map(link).join("")}</div>`; // v23.1: every game tab in one sideways-scrolling row (no "More" menu)
   }
   function bind() {
+    document.querySelectorAll("#app .ovjump a[data-ov]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); const t = document.getElementById(el.dataset.ov); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
     document.querySelectorAll("#app a.plink").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); window.App.showPlayer(el.dataset.pl, el.dataset.player); }));
     const segBind = (id, key) => { const el = document.getElementById(id); if (el) el.querySelectorAll("button").forEach((b) => b.onclick = () => { ui[key] = b.dataset.k; render(); }); };
     segBind("mktSeg", "market"); segBind("gvSeg", "gview");
