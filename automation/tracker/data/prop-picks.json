@@ -905,8 +905,50 @@
    "result": null,
    "units": null,
    "label": "Over 8.5 Pts + Reb + Ast"
+  },
+  "NBA|401910192|5095151|pts": {
+   "id": "NBA|401910192|5095151|pts",
+   "L": "NBA",
+   "gid": "401910192",
+   "date": "2026-12-27T01:00Z",
+   "localDate": "2026-12-26",
+   "away": "DET",
+   "home": "CHI",
+   "pid": "5095151",
+   "player": "Caleb Wilson",
+   "pos": "F",
+   "team": "CHI",
+   "opp": "DET",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 13.5,
+   "odds": -102,
+   "stars": 4,
+   "prob": 0.649,
+   "implied": 0.505,
+   "proj": 18.52,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    9,
+    10
+   ],
+   "dvp": {
+    "avg": 40.9,
+    "rank": 12,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-26T23:37:04.441Z",
+   "result": null,
+   "units": null,
+   "label": "Over 13.5 Points"
   }
  },
- "lastSnapshotAt": "2026-12-26T22:48:47.668Z",
- "lastGradeAt": "2026-12-26T22:48:45.338Z"
+ "lastSnapshotAt": "2026-12-26T23:37:04.471Z",
+ "lastGradeAt": "2026-12-26T23:37:04.801Z"
 }
