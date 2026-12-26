@@ -120,9 +120,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-25T21:18:29.599Z",
-   "result": null,
-   "units": null,
-   "label": "Under 44.5 Pts + Reb + Ast"
+   "result": "L",
+   "units": -1,
+   "label": "Under 44.5 Pts + Reb + Ast",
+   "actual": 50,
+   "gradedAt": "2026-12-26T06:58:17.210Z"
   },
   "NHL|401893004|5206628|ast": {
    "id": "NHL|401893004|5206628|ast",
@@ -207,6 +209,6 @@
    "gradedAt": "2026-12-26T03:49:52.497Z"
   }
  },
- "lastSnapshotAt": "2026-12-26T05:45:02.733Z",
- "lastGradeAt": "2026-12-26T05:45:03.111Z"
+ "lastSnapshotAt": "2026-12-26T06:58:16.934Z",
+ "lastGradeAt": "2026-12-26T06:58:17.210Z"
 }
