@@ -10,7 +10,7 @@
    "home": "NYJ",
    "team": "NYJ",
    "flaggedAt": "2026-12-24T09:05:37.167Z",
-   "lastSeenAt": "2026-12-26T07:57:42.282Z",
+   "lastSeenAt": "2026-12-26T08:47:49.204Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -23,6 +23,29 @@
    "openMlHome": 230,
    "mlAway": 124,
    "mlHome": -146
+  },
+  {
+   "key": "NHL|401892997|away",
+   "L": "NHL",
+   "gid": "401892997",
+   "date": "2026-12-27T00:00Z",
+   "away": "TOR",
+   "home": "MTL",
+   "team": "TOR",
+   "flaggedAt": "2026-12-26T08:47:49.210Z",
+   "lastSeenAt": "2026-12-26T08:47:49.210Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "away",
+   "betsPct": 10,
+   "moneyPct": 4,
+   "movedBy": "moneyline",
+   "openSpreadHome": -1.5,
+   "spreadHome": -1.5,
+   "openMlAway": 160,
+   "openMlHome": -192,
+   "mlAway": 154,
+   "mlHome": -185
   }
  ]
 }

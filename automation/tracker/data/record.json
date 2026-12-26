@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T07:57:43.077Z",
+  "generatedAt": "2026-12-26T08:47:49.741Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T07:57:42.290Z",
-  "lastGradeAt": "2026-12-26T07:57:43.049Z",
+  "lastSnapshotAt": "2026-12-26T08:47:49.213Z",
+  "lastGradeAt": "2026-12-26T08:47:49.712Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -13,9 +13,9 @@
   },
   "recommended": {
     "overall": {
-      "total": 53,
+      "total": 57,
       "graded": 51,
-      "pending": 2,
+      "pending": 6,
       "voided": 0,
       "w": 27,
       "l": 22,
@@ -33,9 +33,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 17,
+        "total": 21,
         "graded": 16,
-        "pending": 1,
+        "pending": 5,
         "voided": 0,
         "w": 7,
         "l": 7,
@@ -111,9 +111,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 12,
+        "total": 13,
         "graded": 12,
-        "pending": 0,
+        "pending": 1,
         "voided": 0,
         "w": 8,
         "l": 3,
@@ -130,9 +130,9 @@
         }
       },
       "moneyline": {
-        "total": 4,
+        "total": 5,
         "graded": 4,
-        "pending": 0,
+        "pending": 1,
         "voided": 0,
         "w": 2,
         "l": 1,
@@ -149,9 +149,9 @@
         }
       },
       "total": {
-        "total": 37,
+        "total": 39,
         "graded": 35,
-        "pending": 2,
+        "pending": 4,
         "voided": 0,
         "w": 17,
         "l": 18,
@@ -170,9 +170,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 8,
+        "total": 9,
         "graded": 7,
-        "pending": 1,
+        "pending": 2,
         "voided": 0,
         "w": 4,
         "l": 2,
@@ -189,9 +189,9 @@
         }
       },
       "4★": {
-        "total": 18,
+        "total": 21,
         "graded": 17,
-        "pending": 1,
+        "pending": 4,
         "voided": 0,
         "w": 8,
         "l": 8,
@@ -267,9 +267,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 26,
+        "total": 30,
         "graded": 24,
-        "pending": 2,
+        "pending": 6,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -345,9 +345,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 39,
+        "total": 43,
         "graded": 37,
-        "pending": 2,
+        "pending": 6,
         "voided": 0,
         "w": 21,
         "l": 15,
@@ -442,9 +442,9 @@
         }
       },
       "neutral": {
-        "total": 28,
+        "total": 31,
         "graded": 26,
-        "pending": 2,
+        "pending": 5,
         "voided": 0,
         "w": 14,
         "l": 11,
@@ -461,9 +461,9 @@
         }
       },
       "minus": {
-        "total": 9,
+        "total": 10,
         "graded": 9,
-        "pending": 0,
+        "pending": 1,
         "voided": 0,
         "w": 3,
         "l": 6,
@@ -482,9 +482,9 @@
     },
     "byPublicBets": {
       "plus": {
-        "total": 12,
+        "total": 14,
         "graded": 12,
-        "pending": 0,
+        "pending": 2,
         "voided": 0,
         "w": 4,
         "l": 8,
@@ -501,9 +501,9 @@
         }
       },
       "neutral": {
-        "total": 14,
+        "total": 16,
         "graded": 13,
-        "pending": 1,
+        "pending": 3,
         "voided": 0,
         "w": 8,
         "l": 4,
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 453,
+      "total": 480,
       "graded": 390,
-      "pending": 63,
+      "pending": 90,
       "voided": 0,
       "w": 217,
       "l": 171,
@@ -582,9 +582,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 65,
+        "total": 92,
         "graded": 59,
-        "pending": 6,
+        "pending": 33,
         "voided": 0,
         "w": 29,
         "l": 28,
@@ -660,9 +660,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 152,
+        "total": 161,
         "graded": 131,
-        "pending": 21,
+        "pending": 30,
         "voided": 0,
         "w": 73,
         "l": 57,
@@ -679,9 +679,9 @@
         }
       },
       "moneyline": {
-        "total": 152,
+        "total": 161,
         "graded": 131,
-        "pending": 21,
+        "pending": 30,
         "voided": 0,
         "w": 75,
         "l": 55,
@@ -698,9 +698,9 @@
         }
       },
       "total": {
-        "total": 149,
+        "total": 158,
         "graded": 128,
-        "pending": 21,
+        "pending": 30,
         "voided": 0,
         "w": 69,
         "l": 59,
@@ -719,9 +719,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 8,
+        "total": 9,
         "graded": 7,
-        "pending": 1,
+        "pending": 2,
         "voided": 0,
         "w": 4,
         "l": 2,
@@ -738,9 +738,9 @@
         }
       },
       "4★": {
-        "total": 18,
+        "total": 21,
         "graded": 17,
-        "pending": 1,
+        "pending": 4,
         "voided": 0,
         "w": 8,
         "l": 8,
@@ -757,9 +757,9 @@
         }
       },
       "3★": {
-        "total": 42,
+        "total": 45,
         "graded": 38,
-        "pending": 4,
+        "pending": 7,
         "voided": 0,
         "w": 22,
         "l": 16,
@@ -776,9 +776,9 @@
         }
       },
       "2★": {
-        "total": 205,
+        "total": 215,
         "graded": 172,
-        "pending": 33,
+        "pending": 43,
         "voided": 0,
         "w": 97,
         "l": 75,
@@ -795,9 +795,9 @@
         }
       },
       "1★": {
-        "total": 180,
+        "total": 190,
         "graded": 156,
-        "pending": 24,
+        "pending": 34,
         "voided": 0,
         "w": 86,
         "l": 70,
@@ -816,9 +816,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 26,
+        "total": 30,
         "graded": 24,
-        "pending": 2,
+        "pending": 6,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -835,9 +835,9 @@
         }
       },
       "Solid": {
-        "total": 42,
+        "total": 45,
         "graded": 38,
-        "pending": 4,
+        "pending": 7,
         "voided": 0,
         "w": 22,
         "l": 16,
@@ -854,9 +854,9 @@
         }
       },
       "Lean": {
-        "total": 91,
+        "total": 98,
         "graded": 79,
-        "pending": 12,
+        "pending": 19,
         "voided": 0,
         "w": 37,
         "l": 42,
@@ -873,9 +873,9 @@
         }
       },
       "No value": {
-        "total": 294,
+        "total": 307,
         "graded": 249,
-        "pending": 45,
+        "pending": 58,
         "voided": 0,
         "w": 146,
         "l": 103,
@@ -894,9 +894,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 82,
+        "total": 92,
         "graded": 74,
-        "pending": 8,
+        "pending": 18,
         "voided": 0,
         "w": 37,
         "l": 36,
@@ -913,9 +913,9 @@
         }
       },
       "Some value": {
-        "total": 46,
+        "total": 47,
         "graded": 40,
-        "pending": 6,
+        "pending": 7,
         "voided": 0,
         "w": 18,
         "l": 21,
@@ -932,9 +932,9 @@
         }
       },
       "Fair price": {
-        "total": 31,
+        "total": 34,
         "graded": 27,
-        "pending": 4,
+        "pending": 7,
         "voided": 0,
         "w": 16,
         "l": 11,
@@ -951,9 +951,9 @@
         }
       },
       "No value": {
-        "total": 294,
+        "total": 307,
         "graded": 249,
-        "pending": 45,
+        "pending": 58,
         "voided": 0,
         "w": 146,
         "l": 103,
@@ -972,9 +972,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 94,
+        "total": 98,
         "graded": 73,
-        "pending": 21,
+        "pending": 25,
         "voided": 0,
         "w": 44,
         "l": 29,
@@ -991,9 +991,9 @@
         }
       },
       "neutral": {
-        "total": 179,
+        "total": 197,
         "graded": 153,
-        "pending": 26,
+        "pending": 44,
         "voided": 0,
         "w": 84,
         "l": 68,
@@ -1010,9 +1010,9 @@
         }
       },
       "minus": {
-        "total": 102,
+        "total": 107,
         "graded": 86,
-        "pending": 16,
+        "pending": 21,
         "voided": 0,
         "w": 43,
         "l": 43,
@@ -1031,9 +1031,9 @@
     },
     "byPublicBets": {
       "plus": {
-        "total": 46,
+        "total": 53,
         "graded": 36,
-        "pending": 10,
+        "pending": 17,
         "voided": 0,
         "w": 13,
         "l": 23,
@@ -1050,9 +1050,9 @@
         }
       },
       "neutral": {
-        "total": 118,
+        "total": 134,
         "graded": 94,
-        "pending": 24,
+        "pending": 40,
         "voided": 0,
         "w": 58,
         "l": 35,
@@ -1069,9 +1069,9 @@
         }
       },
       "minus": {
-        "total": 23,
+        "total": 27,
         "graded": 15,
-        "pending": 8,
+        "pending": 12,
         "voided": 0,
         "w": 5,
         "l": 10,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 453,
+    "flagged": 480,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -1308,9 +1308,9 @@
   },
   "bestPicksOnly": {
     "overall": {
-      "total": 150,
+      "total": 159,
       "graded": 129,
-      "pending": 21,
+      "pending": 30,
       "voided": 0,
       "w": 73,
       "l": 54,
@@ -1328,9 +1328,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 22,
+        "total": 31,
         "graded": 20,
-        "pending": 2,
+        "pending": 11,
         "voided": 0,
         "w": 8,
         "l": 10,
@@ -1406,9 +1406,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 36,
+        "total": 39,
         "graded": 32,
-        "pending": 4,
+        "pending": 7,
         "voided": 0,
         "w": 21,
         "l": 10,
@@ -1444,9 +1444,9 @@
         }
       },
       "total": {
-        "total": 75,
+        "total": 81,
         "graded": 65,
-        "pending": 10,
+        "pending": 16,
         "voided": 0,
         "w": 32,
         "l": 33,
@@ -1465,9 +1465,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 7,
+        "total": 8,
         "graded": 6,
-        "pending": 1,
+        "pending": 2,
         "voided": 0,
         "w": 4,
         "l": 1,
@@ -1484,9 +1484,9 @@
         }
       },
       "4★": {
-        "total": 17,
+        "total": 19,
         "graded": 16,
-        "pending": 1,
+        "pending": 3,
         "voided": 0,
         "w": 8,
         "l": 7,
@@ -1503,9 +1503,9 @@
         }
       },
       "3★": {
-        "total": 36,
+        "total": 38,
         "graded": 32,
-        "pending": 4,
+        "pending": 6,
         "voided": 0,
         "w": 20,
         "l": 12,
@@ -1522,9 +1522,9 @@
         }
       },
       "2★": {
-        "total": 69,
+        "total": 72,
         "graded": 56,
-        "pending": 13,
+        "pending": 16,
         "voided": 0,
         "w": 31,
         "l": 25,
@@ -1541,9 +1541,9 @@
         }
       },
       "1★": {
-        "total": 21,
+        "total": 22,
         "graded": 19,
-        "pending": 2,
+        "pending": 3,
         "voided": 0,
         "w": 10,
         "l": 9,
@@ -1562,9 +1562,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 24,
+        "total": 27,
         "graded": 22,
-        "pending": 2,
+        "pending": 5,
         "voided": 0,
         "w": 12,
         "l": 8,
@@ -1581,9 +1581,9 @@
         }
       },
       "Solid": {
-        "total": 36,
+        "total": 38,
         "graded": 32,
-        "pending": 4,
+        "pending": 6,
         "voided": 0,
         "w": 20,
         "l": 12,
@@ -1600,9 +1600,9 @@
         }
       },
       "Lean": {
-        "total": 44,
+        "total": 47,
         "graded": 36,
-        "pending": 8,
+        "pending": 11,
         "voided": 0,
         "w": 18,
         "l": 18,
@@ -1619,9 +1619,9 @@
         }
       },
       "No value": {
-        "total": 46,
+        "total": 47,
         "graded": 39,
-        "pending": 7,
+        "pending": 8,
         "voided": 0,
         "w": 23,
         "l": 16,
@@ -1640,9 +1640,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 57,
+        "total": 63,
         "graded": 50,
-        "pending": 7,
+        "pending": 13,
         "voided": 0,
         "w": 29,
         "l": 20,
@@ -1659,9 +1659,9 @@
         }
       },
       "Some value": {
-        "total": 28,
+        "total": 29,
         "graded": 23,
-        "pending": 5,
+        "pending": 6,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -1678,9 +1678,9 @@
         }
       },
       "Fair price": {
-        "total": 19,
+        "total": 20,
         "graded": 17,
-        "pending": 2,
+        "pending": 3,
         "voided": 0,
         "w": 9,
         "l": 8,
@@ -1697,9 +1697,9 @@
         }
       },
       "No value": {
-        "total": 46,
+        "total": 47,
         "graded": 39,
-        "pending": 7,
+        "pending": 8,
         "voided": 0,
         "w": 23,
         "l": 16,
@@ -1737,9 +1737,9 @@
         }
       },
       "neutral": {
-        "total": 63,
+        "total": 69,
         "graded": 53,
-        "pending": 10,
+        "pending": 16,
         "voided": 0,
         "w": 28,
         "l": 24,
@@ -1756,9 +1756,9 @@
         }
       },
       "minus": {
-        "total": 30,
+        "total": 33,
         "graded": 26,
-        "pending": 4,
+        "pending": 7,
         "voided": 0,
         "w": 13,
         "l": 13,
@@ -1777,9 +1777,9 @@
     },
     "byPublicBets": {
       "plus": {
-        "total": 18,
+        "total": 22,
         "graded": 13,
-        "pending": 5,
+        "pending": 9,
         "voided": 0,
         "w": 4,
         "l": 9,
@@ -1796,9 +1796,9 @@
         }
       },
       "neutral": {
-        "total": 38,
+        "total": 42,
         "graded": 31,
-        "pending": 7,
+        "pending": 11,
         "voided": 0,
         "w": 18,
         "l": 12,
@@ -1815,9 +1815,9 @@
         }
       },
       "minus": {
-        "total": 3,
+        "total": 4,
         "graded": 2,
-        "pending": 1,
+        "pending": 2,
         "voided": 0,
         "w": 1,
         "l": 1,
@@ -1856,6 +1856,3779 @@
     }
   },
   "picks": [
+    {
+      "id": "NFL|401873154|moneyline",
+      "L": "NFL",
+      "gid": "401873154",
+      "date": "2026-12-28T01:20Z",
+      "localDate": "2026-12-27",
+      "away": "JAX",
+      "home": "DAL",
+      "awayName": "Jacksonville Jaguars",
+      "homeName": "Dallas Cowboys",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -212,
+      "provider": "Draft Kings",
+      "label": "JAX ML",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.11,
+        "summary": "Player depth is roughly even between JAX and DAL.",
+        "note": "Player depth is balanced between JAX and DAL.",
+        "awayFactors": [
+          "Zach Durfee (DE) — Injured Reserve (Oblique)",
+          "LeQuint Allen Jr. (RB) — Out (Shoulder)",
+          "Cole Van Lanen (OT) — Injured Reserve (Ankle)"
+        ],
+        "homeFactors": [
+          "Camden Brown (WR) — Out (Collarbone)",
+          "Tyler Goodson (RB) — Injured Reserve (Knee - ACL + MCL)",
+          "DaRon Bland (CB) — Injured Reserve (Ankle)",
+          "+1 more DAL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 83,
+        "moneyPct": 75,
+        "sides": {
+          "home": {
+            "bets": 17,
+            "money": 25,
+            "odds": "+177"
+          },
+          "away": {
+            "bets": 83,
+            "money": 75,
+            "odds": "-212"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 83% of bets and 75% of money on JAX.",
+        "note": "Public betting is not clearly for or against this pick: 83% of bets and 75% of money on JAX."
+      },
+      "leanStars": 5,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 76,
+      "score": 0.51551,
+      "prob": 0.6024,
+      "modelProb": 0.5508,
+      "implied": 0.6795,
+      "ev": -0.1135,
+      "coverage": 1,
+      "proj": {
+        "away": 27.74,
+        "home": 23.36,
+        "margin": -4.38,
+        "total": 51.1
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -212,
+        "at": "2026-12-26T08:47:48.443Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.443Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.508,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T21:25Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873154|spread",
+      "L": "NFL",
+      "gid": "401873154",
+      "date": "2026-12-28T01:20Z",
+      "localDate": "2026-12-27",
+      "away": "JAX",
+      "home": "DAL",
+      "awayName": "Jacksonville Jaguars",
+      "homeName": "Dallas Cowboys",
+      "market": "spread",
+      "side": "away",
+      "line": -3.5,
+      "odds": -114,
+      "provider": "Draft Kings",
+      "label": "JAX -3.5",
+      "baseStars": 4,
+      "stars": 3,
+      "starsBeforeValueCap": 4,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 4,
+        "finalStars": 4,
+        "alignedScore": 0.11,
+        "summary": "Player depth is roughly even between JAX and DAL.",
+        "note": "Player depth is balanced between JAX and DAL.",
+        "awayFactors": [
+          "Zach Durfee (DE) — Injured Reserve (Oblique)",
+          "LeQuint Allen Jr. (RB) — Out (Shoulder)",
+          "Cole Van Lanen (OT) — Injured Reserve (Ankle)"
+        ],
+        "homeFactors": [
+          "Camden Brown (WR) — Out (Collarbone)",
+          "Tyler Goodson (RB) — Injured Reserve (Knee - ACL + MCL)",
+          "DaRon Bland (CB) — Injured Reserve (Ankle)",
+          "+1 more DAL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 4,
+        "betsPct": 74,
+        "moneyPct": 84,
+        "sides": {
+          "away": {
+            "bets": 74,
+            "money": 84,
+            "odds": "-114",
+            "line": -3.5
+          },
+          "home": {
+            "bets": 26,
+            "money": 16,
+            "odds": "-105",
+            "line": 3.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "more of the money than of the bets is on JAX -3.5: 84% of the money vs 74% of the bets",
+        "note": "Public betting is on our side: more of the money than of the bets is on JAX -3.5: 84% of the money vs 74% of the bets."
+      },
+      "leanStars": 4,
+      "valueCap": 4,
+      "rating": "Solid",
+      "verdict": "Some value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 69,
+      "score": 0.38962,
+      "prob": 0.5493,
+      "modelProb": 0.5104,
+      "implied": 0.5327,
+      "ev": 0.0312,
+      "coverage": 1,
+      "proj": {
+        "away": 27.74,
+        "home": 23.36,
+        "margin": -4.38,
+        "total": 51.1
+      },
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "atsTrend",
+          "l": "ATS record (season)"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        }
+      ],
+      "first": {
+        "line": -3.5,
+        "odds": -114,
+        "at": "2026-12-26T08:47:48.386Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.386Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": 0.104,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T21:25Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873154|total",
+      "L": "NFL",
+      "gid": "401873154",
+      "date": "2026-12-28T01:20Z",
+      "localDate": "2026-12-27",
+      "away": "JAX",
+      "home": "DAL",
+      "awayName": "Jacksonville Jaguars",
+      "homeName": "Dallas Cowboys",
+      "market": "total",
+      "side": "under",
+      "line": 55.5,
+      "odds": -118,
+      "provider": "Draft Kings",
+      "label": "Under 55.5",
+      "baseStars": 3,
+      "stars": 3,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 3,
+        "finalStars": 3,
+        "alignedScore": 0,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Zach Durfee (DE) — Injured Reserve (Oblique)",
+          "LeQuint Allen Jr. (RB) — Out (Shoulder)",
+          "Cole Van Lanen (OT) — Injured Reserve (Ankle)"
+        ],
+        "homeFactors": [
+          "Camden Brown (WR) — Out (Collarbone)",
+          "Tyler Goodson (RB) — Injured Reserve (Knee - ACL + MCL)",
+          "DaRon Bland (CB) — Injured Reserve (Ankle)",
+          "+1 more DAL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "minus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 3,
+        "betsPct": 27,
+        "moneyPct": 11,
+        "sides": {
+          "over": {
+            "bets": 73,
+            "money": 89,
+            "odds": "-102",
+            "line": 55.5
+          },
+          "under": {
+            "bets": 27,
+            "money": 11,
+            "odds": "-118",
+            "line": 55.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "the public is clearly against Under 55.5: only 27% of bets and 11% of money are on it",
+        "note": "Public betting is against our side: the public is clearly against Under 55.5: only 27% of bets and 11% of money are on it."
+      },
+      "leanStars": 3,
+      "valueCap": 5,
+      "rating": "Solid",
+      "verdict": "Good value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 63,
+      "score": 0.25217,
+      "prob": 0.5902,
+      "modelProb": 0.565,
+      "implied": 0.5413,
+      "ev": 0.0903,
+      "coverage": 1,
+      "proj": {
+        "away": 27.74,
+        "home": 23.36,
+        "margin": -4.38,
+        "total": 51.1
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": 55.5,
+        "odds": -118,
+        "at": "2026-12-26T08:47:48.443Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.443Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.65,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T21:25Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873153|moneyline",
+      "L": "NFL",
+      "gid": "401873153",
+      "date": "2026-12-27T21:25Z",
+      "localDate": "2026-12-27",
+      "away": "SF",
+      "home": "KC",
+      "awayName": "San Francisco 49ers",
+      "homeName": "Kansas City Chiefs",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -157,
+      "provider": "Draft Kings",
+      "label": "SF ML",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0,
+        "summary": "Player depth is roughly even between SF and KC.",
+        "note": "Player depth is balanced between SF and KC.",
+        "awayFactors": [
+          "Dominick Puni (G) — Out (Knee)",
+          "Deommodore Lenoir (CB) — Out (Knee - MCL)",
+          "Deebo Samuel Sr. (WR) — Out (Shoulder)",
+          "+1 more SF out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Omarr Norman-Lott (DT) — Out (Knee)",
+          "Felix Anudike-Uzomah (DE) — Out (Elbow)",
+          "Melvin Smith Jr. (CB) — Injured Reserve (Hand)",
+          "+1 more KC out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 81,
+        "moneyPct": 64,
+        "sides": {
+          "home": {
+            "bets": 19,
+            "money": 36,
+            "odds": "+132"
+          },
+          "away": {
+            "bets": 81,
+            "money": 64,
+            "odds": "-157"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 81% of bets and 64% of money on SF.",
+        "note": "Public betting is not clearly for or against this pick: 81% of bets and 64% of money on SF."
+      },
+      "leanStars": 4,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 67,
+      "score": 0.33329000000000003,
+      "prob": 0.5408,
+      "modelProb": 0.5074,
+      "implied": 0.6109,
+      "ev": -0.1148,
+      "coverage": 1,
+      "proj": {
+        "away": 23.49,
+        "home": 22.86,
+        "margin": -0.63,
+        "total": 46.35
+      },
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "rest",
+          "l": "Rest advantage"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -157,
+        "at": "2026-12-26T08:47:48.386Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.386Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.074,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 6,
+        "restAway": 10,
+        "restPicked": 10,
+        "restOpp": 6,
+        "restAdv": 4,
+        "prevGameHome": "2026-12-22T01:15Z",
+        "prevGameAway": "2026-12-18T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873153|spread",
+      "L": "NFL",
+      "gid": "401873153",
+      "date": "2026-12-27T21:25Z",
+      "localDate": "2026-12-27",
+      "away": "SF",
+      "home": "KC",
+      "awayName": "San Francisco 49ers",
+      "homeName": "Kansas City Chiefs",
+      "market": "spread",
+      "side": "away",
+      "line": -2.5,
+      "odds": -116,
+      "provider": "Draft Kings",
+      "label": "SF -2.5",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0,
+        "summary": "Player depth is roughly even between SF and KC.",
+        "note": "Player depth is balanced between SF and KC.",
+        "awayFactors": [
+          "Dominick Puni (G) — Out (Knee)",
+          "Deommodore Lenoir (CB) — Out (Knee - MCL)",
+          "Deebo Samuel Sr. (WR) — Out (Shoulder)",
+          "+1 more SF out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Omarr Norman-Lott (DT) — Out (Knee)",
+          "Felix Anudike-Uzomah (DE) — Out (Elbow)",
+          "Melvin Smith Jr. (CB) — Injured Reserve (Hand)",
+          "+1 more KC out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 81,
+        "moneyPct": 79,
+        "sides": {
+          "away": {
+            "bets": 81,
+            "money": 79,
+            "odds": "-116",
+            "line": -2.5
+          },
+          "home": {
+            "bets": 19,
+            "money": 21,
+            "odds": "-103",
+            "line": 2.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 81% of bets and 79% of money on SF -2.5.",
+        "note": "Public betting is not clearly for or against this pick: 81% of bets and 79% of money on SF -2.5."
+      },
+      "leanStars": 3,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 64,
+      "score": 0.28570999999999996,
+      "prob": 0.5065,
+      "modelProb": 0.478,
+      "implied": 0.537,
+      "ev": -0.0568,
+      "coverage": 1,
+      "proj": {
+        "away": 23.49,
+        "home": 22.86,
+        "margin": -0.63,
+        "total": 46.35
+      },
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "atsTrend",
+          "l": "ATS record (season)"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "rest",
+          "l": "Rest advantage"
+        },
+        {
+          "k": "keyNumber",
+          "l": "Key number"
+        }
+      ],
+      "first": {
+        "line": -2.5,
+        "odds": -116,
+        "at": "2026-12-26T08:47:48.341Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.341Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); our projected score does not agree with the pick (modelEdge -0.22)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": -0.22,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 6,
+        "restAway": 10,
+        "restPicked": 10,
+        "restOpp": 6,
+        "restAdv": 4,
+        "prevGameHome": "2026-12-22T01:15Z",
+        "prevGameAway": "2026-12-18T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873153|total",
+      "L": "NFL",
+      "gid": "401873153",
+      "date": "2026-12-27T21:25Z",
+      "localDate": "2026-12-27",
+      "away": "SF",
+      "home": "KC",
+      "awayName": "San Francisco 49ers",
+      "homeName": "Kansas City Chiefs",
+      "market": "total",
+      "side": "under",
+      "line": 46.5,
+      "odds": -101,
+      "provider": "Draft Kings",
+      "label": "Under 46.5",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Dominick Puni (G) — Out (Knee)",
+          "Deommodore Lenoir (CB) — Out (Knee - MCL)",
+          "Deebo Samuel Sr. (WR) — Out (Shoulder)",
+          "+1 more SF out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Omarr Norman-Lott (DT) — Out (Knee)",
+          "Felix Anudike-Uzomah (DE) — Out (Elbow)",
+          "Melvin Smith Jr. (CB) — Injured Reserve (Hand)",
+          "+1 more KC out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "minus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 20,
+        "moneyPct": 9,
+        "sides": {
+          "over": {
+            "bets": 80,
+            "money": 91,
+            "odds": "-119",
+            "line": 46.5
+          },
+          "under": {
+            "bets": 20,
+            "money": 9,
+            "odds": "-101",
+            "line": 46.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "the public is clearly against Under 46.5: only 20% of bets and 9% of money are on it",
+        "note": "Public betting is against our side: the public is clearly against Under 46.5: only 20% of bets and 9% of money are on it."
+      },
+      "leanStars": 1,
+      "valueCap": 3,
+      "rating": "Lean",
+      "verdict": "Fair price",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 51,
+      "score": 0.013810000000000001,
+      "prob": 0.5036,
+      "modelProb": 0.5022,
+      "implied": 0.5025,
+      "ev": 0.0022,
+      "coverage": 1,
+      "proj": {
+        "away": 23.49,
+        "home": 22.86,
+        "margin": -0.63,
+        "total": 46.35
+      },
+      "reasons": [
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": 46.5,
+        "odds": -101,
+        "at": "2026-12-26T08:47:48.386Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.386Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.022,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 6,
+        "restAway": 10,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-22T01:15Z",
+        "prevGameAway": "2026-12-18T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873152|moneyline",
+      "L": "NFL",
+      "gid": "401873152",
+      "date": "2026-12-27T21:05Z",
+      "localDate": "2026-12-27",
+      "away": "TEN",
+      "home": "LV",
+      "awayName": "Tennessee Titans",
+      "homeName": "Las Vegas Raiders",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -157,
+      "provider": "Draft Kings",
+      "label": "LV ML",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.26,
+        "summary": "Player depth favors LV: TEN is missing Carnell Tate (Out).",
+        "note": "Player depth agrees (Player depth favors LV: TEN is missing Carnell Tate (Out).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Carnell Tate (WR) — Out — team leader (59 REC, 932 YDS, 4 TD rec yds)",
+          "Truman Jones (DE) — Out (Hamstring)",
+          "John Franklin-Myers (DE) — Out (Concussion)",
+          "+2 more TEN out — 5 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Jeremy Chinn (S) — Out (Back)",
+          "Michael Mayer (TE) — Out (Knee)",
+          "Jackson Powers-Johnson (G) — Injured Reserve (Achilles)",
+          "+1 more LV out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 68,
+        "moneyPct": 60,
+        "sides": {
+          "home": {
+            "bets": 68,
+            "money": 60,
+            "odds": "-157"
+          },
+          "away": {
+            "bets": 32,
+            "money": 40,
+            "odds": "+132"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 68% of bets and 60% of money on LV.",
+        "note": "Public betting is not clearly for or against this pick: 68% of bets and 60% of money on LV."
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 54,
+      "score": 0.08515,
+      "prob": 0.5384,
+      "modelProb": 0.5299,
+      "implied": 0.6109,
+      "ev": -0.1186,
+      "coverage": 1,
+      "proj": {
+        "away": 23.99,
+        "home": 26.54,
+        "margin": 2.55,
+        "total": 50.54
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -157,
+        "at": "2026-12-26T08:47:48.341Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.341Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "home",
+        "modelEdge": 0.299,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T21:25Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873152|spread",
+      "L": "NFL",
+      "gid": "401873152",
+      "date": "2026-12-27T21:05Z",
+      "localDate": "2026-12-27",
+      "away": "TEN",
+      "home": "LV",
+      "awayName": "Tennessee Titans",
+      "homeName": "Las Vegas Raiders",
+      "market": "spread",
+      "side": "away",
+      "line": 3,
+      "odds": -114,
+      "provider": "Draft Kings",
+      "label": "TEN +3",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": -0.25,
+        "summary": "Player depth favors LV: TEN is missing Carnell Tate (Out).",
+        "note": "Caution: Player depth favors LV: TEN is missing Carnell Tate (Out).",
+        "awayFactors": [
+          "Carnell Tate (WR) — Out — team leader (59 REC, 932 YDS, 4 TD rec yds)",
+          "Truman Jones (DE) — Out (Hamstring)",
+          "John Franklin-Myers (DE) — Out (Concussion)",
+          "+2 more TEN out — 5 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Jeremy Chinn (S) — Out (Back)",
+          "Michael Mayer (TE) — Out (Knee)",
+          "Jackson Powers-Johnson (G) — Injured Reserve (Achilles)",
+          "+1 more LV out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 39,
+        "moneyPct": 29,
+        "sides": {
+          "home": {
+            "bets": 61,
+            "money": 71,
+            "odds": "-105",
+            "line": -3
+          },
+          "away": {
+            "bets": 39,
+            "money": 29,
+            "odds": "-114",
+            "line": 3
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 39% of bets and 29% of money on TEN +3.",
+        "note": "Public betting is not clearly for or against this pick: 39% of bets and 29% of money on TEN +3."
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 51,
+      "score": 0.01038,
+      "prob": 0.5064,
+      "modelProb": 0.5054,
+      "implied": 0.5327,
+      "ev": -0.0494,
+      "coverage": 1,
+      "proj": {
+        "away": 23.99,
+        "home": 26.54,
+        "margin": 2.55,
+        "total": 50.54
+      },
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        }
+      ],
+      "first": {
+        "line": 3,
+        "odds": -114,
+        "at": "2026-12-26T08:47:48.289Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.289Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Player depth favors LV: TEN is missing Carnell Tate (Out).); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": 0.054,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T21:25Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873152|total",
+      "L": "NFL",
+      "gid": "401873152",
+      "date": "2026-12-27T21:05Z",
+      "localDate": "2026-12-27",
+      "away": "TEN",
+      "home": "LV",
+      "awayName": "Tennessee Titans",
+      "homeName": "Las Vegas Raiders",
+      "market": "total",
+      "side": "over",
+      "line": 51.5,
+      "odds": -118,
+      "provider": "Draft Kings",
+      "label": "Over 51.5",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": -0.13,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Carnell Tate (WR) — Out — team leader (59 REC, 932 YDS, 4 TD rec yds)",
+          "Truman Jones (DE) — Out (Hamstring)",
+          "John Franklin-Myers (DE) — Out (Concussion)",
+          "+2 more TEN out — 5 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Jeremy Chinn (S) — Out (Back)",
+          "Michael Mayer (TE) — Out (Knee)",
+          "Jackson Powers-Johnson (G) — Injured Reserve (Achilles)",
+          "+1 more LV out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 63,
+        "moneyPct": 88,
+        "sides": {
+          "over": {
+            "bets": 63,
+            "money": 88,
+            "odds": "-118",
+            "line": 51.5
+          },
+          "under": {
+            "bets": 37,
+            "money": 12,
+            "odds": "-102",
+            "line": 51.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "more of the money than of the bets is on Over 51.5: 88% of the money vs 63% of the bets",
+        "note": "Public betting is on our side: more of the money than of the bets is on Over 51.5: 88% of the money vs 63% of the bets."
+      },
+      "leanStars": 2,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": true,
+      "conf": 56,
+      "score": 0.11419,
+      "prob": 0.4968,
+      "modelProb": 0.4854,
+      "implied": 0.5413,
+      "ev": -0.0822,
+      "coverage": 1,
+      "proj": {
+        "away": 23.99,
+        "home": 26.54,
+        "margin": 2.55,
+        "total": 50.54
+      },
+      "reasons": [
+        {
+          "k": "ouTrend",
+          "l": "O/U record"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": 51.5,
+        "odds": -118,
+        "at": "2026-12-26T08:47:48.341Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.341Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "over",
+        "modelEdge": -0.146,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T21:25Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873144|moneyline",
+      "L": "NFL",
+      "gid": "401873144",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CAR",
+      "home": "PIT",
+      "awayName": "Carolina Panthers",
+      "homeName": "Pittsburgh Steelers",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -150,
+      "provider": "Draft Kings",
+      "label": "CAR ML",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": -0.09,
+        "summary": "Player depth is roughly even between CAR and PIT.",
+        "note": "Player depth is balanced between CAR and PIT.",
+        "awayFactors": [
+          "Patrick Jones II (LB) — Out (Ankle)",
+          "Ikem Ekwonu (OT) — Out (Knee)",
+          "Jaycee Horn (CB) — Injured Reserve (Quadriceps)",
+          "+1 more CAR out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Sean Murphy-Bunting (CB) — Out (Quadriceps)",
+          "Donte Kent (CB) — Out (Knee - ACL)",
+          "Mason McCormick (G) — Injured Reserve (Ankle)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 83,
+        "moneyPct": 91,
+        "sides": {
+          "home": {
+            "bets": 17,
+            "money": 9,
+            "odds": "+126"
+          },
+          "away": {
+            "bets": 83,
+            "money": 91,
+            "odds": "-150"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 83% of bets and 91% of money on CAR.",
+        "note": "Public betting is not clearly for or against this pick: 83% of bets and 91% of money on CAR."
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 51,
+      "score": 0.01662,
+      "prob": 0.4882,
+      "modelProb": 0.4866,
+      "implied": 0.6,
+      "ev": -0.1863,
+      "coverage": 1,
+      "proj": {
+        "away": 23.06,
+        "home": 24.2,
+        "margin": 1.14,
+        "total": 47.26
+      },
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -150,
+        "at": "2026-12-26T08:47:48.234Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.234Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); our projected score does not agree with the pick (modelEdge -0.134); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": -0.134,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873144|spread",
+      "L": "NFL",
+      "gid": "401873144",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CAR",
+      "home": "PIT",
+      "awayName": "Carolina Panthers",
+      "homeName": "Pittsburgh Steelers",
+      "market": "spread",
+      "side": "home",
+      "line": 2.5,
+      "odds": -101,
+      "provider": "Draft Kings",
+      "label": "PIT +2.5",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.09,
+        "summary": "Player depth is roughly even between CAR and PIT.",
+        "note": "Player depth is balanced between CAR and PIT.",
+        "awayFactors": [
+          "Patrick Jones II (LB) — Out (Ankle)",
+          "Ikem Ekwonu (OT) — Out (Knee)",
+          "Jaycee Horn (CB) — Injured Reserve (Quadriceps)",
+          "+1 more CAR out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Sean Murphy-Bunting (CB) — Out (Quadriceps)",
+          "Donte Kent (CB) — Out (Knee - ACL)",
+          "Mason McCormick (G) — Injured Reserve (Ankle)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "minus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 20,
+        "moneyPct": 13,
+        "sides": {
+          "away": {
+            "bets": 80,
+            "money": 87,
+            "odds": "-118",
+            "line": -2.5
+          },
+          "home": {
+            "bets": 20,
+            "money": 13,
+            "odds": "-101",
+            "line": 2.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "the public is clearly against PIT +2.5: only 20% of bets and 13% of money are on it",
+        "note": "Public betting is against our side: the public is clearly against PIT +2.5: only 20% of bets and 13% of money are on it."
+      },
+      "leanStars": 1,
+      "valueCap": 5,
+      "rating": "Lean",
+      "verdict": "Good value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 54,
+      "score": 0.07975,
+      "prob": 0.5505,
+      "modelProb": 0.5425,
+      "implied": 0.5025,
+      "ev": 0.0955,
+      "coverage": 1,
+      "proj": {
+        "away": 23.06,
+        "home": 24.2,
+        "margin": 1.14,
+        "total": 47.26
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "atsTrend",
+          "l": "ATS record (season)"
+        }
+      ],
+      "first": {
+        "line": 2.5,
+        "odds": -101,
+        "at": "2026-12-26T08:47:48.183Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.183Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": 0.425,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873144|total",
+      "L": "NFL",
+      "gid": "401873144",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CAR",
+      "home": "PIT",
+      "awayName": "Carolina Panthers",
+      "homeName": "Pittsburgh Steelers",
+      "market": "total",
+      "side": "over",
+      "line": 42.5,
+      "odds": -119,
+      "provider": "Draft Kings",
+      "label": "Over 42.5",
+      "baseStars": 4,
+      "stars": 4,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 4,
+        "finalStars": 4,
+        "alignedScore": 0,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Patrick Jones II (LB) — Out (Ankle)",
+          "Ikem Ekwonu (OT) — Out (Knee)",
+          "Jaycee Horn (CB) — Injured Reserve (Quadriceps)",
+          "+1 more CAR out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Sean Murphy-Bunting (CB) — Out (Quadriceps)",
+          "Donte Kent (CB) — Out (Knee - ACL)",
+          "Mason McCormick (G) — Injured Reserve (Ankle)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 4,
+        "betsPct": 68,
+        "moneyPct": 92,
+        "sides": {
+          "over": {
+            "bets": 68,
+            "money": 92,
+            "odds": "-119",
+            "line": 42.5
+          },
+          "under": {
+            "bets": 32,
+            "money": 8,
+            "odds": "-101",
+            "line": 42.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "more of the money than of the bets is on Over 42.5: 92% of the money vs 68% of the bets",
+        "note": "Public betting is on our side: more of the money than of the bets is on Over 42.5: 92% of the money vs 68% of the bets."
+      },
+      "leanStars": 4,
+      "valueCap": 5,
+      "rating": "Strong",
+      "verdict": "Good value",
+      "recommended": true,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 71,
+      "score": 0.4205,
+      "prob": 0.6119,
+      "modelProb": 0.5699,
+      "implied": 0.5434,
+      "ev": 0.1262,
+      "coverage": 1,
+      "proj": {
+        "away": 23.06,
+        "home": 24.2,
+        "margin": 1.14,
+        "total": 47.26
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": 42.5,
+        "odds": -119,
+        "at": "2026-12-26T08:47:48.234Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.234Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "4-star pick without a player-depth plus; totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": true,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 0.699,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873146|moneyline",
+      "L": "NFL",
+      "gid": "401873146",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "TB",
+      "home": "ATL",
+      "awayName": "Tampa Bay Buccaneers",
+      "homeName": "Atlanta Falcons",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -172,
+      "provider": "Draft Kings",
+      "label": "TB ML",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.69,
+        "summary": "Player depth favors TB: ATL is missing Michael Penix Jr. (Injured Reserve).",
+        "note": "Player depth agrees (Player depth favors TB: ATL is missing Michael Penix Jr. (Injured Reserve).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Bucky Irving (RB) — Out — team leader (247 CAR, 1,170 YDS, 10 TD rush yds)",
+          "Antoine Winfield Jr. (S) — Out (Ankle)",
+          "Tristan Wirfs (OT) — Injured Reserve (Knee)",
+          "+1 more TB out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Michael Penix Jr. (QB) — Injured Reserve — starting QB",
+          "Bijan Robinson (RB) — Out — team leader (258 CAR, 1,219 YDS, 7 TD rush yds)",
+          "Drake London (WR) — Out — team leader (72 REC, 1,123 YDS, 3 TD rec yds)",
+          "+1 more ATL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 68,
+        "moneyPct": 80,
+        "sides": {
+          "home": {
+            "bets": 32,
+            "money": 20,
+            "odds": "+144"
+          },
+          "away": {
+            "bets": 68,
+            "money": 80,
+            "odds": "-172"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "more of the money than of the bets is on TB: 80% of the money vs 68% of the bets",
+        "note": "Public betting is on our side: more of the money than of the bets is on TB: 80% of the money vs 68% of the bets."
+      },
+      "leanStars": 4,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 67,
+      "score": 0.34849,
+      "prob": 0.557,
+      "modelProb": 0.5222,
+      "implied": 0.6324,
+      "ev": -0.1191,
+      "coverage": 1,
+      "proj": {
+        "away": 23.21,
+        "home": 21.33,
+        "margin": -1.88,
+        "total": 44.54
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -172,
+        "at": "2026-12-26T08:47:48.011Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.011Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.222,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873146|spread",
+      "L": "NFL",
+      "gid": "401873146",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "TB",
+      "home": "ATL",
+      "awayName": "Tampa Bay Buccaneers",
+      "homeName": "Atlanta Falcons",
+      "market": "spread",
+      "side": "away",
+      "line": -3,
+      "odds": -117,
+      "provider": "Draft Kings",
+      "label": "TB -3",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.69,
+        "summary": "Player depth favors TB: ATL is missing Michael Penix Jr. (Injured Reserve).",
+        "note": "Player depth agrees (Player depth favors TB: ATL is missing Michael Penix Jr. (Injured Reserve).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Bucky Irving (RB) — Out — team leader (247 CAR, 1,170 YDS, 10 TD rush yds)",
+          "Antoine Winfield Jr. (S) — Out (Ankle)",
+          "Tristan Wirfs (OT) — Injured Reserve (Knee)",
+          "+1 more TB out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Michael Penix Jr. (QB) — Injured Reserve — starting QB",
+          "Bijan Robinson (RB) — Out — team leader (258 CAR, 1,219 YDS, 7 TD rush yds)",
+          "Drake London (WR) — Out — team leader (72 REC, 1,123 YDS, 3 TD rec yds)",
+          "+1 more ATL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 50,
+        "moneyPct": 74,
+        "sides": {
+          "away": {
+            "bets": 50,
+            "money": 74,
+            "odds": "-117",
+            "line": -3
+          },
+          "home": {
+            "bets": 50,
+            "money": 26,
+            "odds": "-102",
+            "line": 3
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "more of the money than of the bets is on TB -3: 74% of the money vs 50% of the bets",
+        "note": "Public betting is on our side: more of the money than of the bets is on TB -3: 74% of the money vs 50% of the bets."
+      },
+      "leanStars": 3,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 62,
+      "score": 0.23016999999999999,
+      "prob": 0.5098,
+      "modelProb": 0.4868,
+      "implied": 0.5392,
+      "ev": -0.0545,
+      "coverage": 1,
+      "proj": {
+        "away": 23.21,
+        "home": 21.33,
+        "margin": -1.88,
+        "total": 44.54
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "atsTrend",
+          "l": "ATS record (season)"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        }
+      ],
+      "first": {
+        "line": -3,
+        "odds": -117,
+        "at": "2026-12-26T08:47:47.950Z"
+      },
+      "savedAt": "2026-12-26T08:47:47.950Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); our projected score does not agree with the pick (modelEdge -0.132); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": -0.132,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873146|total",
+      "L": "NFL",
+      "gid": "401873146",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "TB",
+      "home": "ATL",
+      "awayName": "Tampa Bay Buccaneers",
+      "homeName": "Atlanta Falcons",
+      "market": "total",
+      "side": "over",
+      "line": 41.5,
+      "odds": -105,
+      "provider": "Draft Kings",
+      "label": "Over 41.5",
+      "baseStars": 3,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": -1,
+        "baseStars": 3,
+        "finalStars": 2,
+        "alignedScore": -0.7,
+        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "note": "Lowered -1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "awayFactors": [
+          "Bucky Irving (RB) — Out — team leader (247 CAR, 1,170 YDS, 10 TD rush yds)",
+          "Antoine Winfield Jr. (S) — Out (Ankle)",
+          "Tristan Wirfs (OT) — Injured Reserve (Knee)",
+          "+1 more TB out — 4 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Michael Penix Jr. (QB) — Injured Reserve — starting QB",
+          "Bijan Robinson (RB) — Out — team leader (258 CAR, 1,219 YDS, 7 TD rush yds)",
+          "Drake London (WR) — Out — team leader (72 REC, 1,123 YDS, 3 TD rec yds)",
+          "+1 more ATL out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": -1,
+        "netDelta": -1,
+        "starsBeforePublic": 2,
+        "betsPct": 65,
+        "moneyPct": 33,
+        "sides": {
+          "over": {
+            "bets": 65,
+            "money": 33,
+            "odds": "-105",
+            "line": 41.5
+          },
+          "under": {
+            "bets": 35,
+            "money": 67,
+            "odds": "-115",
+            "line": 41.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 65% of bets and 33% of money on Over 41.5.",
+        "note": "Public betting is not clearly for or against this pick: 65% of bets and 33% of money on Over 41.5."
+      },
+      "leanStars": 3,
+      "valueCap": 5,
+      "rating": "Lean",
+      "verdict": "Good value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 61,
+      "score": 0.21496,
+      "prob": 0.567,
+      "modelProb": 0.5455,
+      "implied": 0.5122,
+      "ev": 0.107,
+      "coverage": 1,
+      "proj": {
+        "away": 23.21,
+        "home": 21.33,
+        "margin": -1.88,
+        "total": 44.54
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "ouTrend",
+          "l": "O/U record"
+        }
+      ],
+      "first": {
+        "line": 41.5,
+        "odds": -105,
+        "at": "2026-12-26T08:47:48.011Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.011Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 0.455,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873148|moneyline",
+      "L": "NFL",
+      "gid": "401873148",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "ARI",
+      "home": "NO",
+      "awayName": "Arizona Cardinals",
+      "homeName": "New Orleans Saints",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -273,
+      "provider": "Draft Kings",
+      "label": "NO ML",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0,
+        "summary": "Player depth is roughly even between ARI and NO.",
+        "note": "Player depth is balanced between ARI and NO.",
+        "awayFactors": [
+          "Kedon Slovis (QB) — Out — starting QB",
+          "Karson Sharar (LB) — Out (Concussion)",
+          "Jayden Williams (OT) — Injured Reserve (Knee)",
+          "+2 more ARI out — 5 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Tyler Shough (QB) — Out — starting QB",
+          "Anfernee Jennings (LB) — Out (Hamstring)",
+          "Martin Emerson Jr. (CB) — Out (Shin)",
+          "+2 more NO out — 5 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 83,
+        "moneyPct": 54,
+        "sides": {
+          "home": {
+            "bets": 83,
+            "money": 54,
+            "odds": "-273"
+          },
+          "away": {
+            "bets": 17,
+            "money": 46,
+            "odds": "+224"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 83% of bets and 54% of money on NO.",
+        "note": "Public betting is not clearly for or against this pick: 83% of bets and 54% of money on NO."
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 54,
+      "score": 0.08209999999999999,
+      "prob": 0.5622,
+      "modelProb": 0.554,
+      "implied": 0.7319,
+      "ev": -0.2319,
+      "coverage": 1,
+      "proj": {
+        "away": 22.07,
+        "home": 26.73,
+        "margin": 4.66,
+        "total": 48.8
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -273,
+        "at": "2026-12-26T08:47:48.131Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.131Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "home",
+        "modelEdge": 0.54,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T21:05Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873148|spread",
+      "L": "NFL",
+      "gid": "401873148",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "ARI",
+      "home": "NO",
+      "awayName": "Arizona Cardinals",
+      "homeName": "New Orleans Saints",
+      "market": "spread",
+      "side": "away",
+      "line": 6.5,
+      "odds": -112,
+      "provider": "Draft Kings",
+      "label": "ARI +6.5",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0,
+        "summary": "Player depth is roughly even between ARI and NO.",
+        "note": "Player depth is balanced between ARI and NO.",
+        "awayFactors": [
+          "Kedon Slovis (QB) — Out — starting QB",
+          "Karson Sharar (LB) — Out (Concussion)",
+          "Jayden Williams (OT) — Injured Reserve (Knee)",
+          "+2 more ARI out — 5 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Tyler Shough (QB) — Out — starting QB",
+          "Anfernee Jennings (LB) — Out (Hamstring)",
+          "Martin Emerson Jr. (CB) — Out (Shin)",
+          "+2 more NO out — 5 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 40,
+        "moneyPct": 41,
+        "sides": {
+          "home": {
+            "bets": 60,
+            "money": 59,
+            "odds": "-107",
+            "line": -6.5
+          },
+          "away": {
+            "bets": 40,
+            "money": 41,
+            "odds": "-112",
+            "line": 6.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 40% of bets and 41% of money on ARI +6.5.",
+        "note": "Public betting is not clearly for or against this pick: 40% of bets and 41% of money on ARI +6.5."
+      },
+      "leanStars": 2,
+      "valueCap": 3,
+      "rating": "Lean",
+      "verdict": "Fair price",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 57,
+      "score": 0.14643,
+      "prob": 0.5364,
+      "modelProb": 0.5217,
+      "implied": 0.5283,
+      "ev": 0.0153,
+      "coverage": 1,
+      "proj": {
+        "away": 22.07,
+        "home": 26.73,
+        "margin": 4.66,
+        "total": 48.8
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": 6.5,
+        "odds": -112,
+        "at": "2026-12-26T08:47:48.079Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.079Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": 0.217,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T21:05Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873148|total",
+      "L": "NFL",
+      "gid": "401873148",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "ARI",
+      "home": "NO",
+      "awayName": "Arizona Cardinals",
+      "homeName": "New Orleans Saints",
+      "market": "total",
+      "side": "over",
+      "line": 44.5,
+      "odds": -110,
+      "provider": "Draft Kings",
+      "label": "Over 44.5",
+      "baseStars": 5,
+      "stars": 4,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": -1,
+        "baseStars": 5,
+        "finalStars": 4,
+        "alignedScore": -0.6,
+        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "note": "Lowered -1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "awayFactors": [
+          "Kedon Slovis (QB) — Out — starting QB",
+          "Karson Sharar (LB) — Out (Concussion)",
+          "Jayden Williams (OT) — Injured Reserve (Knee)",
+          "+2 more ARI out — 5 total players out or doubtful"
+        ],
+        "homeFactors": [
+          "Tyler Shough (QB) — Out — starting QB",
+          "Anfernee Jennings (LB) — Out (Hamstring)",
+          "Martin Emerson Jr. (CB) — Out (Shin)",
+          "+2 more NO out — 5 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": -1,
+        "netDelta": -1,
+        "starsBeforePublic": 4,
+        "betsPct": 61,
+        "moneyPct": 95,
+        "sides": {
+          "over": {
+            "bets": 61,
+            "money": 95,
+            "odds": "-110",
+            "line": 44.5
+          },
+          "under": {
+            "bets": 39,
+            "money": 5,
+            "odds": "-110",
+            "line": 44.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "more of the money than of the bets is on Over 44.5: 95% of the money vs 61% of the bets",
+        "note": "Public betting is on our side: more of the money than of the bets is on Over 44.5: 95% of the money vs 61% of the bets."
+      },
+      "leanStars": 5,
+      "valueCap": 5,
+      "rating": "Strong",
+      "verdict": "Good value",
+      "recommended": true,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 73,
+      "score": 0.45288999999999996,
+      "prob": 0.6089,
+      "modelProb": 0.5636,
+      "implied": 0.5238,
+      "ev": 0.1624,
+      "coverage": 1,
+      "proj": {
+        "away": 22.07,
+        "home": 26.73,
+        "margin": 4.66,
+        "total": 48.8
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "ouTrend",
+          "l": "O/U record"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": 44.5,
+        "odds": -110,
+        "at": "2026-12-26T08:47:48.131Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.131Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "4-star pick without a player-depth plus; player depth works against this pick (Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": true,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 0.636,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T21:05Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873149|moneyline",
+      "L": "NFL",
+      "gid": "401873149",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CLE",
+      "home": "BAL",
+      "awayName": "Cleveland Browns",
+      "homeName": "Baltimore Ravens",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": 133,
+      "provider": "Draft Kings",
+      "label": "CLE ML",
+      "baseStars": 4,
+      "stars": 4,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 4,
+        "finalStars": 4,
+        "alignedScore": -0.15,
+        "summary": "Player depth is roughly even between CLE and BAL.",
+        "note": "Player depth is balanced between CLE and BAL.",
+        "awayFactors": [
+          "Carson Schwesinger (LB) — Injured Reserve — team leader (120 tackles)",
+          "Mike Hall Jr. (DT) — Out (Concussion)",
+          "Tyson Campbell (CB) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Mike Green (LB) — Out — team leader (10 sacks)",
+          "Nate Wiggins (CB) — Doubtful (Concussion)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 4,
+        "betsPct": 77,
+        "moneyPct": 83,
+        "sides": {
+          "home": {
+            "bets": 23,
+            "money": 17,
+            "odds": "-157"
+          },
+          "away": {
+            "bets": 77,
+            "money": 83,
+            "odds": "+133"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 77% of bets and 83% of money on CLE.",
+        "note": "Public betting is not clearly for or against this pick: 77% of bets and 83% of money on CLE."
+      },
+      "leanStars": 4,
+      "valueCap": 5,
+      "rating": "Strong",
+      "verdict": "Good value",
+      "recommended": true,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 68,
+      "score": 0.36133,
+      "prob": 0.5426,
+      "modelProb": 0.5065,
+      "implied": 0.4292,
+      "ev": 0.2642,
+      "coverage": 1,
+      "proj": {
+        "away": 21.91,
+        "home": 21.36,
+        "margin": -0.55,
+        "total": 43.28
+      },
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": 133,
+        "at": "2026-12-26T08:47:48.288Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.288Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "4-star pick without a player-depth plus; picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": true,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.065,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873149|spread",
+      "L": "NFL",
+      "gid": "401873149",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CLE",
+      "home": "BAL",
+      "awayName": "Cleveland Browns",
+      "homeName": "Baltimore Ravens",
+      "market": "spread",
+      "side": "away",
+      "line": 3,
+      "odds": -107,
+      "provider": "Draft Kings",
+      "label": "CLE +3",
+      "baseStars": 5,
+      "stars": 5,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 5,
+        "finalStars": 5,
+        "alignedScore": -0.15,
+        "summary": "Player depth is roughly even between CLE and BAL.",
+        "note": "Player depth is balanced between CLE and BAL.",
+        "awayFactors": [
+          "Carson Schwesinger (LB) — Injured Reserve — team leader (120 tackles)",
+          "Mike Hall Jr. (DT) — Out (Concussion)",
+          "Tyson Campbell (CB) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Mike Green (LB) — Out — team leader (10 sacks)",
+          "Nate Wiggins (CB) — Doubtful (Concussion)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 5,
+        "betsPct": 88,
+        "moneyPct": 83,
+        "sides": {
+          "home": {
+            "bets": 12,
+            "money": 17,
+            "odds": "-113",
+            "line": -3
+          },
+          "away": {
+            "bets": 88,
+            "money": 83,
+            "odds": "-107",
+            "line": 3
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 88% of bets and 83% of money on CLE +3.",
+        "note": "Public betting is not clearly for or against this pick: 88% of bets and 83% of money on CLE +3."
+      },
+      "leanStars": 5,
+      "valueCap": 5,
+      "rating": "Strong",
+      "verdict": "Good value",
+      "recommended": true,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 75,
+      "score": 0.50793,
+      "prob": 0.5922,
+      "modelProb": 0.5414,
+      "implied": 0.5169,
+      "ev": 0.1457,
+      "coverage": 1,
+      "proj": {
+        "away": 21.91,
+        "home": 21.36,
+        "margin": -0.55,
+        "total": 43.28
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "atsTrend",
+          "l": "ATS record (season)"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": 3,
+        "odds": -107,
+        "at": "2026-12-26T08:47:48.235Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.235Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "picked team does not have at least 1 more day of rest (7 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": true,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": 0.414,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": 7,
+        "restOpp": 7,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873149|total",
+      "L": "NFL",
+      "gid": "401873149",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CLE",
+      "home": "BAL",
+      "awayName": "Cleveland Browns",
+      "homeName": "Baltimore Ravens",
+      "market": "total",
+      "side": "over",
+      "line": 41.5,
+      "odds": -103,
+      "provider": "Draft Kings",
+      "label": "Over 41.5",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Carson Schwesinger (LB) — Injured Reserve — team leader (120 tackles)",
+          "Mike Hall Jr. (DT) — Out (Concussion)",
+          "Tyson Campbell (CB) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Mike Green (LB) — Out — team leader (10 sacks)",
+          "Nate Wiggins (CB) — Doubtful (Concussion)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 2,
+        "betsPct": 57,
+        "moneyPct": 66,
+        "sides": {
+          "over": {
+            "bets": 57,
+            "money": 66,
+            "odds": "-103",
+            "line": 41.5
+          },
+          "under": {
+            "bets": 43,
+            "money": 34,
+            "odds": "-116",
+            "line": 41.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 57% of bets and 66% of money on Over 41.5.",
+        "note": "Public betting is not clearly for or against this pick: 57% of bets and 66% of money on Over 41.5."
+      },
+      "leanStars": 2,
+      "valueCap": 5,
+      "rating": "Lean",
+      "verdict": "Good value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 57,
+      "score": 0.14055,
+      "prob": 0.5409,
+      "modelProb": 0.5269,
+      "implied": 0.5074,
+      "ev": 0.0661,
+      "coverage": 1,
+      "proj": {
+        "away": 21.91,
+        "home": 21.36,
+        "margin": -0.55,
+        "total": 43.28
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "ouTrend",
+          "l": "O/U record"
+        }
+      ],
+      "first": {
+        "line": 41.5,
+        "odds": -103,
+        "at": "2026-12-26T08:47:48.288Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.288Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 0.269,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 7,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-20T18:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873150|moneyline",
+      "L": "NFL",
+      "gid": "401873150",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "LAC",
+      "home": "MIA",
+      "awayName": "Los Angeles Chargers",
+      "homeName": "Miami Dolphins",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -214,
+      "provider": "Draft Kings",
+      "label": "LAC ML",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.11,
+        "summary": "Player depth is roughly even between LAC and MIA.",
+        "note": "Player depth is balanced between LAC and MIA.",
+        "awayFactors": [
+          "Isaiah World (OT) — Out (Knee - ACL)",
+          "Daiyan Henley (LB) — Out (Knee)",
+          "Tre' Harris (WR) — Out (Back)"
+        ],
+        "homeFactors": [
+          "Jonah Savaiinaea (G) — Out (Ankle)",
+          "Zayne Anderson (S) — Out (Neck)",
+          "Jalen Reagor (WR) — Out (Groin)",
+          "+1 more MIA out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "plus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 78,
+        "moneyPct": 96,
+        "sides": {
+          "home": {
+            "bets": 22,
+            "money": 4,
+            "odds": "+178"
+          },
+          "away": {
+            "bets": 78,
+            "money": 96,
+            "odds": "-214"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "more of the money than of the bets is on LAC: 96% of the money vs 78% of the bets",
+        "note": "Public betting is on our side: more of the money than of the bets is on LAC: 96% of the money vs 78% of the bets."
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 54,
+      "score": 0.07321,
+      "prob": 0.5116,
+      "modelProb": 0.5043,
+      "implied": 0.6815,
+      "ev": -0.2494,
+      "coverage": 1,
+      "proj": {
+        "away": 21.36,
+        "home": 21,
+        "margin": -0.36,
+        "total": 42.36
+      },
+      "reasons": [
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -214,
+        "at": "2026-12-26T08:47:48.078Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.078Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.043,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 10,
+        "restPicked": 10,
+        "restOpp": 7,
+        "restAdv": 3,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-18T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873150|spread",
+      "L": "NFL",
+      "gid": "401873150",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "LAC",
+      "home": "MIA",
+      "awayName": "Los Angeles Chargers",
+      "homeName": "Miami Dolphins",
+      "market": "spread",
+      "side": "home",
+      "line": 4.5,
+      "odds": -114,
+      "provider": "Draft Kings",
+      "label": "MIA +4.5",
+      "baseStars": 3,
+      "stars": 3,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 3,
+        "finalStars": 3,
+        "alignedScore": -0.11,
+        "summary": "Player depth is roughly even between LAC and MIA.",
+        "note": "Player depth is balanced between LAC and MIA.",
+        "awayFactors": [
+          "Isaiah World (OT) — Out (Knee - ACL)",
+          "Daiyan Henley (LB) — Out (Knee)",
+          "Tre' Harris (WR) — Out (Back)"
+        ],
+        "homeFactors": [
+          "Jonah Savaiinaea (G) — Out (Ankle)",
+          "Zayne Anderson (S) — Out (Neck)",
+          "Jalen Reagor (WR) — Out (Groin)",
+          "+1 more MIA out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 3,
+        "betsPct": 42,
+        "moneyPct": 17,
+        "sides": {
+          "away": {
+            "bets": 58,
+            "money": 83,
+            "odds": "-105",
+            "line": -4.5
+          },
+          "home": {
+            "bets": 42,
+            "money": 17,
+            "odds": "-114",
+            "line": 4.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 42% of bets and 17% of money on MIA +4.5.",
+        "note": "Public betting is not clearly for or against this pick: 42% of bets and 17% of money on MIA +4.5."
+      },
+      "leanStars": 3,
+      "valueCap": 5,
+      "rating": "Solid",
+      "verdict": "Good value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 60,
+      "score": 0.19854,
+      "prob": 0.568,
+      "modelProb": 0.5482,
+      "implied": 0.5327,
+      "ev": 0.0663,
+      "coverage": 1,
+      "proj": {
+        "away": 21.36,
+        "home": 21,
+        "margin": -0.36,
+        "total": 42.36
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "atsTrend",
+          "l": "ATS record (season)"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        }
+      ],
+      "first": {
+        "line": 4.5,
+        "odds": -114,
+        "at": "2026-12-26T08:47:48.011Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.011Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 3-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (7 vs 10)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": 0.482,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 10,
+        "restPicked": 7,
+        "restOpp": 10,
+        "restAdv": -3,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-18T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873150|total",
+      "L": "NFL",
+      "gid": "401873150",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "LAC",
+      "home": "MIA",
+      "awayName": "Los Angeles Chargers",
+      "homeName": "Miami Dolphins",
+      "market": "total",
+      "side": "under",
+      "line": 42.5,
+      "odds": -114,
+      "provider": "Draft Kings",
+      "label": "Under 42.5",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Isaiah World (OT) — Out (Knee - ACL)",
+          "Daiyan Henley (LB) — Out (Knee)",
+          "Tre' Harris (WR) — Out (Back)"
+        ],
+        "homeFactors": [
+          "Jonah Savaiinaea (G) — Out (Ankle)",
+          "Zayne Anderson (S) — Out (Neck)",
+          "Jalen Reagor (WR) — Out (Groin)",
+          "+1 more MIA out — 4 total players out or doubtful"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 55,
+        "moneyPct": 35,
+        "sides": {
+          "over": {
+            "bets": 45,
+            "money": 65,
+            "odds": "-105",
+            "line": 42.5
+          },
+          "under": {
+            "bets": 55,
+            "money": 35,
+            "odds": "-114",
+            "line": 42.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 55% of bets and 35% of money on Under 42.5.",
+        "note": "Public betting is not clearly for or against this pick: 55% of bets and 35% of money on Under 42.5."
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 53,
+      "score": 0.06379,
+      "prob": 0.5085,
+      "modelProb": 0.5022,
+      "implied": 0.5327,
+      "ev": -0.0454,
+      "coverage": 1,
+      "proj": {
+        "away": 21.36,
+        "home": 21,
+        "margin": -0.36,
+        "total": 42.36
+      },
+      "reasons": [
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": 42.5,
+        "odds": -114,
+        "at": "2026-12-26T08:47:48.078Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.078Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.022,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 10,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T18:00Z",
+        "prevGameAway": "2026-12-18T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873151|moneyline",
+      "L": "NFL",
+      "gid": "401873151",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "NE",
+      "home": "NYJ",
+      "awayName": "New England Patriots",
+      "homeName": "New York Jets",
+      "market": "moneyline",
+      "side": "home",
+      "line": null,
+      "odds": -152,
+      "provider": "Draft Kings",
+      "label": "NYJ ML",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.48,
+        "summary": "Player depth favors NYJ: NE is missing Drake Maye (Out).",
+        "note": "Player depth agrees (Player depth favors NYJ: NE is missing Drake Maye (Out).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Drake Maye (QB) — Out — starting QB",
+          "TreVeyon Henderson (RB) — Injured Reserve (Illness)",
+          "Reggie Gilliam (FB) — Out (Wrist)"
+        ],
+        "homeFactors": [
+          "Anez Cooper (G) — Injured Reserve (Shoulder)",
+          "Tyler Baron (DE) — Out (Knee)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "minus",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 4,
+        "moneyPct": 4,
+        "sides": {
+          "home": {
+            "bets": 4,
+            "money": 4,
+            "odds": "-152"
+          },
+          "away": {
+            "bets": 96,
+            "money": 96,
+            "odds": "+128"
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "the public is clearly against NYJ: only 4% of bets and 4% of money are on it",
+        "note": "Public betting is against our side: the public is clearly against NYJ: only 4% of bets and 4% of money are on it."
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 53,
+      "score": 0.05374,
+      "prob": 0.5064,
+      "modelProb": 0.501,
+      "implied": 0.6032,
+      "ev": -0.1605,
+      "coverage": 1,
+      "proj": {
+        "away": 22.13,
+        "home": 22.21,
+        "margin": 0.08,
+        "total": 44.34
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "rest",
+          "l": "Rest advantage"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -152,
+        "at": "2026-12-26T08:47:48.182Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.182Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "home",
+        "modelEdge": 0.01,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 6,
+        "restPicked": 7,
+        "restOpp": 6,
+        "restAdv": 1,
+        "prevGameHome": "2026-12-20T21:05Z",
+        "prevGameAway": "2026-12-22T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873151|spread",
+      "L": "NFL",
+      "gid": "401873151",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "NE",
+      "home": "NYJ",
+      "awayName": "New England Patriots",
+      "homeName": "New York Jets",
+      "market": "spread",
+      "side": "away",
+      "line": 3,
+      "odds": -114,
+      "provider": "Draft Kings",
+      "label": "NE +3",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": -0.47,
+        "summary": "Player depth favors NYJ: NE is missing Drake Maye (Out).",
+        "note": "Caution: Player depth favors NYJ: NE is missing Drake Maye (Out).",
+        "awayFactors": [
+          "Drake Maye (QB) — Out — starting QB",
+          "TreVeyon Henderson (RB) — Injured Reserve (Illness)",
+          "Reggie Gilliam (FB) — Out (Wrist)"
+        ],
+        "homeFactors": [
+          "Anez Cooper (G) — Injured Reserve (Shoulder)",
+          "Tyler Baron (DE) — Out (Knee)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": 0,
+        "starsBeforePublic": 1,
+        "betsPct": 96,
+        "moneyPct": 98,
+        "sides": {
+          "home": {
+            "bets": 4,
+            "money": 2,
+            "odds": "-105",
+            "line": -3
+          },
+          "away": {
+            "bets": 96,
+            "money": 98,
+            "odds": "-114",
+            "line": 3
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 96% of bets and 98% of money on NE +3.",
+        "note": "Public betting is not clearly for or against this pick: 96% of bets and 98% of money on NE +3."
+      },
+      "leanStars": 1,
+      "valueCap": 3,
+      "rating": "Lean",
+      "verdict": "Fair price",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 52,
+      "score": 0.03046,
+      "prob": 0.5373,
+      "modelProb": 0.5342,
+      "implied": 0.5327,
+      "ev": 0.0085,
+      "coverage": 1,
+      "proj": {
+        "away": 22.13,
+        "home": 22.21,
+        "margin": 0.08,
+        "total": 44.34
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": 3,
+        "odds": -114,
+        "at": "2026-12-26T08:47:48.132Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.132Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Player depth favors NYJ: NE is missing Drake Maye (Out).); picked team does not have at least 1 more day of rest (6 vs 7)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "away",
+        "modelEdge": 0.342,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 6,
+        "restPicked": 6,
+        "restOpp": 7,
+        "restAdv": -1,
+        "prevGameHome": "2026-12-20T21:05Z",
+        "prevGameAway": "2026-12-22T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    {
+      "id": "NFL|401873151|total",
+      "L": "NFL",
+      "gid": "401873151",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "NE",
+      "home": "NYJ",
+      "awayName": "New England Patriots",
+      "homeName": "New York Jets",
+      "market": "total",
+      "side": "over",
+      "line": 41.5,
+      "odds": -103,
+      "provider": "Draft Kings",
+      "label": "Over 41.5",
+      "baseStars": 3,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": -1,
+        "baseStars": 3,
+        "finalStars": 2,
+        "alignedScore": -0.3,
+        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "note": "Lowered -1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
+        "awayFactors": [
+          "Drake Maye (QB) — Out — starting QB",
+          "TreVeyon Henderson (RB) — Injured Reserve (Illness)",
+          "Reggie Gilliam (FB) — Out (Wrist)"
+        ],
+        "homeFactors": [
+          "Anez Cooper (G) — Injured Reserve (Shoulder)",
+          "Tyler Baron (DE) — Out (Knee)"
+        ]
+      },
+      "publicBets": {
+        "available": true,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": -1,
+        "netDelta": -1,
+        "starsBeforePublic": 2,
+        "betsPct": 65,
+        "moneyPct": 27,
+        "sides": {
+          "over": {
+            "bets": 65,
+            "money": 27,
+            "odds": "-103",
+            "line": 41.5
+          },
+          "under": {
+            "bets": 35,
+            "money": 73,
+            "odds": "-117",
+            "line": 41.5
+          }
+        },
+        "blocksLock": false,
+        "source": "DraftKings Sportsbook",
+        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
+        "summary": "Public betting is not clearly for or against this pick: 65% of bets and 27% of money on Over 41.5.",
+        "note": "Public betting is not clearly for or against this pick: 65% of bets and 27% of money on Over 41.5."
+      },
+      "leanStars": 3,
+      "valueCap": 5,
+      "rating": "Lean",
+      "verdict": "Good value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 64,
+      "score": 0.28776999999999997,
+      "prob": 0.5714,
+      "modelProb": 0.5426,
+      "implied": 0.5074,
+      "ev": 0.1262,
+      "coverage": 1,
+      "proj": {
+        "away": 22.13,
+        "home": 22.21,
+        "margin": 0.08,
+        "total": 44.34
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "ouTrend",
+          "l": "O/U record"
+        }
+      ],
+      "first": {
+        "line": 41.5,
+        "odds": -103,
+        "at": "2026-12-26T08:47:48.182Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.182Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "over",
+        "modelEdge": 0.426,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 7,
+        "restAway": 6,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-20T21:05Z",
+        "prevGameAway": "2026-12-22T01:15Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
     {
       "id": "NBA|401910194|moneyline",
       "L": "NBA",
@@ -58283,6 +62056,186 @@
     }
   ],
   "proofPicksMap": {
+    "NFL|401873144|total": {
+      "id": "NFL|401873144|total",
+      "L": "NFL",
+      "gid": "401873144",
+      "date": "2026-12-27T18:00Z",
+      "away": "CAR",
+      "home": "PIT",
+      "market": "total",
+      "side": "over",
+      "line": 42.5,
+      "odds": -119,
+      "conf": 71,
+      "stars": 4,
+      "label": "Over 42.5",
+      "prob": 0.6119,
+      "implied": 0.5434,
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": 42.5,
+        "odds": -119,
+        "at": "2026-12-26T08:47:48.234Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.234Z",
+      "updatedAt": "2026-12-26T08:47:48.234Z"
+    },
+    "NFL|401873148|total": {
+      "id": "NFL|401873148|total",
+      "L": "NFL",
+      "gid": "401873148",
+      "date": "2026-12-27T18:00Z",
+      "away": "ARI",
+      "home": "NO",
+      "market": "total",
+      "side": "over",
+      "line": 44.5,
+      "odds": -110,
+      "conf": 73,
+      "stars": 4,
+      "label": "Over 44.5",
+      "prob": 0.6089,
+      "implied": 0.5238,
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        },
+        {
+          "k": "ouTrend",
+          "l": "O/U record"
+        },
+        {
+          "k": "publicBets",
+          "l": "Public betting (+)"
+        }
+      ],
+      "first": {
+        "line": 44.5,
+        "odds": -110,
+        "at": "2026-12-26T08:47:48.131Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.131Z",
+      "updatedAt": "2026-12-26T08:47:48.131Z"
+    },
+    "NFL|401873149|moneyline": {
+      "id": "NFL|401873149|moneyline",
+      "L": "NFL",
+      "gid": "401873149",
+      "date": "2026-12-27T18:00Z",
+      "away": "CLE",
+      "home": "BAL",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": 133,
+      "conf": 68,
+      "stars": 4,
+      "label": "CLE ML",
+      "prob": 0.5426,
+      "implied": 0.4292,
+      "reasons": [
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": 133,
+        "at": "2026-12-26T08:47:48.288Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.288Z",
+      "updatedAt": "2026-12-26T08:47:48.288Z"
+    },
+    "NFL|401873149|spread": {
+      "id": "NFL|401873149|spread",
+      "L": "NFL",
+      "gid": "401873149",
+      "date": "2026-12-27T18:00Z",
+      "away": "CLE",
+      "home": "BAL",
+      "market": "spread",
+      "side": "away",
+      "line": 3,
+      "odds": -107,
+      "conf": 75,
+      "stars": 5,
+      "label": "CLE +3",
+      "prob": 0.5922,
+      "implied": 0.5169,
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        },
+        {
+          "k": "lineMovement",
+          "l": "Line movement"
+        },
+        {
+          "k": "situational",
+          "l": "ATS at home / on the road"
+        },
+        {
+          "k": "atsTrend",
+          "l": "ATS record (season)"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        }
+      ],
+      "first": {
+        "line": 3,
+        "odds": -107,
+        "at": "2026-12-26T08:47:48.235Z"
+      },
+      "savedAt": "2026-12-26T08:47:48.235Z",
+      "updatedAt": "2026-12-26T08:47:48.235Z"
+    },
     "NBA|401910189|total": {
       "id": "NBA|401910189|total",
       "L": "NBA",
