@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T16:52:10.013Z",
+  "generatedAt": "2026-12-26T17:37:32.248Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T16:52:09.829Z",
-  "lastGradeAt": "2026-12-26T16:52:08.406Z",
+  "lastSnapshotAt": "2026-12-26T17:37:31.786Z",
+  "lastGradeAt": "2026-12-26T17:37:32.225Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 499,
+      "total": 498,
       "graded": 390,
-      "pending": 109,
+      "pending": 108,
       "voided": 0,
       "w": 217,
       "l": 171,
@@ -601,9 +601,9 @@
         }
       },
       "NBA": {
-        "total": 204,
+        "total": 203,
         "graded": 181,
-        "pending": 23,
+        "pending": 22,
         "voided": 0,
         "w": 94,
         "l": 87,
@@ -679,9 +679,9 @@
         }
       },
       "moneyline": {
-        "total": 168,
+        "total": 167,
         "graded": 131,
-        "pending": 37,
+        "pending": 36,
         "voided": 0,
         "w": 75,
         "l": 55,
@@ -776,9 +776,9 @@
         }
       },
       "2★": {
-        "total": 224,
+        "total": 223,
         "graded": 172,
-        "pending": 52,
+        "pending": 51,
         "voided": 0,
         "w": 97,
         "l": 75,
@@ -873,9 +873,9 @@
         }
       },
       "No value": {
-        "total": 326,
+        "total": 325,
         "graded": 249,
-        "pending": 77,
+        "pending": 76,
         "voided": 0,
         "w": 146,
         "l": 103,
@@ -951,9 +951,9 @@
         }
       },
       "No value": {
-        "total": 326,
+        "total": 325,
         "graded": 249,
-        "pending": 77,
+        "pending": 76,
         "voided": 0,
         "w": 146,
         "l": 103,
@@ -991,9 +991,9 @@
         }
       },
       "neutral": {
-        "total": 204,
+        "total": 203,
         "graded": 153,
-        "pending": 51,
+        "pending": 50,
         "voided": 0,
         "w": 84,
         "l": 68,
@@ -1050,9 +1050,9 @@
         }
       },
       "neutral": {
-        "total": 134,
+        "total": 133,
         "graded": 94,
-        "pending": 40,
+        "pending": 39,
         "voided": 0,
         "w": 58,
         "l": 35,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 499,
+    "flagged": 498,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -15846,144 +15846,6 @@
         "restAdv": null,
         "prevGameHome": "2026-12-24T00:00Z",
         "prevGameAway": "2026-12-24T00:00Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401910187|moneyline",
-      "L": "NBA",
-      "gid": "401910187",
-      "date": "2026-12-26T18:00Z",
-      "localDate": "2026-12-26",
-      "away": "POR",
-      "home": "WSH",
-      "awayName": "Portland Trail Blazers",
-      "homeName": "Washington Wizards",
-      "market": "moneyline",
-      "side": "away",
-      "line": null,
-      "odds": -224,
-      "provider": "Draft Kings",
-      "label": "POR ML",
-      "baseStars": 2,
-      "stars": 2,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "baseStars": 2,
-        "finalStars": 2,
-        "alignedScore": 0.19,
-        "summary": "Player depth is roughly even between POR and WSH.",
-        "note": "Player depth is balanced between POR and WSH.",
-        "awayFactors": [
-          "Damian Lillard (G) — Out (Calf)",
-          "Vit Krejci (G) — Out (Ankle)",
-          "Shaedon Sharpe (G) — Out (Knee)"
-        ],
-        "homeFactors": [
-          "Tristan Vukcevic (F) — Out (Hip)",
-          "Justin Champagnie (F) — Out (Foot)",
-          "Jamir Watkins (G) — Out (Knee)"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": 0,
-        "starsBeforePublic": 2,
-        "betsPct": 67,
-        "moneyPct": 0,
-        "sides": {
-          "home": {
-            "bets": 33,
-            "money": 100,
-            "odds": "+186"
-          },
-          "away": {
-            "bets": 67,
-            "money": 0,
-            "odds": "-224"
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-26T02:50:04+00:00",
-        "summary": "Public betting is not clearly for or against this pick: 67% of bets and 0% of money on POR.",
-        "note": "Public betting is not clearly for or against this pick: 67% of bets and 0% of money on POR."
-      },
-      "leanStars": 2,
-      "valueCap": 2,
-      "rating": "No value",
-      "verdict": "No value",
-      "recommended": false,
-      "isBestPick": false,
-      "noEdge": true,
-      "conf": 57,
-      "score": 0.141,
-      "prob": 0.54,
-      "modelProb": 0.5259,
-      "implied": 0.6914,
-      "ev": -0.219,
-      "coverage": 0.93,
-      "proj": {
-        "away": 112.81,
-        "home": 110.77,
-        "margin": -2.04,
-        "total": 223.59
-      },
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        },
-        {
-          "k": "injuries",
-          "l": "Injury count"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        }
-      ],
-      "first": {
-        "line": null,
-        "odds": -224,
-        "at": "2026-12-26T02:51:17.151Z"
-      },
-      "savedAt": "2026-12-26T02:51:17.151Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (3 vs 3)",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": false,
-        "market": "moneyline",
-        "side": "away",
-        "modelEdge": 0.259,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 3,
-        "restAway": 3,
-        "restPicked": 3,
-        "restOpp": 3,
-        "restAdv": 0,
-        "prevGameHome": "2026-12-24T00:00Z",
-        "prevGameAway": "2026-12-24T00:30Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       }
     },
@@ -64305,6 +64167,27 @@
       "pulledAt": "2026-12-26T12:51:13.690Z",
       "pulledReason": "Line moved from 227.5 to 225.5.",
       "pulledLine": 225.5
+    },
+    {
+      "id": "NBA|401910187|moneyline",
+      "L": "NBA",
+      "gid": "401910187",
+      "date": "2026-12-26T18:00Z",
+      "localDate": "2026-12-26",
+      "away": "POR",
+      "home": "WSH",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -224,
+      "label": "POR ML",
+      "stars": 2,
+      "verdict": "No value",
+      "recommendedBeforePull": false,
+      "pulled": true,
+      "pulledAt": "2026-12-26T17:37:31.676Z",
+      "pulledReason": "Price moved from -224 to -308.",
+      "pulledLine": -308
     },
     {
       "id": "NBA|401909101|total",
