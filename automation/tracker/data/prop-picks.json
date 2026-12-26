@@ -40,9 +40,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-25T21:18:29.599Z",
-   "result": null,
-   "units": null,
-   "label": "Under 13.5 Points"
+   "result": "L",
+   "units": -1,
+   "label": "Under 13.5 Points",
+   "actual": 14,
+   "gradedAt": "2026-12-26T01:01:47.169Z"
   },
   "NBA|401909099|4277811|pra": {
    "id": "NBA|401909099|4277811|pra",
@@ -78,9 +80,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-25T21:18:29.599Z",
-   "result": null,
-   "units": null,
-   "label": "Under 18.5 Pts + Reb + Ast"
+   "result": "L",
+   "units": -1,
+   "label": "Under 18.5 Pts + Reb + Ast",
+   "actual": 23,
+   "gradedAt": "2026-12-26T01:01:47.169Z"
   },
   "NBA|401909101|3112335|pra": {
    "id": "NBA|401909101|3112335|pra",
@@ -201,6 +205,6 @@
    "label": "Over 1.5 3-Pointers Made"
   }
  },
- "lastSnapshotAt": "2026-12-25T23:38:50.868Z",
- "lastGradeAt": "2026-12-25T23:38:51.173Z"
+ "lastSnapshotAt": "2026-12-26T01:01:46.842Z",
+ "lastGradeAt": "2026-12-26T01:01:47.191Z"
 }
