@@ -101,8 +101,10 @@
     const age = m.fetchedAt ? now - new Date(m.fetchedAt) : null;
     const lg = D.getLeague(L); const inSeason = lg && lg.games.length;
     let level = "ok", label;
-    if (!navigator.onLine) { level = "warn"; label = "Offline — showing " + (m.src === "live" ? "data" : m.src) + " from " + ago(age); }
-    else if (s.lastError && s.failures) { level = "warn"; label = "Update failed (" + s.lastError + "), retrying " + (Math.max(0, Math.round((Math.min(s.nextLight || Infinity, s.nextFull || Infinity) - now) / 1000))) + " s — keeping last good data from " + ago(age); }
+    if (!navigator.onLine && !(lg && (Object.keys(lg.teams || {}).length || (lg.games || []).length))) { level = "warn"; label = "Offline — no data available"; }
+    else if (!navigator.onLine) { level = "quiet"; label = "Updated " + ago(age); }
+    else if (s.lastError && s.failures && !(lg && (Object.keys(lg.teams || {}).length || (lg.games || []).length))) { level = "warn"; label = "Update failed (" + s.lastError + "), retrying " + (Math.max(0, Math.round((Math.min(s.nextLight || Infinity, s.nextFull || Infinity) - now) / 1000))) + " s"; }
+    else if (s.lastError && s.failures) { level = "quiet"; label = "Updated " + ago(age); } // v25.2.3: good saved data is showing, so a failed background refresh stays quiet
     else if (m.src === "live") label = "Live · updated " + ago(age);
     else if (m.src === "cache") label = "Cached · from " + ago(age) + " (refreshing…)";
     else label = "Snapshot · built " + ago(age) + (document.hidden ? "" : " (refreshing…)");

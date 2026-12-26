@@ -165,3 +165,6 @@ const file = path.join(ROOT, "data/real/player-props.js");
 fs.writeFileSync(file, "// REAL DATA: player game logs (ESPN) + DraftKings player prop lines (via ESPN core API). Generated " + out.fetchedAt + " by tools/fetch-player-props.mjs\nwindow.PLAYER_PROPS = " + JSON.stringify(out) + ";\n");
 console.log("line check:", JSON.stringify(stats));
 console.log("wrote", file, fs.statSync(file).size, "bytes");
+
+// v25.2.3: final-game recap snapshot (line scores, team stats, box lines, prop lines, game logs)
+try { const { execFileSync } = await import("node:child_process"); execFileSync(process.execPath, [path.join(ROOT, "automation/tools/fetch-finals.mjs")], { stdio: "inherit" }); } catch (e) { console.log("finals snapshot failed, keeping the last one:", e.message); }
