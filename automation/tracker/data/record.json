@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T11:38:12.833Z",
+  "generatedAt": "2026-12-26T12:51:14.292Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T11:38:12.392Z",
-  "lastGradeAt": "2026-12-26T11:38:12.814Z",
+  "lastSnapshotAt": "2026-12-26T12:51:13.800Z",
+  "lastGradeAt": "2026-12-26T12:51:14.268Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 479,
+      "total": 478,
       "graded": 390,
-      "pending": 89,
+      "pending": 88,
       "voided": 0,
       "w": 217,
       "l": 171,
@@ -601,9 +601,9 @@
         }
       },
       "NBA": {
-        "total": 205,
+        "total": 204,
         "graded": 181,
-        "pending": 24,
+        "pending": 23,
         "voided": 0,
         "w": 94,
         "l": 87,
@@ -698,9 +698,9 @@
         }
       },
       "total": {
-        "total": 157,
+        "total": 156,
         "graded": 128,
-        "pending": 29,
+        "pending": 28,
         "voided": 0,
         "w": 69,
         "l": 59,
@@ -795,9 +795,9 @@
         }
       },
       "1★": {
-        "total": 190,
+        "total": 189,
         "graded": 156,
-        "pending": 34,
+        "pending": 33,
         "voided": 0,
         "w": 86,
         "l": 70,
@@ -873,9 +873,9 @@
         }
       },
       "No value": {
-        "total": 307,
+        "total": 306,
         "graded": 249,
-        "pending": 58,
+        "pending": 57,
         "voided": 0,
         "w": 146,
         "l": 103,
@@ -951,9 +951,9 @@
         }
       },
       "No value": {
-        "total": 307,
+        "total": 306,
         "graded": 249,
-        "pending": 58,
+        "pending": 57,
         "voided": 0,
         "w": 146,
         "l": 103,
@@ -972,9 +972,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 98,
+        "total": 97,
         "graded": 73,
-        "pending": 25,
+        "pending": 24,
         "voided": 0,
         "w": 44,
         "l": 29,
@@ -1088,9 +1088,9 @@
         }
       },
       "noData": {
-        "total": 137,
+        "total": 136,
         "graded": 116,
-        "pending": 21,
+        "pending": 20,
         "voided": 0,
         "w": 58,
         "l": 58,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 479,
+    "flagged": 478,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -7317,128 +7317,6 @@
         "restPicked": 3,
         "restOpp": 3,
         "restAdv": 0,
-        "prevGameHome": "2026-12-24T00:30Z",
-        "prevGameAway": "2026-12-24T00:00Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401910192|total",
-      "L": "NBA",
-      "gid": "401910192",
-      "date": "2026-12-27T01:00Z",
-      "localDate": "2026-12-26",
-      "away": "DET",
-      "home": "CHI",
-      "awayName": "Detroit Pistons",
-      "homeName": "Chicago Bulls",
-      "market": "total",
-      "side": "under",
-      "line": 227.5,
-      "odds": -110,
-      "provider": "DraftKings",
-      "label": "Under 227.5",
-      "baseStars": 1,
-      "stars": 1,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "plus",
-        "ratingDelta": 0,
-        "baseStars": 1,
-        "finalStars": 1,
-        "alignedScore": 0.37,
-        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
-        "note": "Player depth agrees (Key offensive absences or strong starters lean toward fewer points/goals (favors Under).), but stars stay capped because the betting price has no value.",
-        "awayFactors": [
-          "Jalen Duren (C) — Out (Hamstring)",
-          "Cade Cunningham (G) — Out (Knee)",
-          "Taurean Prince (F) — Out (Knee)"
-        ],
-        "homeFactors": [
-          "Jalen Smith (F) — Out — team leader (7.5 RPG)",
-          "Caleb Wilson (F) — Out (Hand)"
-        ]
-      },
-      "publicBets": {
-        "available": false,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": null,
-        "starsBeforePublic": null,
-        "betsPct": null,
-        "moneyPct": null,
-        "sides": null,
-        "blocksLock": false,
-        "source": null,
-        "sourceUpdatedAt": null,
-        "summary": "",
-        "note": ""
-      },
-      "leanStars": 1,
-      "valueCap": 2,
-      "rating": "No value",
-      "verdict": "No value",
-      "recommended": false,
-      "isBestPick": false,
-      "noEdge": true,
-      "conf": 51,
-      "score": 0.013609999999999999,
-      "prob": 0.5042,
-      "modelProb": 0.5028,
-      "implied": 0.5238,
-      "ev": -0.0374,
-      "coverage": 0.86,
-      "proj": {
-        "away": 113.96,
-        "home": 113.24,
-        "margin": -0.72,
-        "total": 227.2
-      },
-      "reasons": [
-        {
-          "k": "playerDepth",
-          "l": "Player depth (+)"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        }
-      ],
-      "first": {
-        "line": 227.5,
-        "odds": -110,
-        "at": "2026-12-26T04:51:01.640Z"
-      },
-      "savedAt": "2026-12-26T04:51:01.640Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": false,
-        "market": "total",
-        "side": "under",
-        "modelEdge": 0.028,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 3,
-        "restAway": 3,
-        "restPicked": null,
-        "restOpp": null,
-        "restAdv": null,
         "prevGameHome": "2026-12-24T00:30Z",
         "prevGameAway": "2026-12-24T00:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
@@ -61805,6 +61683,27 @@
       "pulledReason": "Pulled, key injury: L.J. Collier (ARI) and Hjalte Froholdt (ARI) and others are now out. Now 3 stars, no longer a recommended pick with good value.",
       "pulledLine": null,
       "pulledByInjury": true
+    },
+    {
+      "id": "NBA|401910192|total",
+      "L": "NBA",
+      "gid": "401910192",
+      "date": "2026-12-27T01:00Z",
+      "localDate": "2026-12-26",
+      "away": "DET",
+      "home": "CHI",
+      "market": "total",
+      "side": "under",
+      "line": 227.5,
+      "odds": -110,
+      "label": "Under 227.5",
+      "stars": 1,
+      "verdict": "No value",
+      "recommendedBeforePull": false,
+      "pulled": true,
+      "pulledAt": "2026-12-26T12:51:13.690Z",
+      "pulledReason": "Line moved from 227.5 to 225.5.",
+      "pulledLine": 225.5
     },
     {
       "id": "NBA|401909101|total",
