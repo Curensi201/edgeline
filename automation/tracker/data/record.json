@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T22:38:41.042Z",
+  "generatedAt": "2026-12-26T22:48:47.912Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T22:38:40.199Z",
-  "lastGradeAt": "2026-12-26T22:38:41.021Z",
+  "lastSnapshotAt": "2026-12-26T22:48:47.679Z",
+  "lastGradeAt": "2026-12-26T22:48:45.773Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -67063,7 +67063,7 @@
       "l": 3,
       "p": 0,
       "voided": 0,
-      "pending": 12,
+      "pending": 14,
       "units": -2.35,
       "graded": 4,
       "winPct": 25
@@ -67074,7 +67074,7 @@
         "l": 3,
         "p": 0,
         "voided": 0,
-        "pending": 10,
+        "pending": 12,
         "units": -2.35,
         "graded": 4,
         "winPct": 25
@@ -67096,7 +67096,7 @@
         "l": 2,
         "p": 0,
         "voided": 0,
-        "pending": 4,
+        "pending": 5,
         "units": -2,
         "graded": 2,
         "winPct": 0
@@ -67130,6 +67130,16 @@
         "units": 0.65,
         "graded": 1,
         "winPct": 100
+      },
+      "Rebounds": {
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "voided": 0,
+        "pending": 1,
+        "units": 0,
+        "graded": 0,
+        "winPct": null
       }
     },
     "picks": [
@@ -67574,6 +67584,86 @@
         "result": null,
         "units": null,
         "label": "Over 3.5 3-Pointers Made"
+      },
+      {
+        "id": "NBA|401910190|5061589|pra",
+        "L": "NBA",
+        "gid": "401910190",
+        "date": "2026-12-26T23:00Z",
+        "localDate": "2026-12-26",
+        "away": "NO",
+        "home": "BKN",
+        "pid": "5061589",
+        "player": "Yves Missi",
+        "pos": "C",
+        "team": "NO",
+        "opp": "BKN",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
+        "side": "over",
+        "line": 8.5,
+        "odds": -130,
+        "stars": 4,
+        "prob": 0.642,
+        "implied": 0.565,
+        "proj": 13.705,
+        "status": null,
+        "l10": [
+          8,
+          10
+        ],
+        "season": [
+          16,
+          20
+        ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T22:48:47.629Z",
+        "result": null,
+        "units": null,
+        "label": "Over 8.5 Pts + Reb + Ast"
+      },
+      {
+        "id": "NBA|401910190|5061589|reb",
+        "L": "NBA",
+        "gid": "401910190",
+        "date": "2026-12-26T23:00Z",
+        "localDate": "2026-12-26",
+        "away": "NO",
+        "home": "BKN",
+        "pid": "5061589",
+        "player": "Yves Missi",
+        "pos": "C",
+        "team": "NO",
+        "opp": "BKN",
+        "key": "reb",
+        "stat": "Rebounds",
+        "side": "over",
+        "line": 3.5,
+        "odds": -159,
+        "stars": 4,
+        "prob": 0.662,
+        "implied": 0.614,
+        "proj": 6.73,
+        "status": null,
+        "l10": [
+          9,
+          10
+        ],
+        "season": [
+          18,
+          20
+        ],
+        "dvp": {
+          "avg": 9.3,
+          "rank": 6,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T22:48:47.629Z",
+        "result": null,
+        "units": null,
+        "label": "Over 3.5 Rebounds"
       },
       {
         "id": "NBA|401910189|4278355|threes",

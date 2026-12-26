@@ -825,8 +825,88 @@
    "result": null,
    "units": null,
    "label": "Over 10.5 Points"
+  },
+  "NBA|401910190|5061589|reb": {
+   "id": "NBA|401910190|5061589|reb",
+   "L": "NBA",
+   "gid": "401910190",
+   "date": "2026-12-26T23:00Z",
+   "localDate": "2026-12-26",
+   "away": "NO",
+   "home": "BKN",
+   "pid": "5061589",
+   "player": "Yves Missi",
+   "pos": "C",
+   "team": "NO",
+   "opp": "BKN",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "over",
+   "line": 3.5,
+   "odds": -159,
+   "stars": 4,
+   "prob": 0.662,
+   "implied": 0.614,
+   "proj": 6.73,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    18,
+    20
+   ],
+   "dvp": {
+    "avg": 9.3,
+    "rank": 6,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-26T22:48:47.629Z",
+   "result": null,
+   "units": null,
+   "label": "Over 3.5 Rebounds"
+  },
+  "NBA|401910190|5061589|pra": {
+   "id": "NBA|401910190|5061589|pra",
+   "L": "NBA",
+   "gid": "401910190",
+   "date": "2026-12-26T23:00Z",
+   "localDate": "2026-12-26",
+   "away": "NO",
+   "home": "BKN",
+   "pid": "5061589",
+   "player": "Yves Missi",
+   "pos": "C",
+   "team": "NO",
+   "opp": "BKN",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "over",
+   "line": 8.5,
+   "odds": -130,
+   "stars": 4,
+   "prob": 0.642,
+   "implied": 0.565,
+   "proj": 13.705,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    16,
+    20
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-26T22:48:47.629Z",
+   "result": null,
+   "units": null,
+   "label": "Over 8.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-26T22:38:40.191Z",
- "lastGradeAt": "2026-12-26T22:38:40.550Z"
+ "lastSnapshotAt": "2026-12-26T22:48:47.668Z",
+ "lastGradeAt": "2026-12-26T22:48:45.338Z"
 }
