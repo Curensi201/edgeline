@@ -283,8 +283,92 @@
    "result": null,
    "units": null,
    "label": "Under 22.5 Pts + Reb + Ast"
+  },
+  "NBA|401910189|4278355|threes": {
+   "id": "NBA|401910189|4278355|threes",
+   "L": "NBA",
+   "gid": "401910189",
+   "date": "2026-12-26T22:00Z",
+   "localDate": "2026-12-26",
+   "away": "IND",
+   "home": "UTAH",
+   "pid": "4278355",
+   "player": "Obi Toppin",
+   "pos": "F",
+   "team": "IND",
+   "opp": "UTAH",
+   "key": "threes",
+   "stat": "3-Pointers Made",
+   "side": "over",
+   "line": 1.5,
+   "odds": -120,
+   "stars": 4,
+   "prob": 0.584,
+   "implied": 0.545,
+   "proj": 2.24,
+   "status": null,
+   "l10": [
+    7,
+    10
+   ],
+   "season": [
+    15,
+    27
+   ],
+   "dvp": {
+    "avg": 5.2,
+    "rank": 25,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-26T10:50:00.610Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 3-Pointers Made"
+  },
+  "NBA|401910191|4066320|threes": {
+   "id": "NBA|401910191|4066320|threes",
+   "L": "NBA",
+   "gid": "401910191",
+   "date": "2026-12-27T00:00Z",
+   "localDate": "2026-12-26",
+   "away": "TOR",
+   "home": "ORL",
+   "pid": "4066320",
+   "player": "Desmond Bane",
+   "pos": "G",
+   "team": "ORL",
+   "opp": "TOR",
+   "key": "threes",
+   "stat": "3-Pointers Made",
+   "side": "over",
+   "line": 3.5,
+   "odds": 129,
+   "stars": 4,
+   "prob": 0.613,
+   "implied": 0.437,
+   "proj": 4.583,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    19,
+    28
+   ],
+   "dvp": {
+    "avg": 7.2,
+    "rank": 6,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-26T10:50:00.610Z",
+   "result": null,
+   "units": null,
+   "label": "Over 3.5 3-Pointers Made"
   }
  },
- "lastSnapshotAt": "2026-12-26T10:39:44.626Z",
- "lastGradeAt": "2026-12-26T10:39:44.888Z"
+ "lastSnapshotAt": "2026-12-26T10:50:00.648Z",
+ "lastGradeAt": "2026-12-26T10:49:57.780Z"
 }
