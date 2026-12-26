@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-26T03:49:52.223Z",
-  "lastGradeAt": "2026-12-26T03:49:52.646Z",
+  "lastSnapshotAt": "2026-12-26T04:51:02.373Z",
+  "lastGradeAt": "2026-12-26T04:51:03.073Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -46452,16 +46452,21 @@
         "at": "2026-12-24T09:06:46.523Z"
       },
       "savedAt": "2026-12-24T09:06:46.523Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.91,
+      "final": "LAR 13 – SEA 20",
+      "homeScore": 20,
+      "awayScore": 13,
+      "gradedAt": "2026-12-26T04:51:02.831Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": -3.5,
+        "odds": -113,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-26T04:51:02.832Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
       "lockInputs": {
@@ -46598,16 +46603,21 @@
         "at": "2026-12-24T09:06:46.700Z"
       },
       "savedAt": "2026-12-24T09:06:46.700Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.48,
+      "final": "LAR 13 – SEA 20",
+      "homeScore": 20,
+      "awayScore": 13,
+      "gradedAt": "2026-12-26T04:51:02.832Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": null,
+        "odds": -201,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-26T04:51:02.832Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
       "lockInputs": {
@@ -56775,6 +56785,372 @@
         "prevGameAway": "2026-12-24T01:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       }
+    },
+    "NBA|401910192|spread": {
+      "id": "NBA|401910192|spread",
+      "L": "NBA",
+      "gid": "401910192",
+      "date": "2026-12-27T01:00Z",
+      "localDate": "2026-12-26",
+      "away": "DET",
+      "home": "CHI",
+      "awayName": "Detroit Pistons",
+      "homeName": "Chicago Bulls",
+      "market": "spread",
+      "side": "home",
+      "line": 3.5,
+      "odds": -106,
+      "provider": "DraftKings",
+      "label": "CHI +3.5",
+      "baseStars": 2,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "minus",
+        "ratingDelta": -1,
+        "baseStars": 2,
+        "finalStars": 1,
+        "alignedScore": -0.32,
+        "summary": "Player depth favors DET: CHI is missing Jalen Smith (Out).",
+        "note": "Lowered -1 star: Player depth favors DET: CHI is missing Jalen Smith (Out).",
+        "awayFactors": [
+          "Jalen Duren (C) — Out (Hamstring)",
+          "Cade Cunningham (G) — Out (Knee)",
+          "Taurean Prince (F) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Jalen Smith (F) — Out — team leader (7.5 RPG)",
+          "Caleb Wilson (F) — Out (Hand)"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": -1,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 2,
+      "valueCap": 4,
+      "rating": "Lean",
+      "verdict": "Some value",
+      "recommended": false,
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 55,
+      "score": 0.09179999999999999,
+      "prob": 0.5444,
+      "modelProb": 0.5352,
+      "implied": 0.5146,
+      "ev": 0.058,
+      "coverage": 0.8,
+      "proj": {
+        "away": 113.96,
+        "home": 113.24,
+        "margin": -0.72,
+        "total": 227.2
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        }
+      ],
+      "first": {
+        "line": 3.5,
+        "odds": -106,
+        "at": "2026-12-26T04:51:01.521Z"
+      },
+      "savedAt": "2026-12-26T04:51:01.521Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Player depth favors DET: CHI is missing Jalen Smith (Out).); picked team does not have at least 1 more day of rest (3 vs 3)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": 0.352,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 3,
+        "restAway": 3,
+        "restPicked": 3,
+        "restOpp": 3,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-24T00:30Z",
+        "prevGameAway": "2026-12-24T00:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910192|moneyline": {
+      "id": "NBA|401910192|moneyline",
+      "L": "NBA",
+      "gid": "401910192",
+      "date": "2026-12-27T01:00Z",
+      "localDate": "2026-12-26",
+      "away": "DET",
+      "home": "CHI",
+      "awayName": "Detroit Pistons",
+      "homeName": "Chicago Bulls",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -160,
+      "provider": "DraftKings",
+      "label": "DET ML",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.32,
+        "summary": "Player depth favors DET: CHI is missing Jalen Smith (Out).",
+        "note": "Player depth agrees (Player depth favors DET: CHI is missing Jalen Smith (Out).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Jalen Duren (C) — Out (Hamstring)",
+          "Cade Cunningham (G) — Out (Knee)",
+          "Taurean Prince (F) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Jalen Smith (F) — Out — team leader (7.5 RPG)",
+          "Caleb Wilson (F) — Out (Hand)"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 53,
+      "score": 0.06738,
+      "prob": 0.5159,
+      "modelProb": 0.5091,
+      "implied": 0.6154,
+      "ev": -0.1617,
+      "coverage": 0.93,
+      "proj": {
+        "away": 113.96,
+        "home": 113.24,
+        "margin": -0.72,
+        "total": 227.2
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "injuries",
+          "l": "Injury count"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -160,
+        "at": "2026-12-26T04:51:01.640Z"
+      },
+      "savedAt": "2026-12-26T04:51:01.640Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (3 vs 3)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.091,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 3,
+        "restAway": 3,
+        "restPicked": 3,
+        "restOpp": 3,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-24T00:30Z",
+        "prevGameAway": "2026-12-24T00:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
+    },
+    "NBA|401910192|total": {
+      "id": "NBA|401910192|total",
+      "L": "NBA",
+      "gid": "401910192",
+      "date": "2026-12-27T01:00Z",
+      "localDate": "2026-12-26",
+      "away": "DET",
+      "home": "CHI",
+      "awayName": "Detroit Pistons",
+      "homeName": "Chicago Bulls",
+      "market": "total",
+      "side": "under",
+      "line": 227.5,
+      "odds": -110,
+      "provider": "DraftKings",
+      "label": "Under 227.5",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "plus",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.37,
+        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
+        "note": "Player depth agrees (Key offensive absences or strong starters lean toward fewer points/goals (favors Under).), but stars stay capped because the betting price has no value.",
+        "awayFactors": [
+          "Jalen Duren (C) — Out (Hamstring)",
+          "Cade Cunningham (G) — Out (Knee)",
+          "Taurean Prince (F) — Out (Knee)"
+        ],
+        "homeFactors": [
+          "Jalen Smith (F) — Out — team leader (7.5 RPG)",
+          "Caleb Wilson (F) — Out (Hand)"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 1,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 51,
+      "score": 0.013609999999999999,
+      "prob": 0.5042,
+      "modelProb": 0.5028,
+      "implied": 0.5238,
+      "ev": -0.0374,
+      "coverage": 0.86,
+      "proj": {
+        "away": 113.96,
+        "home": 113.24,
+        "margin": -0.72,
+        "total": 227.2
+      },
+      "reasons": [
+        {
+          "k": "playerDepth",
+          "l": "Player depth (+)"
+        },
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        }
+      ],
+      "first": {
+        "line": 227.5,
+        "odds": -110,
+        "at": "2026-12-26T04:51:01.640Z"
+      },
+      "savedAt": "2026-12-26T04:51:01.640Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.028,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 3,
+        "restAway": 3,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-24T00:30Z",
+        "prevGameAway": "2026-12-24T00:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      }
     }
   },
   "runs": [
@@ -64851,6 +65227,88 @@
       "at": "2026-12-26T03:49:52.646Z",
       "checkedGames": 5,
       "skippedFuture": 20,
+      "newlyGraded": 2,
+      "newlyVoided": 0,
+      "closesCaptured": 2,
+      "stillPending": 66
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-26T04:51:00.178Z",
+      "targetDates": [
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 5,
+          "upcomingInWindow": 2,
+          "startedOrFinalInWindow": 3,
+          "gamesWithOdds": 2,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 6,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 13,
+          "upcomingInWindow": 8,
+          "startedOrFinalInWindow": 5,
+          "gamesWithOdds": 8,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 3,
+          "existingPicks": 21,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 11,
+          "upcomingInWindow": 11,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 11,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 33,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 3,
+      "totalExisting": 60,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-26T04:51:03.073Z",
+      "checkedGames": 5,
+      "skippedFuture": 21,
       "newlyGraded": 2,
       "newlyVoided": 0,
       "closesCaptured": 2,
