@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T17:37:32.248Z",
+  "generatedAt": "2026-12-26T18:46:27.496Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T17:37:31.786Z",
-  "lastGradeAt": "2026-12-26T17:37:32.225Z",
+  "lastSnapshotAt": "2026-12-26T18:46:27.029Z",
+  "lastGradeAt": "2026-12-26T18:46:27.476Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -13,9 +13,9 @@
   },
   "recommended": {
     "overall": {
-      "total": 56,
+      "total": 54,
       "graded": 51,
-      "pending": 5,
+      "pending": 3,
       "voided": 0,
       "w": 27,
       "l": 22,
@@ -33,9 +33,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 20,
+        "total": 18,
         "graded": 16,
-        "pending": 4,
+        "pending": 2,
         "voided": 0,
         "w": 7,
         "l": 7,
@@ -111,9 +111,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 13,
+        "total": 12,
         "graded": 12,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 8,
         "l": 3,
@@ -130,9 +130,9 @@
         }
       },
       "moneyline": {
-        "total": 5,
+        "total": 4,
         "graded": 4,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 2,
         "l": 1,
@@ -170,9 +170,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 9,
+        "total": 8,
         "graded": 7,
-        "pending": 2,
+        "pending": 1,
         "voided": 0,
         "w": 4,
         "l": 2,
@@ -189,9 +189,9 @@
         }
       },
       "4★": {
-        "total": 20,
+        "total": 19,
         "graded": 17,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 8,
         "l": 8,
@@ -267,9 +267,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 29,
+        "total": 27,
         "graded": 24,
-        "pending": 5,
+        "pending": 3,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -345,9 +345,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 42,
+        "total": 40,
         "graded": 37,
-        "pending": 5,
+        "pending": 3,
         "voided": 0,
         "w": 21,
         "l": 15,
@@ -442,9 +442,9 @@
         }
       },
       "neutral": {
-        "total": 31,
+        "total": 29,
         "graded": 26,
-        "pending": 5,
+        "pending": 3,
         "voided": 0,
         "w": 14,
         "l": 11,
@@ -501,9 +501,9 @@
         }
       },
       "neutral": {
-        "total": 16,
+        "total": 14,
         "graded": 13,
-        "pending": 3,
+        "pending": 1,
         "voided": 0,
         "w": 8,
         "l": 4,
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 498,
+      "total": 496,
       "graded": 390,
-      "pending": 108,
+      "pending": 106,
       "voided": 0,
       "w": 217,
       "l": 171,
@@ -582,9 +582,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 91,
+        "total": 89,
         "graded": 59,
-        "pending": 32,
+        "pending": 30,
         "voided": 0,
         "w": 29,
         "l": 28,
@@ -660,9 +660,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 168,
+        "total": 167,
         "graded": 131,
-        "pending": 37,
+        "pending": 36,
         "voided": 0,
         "w": 73,
         "l": 57,
@@ -679,9 +679,9 @@
         }
       },
       "moneyline": {
-        "total": 167,
+        "total": 166,
         "graded": 131,
-        "pending": 36,
+        "pending": 35,
         "voided": 0,
         "w": 75,
         "l": 55,
@@ -719,9 +719,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 9,
+        "total": 8,
         "graded": 7,
-        "pending": 2,
+        "pending": 1,
         "voided": 0,
         "w": 4,
         "l": 2,
@@ -738,9 +738,9 @@
         }
       },
       "4★": {
-        "total": 20,
+        "total": 19,
         "graded": 17,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 8,
         "l": 8,
@@ -816,9 +816,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 29,
+        "total": 27,
         "graded": 24,
-        "pending": 5,
+        "pending": 3,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -894,9 +894,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 91,
+        "total": 89,
         "graded": 74,
-        "pending": 17,
+        "pending": 15,
         "voided": 0,
         "w": 37,
         "l": 36,
@@ -991,9 +991,9 @@
         }
       },
       "neutral": {
-        "total": 203,
+        "total": 201,
         "graded": 153,
-        "pending": 50,
+        "pending": 48,
         "voided": 0,
         "w": 84,
         "l": 68,
@@ -1050,9 +1050,9 @@
         }
       },
       "neutral": {
-        "total": 133,
+        "total": 131,
         "graded": 94,
-        "pending": 39,
+        "pending": 37,
         "voided": 0,
         "w": 58,
         "l": 35,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 498,
+    "flagged": 496,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -1308,9 +1308,9 @@
   },
   "bestPicksOnly": {
     "overall": {
-      "total": 165,
+      "total": 164,
       "graded": 129,
-      "pending": 36,
+      "pending": 35,
       "voided": 0,
       "w": 73,
       "l": 54,
@@ -1328,9 +1328,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 30,
+        "total": 29,
         "graded": 20,
-        "pending": 10,
+        "pending": 9,
         "voided": 0,
         "w": 8,
         "l": 10,
@@ -1406,9 +1406,9 @@
     },
     "byMarket": {
       "spread": {
-        "total": 39,
+        "total": 38,
         "graded": 32,
-        "pending": 7,
+        "pending": 6,
         "voided": 0,
         "w": 21,
         "l": 10,
@@ -1465,9 +1465,9 @@
     },
     "byStars": {
       "5★": {
-        "total": 8,
+        "total": 7,
         "graded": 6,
-        "pending": 2,
+        "pending": 1,
         "voided": 0,
         "w": 4,
         "l": 1,
@@ -1562,9 +1562,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 26,
+        "total": 25,
         "graded": 22,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 12,
         "l": 8,
@@ -1640,9 +1640,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 62,
+        "total": 61,
         "graded": 50,
-        "pending": 12,
+        "pending": 11,
         "voided": 0,
         "w": 29,
         "l": 20,
@@ -1737,9 +1737,9 @@
         }
       },
       "neutral": {
-        "total": 70,
+        "total": 69,
         "graded": 53,
-        "pending": 17,
+        "pending": 16,
         "voided": 0,
         "w": 28,
         "l": 24,
@@ -1796,9 +1796,9 @@
         }
       },
       "neutral": {
-        "total": 42,
+        "total": 41,
         "graded": 31,
-        "pending": 11,
+        "pending": 10,
         "voided": 0,
         "w": 18,
         "l": 12,
@@ -6842,294 +6842,6 @@
         "restAdv": 0,
         "prevGameHome": "2026-12-20T18:00Z",
         "prevGameAway": "2026-12-20T21:05Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NFL|401873149|moneyline",
-      "L": "NFL",
-      "gid": "401873149",
-      "date": "2026-12-27T18:00Z",
-      "localDate": "2026-12-27",
-      "away": "CLE",
-      "home": "BAL",
-      "awayName": "Cleveland Browns",
-      "homeName": "Baltimore Ravens",
-      "market": "moneyline",
-      "side": "away",
-      "line": null,
-      "odds": 133,
-      "provider": "Draft Kings",
-      "label": "CLE ML",
-      "baseStars": 4,
-      "stars": 4,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "baseStars": 4,
-        "finalStars": 4,
-        "alignedScore": -0.15,
-        "summary": "Player depth is roughly even between CLE and BAL.",
-        "note": "Player depth is balanced between CLE and BAL.",
-        "awayFactors": [
-          "Carson Schwesinger (LB) — Injured Reserve — team leader (120 tackles)",
-          "Mike Hall Jr. (DT) — Out (Concussion)",
-          "Tyson Campbell (CB) — Out (Knee)"
-        ],
-        "homeFactors": [
-          "Mike Green (LB) — Out — team leader (10 sacks)",
-          "Nate Wiggins (CB) — Doubtful (Concussion)"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": 0,
-        "starsBeforePublic": 4,
-        "betsPct": 77,
-        "moneyPct": 83,
-        "sides": {
-          "home": {
-            "bets": 23,
-            "money": 17,
-            "odds": "-157"
-          },
-          "away": {
-            "bets": 77,
-            "money": 83,
-            "odds": "+133"
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
-        "summary": "Public betting is not clearly for or against this pick: 77% of bets and 83% of money on CLE.",
-        "note": "Public betting is not clearly for or against this pick: 77% of bets and 83% of money on CLE."
-      },
-      "leanStars": 4,
-      "valueCap": 5,
-      "rating": "Strong",
-      "verdict": "Good value",
-      "recommended": true,
-      "isBestPick": false,
-      "noEdge": false,
-      "conf": 68,
-      "score": 0.36133,
-      "prob": 0.5426,
-      "modelProb": 0.5065,
-      "implied": 0.4292,
-      "ev": 0.2642,
-      "coverage": 1,
-      "proj": {
-        "away": 21.91,
-        "home": 21.36,
-        "margin": -0.55,
-        "total": 43.28
-      },
-      "reasons": [
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "situational",
-          "l": "ATS at home / on the road"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        }
-      ],
-      "first": {
-        "line": null,
-        "odds": 133,
-        "at": "2026-12-26T08:47:48.288Z"
-      },
-      "savedAt": "2026-12-26T08:47:48.288Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "4-star pick without a player-depth plus; picked team does not have at least 1 more day of rest (7 vs 7)",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": true,
-        "market": "moneyline",
-        "side": "away",
-        "modelEdge": 0.065,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 7,
-        "restAway": 7,
-        "restPicked": 7,
-        "restOpp": 7,
-        "restAdv": 0,
-        "prevGameHome": "2026-12-20T18:00Z",
-        "prevGameAway": "2026-12-20T18:00Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NFL|401873149|spread",
-      "L": "NFL",
-      "gid": "401873149",
-      "date": "2026-12-27T18:00Z",
-      "localDate": "2026-12-27",
-      "away": "CLE",
-      "home": "BAL",
-      "awayName": "Cleveland Browns",
-      "homeName": "Baltimore Ravens",
-      "market": "spread",
-      "side": "away",
-      "line": 3,
-      "odds": -107,
-      "provider": "Draft Kings",
-      "label": "CLE +3",
-      "baseStars": 5,
-      "stars": 5,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "baseStars": 5,
-        "finalStars": 5,
-        "alignedScore": -0.15,
-        "summary": "Player depth is roughly even between CLE and BAL.",
-        "note": "Player depth is balanced between CLE and BAL.",
-        "awayFactors": [
-          "Carson Schwesinger (LB) — Injured Reserve — team leader (120 tackles)",
-          "Mike Hall Jr. (DT) — Out (Concussion)",
-          "Tyson Campbell (CB) — Out (Knee)"
-        ],
-        "homeFactors": [
-          "Mike Green (LB) — Out — team leader (10 sacks)",
-          "Nate Wiggins (CB) — Doubtful (Concussion)"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": 0,
-        "starsBeforePublic": 5,
-        "betsPct": 88,
-        "moneyPct": 83,
-        "sides": {
-          "home": {
-            "bets": 12,
-            "money": 17,
-            "odds": "-113",
-            "line": -3
-          },
-          "away": {
-            "bets": 88,
-            "money": 83,
-            "odds": "-107",
-            "line": 3
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
-        "summary": "Public betting is not clearly for or against this pick: 88% of bets and 83% of money on CLE +3.",
-        "note": "Public betting is not clearly for or against this pick: 88% of bets and 83% of money on CLE +3."
-      },
-      "leanStars": 5,
-      "valueCap": 5,
-      "rating": "Strong",
-      "verdict": "Good value",
-      "recommended": true,
-      "isBestPick": true,
-      "noEdge": false,
-      "conf": 75,
-      "score": 0.50793,
-      "prob": 0.5922,
-      "modelProb": 0.5414,
-      "implied": 0.5169,
-      "ev": 0.1457,
-      "coverage": 1,
-      "proj": {
-        "away": 21.91,
-        "home": 21.36,
-        "margin": -0.55,
-        "total": 43.28
-      },
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "situational",
-          "l": "ATS at home / on the road"
-        },
-        {
-          "k": "atsTrend",
-          "l": "ATS record (season)"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        }
-      ],
-      "first": {
-        "line": 3,
-        "odds": -107,
-        "at": "2026-12-26T08:47:48.235Z"
-      },
-      "savedAt": "2026-12-26T08:47:48.235Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "picked team does not have at least 1 more day of rest (7 vs 7)",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": true,
-        "market": "spread",
-        "side": "away",
-        "modelEdge": 0.414,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 7,
-        "restAway": 7,
-        "restPicked": 7,
-        "restOpp": 7,
-        "restAdv": 0,
-        "prevGameHome": "2026-12-20T18:00Z",
-        "prevGameAway": "2026-12-20T18:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       }
     },
@@ -64148,6 +63860,50 @@
       "pulledByInjury": true
     },
     {
+      "id": "NFL|401873149|moneyline",
+      "L": "NFL",
+      "gid": "401873149",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CLE",
+      "home": "BAL",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": 133,
+      "label": "CLE ML",
+      "stars": 4,
+      "verdict": "Good value",
+      "recommendedBeforePull": true,
+      "pulled": true,
+      "pulledAt": "2026-12-26T18:46:26.920Z",
+      "pulledReason": "Pulled · Deshaun Watson placed on injured reserve. Pulled, key injury: Deshaun Watson (CLE) is now on injured reserve. Now 3 stars, no longer a recommended pick with good value.",
+      "pulledLine": null,
+      "pulledByInjury": true
+    },
+    {
+      "id": "NFL|401873149|spread",
+      "L": "NFL",
+      "gid": "401873149",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "CLE",
+      "home": "BAL",
+      "market": "spread",
+      "side": "away",
+      "line": 3,
+      "odds": -107,
+      "label": "CLE +3",
+      "stars": 5,
+      "verdict": "Good value",
+      "recommendedBeforePull": true,
+      "pulled": true,
+      "pulledAt": "2026-12-26T18:46:26.916Z",
+      "pulledReason": "Pulled · Deshaun Watson placed on injured reserve",
+      "pulledLine": null,
+      "pulledByInjury": true
+    },
+    {
       "id": "NBA|401910192|total",
       "L": "NBA",
       "gid": "401910192",
@@ -64360,102 +64116,6 @@
       },
       "savedAt": "2026-12-26T08:47:48.234Z",
       "updatedAt": "2026-12-26T08:47:48.234Z"
-    },
-    "NFL|401873149|moneyline": {
-      "id": "NFL|401873149|moneyline",
-      "L": "NFL",
-      "gid": "401873149",
-      "date": "2026-12-27T18:00Z",
-      "away": "CLE",
-      "home": "BAL",
-      "market": "moneyline",
-      "side": "away",
-      "line": null,
-      "odds": 133,
-      "conf": 68,
-      "stars": 4,
-      "label": "CLE ML",
-      "prob": 0.5426,
-      "implied": 0.4292,
-      "reasons": [
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "situational",
-          "l": "ATS at home / on the road"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        }
-      ],
-      "first": {
-        "line": null,
-        "odds": 133,
-        "at": "2026-12-26T08:47:48.288Z"
-      },
-      "savedAt": "2026-12-26T08:47:48.288Z",
-      "updatedAt": "2026-12-26T08:47:48.288Z"
-    },
-    "NFL|401873149|spread": {
-      "id": "NFL|401873149|spread",
-      "L": "NFL",
-      "gid": "401873149",
-      "date": "2026-12-27T18:00Z",
-      "away": "CLE",
-      "home": "BAL",
-      "market": "spread",
-      "side": "away",
-      "line": 3,
-      "odds": -107,
-      "conf": 75,
-      "stars": 5,
-      "label": "CLE +3",
-      "prob": 0.5922,
-      "implied": 0.5169,
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "recentForm",
-          "l": "Recent form"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        },
-        {
-          "k": "situational",
-          "l": "ATS at home / on the road"
-        },
-        {
-          "k": "atsTrend",
-          "l": "ATS record (season)"
-        },
-        {
-          "k": "homeRoadSplit",
-          "l": "Home and road records"
-        }
-      ],
-      "first": {
-        "line": 3,
-        "odds": -107,
-        "at": "2026-12-26T08:47:48.235Z"
-      },
-      "savedAt": "2026-12-26T08:47:48.235Z",
-      "updatedAt": "2026-12-26T08:47:48.235Z"
     },
     "NBA|401910189|total": {
       "id": "NBA|401910189|total",
