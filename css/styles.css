@@ -2397,3 +2397,39 @@ a.plink:hover{color:var(--accent)}
 @media (max-width:420px){.tp-col{padding:6px 5px 8px}.tp-p{grid-template-columns:32px minmax(0,1fr);gap:6px;padding:5px 4px}.tp-col.home .tp-p{grid-template-columns:minmax(0,1fr) 32px}.tp-face{width:32px;height:32px}.tp-n{font-size:12px}.tp-s{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.tp-card .tp-h .livedot{animation:none}}
 .tp-u{white-space:nowrap}
+
+/* ===== v25.2.2: sidebar Think Twice / The Buzz, tidy Signals rows ===== */
+.today .tr .g{display:inline-block;text-decoration:none}
+.today .tr .g:hover{color:var(--accent)}
+.today .tr .th .twpull{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid rgba(255,92,108,.45);color:#ff8a96;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.3px}
+.today .tr p.twm{margin:0;color:#e3e8ed}
+.today .twmore{margin-top:6px}
+.today .twmore summary{display:inline-block;cursor:pointer;color:#c9f562;font-weight:700;font-size:12px;list-style:none}
+.today .twmore summary::-webkit-details-marker{display:none}
+.today .twmore summary::after{content:" ›"}
+.today .twmore[open] summary::after{content:" ▾"}
+.today .twmore ul{margin:6px 0 0;padding:0 0 0 16px;color:#cfd6dd;font-size:12.5px;line-height:1.45}
+.today .twmore li{margin:2px 0;overflow-wrap:anywhere}
+.today .bz .bzk{flex:none;align-self:flex-start;margin-top:1px;padding:1px 6px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:rgba(255,181,71,.15);color:#ffb547}
+.today .bz .bzk.story{background:rgba(184,242,58,.12);color:#c9f562}
+.today .bz .bzk.q{background:rgba(255,255,255,.06);color:#cfd6dd}
+.today .bz p b{display:block;line-height:1.35;overflow-wrap:anywhere}
+.today .bz .bzl{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);line-height:1.35}
+.today .sigp.sigrows{padding:0 12px}
+.today .sgr{display:grid;grid-template-columns:minmax(76px,104px) minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #1f252c;color:inherit;text-decoration:none}
+.today .sigrows .sgr:first-child{border-top:0}
+.today .sgr:hover{text-decoration:none}
+.today .sgr-l{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.today .sgr-l b{font-size:13px;white-space:nowrap}
+.today .sgr-l small{font-size:11px;color:var(--muted);white-space:nowrap}
+.today .sgr-m{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12.5px;line-height:1.35;color:#d5dee8}
+.today .sgr-m .tk{flex:none;background:rgba(90,170,255,.14);border-radius:5px;padding:1px 5px;font-weight:700;font-size:10px;color:#cfe3ff}
+.today .sgr-m .sgr-why{min-width:0;overflow-wrap:anywhere}
+.today .sgr-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap}
+.today .sgr-r b{font-size:13px}
+.today .sgr-r .st{color:#b8f23a;font-size:11px;letter-spacing:.5px}
+.today .sgr-r .st .off{color:#3a424c}
+.today .sgr-r .st .conf-k{display:none}
+.today .sgr-r.lo b, .today .sgr-r.lo .st{color:#cfd6dd}
+@media (max-width:420px){.today .sigp.sigrows{padding:0 10px}.today .sgr{grid-template-columns:minmax(70px,84px) minmax(0,1fr) auto;gap:4px 8px}.today .sgr-m{font-size:12px}}
+.today .sgr-m abbr.gl{background:none;border:0;border-radius:0;overflow:visible;padding:0}

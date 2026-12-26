@@ -497,7 +497,7 @@
     // v23.4: Signals shows the alive trends plus any Think Twice flag (line moves stay on the Matchup page)
     const rows = games.map((g) => { const a = analyze(L, g); return a ? { L, g, a, best: g.state === "pre" ? bestPick(a) : null } : null; }).filter(Boolean);
     if (!rows.some((r) => r.g.state === "pre")) return '<div class="empty">Signals are for upcoming games. Every game in this view has started or finished.</div>';
-    return '<div class="today sigleague">' + signalsList(rows, thinkTwice(rows)) + "</div>";
+    return '<div class="today sigleague">' + signalsList(rows) + "</div>";
   }
 
   function offseason(L) {
@@ -3022,11 +3022,12 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   }
   function todayThink(tw) {
     if (!tw.length) return "";
-    return '<div class="sec tt"><h2>Think Twice</h2><span>Lines worth a second look</span></div><div class="trap">' + tw.map((t) => '<a class="tr" href="' + gHref(t.L, t.g, t.href || "matchup") + '"><div class="ic">?</div><div class="tb"><div class="g">' + esc(t.a.ta.abbr) + " @ " + esc(t.a.th.abbr) + " · " + t.L + " · " + ptTime(t.g.date) + '</div><div class="th">' + esc(t.head) + "</div><p>" + esc(t.line) + ' <span class="cue">See why ›</span></p></div></a>').join("") + "</div>";
+    return '<div class="sec tt"><h2>Think Twice</h2><span>Big line moves worth a second look</span></div><div class="trap">' + tw.map((t) => '<div class="tr"><div class="ic">?</div><div class="tb"><a class="g" href="' + gHref(t.L, t.g, t.href || "matchup") + '">' + esc(t.a.ta.abbr) + " @ " + esc(t.a.th.abbr) + " · " + t.L + " · " + ptDay(t.g.date) + " · " + ptTime(t.g.date) + '</a><div class="th">' + esc(t.lead) + (t.pulled ? ' <span class="twpull">Pulled</span>' : "") + '</div><p class="twm">' + (t.pulled && t.labels.length ? "Pulled before the game: " + esc(t.labels.join(", ")) + ". Not counted in the record. " : "") + esc(t.model) + "</p>"
+      + (t.why && t.why.length ? '<details class="twmore"><summary>See why</summary><ul>' + t.why.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul></details>" : "") + "</div></div>").join("") + "</div>";
   }
   function todayBuzz(bz) {
     if (!bz.length) return "";
-    return '<div class="sec"><h2>The Buzz</h2><span>' + (bz.some((b) => b.head) ? "Pick changes and line moves" : "Injuries that moved our stars") + '</span></div><div class="buzz">' + bz.map((b) => b.head ? '<a class="bz" href="' + gHref(b.L, b.g, b.href || "matchup") + '"><span class="dot' + (b.pulledItem ? "" : " up") + '"></span><p><b>' + esc(b.head) + "</b> · " + esc(b.line) + '</p><span class="lk" aria-hidden="true">›</span></a>' : '<a class="bz" href="' + gHref(b.L, b.g, "injuries") + '"><span class="ic2' + (b.up ? " up" : "") + '">' + (b.up ? "↑" : "↓") + "</span><p><b>" + esc(b.who) + (b.plural ? " are out" : " is out") + "</b>" + esc(b.teamTxt) + ", so we " + (b.up ? "raised " : "dropped ") + esc(b.bet) + ' <span class="ch' + (b.up ? " up" : "") + '">' + b.from + "★ → " + b.to + '★</span></p><span class="lk" aria-hidden="true">›</span></a>').join("") + "</div>";
+    return '<div class="sec"><h2>The Buzz</h2><span>Injury news and storylines</span></div><div class="buzz">' + bz.map((b) => '<a class="bz" href="' + gHref(b.L, b.g, b.href || "matchup") + '"><span class="bzk ' + b.kind + '">' + (b.kind === "story" ? "Storyline" : "Injury") + '</span><p><b>' + esc(b.head) + '</b><span class="bzl">' + esc(b.line) + '</span></p><span class="lk" aria-hidden="true">›</span></a>').join("") + "</div>";
   }
   const GVKEY = "edgeline.gamesView.v1";
   function gamesView() {
@@ -3052,22 +3053,36 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       return '<a class="gc' + (live ? " live" : "") + '" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="mb">' + L + " · Matchup ›</span></div>" + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
     }).join("") + "</div>";
   }
-  function signalsList(rows, tw) {
+  function signalsList(rows) {
     const items = [];
     for (const r of rows) {
-      if (r.g.state !== "pre") continue;
-      let ms = []; try { ms = window.TrendsUI ? window.TrendsUI.matchGame(r.L, r.g, r.a) || [] : []; } catch (e) {}
-      const flag = (tw || []).find((t) => t.L === r.L && String(t.g.id) === String(r.g.id));
-      if (!ms.length && !flag) continue;
-      items.push({ r, ms, flag });
+      if (r.g.state !== "pre" || !r.a || !Array.isArray(r.a.picks)) continue;
+      let all = []; try { all = window.TrendsUI ? window.TrendsUI.matchGame(r.L, r.g, r.a) || [] : []; } catch (e) { all = []; }
+      all = all.filter((t) => t && t.n >= 10 && t.pct > 60);
+      const seen = new Set();
+      for (const t of all) {
+        // the pick this trend backs, so the trend, the pick and the stars tell one story
+        const backed = r.a.picks.filter((p) => !p.pulled && p.stars >= 3 && supportTrends(r.L, r.g, r.a, p).includes(t));
+        if (!backed.length) continue;
+        backed.sort((x, y) => y.stars - x.stars || valOf(y) - valOf(x));
+        const reason = trendReason(r.L, t); if (seen.has(reason)) continue; seen.add(reason);
+        items.push({ r, t, p: backed[0], reason });
+      }
     }
-    if (!items.length) return '<div class="sigp"><div class="empty">No current trends or Think Twice flags for these games.</div></div>';
-    return '<div class="sigp">' + items.map(({ r, ms, flag }) => {
-      const { L, g, a, best } = r, hi = isRec(best);
-      return '<a class="sg" href="' + gHref(L, g, "matchup") + '"><div class="r1"><span class="g">' + teamLogoT(a.ta) + esc(a.ta.abbr) + " @ " + teamLogoT(a.th) + esc(a.th.abbr) + '<span class="tm">' + L + " · " + ptTime(g.date) + '</span></span>' + (best ? '<span class="pk' + (hi ? "" : " lo") + '"><b>' + esc(pickLabel(L, g, best, a)) + '</b> <span class="st">' + starsT(best.stars) + "</span></span>" : "") + "</div>"
-        + ms.slice(0, 3).map((t) => '<div class="tl"><span class="tk">Trend</span>' + esc(trendShort(L, t)) + "</div>").join("")
-        + (flag ? '<div class="tw"><span>Think Twice</span><b>' + esc(flag.head) + "</b> · " + esc(flag.line) + "</div>" : "") + "</a>";
+    if (!items.length) return '<div class="sigp"><div class="empty">No trends that back a 3★ or stronger pick for these upcoming games.</div></div>';
+    items.sort((x, y) => y.p.stars - x.p.stars || (y.t.pct - x.t.pct) || x.r.g.date.localeCompare(y.r.g.date));
+    return '<div class="sigp sigrows">' + items.map(({ r, p, reason }) => {
+      const { L, g, a } = r, hi = isRec(p);
+      return '<a class="sgr" href="' + gHref(L, g, "matchup") + '"><span class="sgr-l"><b>' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + "</b><small>" + ptDay(g.date) + "</small><small>" + ptTime(g.date) + '</small></span>'
+        + '<span class="sgr-m"><span class="tk">Trend</span><span class="sgr-why">' + esc(reason) + "</span></span>"
+        + '<span class="sgr-r' + (hi ? "" : " lo") + '"><b>' + esc(pickLabel(L, g, p, a)) + '</b><span class="st">' + starsT(p.stars) + "</span></span></a>";
     }).join("") + "</div>";
+  }
+  function trendReason(L, t) {
+    const lab = String(t.label || "").replace(/^in /, "in ");
+    if (t.market === "OU") return t.team + " games went " + (t.dir === "over" ? t.w + "-" + t.l : t.l + "-" + t.w) + " to the " + (t.dir === "over" ? "Over" : "Under") + " " + lab;
+    const mkt = t.market === "ATS" ? "ATS" : "straight up";
+    return t.team + " " + t.rec + " " + mkt + " " + lab;
   }
   function todayFinals() {
     const hasScore = (v) => v != null && v !== "" && isFinite(Number(v));
@@ -3115,6 +3130,161 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   }
   function slateHas(dayK, L, g) { try { return slateGames(dayK, true).some((x) => x.L === L && x.g.id === g.id); } catch (e) { return false; } }
 
+
+  // ===== v25.2.2: sidebar rebuild (Think Twice, The Buzz) and tidy Signals rows =====
+  const SB_RECENT_MS = 72 * 3600e3;
+  const recTxt = (s) => { const m = String(s || "").match(/^(\d+)-(\d+)(?:-(\d+))?/); return m ? m[1] + "-" + m[2] + (m[3] != null ? "-" + m[3] : "") : ""; };
+  const recN = (s) => { const m = String(s || "").match(/^(\d+)-(\d+)(?:-(\d+))?/); return m ? +m[1] + +m[2] + (m[3] != null ? +m[3] : 0) : 0; };
+  const isRecent = (d) => { const t = d ? Date.parse(d) : NaN; return isFinite(t) && Date.now() - t <= SB_RECENT_MS && t - Date.now() < 3600e3; };
+  const statusWord = (s) => { s = String(s || "").trim(); return /^day-to-day$/i.test(s) ? "day-to-day" : /^injured reserve$/i.test(s) ? "on injured reserve" : s.toLowerCase(); };
+  const majorTV = (g) => /(^|[,\s\/])(ABC|NBC|CBS|FOX|ESPN|ABC\/ESPN|ESPN\/ABC|TNT|Prime Video|Peacock)([,\s\/]|$)/.test(String(g.broadcast || ""));
+  // Key players on the injury report: team leaders, a starting QB, NHL goalies. Built from our player-depth read of the injury list.
+  function keyInjuries(L, g, a) {
+    const out = []; if (!a || !a.depth || !a.depth.available) return out;
+    for (const sd of ["away", "home"]) {
+      const d = a.depth[sd]; if (!d) continue;
+      const t = sd === "home" ? a.th : a.ta;
+      for (const k of [].concat(d.keyOut || [], d.questionable || [])) {
+        if (!k || !k.name) continue;
+        if (!(k.isStar || /starting QB/.test(k.roleNote || "") || (L === "NHL" && k.pos === "G"))) continue;
+        out.push({ name: k.name, status: k.status, detail: k.detail, date: k.date, sd, t, recent: isRecent(k.date), out: /out|doubtful|injured reserve/i.test(String(k.status)) });
+      }
+    }
+    return out.sort((x, y) => (y.recent - x.recent) || (y.out - x.out) || String(y.date || "").localeCompare(String(x.date || "")));
+  }
+  const injFact = (k) => k.name + " is " + statusWord(k.status) + " for " + nick(k.t) + (k.detail && !/^undisclosed$/i.test(k.detail) ? " (" + String(k.detail).toLowerCase() + ")" : "");
+  function venueFact(L, g, a, sd) {
+    const t = sd === "home" ? a.th : a.ta; const rec = t.rec || {};
+    const r = sd === "home" ? rec.home : rec.road;
+    if (!recTxt(r) || recN(r) < 3) return "";
+    const when = ptDay(g.date);
+    return nick(t) + " are " + recTxt(r) + (sd === "home" ? " at home and play at home " : " on the road and play on the road ") + when;
+  }
+  function modelSentence(L, a) {
+    const pr = a && a.pr; if (!pr || pr.projAway == null || pr.projHome == null) return "";
+    return "Our model has " + nick(a.ta) + " " + f1(pr.projAway) + ", " + nick(a.th) + " " + f1(pr.projHome) + ".";
+  }
+  function spreadMoveTxt(a, o) {
+    const op = o.open; if (!op || op.spreadHome == null || o.spreadHome == null || op.spreadHome === o.spreadHome) return "";
+    const side = (v) => v === 0 ? "pick'em" : v < 0 ? nick(a.th) + " -" + Math.abs(v) : nick(a.ta) + " -" + Math.abs(v);
+    return "The spread opened " + side(op.spreadHome) + " and is now " + side(o.spreadHome) + ".";
+  }
+  function totalMoveTxt(o) {
+    const op = o.open; if (!op || op.total == null || o.total == null || op.total === o.total) return "";
+    return "The total opened at " + op.total + " and is now " + o.total + ".";
+  }
+  // Think Twice: only big line moves (2+ points) on games with major attention or with recent key injury news.
+  // v25.2.2: every not-yet-started game, any day, so a big move on tomorrow's slate is not hidden once today's games start.
+  function upcomingRows() {
+    const out = [];
+    for (const L of LEAGUES) for (const g of ((D.getLeague(L) || {}).games || [])) {
+      if (g.state !== "pre" || !notStarted(g)) continue;
+      const a = analyze(L, g); if (!a) continue;
+      out.push({ L, g, a });
+    }
+    return out;
+  }
+  function thinkTwiceMoves(rows) {
+    const out = [];
+    for (const r of rows) {
+      const { L, g, a } = r; if (g.state !== "pre" || !notStarted(g)) continue;
+      const o = g.odds; if (!o || !o.open) continue;
+      const spMove = o.spreadHome != null && o.open.spreadHome != null ? Math.abs(o.spreadHome - o.open.spreadHome) : 0;
+      const totMove = o.total != null && o.open.total != null ? Math.abs(o.total - o.open.total) : 0;
+      const big = Math.max(spMove >= 2 ? spMove : 0, totMove >= 2 ? totMove : 0);
+      if (!big) continue;
+      const keys = keyInjuries(L, g, a);
+      const news = keys.filter((k) => k.recent);
+      const major = majorTV(g);
+      if (!major && !news.length) continue;
+      // lead with a real fact: recent key injury news first, else a venue record
+      let lead = "";
+      if (news.length) lead = injFact(news[0]);
+      if (!lead) {
+        // the team the line moved away from, if its venue record is a real fact
+        let sd = null;
+        if (spMove >= 2) sd = (o.spreadHome - o.open.spreadHome) > 0 ? "home" : "away"; // home spread got bigger = moved away from home
+        lead = sd ? venueFact(L, g, a, sd) : "";
+        if (!lead) lead = venueFact(L, g, a, "home") || venueFact(L, g, a, "away");
+      }
+      const model = modelSentence(L, a);
+      if (!lead || !model) continue;
+      const why = [];
+      if (spMove >= 2) why.push(spreadMoveTxt(a, o));
+      if (totMove >= 2) why.push(totalMoveTxt(o));
+      for (const k of news.filter((k) => injFact(k) !== lead).slice(0, 2)) why.push(injFact(k) + ".");
+      for (const sd of ["away", "home"]) { const v = venueFact(L, g, a, sd); if (v && v !== lead) why.push(v + "."); }
+      for (const sd of ["away", "home"]) { const t = sd === "home" ? a.th : a.ta; if (t.rec && recTxt(t.rec.total) && recN(t.rec.total) >= 3) why.push(nick(t) + " are " + recTxt(t.rec.total) + " this season."); }
+      if (major && g.broadcast) why.push("On " + String(g.broadcast).split(",")[0].trim() + ".");
+      out.push({ L, g, a, gap: big + (news.length ? 10 : 0), lead, model, why: why.filter(Boolean), href: "matchup" });
+    }
+    return out.sort((x, y) => y.gap - x.gap || x.g.date.localeCompare(y.g.date));
+  }
+  // Recommended picks pulled before the game by a key injury, or by a line move of 2+ points. Shown, never graded.
+  function thinkTwicePulled(dayK) {
+    const R = window.EDGELINE_LIVE_RECORD || {};
+    const pulled = Array.isArray(R.pulledPicks) ? R.pulledPicks : [];
+    const games = {}; for (const x of dayRowsAll(dayK)) games[x.L + "|" + x.g.id] = x;
+    const out = [], seen = new Set();
+    for (const r of pulled) {
+      if (!r.recommendedBeforePull) continue;
+      const x = games[r.L + "|" + r.gid]; if (!x || x.g.state === "post") continue;
+      const inj = !!r.pulledByInjury || /ruled out|injury/i.test(r.pulledReason || "");
+      const mv = r.line != null && r.pulledLine != null && r.market !== "moneyline" ? Math.abs(r.pulledLine - r.line) : 0;
+      if (!inj && mv < 2) continue;
+      const gk = r.L + "|" + r.gid; if (seen.has(gk)) { const o = out.find((q) => q.key === gk); if (o && !o.labels.includes(r.label)) o.labels.push(r.label); continue; }
+      seen.add(gk);
+      const reason = String(r.pulledReason || "").replace(/^Pulled\s*·\s*/, "");
+      const lead = inj ? reason.charAt(0).toUpperCase() + reason.slice(1) : "Line moved from " + r.line + " to " + r.pulledLine;
+      const why = [];
+      for (const sd of ["away", "home"]) { const v = venueFact(r.L, x.g, x.a, sd); if (v) why.push(v + "."); }
+      for (const k of keyInjuries(r.L, x.g, x.a).filter((k) => !lead.includes(k.name)).slice(0, 2)) why.push(injFact(k) + ".");
+      out.push({ key: gk, L: x.L, g: x.g, a: x.a, gap: 100, pulled: true, labels: [r.label].filter(Boolean), lead: lead.replace(/\.?$/, ""), model: modelSentence(r.L, x.a), why, href: "prediction" });
+    }
+    return out;
+  }
+  // The Buzz: key injury news, status-worthy injury updates and notable storylines. No line moves.
+  function newsBuzz(dayK) {
+    const out = [];
+    const rows = [];
+    for (const L of LEAGUES) for (const g of ((D.getLeague(L) || {}).games || [])) {
+      if (g.state !== "pre" || !notStarted(g)) continue;
+      const dk = ptKey(g.date); if (dk < dayK) continue;
+      if (new Date(g.date).getTime() - Date.now() > 4 * 864e5) continue;
+      const a = analyze(L, g); if (!a) continue;
+      rows.push({ L, g, a });
+    }
+    const teamSeen = new Set();
+    for (const r of rows) {
+      const keys = keyInjuries(r.L, r.g, r.a).filter((k) => k.recent);
+      for (const k of keys) {
+        const tk = r.L + "|" + k.t.abbr + "|" + k.name; if (teamSeen.has(tk)) continue;
+        teamSeen.add(tk);
+        const others = keys.filter((q) => q !== k && q.t.abbr === k.t.abbr).map((q) => q.name + " is " + statusWord(q.status));
+        out.push({ L: r.L, g: r.g, a: r.a, href: "injuries", kind: k.out ? "out" : "q", rank: k.out ? 3 : 2, at: k.date || "", head: injFact(k), line: (others.length ? "Also for " + nick(k.t) + ": " + others.join(", ") + ". " : "") + r.a.ta.abbr + " @ " + r.a.th.abbr + " · " + r.L + " · " + ptDay(r.g.date) + " · " + ptTime(r.g.date) });
+        for (const q of keys) if (q.t.abbr === k.t.abbr) teamSeen.add(r.L + "|" + q.t.abbr + "|" + q.name);
+      }
+    }
+    // notable storylines: an unbeaten or winless home/road record (6+ games), or a season record at .850+ / .150- (10+ games)
+    for (const r of rows) {
+      for (const sd of ["away", "home"]) {
+        const t = sd === "home" ? r.a.th : r.a.ta; const rec = t.rec || {};
+        const vr = sd === "home" ? rec.home : rec.road; const m = String(vr || "").match(/^(\d+)-(\d+)(?:-(\d+))?/);
+        let head = "";
+        if (m && recN(vr) >= 6 && (+m[2] === 0 && +m[1] > 0 && !(+m[3] > 0))) head = nick(t) + " are " + recTxt(vr) + (sd === "home" ? " at home" : " on the road") + " and play " + (sd === "home" ? "at home " : "on the road ") + ptDay(r.g.date);
+        else if (m && recN(vr) >= 6 && +m[1] === 0 && +m[2] > 0) head = nick(t) + " are " + recTxt(vr) + (sd === "home" ? " at home" : " on the road") + " and play " + (sd === "home" ? "at home " : "on the road ") + ptDay(r.g.date);
+        if (!head && rec.total && recN(rec.total) >= 10) {
+          const mm = String(rec.total).match(/^(\d+)-(\d+)(?:-(\d+))?/); const n = recN(rec.total); const pct = (+mm[1] + 0.5 * (mm[3] ? +mm[3] : 0)) / n;
+          if (pct >= 0.85 || pct <= 0.15) head = nick(t) + " are " + recTxt(rec.total) + " this season";
+        }
+        if (!head) continue;
+        const tk = "S|" + r.L + "|" + t.abbr; if (teamSeen.has(tk)) continue; teamSeen.add(tk);
+        out.push({ L: r.L, g: r.g, a: r.a, href: "matchup", kind: "story", rank: 1, at: r.g.date, head, line: r.a.ta.abbr + " @ " + r.a.th.abbr + " · " + r.L + " · " + ptDay(r.g.date) + " · " + ptTime(r.g.date) });
+      }
+    }
+    return out.sort((x, y) => y.rank - x.rank || String(y.at).localeCompare(String(x.at))).slice(0, 6);
+  }
+
   function viewToday() {
     const dayK = slateDay();
     const rows = slateGames(dayK, true);
@@ -3123,12 +3293,10 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     // v24.5: Top picks = best upcoming recommended picks (any day), highest stars first, then soonest start; same max of 3.
     const heroKey = hero && hero.g.state === "pre" && !hero.pulled ? hero.L + "|" + hero.g.id : "";
     const tops = upcomingRec().filter((h) => h.L + "|" + h.g.id !== heroKey).sort((x, y) => y.p.stars - x.p.stars || x.g.date.localeCompare(y.g.date)).slice(0, 3);
-    const boxRows = dayRowsAll(dayK);
-    const chg = pickChanges(dayK);
-    const uwItems = [];
-    for (const x of boxRows) { if (x.g.state !== "pre" || !x.a) continue; for (const u of upsetWatch(x.L, x.g, x.a)) uwItems.push({ L: x.L, g: x.g, a: x.a, gap: 40, head: "Upset watch: " + u.abbr, line: u.reason + " A watch note, not a pick." }); }
-    const tw = uwItems.concat(chg.think.concat(thinkTwice(boxRows))).slice(0, 5 + uwItems.length);
-    const bz = chg.buzz.concat(buzzItems(boxRows)).slice(0, 6);
+    // v25.2.2: Think Twice = recommended picks pulled for a key injury or a 2+ point move, plus big line moves (2+) on major-attention games or with recent key injury news.
+    const tw = thinkTwicePulled(dayK).concat(thinkTwiceMoves(upcomingRows())).slice(0, 5);
+    // v25.2.2: The Buzz = key injury news and notable storylines, no line moves.
+    const bz = newsBuzz(dayK);
     const view = gamesView();
     const lgs = [...new Set(rows.map((r) => r.L))];
     let h = '<div class="today"><div class="wrap">';
@@ -3138,7 +3306,6 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     h += todayHero(hero);
     h += todayTops(tops, !!hero);
     h += todayTopProps(dayK);
-    if (rows.length) h += '<div class="sigprev"><div class="sig-h sec"><h2>Signals</h2><span>Trends still holding this season</span></div>' + signalsList(rows, tw) + "</div>";
     h += '</div><div class="side">';
     h += todayThink(tw);
     h += todayBuzz(bz);
@@ -3146,7 +3313,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (rows.length) {
       h += '<div class="sec"><h2>Games</h2><span>' + (lgs.length === 1 ? lgs[0] + " · " : "") + ptDay(dayK + "T20:00:00Z") + " · " + rows.length + " game" + (rows.length === 1 ? "" : "s") + "</span></div>";
       h += '<div class="seg" id="tgSeg" role="group" aria-label="Games layout">' + [["cards", "Cards"], ["list", "List"], ["signals", "Signals"]].map(([k, n]) => '<button type="button" data-k="' + k + '" class="' + (view === k ? "on" : "") + '">' + n + "</button>").join("") + "</div>";
-      h += view === "list" ? todayList(rows) : view === "signals" ? signalsList(rows, tw) : todayCards(rows);
+      h += view === "list" ? todayList(rows) : view === "signals" ? signalsList(rows) : todayCards(rows);
     }
     h += todayFinals();
     h += '<div class="ft">Every pick is tracked in public, wins and losses. No pick is guaranteed. 21+.</div>';
