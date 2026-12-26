@@ -783,8 +783,50 @@
    "result": null,
    "units": null,
    "label": "Over 0.5 Points"
+  },
+  "NBA|401910192|4395626|pts": {
+   "id": "NBA|401910192|4395626|pts",
+   "L": "NBA",
+   "gid": "401910192",
+   "date": "2026-12-27T01:00Z",
+   "localDate": "2026-12-26",
+   "away": "DET",
+   "home": "CHI",
+   "pid": "4395626",
+   "player": "Tre Jones",
+   "pos": "G",
+   "team": "CHI",
+   "opp": "DET",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 10.5,
+   "odds": -122,
+   "stars": 4,
+   "prob": 0.637,
+   "implied": 0.55,
+   "proj": 13.647,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    21,
+    30
+   ],
+   "dvp": {
+    "avg": 50.7,
+    "rank": 2,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-26T20:51:11.282Z",
+   "result": null,
+   "units": null,
+   "label": "Over 10.5 Points"
   }
  },
- "lastSnapshotAt": "2026-12-26T20:40:25.504Z",
- "lastGradeAt": "2026-12-26T20:40:25.687Z"
+ "lastSnapshotAt": "2026-12-26T20:51:11.311Z",
+ "lastGradeAt": "2026-12-26T20:51:09.083Z"
 }

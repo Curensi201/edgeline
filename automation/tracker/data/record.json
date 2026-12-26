@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T20:40:26.100Z",
+  "generatedAt": "2026-12-26T20:51:11.550Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T20:40:25.510Z",
-  "lastGradeAt": "2026-12-26T20:40:26.082Z",
+  "lastSnapshotAt": "2026-12-26T20:51:11.321Z",
+  "lastGradeAt": "2026-12-26T20:51:09.460Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -66873,7 +66873,7 @@
       "l": 3,
       "p": 0,
       "voided": 0,
-      "pending": 11,
+      "pending": 12,
       "units": -2.35,
       "graded": 4,
       "winPct": 25
@@ -66884,7 +66884,7 @@
         "l": 3,
         "p": 0,
         "voided": 0,
-        "pending": 9,
+        "pending": 10,
         "units": -2.35,
         "graded": 4,
         "winPct": 25
@@ -66916,7 +66916,7 @@
         "l": 1,
         "p": 0,
         "voided": 0,
-        "pending": 3,
+        "pending": 4,
         "units": -1,
         "graded": 1,
         "winPct": 0
@@ -67300,6 +67300,48 @@
         "result": null,
         "units": null,
         "label": "Over 0.5 Points"
+      },
+      {
+        "id": "NBA|401910192|4395626|pts",
+        "L": "NBA",
+        "gid": "401910192",
+        "date": "2026-12-27T01:00Z",
+        "localDate": "2026-12-26",
+        "away": "DET",
+        "home": "CHI",
+        "pid": "4395626",
+        "player": "Tre Jones",
+        "pos": "G",
+        "team": "CHI",
+        "opp": "DET",
+        "key": "pts",
+        "stat": "Points",
+        "side": "over",
+        "line": 10.5,
+        "odds": -122,
+        "stars": 4,
+        "prob": 0.637,
+        "implied": 0.55,
+        "proj": 13.647,
+        "status": null,
+        "l10": [
+          9,
+          10
+        ],
+        "season": [
+          21,
+          30
+        ],
+        "dvp": {
+          "avg": 50.7,
+          "rank": 2,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T20:51:11.282Z",
+        "result": null,
+        "units": null,
+        "label": "Over 10.5 Points"
       },
       {
         "id": "NBA|401910191|4066320|threes",
