@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T06:58:17.566Z",
+  "generatedAt": "2026-12-26T07:17:39.497Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T06:58:16.941Z",
-  "lastGradeAt": "2026-12-26T06:58:17.548Z",
+  "lastSnapshotAt": "2026-12-26T07:17:39.230Z",
+  "lastGradeAt": "2026-12-26T07:17:37.528Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -61029,7 +61029,7 @@
       "l": 3,
       "p": 0,
       "voided": 0,
-      "pending": 1,
+      "pending": 2,
       "units": -2.35,
       "graded": 4,
       "winPct": 25
@@ -61050,7 +61050,7 @@
         "l": 3,
         "p": 0,
         "voided": 0,
-        "pending": 0,
+        "pending": 1,
         "units": -2.35,
         "graded": 4,
         "winPct": 25
@@ -61072,7 +61072,7 @@
         "l": 2,
         "p": 0,
         "voided": 0,
-        "pending": 0,
+        "pending": 1,
         "units": -2,
         "graded": 2,
         "winPct": 0
@@ -61136,6 +61136,44 @@
         "result": null,
         "units": null,
         "label": "Over 0.5 Assists"
+      },
+      {
+        "id": "NBA|401910193|3907497|pra",
+        "L": "NBA",
+        "gid": "401910193",
+        "date": "2026-12-27T01:00Z",
+        "localDate": "2026-12-26",
+        "away": "PHX",
+        "home": "DAL",
+        "pid": "3907497",
+        "player": "Dejounte Murray",
+        "pos": "G",
+        "team": "PHX",
+        "opp": "DAL",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
+        "side": "under",
+        "line": 23.5,
+        "odds": -126,
+        "stars": 4,
+        "prob": 0.617,
+        "implied": 0.558,
+        "proj": 18.252,
+        "status": null,
+        "l10": [
+          1,
+          10
+        ],
+        "season": [
+          5,
+          17
+        ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T07:17:39.176Z",
+        "result": null,
+        "units": null,
+        "label": "Under 23.5 Pts + Reb + Ast"
       },
       {
         "id": "NBA|401909101|3112335|pra",

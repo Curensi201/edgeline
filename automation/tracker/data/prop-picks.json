@@ -207,8 +207,46 @@
    "label": "Over 1.5 3-Pointers Made",
    "actual": 4,
    "gradedAt": "2026-12-26T03:49:52.497Z"
+  },
+  "NBA|401910193|3907497|pra": {
+   "id": "NBA|401910193|3907497|pra",
+   "L": "NBA",
+   "gid": "401910193",
+   "date": "2026-12-27T01:00Z",
+   "localDate": "2026-12-26",
+   "away": "PHX",
+   "home": "DAL",
+   "pid": "3907497",
+   "player": "Dejounte Murray",
+   "pos": "G",
+   "team": "PHX",
+   "opp": "DAL",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 23.5,
+   "odds": -126,
+   "stars": 4,
+   "prob": 0.617,
+   "implied": 0.558,
+   "proj": 18.252,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    5,
+    17
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-26T07:17:39.176Z",
+   "result": null,
+   "units": null,
+   "label": "Under 23.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-26T06:58:16.934Z",
- "lastGradeAt": "2026-12-26T06:58:17.210Z"
+ "lastSnapshotAt": "2026-12-26T07:17:39.217Z",
+ "lastGradeAt": "2026-12-26T07:17:37.246Z"
 }
