@@ -456,7 +456,10 @@
    "savedAt": "2026-12-26T13:05:53.595Z",
    "result": null,
    "units": null,
-   "label": "Under 15.5 Points"
+   "label": "Under 15.5 Points",
+   "pulled": true,
+   "pulledAt": "2026-12-26T14:53:13.341Z",
+   "pulledReason": "Line moved from 15.5 to 14.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910194|5041935|ast": {
    "id": "NBA|401910194|5041935|ast",
@@ -540,7 +543,10 @@
    "savedAt": "2026-12-26T13:05:53.595Z",
    "result": null,
    "units": null,
-   "label": "Under 5.5 Rebounds"
+   "label": "Under 5.5 Rebounds",
+   "pulled": true,
+   "pulledAt": "2026-12-26T14:53:13.341Z",
+   "pulledReason": "Line moved from 5.5 to 4.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910194|3064290|pra": {
    "id": "NBA|401910194|3064290|pra",
@@ -655,8 +661,88 @@
    "result": null,
    "units": null,
    "label": "Under 22.5 Pts + Reb + Ast"
+  },
+  "NBA|401910194|3913176|pts": {
+   "id": "NBA|401910194|3913176|pts",
+   "L": "NBA",
+   "gid": "401910194",
+   "date": "2026-12-27T03:30Z",
+   "localDate": "2026-12-26",
+   "away": "MEM",
+   "home": "LAC",
+   "pid": "3913176",
+   "player": "Brandon Ingram",
+   "pos": "F",
+   "team": "LAC",
+   "opp": "MEM",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 19.5,
+   "odds": -124,
+   "stars": 4,
+   "prob": 0.621,
+   "implied": 0.554,
+   "proj": 14.873,
+   "status": null,
+   "l10": [
+    3,
+    10
+   ],
+   "season": [
+    3,
+    13
+   ],
+   "dvp": {
+    "avg": 40,
+    "rank": 7,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-26T14:53:13.342Z",
+   "result": null,
+   "units": null,
+   "label": "Under 19.5 Points"
+  },
+  "NBA|401910194|3913176|pra": {
+   "id": "NBA|401910194|3913176|pra",
+   "L": "NBA",
+   "gid": "401910194",
+   "date": "2026-12-27T03:30Z",
+   "localDate": "2026-12-26",
+   "away": "MEM",
+   "home": "LAC",
+   "pid": "3913176",
+   "player": "Brandon Ingram",
+   "pos": "F",
+   "team": "LAC",
+   "opp": "MEM",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 28.5,
+   "odds": -121,
+   "stars": 4,
+   "prob": 0.609,
+   "implied": 0.548,
+   "proj": 23.066,
+   "status": null,
+   "l10": [
+    4,
+    10
+   ],
+   "season": [
+    4,
+    13
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-26T14:53:13.342Z",
+   "result": null,
+   "units": null,
+   "label": "Under 28.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-26T14:39:02.753Z",
- "lastGradeAt": "2026-12-26T14:39:03.008Z"
+ "lastSnapshotAt": "2026-12-26T14:53:13.366Z",
+ "lastGradeAt": "2026-12-26T14:53:09.256Z"
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T14:39:03.350Z",
+  "generatedAt": "2026-12-26T14:53:13.559Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T14:39:02.763Z",
-  "lastGradeAt": "2026-12-26T14:39:03.322Z",
+  "lastSnapshotAt": "2026-12-26T14:53:13.373Z",
+  "lastGradeAt": "2026-12-26T14:53:09.681Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -64752,7 +64752,7 @@
         "l": 2,
         "p": 0,
         "voided": 0,
-        "pending": 3,
+        "pending": 4,
         "units": -2,
         "graded": 2,
         "winPct": 0
@@ -64766,16 +64766,6 @@
         "units": -1,
         "graded": 1,
         "winPct": 0
-      },
-      "Rebounds": {
-        "w": 0,
-        "l": 0,
-        "p": 0,
-        "voided": 0,
-        "pending": 1,
-        "units": 0,
-        "graded": 0,
-        "winPct": null
       },
       "Assists": {
         "w": 0,
@@ -64880,7 +64870,7 @@
         "label": "Under 13.5 Points"
       },
       {
-        "id": "NBA|401910194|3913176|reb",
+        "id": "NBA|401910194|3913176|pra",
         "L": "NBA",
         "gid": "401910194",
         "date": "2026-12-27T03:30Z",
@@ -64892,34 +64882,72 @@
         "pos": "F",
         "team": "LAC",
         "opp": "MEM",
-        "key": "reb",
-        "stat": "Rebounds",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
         "side": "under",
-        "line": 5.5,
-        "odds": -148,
+        "line": 28.5,
+        "odds": -121,
         "stars": 4,
-        "prob": 0.633,
-        "implied": 0.597,
-        "proj": 4.346,
+        "prob": 0.609,
+        "implied": 0.548,
+        "proj": 23.066,
         "status": null,
         "l10": [
-          3,
+          4,
           10
         ],
         "season": [
           4,
           13
         ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T14:53:13.342Z",
+        "result": null,
+        "units": null,
+        "label": "Under 28.5 Pts + Reb + Ast"
+      },
+      {
+        "id": "NBA|401910194|3913176|pts",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "3913176",
+        "player": "Brandon Ingram",
+        "pos": "F",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "pts",
+        "stat": "Points",
+        "side": "under",
+        "line": 19.5,
+        "odds": -124,
+        "stars": 4,
+        "prob": 0.621,
+        "implied": 0.554,
+        "proj": 14.873,
+        "status": null,
+        "l10": [
+          3,
+          10
+        ],
+        "season": [
+          3,
+          13
+        ],
         "dvp": {
-          "avg": 18.4,
-          "rank": 18,
+          "avg": 40,
+          "rank": 7,
           "of": 30
         },
         "recommended": true,
-        "savedAt": "2026-12-26T13:05:53.595Z",
+        "savedAt": "2026-12-26T14:53:13.342Z",
         "result": null,
         "units": null,
-        "label": "Under 5.5 Rebounds"
+        "label": "Under 19.5 Points"
       },
       {
         "id": "NBA|401910194|5041935|ast",
@@ -65038,48 +65066,6 @@
         "result": null,
         "units": null,
         "label": "Under 22.5 Pts + Reb + Ast"
-      },
-      {
-        "id": "NBA|401910194|5254165|pts",
-        "L": "NBA",
-        "gid": "401910194",
-        "date": "2026-12-27T03:30Z",
-        "localDate": "2026-12-26",
-        "away": "MEM",
-        "home": "LAC",
-        "pid": "5254165",
-        "player": "Keaton Wagler",
-        "pos": "G",
-        "team": "LAC",
-        "opp": "MEM",
-        "key": "pts",
-        "stat": "Points",
-        "side": "under",
-        "line": 15.5,
-        "odds": -119,
-        "stars": 4,
-        "prob": 0.655,
-        "implied": 0.543,
-        "proj": 11.427,
-        "status": null,
-        "l10": [
-          2,
-          10
-        ],
-        "season": [
-          3,
-          28
-        ],
-        "dvp": {
-          "avg": 55.6,
-          "rank": 14,
-          "of": 30
-        },
-        "recommended": true,
-        "savedAt": "2026-12-26T13:05:53.595Z",
-        "result": null,
-        "units": null,
-        "label": "Under 15.5 Points"
       },
       {
         "id": "NHL|401893004|5206628|ast",
@@ -65373,6 +65359,96 @@
       }
     ],
     "pulled": [
+      {
+        "id": "NBA|401910194|3913176|reb",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "3913176",
+        "player": "Brandon Ingram",
+        "pos": "F",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "reb",
+        "stat": "Rebounds",
+        "side": "under",
+        "line": 5.5,
+        "odds": -148,
+        "stars": 4,
+        "prob": 0.633,
+        "implied": 0.597,
+        "proj": 4.346,
+        "status": null,
+        "l10": [
+          3,
+          10
+        ],
+        "season": [
+          4,
+          13
+        ],
+        "dvp": {
+          "avg": 18.4,
+          "rank": 18,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Under 5.5 Rebounds",
+        "pulled": true,
+        "pulledAt": "2026-12-26T14:53:13.341Z",
+        "pulledReason": "Line moved from 5.5 to 4.5. Re-check no longer rates it a recommended pick."
+      },
+      {
+        "id": "NBA|401910194|5254165|pts",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "5254165",
+        "player": "Keaton Wagler",
+        "pos": "G",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "pts",
+        "stat": "Points",
+        "side": "under",
+        "line": 15.5,
+        "odds": -119,
+        "stars": 4,
+        "prob": 0.655,
+        "implied": 0.543,
+        "proj": 11.427,
+        "status": null,
+        "l10": [
+          2,
+          10
+        ],
+        "season": [
+          3,
+          28
+        ],
+        "dvp": {
+          "avg": 55.6,
+          "rank": 14,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Under 15.5 Points",
+        "pulled": true,
+        "pulledAt": "2026-12-26T14:53:13.341Z",
+        "pulledReason": "Line moved from 15.5 to 14.5. Re-check no longer rates it a recommended pick."
+      },
       {
         "id": "NBA|401910193|3907497|pra",
         "L": "NBA",
