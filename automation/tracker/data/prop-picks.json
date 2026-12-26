@@ -200,11 +200,13 @@
    },
    "recommended": true,
    "savedAt": "2026-12-25T23:38:50.839Z",
-   "result": null,
-   "units": null,
-   "label": "Over 1.5 3-Pointers Made"
+   "result": "W",
+   "units": 0.65,
+   "label": "Over 1.5 3-Pointers Made",
+   "actual": 4,
+   "gradedAt": "2026-12-26T03:49:52.497Z"
   }
  },
- "lastSnapshotAt": "2026-12-26T02:59:48.813Z",
- "lastGradeAt": "2026-12-26T02:59:46.337Z"
+ "lastSnapshotAt": "2026-12-26T03:49:52.216Z",
+ "lastGradeAt": "2026-12-26T03:49:52.497Z"
 }
