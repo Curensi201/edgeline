@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T18:46:27.496Z",
+  "generatedAt": "2026-12-26T18:59:30.808Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T18:46:27.029Z",
-  "lastGradeAt": "2026-12-26T18:46:27.476Z",
+  "lastSnapshotAt": "2026-12-26T18:59:30.546Z",
+  "lastGradeAt": "2026-12-26T18:59:27.698Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -66863,7 +66863,7 @@
       "l": 3,
       "p": 0,
       "voided": 0,
-      "pending": 10,
+      "pending": 11,
       "units": -2.35,
       "graded": 4,
       "winPct": 25
@@ -66884,7 +66884,7 @@
         "l": 0,
         "p": 0,
         "voided": 0,
-        "pending": 1,
+        "pending": 2,
         "units": 0,
         "graded": 0,
         "winPct": null
@@ -66906,7 +66906,7 @@
         "l": 1,
         "p": 0,
         "voided": 0,
-        "pending": 2,
+        "pending": 3,
         "units": -1,
         "graded": 1,
         "winPct": 0
@@ -67248,6 +67248,48 @@
         "result": null,
         "units": null,
         "label": "Over 0.5 Assists"
+      },
+      {
+        "id": "NHL|401893004|5361709|pts",
+        "L": "NHL",
+        "gid": "401893004",
+        "date": "2026-12-27T03:00Z",
+        "localDate": "2026-12-26",
+        "away": "VGK",
+        "home": "SJ",
+        "pid": "5361709",
+        "player": "Ivar Stenberg",
+        "pos": "LW",
+        "team": "SJ",
+        "opp": "VGK",
+        "key": "pts",
+        "stat": "Points",
+        "side": "over",
+        "line": 0.5,
+        "odds": -145,
+        "stars": 4,
+        "prob": 0.633,
+        "implied": 0.592,
+        "proj": 1.15,
+        "status": "Day-To-Day",
+        "l10": [
+          10,
+          10
+        ],
+        "season": [
+          24,
+          39
+        ],
+        "dvp": {
+          "avg": 5.7,
+          "rank": 11,
+          "of": 32
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T18:59:30.534Z",
+        "result": null,
+        "units": null,
+        "label": "Over 0.5 Points"
       },
       {
         "id": "NBA|401910191|4066320|threes",
