@@ -245,8 +245,46 @@
    "result": null,
    "units": null,
    "label": "Under 23.5 Pts + Reb + Ast"
+  },
+  "NBA|401910193|4873153|pra": {
+   "id": "NBA|401910193|4873153|pra",
+   "L": "NBA",
+   "gid": "401910193",
+   "date": "2026-12-27T01:00Z",
+   "localDate": "2026-12-26",
+   "away": "PHX",
+   "home": "DAL",
+   "pid": "4873153",
+   "player": "Morez Johnson Jr.",
+   "pos": "F",
+   "team": "DAL",
+   "opp": "PHX",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 22.5,
+   "odds": -127,
+   "stars": 4,
+   "prob": 0.657,
+   "implied": 0.559,
+   "proj": 16.419,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    3,
+    28
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-26T08:57:04.771Z",
+   "result": null,
+   "units": null,
+   "label": "Under 22.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-26T08:47:49.201Z",
- "lastGradeAt": "2026-12-26T08:47:49.431Z"
+ "lastSnapshotAt": "2026-12-26T08:57:04.802Z",
+ "lastGradeAt": "2026-12-26T08:57:00.572Z"
 }
