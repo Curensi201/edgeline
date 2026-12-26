@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T12:51:14.292Z",
+  "generatedAt": "2026-12-26T13:05:53.932Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T12:51:13.800Z",
-  "lastGradeAt": "2026-12-26T12:51:14.268Z",
+  "lastSnapshotAt": "2026-12-26T13:05:53.653Z",
+  "lastGradeAt": "2026-12-26T13:05:51.893Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -64719,12 +64719,22 @@
       "l": 3,
       "p": 0,
       "voided": 0,
-      "pending": 5,
+      "pending": 10,
       "units": -2.35,
       "graded": 4,
       "winPct": 25
     },
     "byLeague": {
+      "NBA": {
+        "w": 1,
+        "l": 3,
+        "p": 0,
+        "voided": 0,
+        "pending": 9,
+        "units": -2.35,
+        "graded": 4,
+        "winPct": 25
+      },
       "NHL": {
         "w": 0,
         "l": 0,
@@ -64734,20 +64744,30 @@
         "units": 0,
         "graded": 0,
         "winPct": null
-      },
-      "NBA": {
-        "w": 1,
-        "l": 3,
-        "p": 0,
-        "voided": 0,
-        "pending": 4,
-        "units": -2.35,
-        "graded": 4,
-        "winPct": 25
       }
     },
     "byStat": {
-      "Assists": {
+      "Pts + Reb + Ast": {
+        "w": 0,
+        "l": 2,
+        "p": 0,
+        "voided": 0,
+        "pending": 3,
+        "units": -2,
+        "graded": 2,
+        "winPct": 0
+      },
+      "Points": {
+        "w": 0,
+        "l": 1,
+        "p": 0,
+        "voided": 0,
+        "pending": 2,
+        "units": -1,
+        "graded": 1,
+        "winPct": 0
+      },
+      "Rebounds": {
         "w": 0,
         "l": 0,
         "p": 0,
@@ -64757,15 +64777,15 @@
         "graded": 0,
         "winPct": null
       },
-      "Pts + Reb + Ast": {
+      "Assists": {
         "w": 0,
-        "l": 2,
+        "l": 0,
         "p": 0,
         "voided": 0,
         "pending": 2,
-        "units": -2,
-        "graded": 2,
-        "winPct": 0
+        "units": 0,
+        "graded": 0,
+        "winPct": null
       },
       "3-Pointers Made": {
         "w": 1,
@@ -64776,19 +64796,291 @@
         "units": 0.65,
         "graded": 1,
         "winPct": 100
-      },
-      "Points": {
-        "w": 0,
-        "l": 1,
-        "p": 0,
-        "voided": 0,
-        "pending": 0,
-        "units": -1,
-        "graded": 1,
-        "winPct": 0
       }
     },
     "picks": [
+      {
+        "id": "NBA|401910194|3064290|pra",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "3064290",
+        "player": "Aaron Gordon",
+        "pos": "F",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
+        "side": "under",
+        "line": 22.5,
+        "odds": -124,
+        "stars": 4,
+        "prob": 0.638,
+        "implied": 0.554,
+        "proj": 17.27,
+        "status": null,
+        "l10": [
+          1,
+          10
+        ],
+        "season": [
+          7,
+          25
+        ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Under 22.5 Pts + Reb + Ast"
+      },
+      {
+        "id": "NBA|401910194|3064290|pts",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "3064290",
+        "player": "Aaron Gordon",
+        "pos": "F",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "pts",
+        "stat": "Points",
+        "side": "under",
+        "line": 13.5,
+        "odds": -118,
+        "stars": 4,
+        "prob": 0.629,
+        "implied": 0.541,
+        "proj": 9.55,
+        "status": null,
+        "l10": [
+          1,
+          10
+        ],
+        "season": [
+          7,
+          25
+        ],
+        "dvp": {
+          "avg": 40,
+          "rank": 7,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.594Z",
+        "result": null,
+        "units": null,
+        "label": "Under 13.5 Points"
+      },
+      {
+        "id": "NBA|401910194|3913176|reb",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "3913176",
+        "player": "Brandon Ingram",
+        "pos": "F",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "reb",
+        "stat": "Rebounds",
+        "side": "under",
+        "line": 5.5,
+        "odds": -148,
+        "stars": 4,
+        "prob": 0.633,
+        "implied": 0.597,
+        "proj": 4.346,
+        "status": null,
+        "l10": [
+          3,
+          10
+        ],
+        "season": [
+          4,
+          13
+        ],
+        "dvp": {
+          "avg": 18.4,
+          "rank": 18,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Under 5.5 Rebounds"
+      },
+      {
+        "id": "NBA|401910194|5041935|ast",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "5041935",
+        "player": "Cameron Boozer",
+        "pos": "F",
+        "team": "MEM",
+        "opp": "LAC",
+        "key": "ast",
+        "stat": "Assists",
+        "side": "over",
+        "line": 3.5,
+        "odds": 123,
+        "stars": 4,
+        "prob": 0.651,
+        "implied": 0.448,
+        "proj": 5.083,
+        "status": null,
+        "l10": [
+          8,
+          10
+        ],
+        "season": [
+          15,
+          18
+        ],
+        "dvp": {
+          "avg": 9,
+          "rank": 27,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Over 3.5 Assists"
+      },
+      {
+        "id": "NBA|401910194|5041935|pra",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "5041935",
+        "player": "Cameron Boozer",
+        "pos": "F",
+        "team": "MEM",
+        "opp": "LAC",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
+        "side": "over",
+        "line": 22.5,
+        "odds": -111,
+        "stars": 4,
+        "prob": 0.656,
+        "implied": 0.526,
+        "proj": 28.979,
+        "status": null,
+        "l10": [
+          8,
+          10
+        ],
+        "season": [
+          15,
+          18
+        ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Over 22.5 Pts + Reb + Ast"
+      },
+      {
+        "id": "NBA|401910194|5254165|pra",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "5254165",
+        "player": "Keaton Wagler",
+        "pos": "G",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
+        "side": "under",
+        "line": 22.5,
+        "odds": -108,
+        "stars": 4,
+        "prob": 0.667,
+        "implied": 0.519,
+        "proj": 17.038,
+        "status": null,
+        "l10": [
+          2,
+          10
+        ],
+        "season": [
+          4,
+          28
+        ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Under 22.5 Pts + Reb + Ast"
+      },
+      {
+        "id": "NBA|401910194|5254165|pts",
+        "L": "NBA",
+        "gid": "401910194",
+        "date": "2026-12-27T03:30Z",
+        "localDate": "2026-12-26",
+        "away": "MEM",
+        "home": "LAC",
+        "pid": "5254165",
+        "player": "Keaton Wagler",
+        "pos": "G",
+        "team": "LAC",
+        "opp": "MEM",
+        "key": "pts",
+        "stat": "Points",
+        "side": "under",
+        "line": 15.5,
+        "odds": -119,
+        "stars": 4,
+        "prob": 0.655,
+        "implied": 0.543,
+        "proj": 11.427,
+        "status": null,
+        "l10": [
+          2,
+          10
+        ],
+        "season": [
+          3,
+          28
+        ],
+        "dvp": {
+          "avg": 55.6,
+          "rank": 14,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-26T13:05:53.595Z",
+        "result": null,
+        "units": null,
+        "label": "Under 15.5 Points"
+      },
       {
         "id": "NHL|401893004|5206628|ast",
         "L": "NHL",
@@ -64826,82 +65118,6 @@
         "result": null,
         "units": null,
         "label": "Over 0.5 Assists"
-      },
-      {
-        "id": "NBA|401910193|3907497|pra",
-        "L": "NBA",
-        "gid": "401910193",
-        "date": "2026-12-27T01:00Z",
-        "localDate": "2026-12-26",
-        "away": "PHX",
-        "home": "DAL",
-        "pid": "3907497",
-        "player": "Dejounte Murray",
-        "pos": "G",
-        "team": "PHX",
-        "opp": "DAL",
-        "key": "pra",
-        "stat": "Pts + Reb + Ast",
-        "side": "under",
-        "line": 23.5,
-        "odds": -126,
-        "stars": 4,
-        "prob": 0.617,
-        "implied": 0.558,
-        "proj": 18.252,
-        "status": null,
-        "l10": [
-          1,
-          10
-        ],
-        "season": [
-          5,
-          17
-        ],
-        "dvp": null,
-        "recommended": true,
-        "savedAt": "2026-12-26T07:17:39.176Z",
-        "result": null,
-        "units": null,
-        "label": "Under 23.5 Pts + Reb + Ast"
-      },
-      {
-        "id": "NBA|401910193|4873153|pra",
-        "L": "NBA",
-        "gid": "401910193",
-        "date": "2026-12-27T01:00Z",
-        "localDate": "2026-12-26",
-        "away": "PHX",
-        "home": "DAL",
-        "pid": "4873153",
-        "player": "Morez Johnson Jr.",
-        "pos": "F",
-        "team": "DAL",
-        "opp": "PHX",
-        "key": "pra",
-        "stat": "Pts + Reb + Ast",
-        "side": "under",
-        "line": 22.5,
-        "odds": -127,
-        "stars": 4,
-        "prob": 0.657,
-        "implied": 0.559,
-        "proj": 16.419,
-        "status": null,
-        "l10": [
-          2,
-          10
-        ],
-        "season": [
-          3,
-          28
-        ],
-        "dvp": null,
-        "recommended": true,
-        "savedAt": "2026-12-26T08:57:04.771Z",
-        "result": null,
-        "units": null,
-        "label": "Under 22.5 Pts + Reb + Ast"
       },
       {
         "id": "NBA|401910191|4066320|threes",
@@ -65156,6 +65372,89 @@
         "gradedAt": "2026-12-26T01:01:47.169Z"
       }
     ],
-    "pulled": []
+    "pulled": [
+      {
+        "id": "NBA|401910193|3907497|pra",
+        "L": "NBA",
+        "gid": "401910193",
+        "date": "2026-12-27T01:00Z",
+        "localDate": "2026-12-26",
+        "away": "PHX",
+        "home": "DAL",
+        "pid": "3907497",
+        "player": "Dejounte Murray",
+        "pos": "G",
+        "team": "PHX",
+        "opp": "DAL",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
+        "side": "under",
+        "line": 23.5,
+        "odds": -126,
+        "stars": 4,
+        "prob": 0.617,
+        "implied": 0.558,
+        "proj": 18.252,
+        "status": null,
+        "l10": [
+          1,
+          10
+        ],
+        "season": [
+          5,
+          17
+        ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T07:17:39.176Z",
+        "result": null,
+        "units": null,
+        "label": "Under 23.5 Pts + Reb + Ast",
+        "pulled": true,
+        "pulledAt": "2026-12-26T13:05:53.593Z",
+        "pulledReason": "Line moved from 23.5 to 22.5. Re-check no longer rates it a recommended pick."
+      },
+      {
+        "id": "NBA|401910193|4873153|pra",
+        "L": "NBA",
+        "gid": "401910193",
+        "date": "2026-12-27T01:00Z",
+        "localDate": "2026-12-26",
+        "away": "PHX",
+        "home": "DAL",
+        "pid": "4873153",
+        "player": "Morez Johnson Jr.",
+        "pos": "F",
+        "team": "DAL",
+        "opp": "PHX",
+        "key": "pra",
+        "stat": "Pts + Reb + Ast",
+        "side": "under",
+        "line": 22.5,
+        "odds": -127,
+        "stars": 4,
+        "prob": 0.657,
+        "implied": 0.559,
+        "proj": 16.419,
+        "status": null,
+        "l10": [
+          2,
+          10
+        ],
+        "season": [
+          3,
+          28
+        ],
+        "dvp": null,
+        "recommended": true,
+        "savedAt": "2026-12-26T08:57:04.771Z",
+        "result": null,
+        "units": null,
+        "label": "Under 22.5 Pts + Reb + Ast",
+        "pulled": true,
+        "pulledAt": "2026-12-26T13:05:53.593Z",
+        "pulledReason": "Line moved from 22.5 to 21.5. Re-check no longer rates it a recommended pick."
+      }
+    ]
   }
 }
