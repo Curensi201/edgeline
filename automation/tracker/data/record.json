@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:57:05.016Z",
+  "generatedAt": "2026-12-26T09:41:29.631Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-26T08:57:04.811Z",
-  "lastGradeAt": "2026-12-26T08:57:00.912Z",
+  "lastSnapshotAt": "2026-12-26T09:41:29.128Z",
+  "lastGradeAt": "2026-12-26T09:41:29.607Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -13,9 +13,9 @@
   },
   "recommended": {
     "overall": {
-      "total": 57,
+      "total": 56,
       "graded": 51,
-      "pending": 6,
+      "pending": 5,
       "voided": 0,
       "w": 27,
       "l": 22,
@@ -33,9 +33,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 21,
+        "total": 20,
         "graded": 16,
-        "pending": 5,
+        "pending": 4,
         "voided": 0,
         "w": 7,
         "l": 7,
@@ -149,9 +149,9 @@
         }
       },
       "total": {
-        "total": 39,
+        "total": 38,
         "graded": 35,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 17,
         "l": 18,
@@ -189,9 +189,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 17,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 8,
         "l": 8,
@@ -267,9 +267,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 30,
+        "total": 29,
         "graded": 24,
-        "pending": 6,
+        "pending": 5,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -345,9 +345,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 43,
+        "total": 42,
         "graded": 37,
-        "pending": 6,
+        "pending": 5,
         "voided": 0,
         "w": 21,
         "l": 15,
@@ -461,9 +461,9 @@
         }
       },
       "minus": {
-        "total": 10,
+        "total": 9,
         "graded": 9,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 3,
         "l": 6,
@@ -482,9 +482,9 @@
     },
     "byPublicBets": {
       "plus": {
-        "total": 14,
+        "total": 13,
         "graded": 12,
-        "pending": 2,
+        "pending": 1,
         "voided": 0,
         "w": 4,
         "l": 8,
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 480,
+      "total": 479,
       "graded": 390,
-      "pending": 90,
+      "pending": 89,
       "voided": 0,
       "w": 217,
       "l": 171,
@@ -582,9 +582,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 92,
+        "total": 91,
         "graded": 59,
-        "pending": 33,
+        "pending": 32,
         "voided": 0,
         "w": 29,
         "l": 28,
@@ -698,9 +698,9 @@
         }
       },
       "total": {
-        "total": 158,
+        "total": 157,
         "graded": 128,
-        "pending": 30,
+        "pending": 29,
         "voided": 0,
         "w": 69,
         "l": 59,
@@ -738,9 +738,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 17,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 8,
         "l": 8,
@@ -816,9 +816,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 30,
+        "total": 29,
         "graded": 24,
-        "pending": 6,
+        "pending": 5,
         "voided": 0,
         "w": 12,
         "l": 10,
@@ -894,9 +894,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 92,
+        "total": 91,
         "graded": 74,
-        "pending": 18,
+        "pending": 17,
         "voided": 0,
         "w": 37,
         "l": 36,
@@ -1010,9 +1010,9 @@
         }
       },
       "minus": {
-        "total": 107,
+        "total": 106,
         "graded": 86,
-        "pending": 21,
+        "pending": 20,
         "voided": 0,
         "w": 43,
         "l": 43,
@@ -1031,9 +1031,9 @@
     },
     "byPublicBets": {
       "plus": {
-        "total": 53,
+        "total": 52,
         "graded": 36,
-        "pending": 17,
+        "pending": 16,
         "voided": 0,
         "w": 13,
         "l": 23,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 480,
+    "flagged": 479,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -1308,9 +1308,9 @@
   },
   "bestPicksOnly": {
     "overall": {
-      "total": 159,
+      "total": 158,
       "graded": 129,
-      "pending": 30,
+      "pending": 29,
       "voided": 0,
       "w": 73,
       "l": 54,
@@ -1328,9 +1328,9 @@
     },
     "byLeague": {
       "NFL": {
-        "total": 31,
+        "total": 30,
         "graded": 20,
-        "pending": 11,
+        "pending": 10,
         "voided": 0,
         "w": 8,
         "l": 10,
@@ -1444,9 +1444,9 @@
         }
       },
       "total": {
-        "total": 81,
+        "total": 80,
         "graded": 65,
-        "pending": 16,
+        "pending": 15,
         "voided": 0,
         "w": 32,
         "l": 33,
@@ -1484,9 +1484,9 @@
         }
       },
       "4★": {
-        "total": 19,
+        "total": 18,
         "graded": 16,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 8,
         "l": 7,
@@ -1562,9 +1562,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 27,
+        "total": 26,
         "graded": 22,
-        "pending": 5,
+        "pending": 4,
         "voided": 0,
         "w": 12,
         "l": 8,
@@ -1640,9 +1640,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 63,
+        "total": 62,
         "graded": 50,
-        "pending": 13,
+        "pending": 12,
         "voided": 0,
         "w": 29,
         "l": 20,
@@ -1756,9 +1756,9 @@
         }
       },
       "minus": {
-        "total": 33,
+        "total": 32,
         "graded": 26,
-        "pending": 7,
+        "pending": 6,
         "voided": 0,
         "w": 13,
         "l": 13,
@@ -1777,9 +1777,9 @@
     },
     "byPublicBets": {
       "plus": {
-        "total": 22,
+        "total": 21,
         "graded": 13,
-        "pending": 9,
+        "pending": 8,
         "voided": 0,
         "w": 4,
         "l": 9,
@@ -4239,148 +4239,6 @@
         "restPicked": 7,
         "restOpp": 7,
         "restAdv": 0,
-        "prevGameHome": "2026-12-20T18:00Z",
-        "prevGameAway": "2026-12-20T21:05Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NFL|401873148|total",
-      "L": "NFL",
-      "gid": "401873148",
-      "date": "2026-12-27T18:00Z",
-      "localDate": "2026-12-27",
-      "away": "ARI",
-      "home": "NO",
-      "awayName": "Arizona Cardinals",
-      "homeName": "New Orleans Saints",
-      "market": "total",
-      "side": "over",
-      "line": 44.5,
-      "odds": -110,
-      "provider": "Draft Kings",
-      "label": "Over 44.5",
-      "baseStars": 5,
-      "stars": 4,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "minus",
-        "ratingDelta": -1,
-        "baseStars": 5,
-        "finalStars": 4,
-        "alignedScore": -0.6,
-        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
-        "note": "Lowered -1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).",
-        "awayFactors": [
-          "Kedon Slovis (QB) — Out — starting QB",
-          "Karson Sharar (LB) — Out (Concussion)",
-          "Jayden Williams (OT) — Injured Reserve (Knee)",
-          "+2 more ARI out — 5 total players out or doubtful"
-        ],
-        "homeFactors": [
-          "Tyler Shough (QB) — Out — starting QB",
-          "Anfernee Jennings (LB) — Out (Hamstring)",
-          "Martin Emerson Jr. (CB) — Out (Shin)",
-          "+2 more NO out — 5 total players out or doubtful"
-        ]
-      },
-      "publicBets": {
-        "available": true,
-        "direction": "plus",
-        "ratingDelta": 0,
-        "depthDelta": -1,
-        "netDelta": -1,
-        "starsBeforePublic": 4,
-        "betsPct": 61,
-        "moneyPct": 95,
-        "sides": {
-          "over": {
-            "bets": 61,
-            "money": 95,
-            "odds": "-110",
-            "line": 44.5
-          },
-          "under": {
-            "bets": 39,
-            "money": 5,
-            "odds": "-110",
-            "line": 44.5
-          }
-        },
-        "blocksLock": false,
-        "source": "DraftKings Sportsbook",
-        "sourceUpdatedAt": "2026-12-26T08:47:06+00:00",
-        "summary": "more of the money than of the bets is on Over 44.5: 95% of the money vs 61% of the bets",
-        "note": "Public betting is on our side: more of the money than of the bets is on Over 44.5: 95% of the money vs 61% of the bets."
-      },
-      "leanStars": 5,
-      "valueCap": 5,
-      "rating": "Strong",
-      "verdict": "Good value",
-      "recommended": true,
-      "isBestPick": true,
-      "noEdge": false,
-      "conf": 73,
-      "score": 0.45288999999999996,
-      "prob": 0.6089,
-      "modelProb": 0.5636,
-      "implied": 0.5238,
-      "ev": 0.1624,
-      "coverage": 1,
-      "proj": {
-        "away": 22.07,
-        "home": 26.73,
-        "margin": 4.66,
-        "total": 48.8
-      },
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        },
-        {
-          "k": "ouTrend",
-          "l": "O/U record"
-        },
-        {
-          "k": "publicBets",
-          "l": "Public betting (+)"
-        }
-      ],
-      "first": {
-        "line": 44.5,
-        "odds": -110,
-        "at": "2026-12-26T08:47:48.131Z"
-      },
-      "savedAt": "2026-12-26T08:47:48.131Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "4-star pick without a player-depth plus; player depth works against this pick (Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).); totals are never Locks",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": true,
-        "market": "total",
-        "side": "over",
-        "modelEdge": 0.636,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 7,
-        "restAway": 7,
-        "restPicked": null,
-        "restOpp": null,
-        "restAdv": null,
         "prevGameHome": "2026-12-20T18:00Z",
         "prevGameAway": "2026-12-20T21:05Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
@@ -61927,6 +61785,28 @@
   ],
   "pulledPicks": [
     {
+      "id": "NFL|401873148|total",
+      "L": "NFL",
+      "gid": "401873148",
+      "date": "2026-12-27T18:00Z",
+      "localDate": "2026-12-27",
+      "away": "ARI",
+      "home": "NO",
+      "market": "total",
+      "side": "over",
+      "line": 44.5,
+      "odds": -110,
+      "label": "Over 44.5",
+      "stars": 4,
+      "verdict": "Good value",
+      "recommendedBeforePull": true,
+      "pulled": true,
+      "pulledAt": "2026-12-26T09:41:28.994Z",
+      "pulledReason": "Pulled, key injury: L.J. Collier (ARI) and Hjalte Froholdt (ARI) and others are now out. Now 3 stars, no longer a recommended pick with good value.",
+      "pulledLine": null,
+      "pulledByInjury": true
+    },
+    {
       "id": "NBA|401909101|total",
       "L": "NBA",
       "gid": "401909101",
@@ -62097,48 +61977,6 @@
       },
       "savedAt": "2026-12-26T08:47:48.234Z",
       "updatedAt": "2026-12-26T08:47:48.234Z"
-    },
-    "NFL|401873148|total": {
-      "id": "NFL|401873148|total",
-      "L": "NFL",
-      "gid": "401873148",
-      "date": "2026-12-27T18:00Z",
-      "away": "ARI",
-      "home": "NO",
-      "market": "total",
-      "side": "over",
-      "line": 44.5,
-      "odds": -110,
-      "conf": 73,
-      "stars": 4,
-      "label": "Over 44.5",
-      "prob": 0.6089,
-      "implied": 0.5238,
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        },
-        {
-          "k": "ouTrend",
-          "l": "O/U record"
-        },
-        {
-          "k": "publicBets",
-          "l": "Public betting (+)"
-        }
-      ],
-      "first": {
-        "line": 44.5,
-        "odds": -110,
-        "at": "2026-12-26T08:47:48.131Z"
-      },
-      "savedAt": "2026-12-26T08:47:48.131Z",
-      "updatedAt": "2026-12-26T08:47:48.131Z"
     },
     "NFL|401873149|moneyline": {
       "id": "NFL|401873149|moneyline",

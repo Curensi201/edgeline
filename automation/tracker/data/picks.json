@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-26T08:57:04.811Z",
-  "lastGradeAt": "2026-12-26T08:57:00.912Z",
+  "lastSnapshotAt": "2026-12-26T09:41:29.128Z",
+  "lastGradeAt": "2026-12-26T09:41:29.607Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -58358,7 +58358,7 @@
       "valueCap": 5,
       "rating": "Strong",
       "verdict": "Good value",
-      "recommended": true,
+      "recommended": false,
       "isBestPick": true,
       "noEdge": false,
       "conf": 73,
@@ -58425,7 +58425,13 @@
         "prevGameHome": "2026-12-20T18:00Z",
         "prevGameAway": "2026-12-20T21:05Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
+      },
+      "pulled": true,
+      "pulledAt": "2026-12-26T09:41:28.994Z",
+      "pulledReason": "Pulled, key injury: L.J. Collier (ARI) and Hjalte Froholdt (ARI) and others are now out. Now 3 stars, no longer a recommended pick with good value.",
+      "pulledByInjury": true,
+      "pulledLine": null,
+      "recommendedBeforePull": true
     },
     "NFL|401873151|spread": {
       "id": "NFL|401873151|spread",
@@ -69712,6 +69718,109 @@
         "skippedStarted": 0,
         "skippedNoGameData": 0
       }
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-26T09:41:27.553Z",
+      "targetDates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 11,
+          "upcomingInWindow": 11,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 11,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 33,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 20,
+          "upcomingInWindow": 20,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 8,
+          "gamesMissingOdds": [
+            "OKC @ HOU (2026-12-27, id 401910195)",
+            "WSH @ CLE (2026-12-27, id 401910196)",
+            "CHA @ MIA (2026-12-27, id 401910197)",
+            "BKN @ NY (2026-12-27, id 401910198)",
+            "MIL @ ORL (2026-12-27, id 401910199)",
+            "UTAH @ SAC (2026-12-27, id 401910200)",
+            "POR @ DET (2026-12-27, id 401910201)",
+            "ATL @ SA (2026-12-27, id 401910202)",
+            "IND @ DEN (2026-12-27, id 401910203)",
+            "MIN @ GS (2026-12-27, id 401910204)",
+            "PHI @ LAC (2026-12-27, id 401910205)",
+            "MEM @ LAL (2026-12-27, id 401910206)"
+          ],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 24,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 18,
+          "upcomingInWindow": 18,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 11,
+          "gamesMissingOdds": [
+            "PHI @ CHI (2026-12-27, id 401893005)",
+            "NYR @ STL (2026-12-27, id 401893007)",
+            "EDM @ CBJ (2026-12-27, id 401893006)",
+            "DAL @ MTL (2026-12-27, id 401893008)",
+            "BOS @ NJ (2026-12-27, id 401893009)",
+            "OTT @ NYI (2026-12-27, id 401893010)",
+            "COL @ ANA (2026-12-27, id 401893011)"
+          ],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 33,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 90,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-26T09:41:29.607Z",
+      "checkedGames": 5,
+      "skippedFuture": 30,
+      "newlyGraded": 0,
+      "newlyVoided": 0,
+      "closesCaptured": 0,
+      "stillPending": 90
     }
   ]
 }
