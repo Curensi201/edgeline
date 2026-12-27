@@ -2470,8 +2470,214 @@
    "result": null,
    "units": null,
    "label": "Under 4.5 Rebounds"
+  },
+  "NBA|401910197|4576060|pts": {
+   "id": "NBA|401910197|4576060|pts",
+   "L": "NBA",
+   "gid": "401910197",
+   "date": "2026-12-27T23:00Z",
+   "localDate": "2026-12-27",
+   "away": "CHA",
+   "home": "MIA",
+   "pid": "4576060",
+   "player": "Ryan Kalkbrenner",
+   "pos": "C",
+   "team": "CHA",
+   "opp": "MIA",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 8.5,
+   "odds": -141,
+   "stars": 4,
+   "prob": 0.669,
+   "implied": 0.585,
+   "proj": 5.797,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    2,
+    29
+   ],
+   "dvp": {
+    "avg": 13.2,
+    "rank": 7,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T20:51:41.447Z",
+   "result": null,
+   "units": null,
+   "label": "Under 8.5 Points"
+  },
+  "NBA|401910201|4278562|pts": {
+   "id": "NBA|401910201|4278562|pts",
+   "L": "NBA",
+   "gid": "401910201",
+   "date": "2026-12-28T00:00Z",
+   "localDate": "2026-12-27",
+   "away": "POR",
+   "home": "DET",
+   "pid": "4278562",
+   "player": "Paul Reed",
+   "pos": "F",
+   "team": "DET",
+   "opp": "POR",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 13.5,
+   "odds": -106,
+   "stars": 4,
+   "prob": 0.632,
+   "implied": 0.515,
+   "proj": 9.86,
+   "status": null,
+   "l10": [
+    3,
+    10
+   ],
+   "season": [
+    7,
+    25
+   ],
+   "dvp": {
+    "avg": 39.1,
+    "rank": 4,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T20:51:41.448Z",
+   "result": null,
+   "units": null,
+   "label": "Under 13.5 Points"
+  },
+  "NBA|401910201|4278562|reb": {
+   "id": "NBA|401910201|4278562|reb",
+   "L": "NBA",
+   "gid": "401910201",
+   "date": "2026-12-28T00:00Z",
+   "localDate": "2026-12-27",
+   "away": "POR",
+   "home": "DET",
+   "pid": "4278562",
+   "player": "Paul Reed",
+   "pos": "F",
+   "team": "DET",
+   "opp": "POR",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 7.5,
+   "odds": -106,
+   "stars": 4,
+   "prob": 0.614,
+   "implied": 0.515,
+   "proj": 6.07,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    8,
+    25
+   ],
+   "dvp": {
+    "avg": 18.6,
+    "rank": 22,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T20:51:41.448Z",
+   "result": null,
+   "units": null,
+   "label": "Under 7.5 Rebounds"
+  },
+  "NBA|401910201|4278562|pra": {
+   "id": "NBA|401910201|4278562|pra",
+   "L": "NBA",
+   "gid": "401910201",
+   "date": "2026-12-28T00:00Z",
+   "localDate": "2026-12-27",
+   "away": "POR",
+   "home": "DET",
+   "pid": "4278562",
+   "player": "Paul Reed",
+   "pos": "F",
+   "team": "DET",
+   "opp": "POR",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 23.5,
+   "odds": -105,
+   "stars": 5,
+   "prob": 0.679,
+   "implied": 0.512,
+   "proj": 17.73,
+   "status": null,
+   "l10": [
+    0,
+    10
+   ],
+   "season": [
+    4,
+    25
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-27T20:51:41.448Z",
+   "result": null,
+   "units": null,
+   "label": "Under 23.5 Pts + Reb + Ast"
+  },
+  "NBA|401910203|4395712|pts": {
+   "id": "NBA|401910203|4395712|pts",
+   "L": "NBA",
+   "gid": "401910203",
+   "date": "2026-12-28T01:00Z",
+   "localDate": "2026-12-27",
+   "away": "IND",
+   "home": "DEN",
+   "pid": "4395712",
+   "player": "Andrew Nembhard",
+   "pos": "G",
+   "team": "IND",
+   "opp": "DEN",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 16.5,
+   "odds": -125,
+   "stars": 4,
+   "prob": 0.647,
+   "implied": 0.556,
+   "proj": 11.593,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    7,
+    27
+   ],
+   "dvp": {
+    "avg": 52,
+    "rank": 6,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T20:51:41.448Z",
+   "result": null,
+   "units": null,
+   "label": "Under 16.5 Points"
   }
  },
- "lastSnapshotAt": "2026-12-27T20:08:20.509Z",
- "lastGradeAt": "2026-12-27T20:08:20.956Z"
+ "lastSnapshotAt": "2026-12-27T20:51:41.481Z",
+ "lastGradeAt": "2026-12-27T20:51:37.422Z"
 }
