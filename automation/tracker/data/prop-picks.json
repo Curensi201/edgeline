@@ -2386,8 +2386,92 @@
    "result": null,
    "units": null,
    "label": "Under 11.5 Pts + Reb + Ast"
+  },
+  "NBA|401910197|4066218|reb": {
+   "id": "NBA|401910197|4066218|reb",
+   "L": "NBA",
+   "gid": "401910197",
+   "date": "2026-12-27T23:00Z",
+   "localDate": "2026-12-27",
+   "away": "CHA",
+   "home": "MIA",
+   "pid": "4066218",
+   "player": "Grant Williams",
+   "pos": "F",
+   "team": "CHA",
+   "opp": "MIA",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 4.5,
+   "odds": -106,
+   "stars": 5,
+   "prob": 0.735,
+   "implied": 0.515,
+   "proj": 2.206,
+   "status": null,
+   "l10": [
+    0,
+    10
+   ],
+   "season": [
+    0,
+    17
+   ],
+   "dvp": {
+    "avg": 17.5,
+    "rank": 12,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T19:00:10.167Z",
+   "result": null,
+   "units": null,
+   "label": "Under 4.5 Rebounds"
+  },
+  "NBA|401910199|4066320|reb": {
+   "id": "NBA|401910199|4066320|reb",
+   "L": "NBA",
+   "gid": "401910199",
+   "date": "2026-12-27T23:00Z",
+   "localDate": "2026-12-27",
+   "away": "MIL",
+   "home": "ORL",
+   "pid": "4066320",
+   "player": "Desmond Bane",
+   "pos": "G",
+   "team": "ORL",
+   "opp": "MIL",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 4.5,
+   "odds": -146,
+   "stars": 4,
+   "prob": 0.628,
+   "implied": 0.593,
+   "proj": 3.154,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    9,
+    29
+   ],
+   "dvp": {
+    "avg": 16,
+    "rank": 25,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T19:00:10.168Z",
+   "result": null,
+   "units": null,
+   "label": "Under 4.5 Rebounds"
   }
  },
- "lastSnapshotAt": "2026-12-27T18:12:42.334Z",
- "lastGradeAt": "2026-12-27T18:12:42.564Z"
+ "lastSnapshotAt": "2026-12-27T19:00:10.190Z",
+ "lastGradeAt": "2026-12-27T19:00:04.585Z"
 }

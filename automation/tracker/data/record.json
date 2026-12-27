@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T18:12:44.622Z",
+  "generatedAt": "2026-12-27T19:00:10.460Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-27T18:12:42.346Z",
-  "lastGradeAt": "2026-12-27T18:12:44.598Z",
+  "lastSnapshotAt": "2026-12-27T19:00:10.203Z",
+  "lastGradeAt": "2026-12-27T19:00:05.834Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -73716,7 +73716,7 @@
       "l": 8,
       "p": 0,
       "voided": 0,
-      "pending": 25,
+      "pending": 27,
       "units": -1.08,
       "graded": 17,
       "winPct": 52.9
@@ -73727,7 +73727,7 @@
         "l": 8,
         "p": 0,
         "voided": 0,
-        "pending": 23,
+        "pending": 25,
         "units": -2.54,
         "graded": 15,
         "winPct": 46.7
@@ -73779,7 +73779,7 @@
         "l": 0,
         "p": 0,
         "voided": 0,
-        "pending": 3,
+        "pending": 5,
         "units": 0.63,
         "graded": 1,
         "winPct": 100
@@ -74285,6 +74285,48 @@
         "label": "Over 0.5 Points"
       },
       {
+        "id": "NBA|401910197|4066218|reb",
+        "L": "NBA",
+        "gid": "401910197",
+        "date": "2026-12-27T23:00Z",
+        "localDate": "2026-12-27",
+        "away": "CHA",
+        "home": "MIA",
+        "pid": "4066218",
+        "player": "Grant Williams",
+        "pos": "F",
+        "team": "CHA",
+        "opp": "MIA",
+        "key": "reb",
+        "stat": "Rebounds",
+        "side": "under",
+        "line": 4.5,
+        "odds": -106,
+        "stars": 5,
+        "prob": 0.735,
+        "implied": 0.515,
+        "proj": 2.206,
+        "status": null,
+        "l10": [
+          0,
+          10
+        ],
+        "season": [
+          0,
+          17
+        ],
+        "dvp": {
+          "avg": 17.5,
+          "rank": 12,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-27T19:00:10.167Z",
+        "result": null,
+        "units": null,
+        "label": "Under 4.5 Rebounds"
+      },
+      {
         "id": "NBA|401910199|2991043|ast",
         "L": "NBA",
         "gid": "401910199",
@@ -74405,6 +74447,48 @@
         "result": null,
         "units": null,
         "label": "Under 6.5 Points"
+      },
+      {
+        "id": "NBA|401910199|4066320|reb",
+        "L": "NBA",
+        "gid": "401910199",
+        "date": "2026-12-27T23:00Z",
+        "localDate": "2026-12-27",
+        "away": "MIL",
+        "home": "ORL",
+        "pid": "4066320",
+        "player": "Desmond Bane",
+        "pos": "G",
+        "team": "ORL",
+        "opp": "MIL",
+        "key": "reb",
+        "stat": "Rebounds",
+        "side": "under",
+        "line": 4.5,
+        "odds": -146,
+        "stars": 4,
+        "prob": 0.628,
+        "implied": 0.593,
+        "proj": 3.154,
+        "status": null,
+        "l10": [
+          1,
+          10
+        ],
+        "season": [
+          9,
+          29
+        ],
+        "dvp": {
+          "avg": 16,
+          "rank": 25,
+          "of": 30
+        },
+        "recommended": true,
+        "savedAt": "2026-12-27T19:00:10.168Z",
+        "result": null,
+        "units": null,
+        "label": "Under 4.5 Rebounds"
       },
       {
         "id": "NBA|401910195|3133626|pra",
