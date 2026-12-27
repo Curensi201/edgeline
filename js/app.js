@@ -234,9 +234,11 @@
     const na = num("away"), nh = num("home");
     const lead = (sd) => !live || na == null || nh == null || na === nh ? "" : (sd === "away" ? na > nh : nh > na) ? " lead" : " trail";
     const clock = live && g.statusText ? liveClockText(g.statusText) : "";
+    // v25.2.4: score line centered in the box, team logos beside each abbreviation: [logo] TEN 10 - 16 LV [logo]
+    const lg = (sd) => g[sd] && g[sd].logo ? logo(g[sd]).replace("<img ", '<img class="sc-logo" ') : "";
     return '<div class="scorebox ' + (live ? "live" : "final") + " " + where + '">' + tag
-      + '<span class="sc-line"><b>' + esc(g.away.abbr) + '</b> <span class="sc-n' + lead("away") + '">' + sc("away") + '</span><i>–</i><span class="sc-n' + lead("home") + '">' + sc("home") + '</span> <b>' + esc(g.home.abbr) + "</b></span>"
-      + (clock ? '<span class="sc-status sc-clock">' + esc(clock) + "</span>" : "")
+      + '<span class="sc-mid"><span class="sc-line">' + lg("away") + '<b>' + esc(g.away.abbr) + '</b> <span class="sc-n' + lead("away") + '">' + sc("away") + '</span><i>–</i><span class="sc-n' + lead("home") + '">' + sc("home") + '</span> <b>' + esc(g.home.abbr) + "</b>" + lg("home") + "</span>"
+      + (clock ? '<span class="sc-status sc-clock">' + esc(clock) + "</span>" : "") + "</span>"
       + (live ? scoreAsOf(L) : "") + "</div>";
   }
 
@@ -3523,13 +3525,15 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     h += '</div><div class="side">';
     h += todayThink(tw);
     h += todayBuzz(bz);
-    h += "</div></div>";
+    h += "</div>";
+    h += '<div class="tbelow">'; // v25.2.4: Games and Final games sit in the main column, beside the sidebar
     if (rows.length) {
       h += '<div class="sec"><h2>Games</h2><span>' + (lgs.length === 1 ? lgs[0] + " · " : "") + ptDay(dayK + "T20:00:00Z") + " · " + rows.length + " game" + (rows.length === 1 ? "" : "s") + "</span></div>";
       h += '<div class="seg" id="tgSeg" role="group" aria-label="Games layout">' + [["cards", "Cards"], ["list", "List"], ["signals", "Signals"]].map(([k, n]) => '<button type="button" data-k="' + k + '" class="' + (view === k ? "on" : "") + '">' + n + "</button>").join("") + "</div>";
       h += view === "list" ? todayList(rows) : view === "signals" ? signalsList(rows) : todayCards(rows);
     }
     h += todayFinals();
+    h += '</div></div>';
     h += '<div class="ft">Every pick is tracked in public, wins and losses. No pick is guaranteed. 21+.</div>';
     return h + "</div></div>";
   }
