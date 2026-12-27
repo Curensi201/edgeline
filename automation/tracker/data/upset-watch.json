@@ -11,8 +11,8 @@
    "team": "NYJ",
    "flaggedAt": "2026-12-24T09:05:37.167Z",
    "lastSeenAt": "2026-12-27T17:36:59.442Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "W",
+   "atsResult": "W",
    "side": "home",
    "betsPct": 2,
    "moneyPct": 2,
@@ -22,7 +22,10 @@
    "openMlAway": -285,
    "openMlHome": 230,
    "mlAway": 124,
-   "mlHome": -146
+   "mlHome": -146,
+   "final": "NE 0 - NYJ 34",
+   "spreadLine": -3,
+   "gradedAt": "2026-12-27T21:11:16.506Z"
   },
   {
    "key": "NHL|401892997|away",
