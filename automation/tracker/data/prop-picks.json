@@ -160,9 +160,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-25T21:18:29.627Z",
-   "result": null,
-   "units": null,
-   "label": "Over 0.5 Assists"
+   "result": "W",
+   "units": 0.77,
+   "label": "Over 0.5 Assists",
+   "actual": 1,
+   "gradedAt": "2026-12-27T05:47:30.975Z"
   },
   "NBA|401909100|3934673|threes": {
    "id": "NBA|401909100|3934673|threes",
@@ -790,9 +792,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-26T18:59:30.534Z",
-   "result": null,
-   "units": null,
-   "label": "Over 0.5 Points"
+   "result": "W",
+   "units": 0.69,
+   "label": "Over 0.5 Points",
+   "actual": 1,
+   "gradedAt": "2026-12-27T05:47:30.976Z"
   },
   "NBA|401910192|4395626|pts": {
    "id": "NBA|401910192|4395626|pts",
@@ -967,6 +971,6 @@
    "gradedAt": "2026-12-27T03:53:26.041Z"
   }
  },
- "lastSnapshotAt": "2026-12-27T05:03:52.723Z",
- "lastGradeAt": "2026-12-27T05:03:51.421Z"
+ "lastSnapshotAt": "2026-12-27T05:47:30.702Z",
+ "lastGradeAt": "2026-12-27T05:47:31.038Z"
 }

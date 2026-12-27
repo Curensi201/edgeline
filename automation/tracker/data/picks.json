@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-27T05:03:52.730Z",
-  "lastGradeAt": "2026-12-27T05:03:51.702Z",
+  "lastSnapshotAt": "2026-12-27T05:47:30.708Z",
+  "lastGradeAt": "2026-12-27T05:47:31.933Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -53231,16 +53231,21 @@
         "at": "2026-12-25T09:01:56.323Z"
       },
       "savedAt": "2026-12-25T09:01:56.323Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.62,
+      "final": "VAN 1 – CGY 2",
+      "homeScore": 2,
+      "awayScore": 1,
+      "gradedAt": "2026-12-27T05:47:31.615Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 1.5,
+        "odds": -162,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.615Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Player depth favors CGY: VAN has 5 players out vs 2 for CGY.)",
       "lockInputs": {
@@ -53374,16 +53379,21 @@
         "at": "2026-12-25T09:01:56.371Z"
       },
       "savedAt": "2026-12-25T09:01:56.371Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.56,
+      "final": "VAN 1 – CGY 2",
+      "homeScore": 2,
+      "awayScore": 1,
+      "gradedAt": "2026-12-27T05:47:31.615Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": null,
+        "odds": -180,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.615Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (4 vs 5)",
       "lockInputs": {
@@ -53503,16 +53513,21 @@
         "at": "2026-12-25T09:01:56.371Z"
       },
       "savedAt": "2026-12-25T09:01:56.371Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.87,
+      "final": "VAN 1 – CGY 2",
+      "homeScore": 2,
+      "awayScore": 1,
+      "gradedAt": "2026-12-27T05:47:31.615Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 6.5,
+        "odds": -110,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.615Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Starting matchup leans toward higher scoring (favors Over, works against Under).); totals are never Locks",
       "lockInputs": {
@@ -53634,16 +53649,21 @@
         "at": "2026-12-25T09:01:56.371Z"
       },
       "savedAt": "2026-12-25T09:01:56.371Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.4,
+      "final": "UTA 0 – LA 4",
+      "homeScore": 4,
+      "awayScore": 0,
+      "gradedAt": "2026-12-27T05:47:31.701Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 1.5,
+        "odds": -250,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.701Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (4 vs 5)",
       "lockInputs": {
@@ -53775,16 +53795,21 @@
         "at": "2026-12-25T09:01:56.470Z"
       },
       "savedAt": "2026-12-25T09:01:56.470Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "L",
+      "units": -1,
+      "final": "UTA 0 – LA 4",
+      "homeScore": 4,
+      "awayScore": 0,
+      "gradedAt": "2026-12-27T05:47:31.701Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": null,
+        "odds": -120,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.701Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Player depth favors LA: Anton Forsberg (.903 SV%) holds the goalie edge over Karel Vejmelka (.885 SV%); UTA has 2 players out vs 1 for LA.); our projected score does not agree with the pick (modelEdge -0.073)",
       "lockInputs": {
@@ -53910,16 +53935,21 @@
         "at": "2026-12-25T09:01:56.470Z"
       },
       "savedAt": "2026-12-25T09:01:56.470Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "L",
+      "units": -1,
+      "final": "UTA 0 – LA 4",
+      "homeScore": 4,
+      "awayScore": 0,
+      "gradedAt": "2026-12-27T05:47:31.701Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 6.5,
+        "odds": 110,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.701Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
       "lockInputs": {
@@ -54029,16 +54059,21 @@
         "at": "2026-12-25T09:01:56.470Z"
       },
       "savedAt": "2026-12-25T09:01:56.470Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.59,
+      "final": "VGK 3 – SJ 4",
+      "homeScore": 4,
+      "awayScore": 3,
+      "gradedAt": "2026-12-27T05:47:31.742Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 1.5,
+        "odds": -180,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.742Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); player depth works against this pick (Player depth favors VGK: SJ has 3 players out vs 1 for VGK.); picked team does not have at least 1 more day of rest (4 vs 4)",
       "lockInputs": {
@@ -54167,16 +54202,21 @@
         "at": "2026-12-25T09:01:56.522Z"
       },
       "savedAt": "2026-12-25T09:01:56.522Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "L",
+      "units": -1,
+      "final": "VGK 3 – SJ 4",
+      "homeScore": 4,
+      "awayScore": 3,
+      "gradedAt": "2026-12-27T05:47:31.742Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": null,
+        "odds": -166,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.742Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (4 vs 4)",
       "lockInputs": {
@@ -54303,16 +54343,21 @@
         "at": "2026-12-25T09:01:56.522Z"
       },
       "savedAt": "2026-12-25T09:01:56.522Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.95,
+      "final": "VGK 3 – SJ 4",
+      "homeScore": 4,
+      "awayScore": 3,
+      "gradedAt": "2026-12-27T05:47:31.742Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 6.5,
+        "odds": 102,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-27T05:47:31.742Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
       "lockInputs": {
@@ -68298,92 +68343,6 @@
   "runs": [
     {
       "type": "grade",
-      "at": "2026-12-21T22:54:03.816Z",
-      "checkedGames": 1,
-      "skippedFuture": 26,
-      "newlyGraded": 3,
-      "newlyVoided": 0,
-      "closesCaptured": 3,
-      "stillPending": 78
-    },
-    {
-      "type": "snapshot",
-      "at": "2026-12-21T22:54:03.959Z",
-      "targetDates": [
-        "2026-12-21",
-        "2026-12-22"
-      ],
-      "leagues": {
-        "NFL": {
-          "status": "in-season",
-          "gamesInWindow": 1,
-          "upcomingInWindow": 1,
-          "startedOrFinalInWindow": 0,
-          "gamesWithOdds": 1,
-          "gamesMissingOdds": [],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 3,
-          "recommendedNew": 0,
-          "error": null
-        },
-        "NBA": {
-          "status": "in-season",
-          "gamesInWindow": 13,
-          "upcomingInWindow": 13,
-          "startedOrFinalInWindow": 0,
-          "gamesWithOdds": 10,
-          "gamesMissingOdds": [
-            "TOR @ WSH (2026-12-22, id 401910169)",
-            "DET @ OKC (2026-12-22, id 401910170)",
-            "DAL @ GS (2026-12-22, id 401910171)"
-          ],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 30,
-          "recommendedNew": 0,
-          "error": null
-        },
-        "NHL": {
-          "status": "in-season",
-          "gamesInWindow": 16,
-          "upcomingInWindow": 15,
-          "startedOrFinalInWindow": 1,
-          "gamesWithOdds": 15,
-          "gamesMissingOdds": [],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 45,
-          "recommendedNew": 0,
-          "error": null
-        },
-        "MLB": {
-          "status": "offseason",
-          "gamesInWindow": 0,
-          "upcomingInWindow": 0,
-          "startedOrFinalInWindow": 0,
-          "gamesWithOdds": 0,
-          "gamesMissingOdds": [],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 0,
-          "recommendedNew": 0,
-          "error": null
-        }
-      },
-      "totalNew": 0,
-      "totalExisting": 78,
-      "totalRecommendedNew": 0,
-      "lockBackfill": {
-        "checked": 0,
-        "flagged": 0,
-        "locks": 0,
-        "skippedStarted": 0,
-        "skippedNoGameData": 0
-      }
-    },
-    {
-      "type": "grade",
       "at": "2026-12-21T23:25:44.105Z",
       "checkedGames": 0,
       "skippedFuture": 26,
@@ -77308,6 +77267,88 @@
         "skippedStarted": 0,
         "skippedNoGameData": 0
       }
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-27T05:47:26.533Z",
+      "targetDates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 11,
+          "upcomingInWindow": 9,
+          "startedOrFinalInWindow": 2,
+          "gamesWithOdds": 9,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 27,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 20,
+          "upcomingInWindow": 12,
+          "startedOrFinalInWindow": 8,
+          "gamesWithOdds": 12,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 36,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 18,
+          "upcomingInWindow": 7,
+          "startedOrFinalInWindow": 11,
+          "gamesWithOdds": 7,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 21,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 0,
+      "totalExisting": 84,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-27T05:47:31.933Z",
+      "checkedGames": 12,
+      "skippedFuture": 28,
+      "newlyGraded": 9,
+      "newlyVoided": 0,
+      "closesCaptured": 9,
+      "stillPending": 87
     }
   ]
 }
