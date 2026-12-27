@@ -832,9 +832,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-26T20:51:11.282Z",
-   "result": null,
-   "units": null,
-   "label": "Over 10.5 Points"
+   "result": "W",
+   "units": 0.82,
+   "label": "Over 10.5 Points",
+   "actual": 15,
+   "gradedAt": "2026-12-27T03:53:26.040Z"
   },
   "NBA|401910190|5061589|reb": {
    "id": "NBA|401910190|5061589|reb",
@@ -958,11 +960,13 @@
    },
    "recommended": true,
    "savedAt": "2026-12-26T23:37:04.441Z",
-   "result": null,
-   "units": null,
-   "label": "Over 13.5 Points"
+   "result": "L",
+   "units": -1,
+   "label": "Over 13.5 Points",
+   "actual": 8,
+   "gradedAt": "2026-12-27T03:53:26.041Z"
   }
  },
- "lastSnapshotAt": "2026-12-27T03:02:18.342Z",
- "lastGradeAt": "2026-12-27T03:02:16.169Z"
+ "lastSnapshotAt": "2026-12-27T03:53:25.724Z",
+ "lastGradeAt": "2026-12-27T03:53:26.041Z"
 }

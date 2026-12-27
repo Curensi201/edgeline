@@ -10,7 +10,7 @@
    "home": "NYJ",
    "team": "NYJ",
    "flaggedAt": "2026-12-24T09:05:37.167Z",
-   "lastSeenAt": "2026-12-27T03:02:18.345Z",
+   "lastSeenAt": "2026-12-27T03:53:25.726Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -49,6 +49,29 @@
    "final": "TOR 2 - MTL 3",
    "spreadLine": 1.5,
    "gradedAt": "2026-12-27T03:02:16.196Z"
+  },
+  {
+   "key": "NBA|401910197|away",
+   "L": "NBA",
+   "gid": "401910197",
+   "date": "2026-12-27T23:00Z",
+   "away": "CHA",
+   "home": "MIA",
+   "team": "CHA",
+   "flaggedAt": "2026-12-27T03:53:25.727Z",
+   "lastSeenAt": "2026-12-27T03:53:25.727Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "away",
+   "betsPct": 10,
+   "moneyPct": 3,
+   "movedBy": "moneyline",
+   "openSpreadHome": -9.5,
+   "spreadHome": -9.5,
+   "openMlAway": 334,
+   "openMlHome": -427,
+   "mlAway": 311,
+   "mlHome": -393
   }
  ]
 }
