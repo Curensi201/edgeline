@@ -866,9 +866,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-26T22:48:47.629Z",
-   "result": null,
-   "units": null,
-   "label": "Over 3.5 Rebounds"
+   "result": "W",
+   "units": 0.63,
+   "label": "Over 3.5 Rebounds",
+   "actual": 6,
+   "gradedAt": "2026-12-27T01:40:07.420Z"
   },
   "NBA|401910190|5061589|pra": {
    "id": "NBA|401910190|5061589|pra",
@@ -904,9 +906,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-26T22:48:47.629Z",
-   "result": null,
-   "units": null,
-   "label": "Over 8.5 Pts + Reb + Ast"
+   "result": "W",
+   "units": 0.77,
+   "label": "Over 8.5 Pts + Reb + Ast",
+   "actual": 12,
+   "gradedAt": "2026-12-27T01:40:07.421Z"
   },
   "NBA|401910192|5095151|pts": {
    "id": "NBA|401910192|5095151|pts",
@@ -951,6 +955,6 @@
    "label": "Over 13.5 Points"
   }
  },
- "lastSnapshotAt": "2026-12-27T01:22:08.717Z",
- "lastGradeAt": "2026-12-27T01:22:06.010Z"
+ "lastSnapshotAt": "2026-12-27T01:40:07.029Z",
+ "lastGradeAt": "2026-12-27T01:40:07.421Z"
 }
