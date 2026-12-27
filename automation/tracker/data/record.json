@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T19:18:04.116Z",
+  "generatedAt": "2026-12-27T20:08:22.636Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-27T19:18:03.205Z",
-  "lastGradeAt": "2026-12-27T19:18:04.098Z",
+  "lastSnapshotAt": "2026-12-27T20:08:20.522Z",
+  "lastGradeAt": "2026-12-27T20:08:22.611Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -13,9 +13,9 @@
   },
   "recommended": {
     "overall": {
-      "total": 57,
+      "total": 56,
       "graded": 53,
-      "pending": 4,
+      "pending": 3,
       "voided": 0,
       "w": 28,
       "l": 23,
@@ -52,9 +52,9 @@
         }
       },
       "NBA": {
-        "total": 31,
+        "total": 30,
         "graded": 28,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 14,
         "l": 14,
@@ -149,9 +149,9 @@
         }
       },
       "total": {
-        "total": 40,
+        "total": 39,
         "graded": 37,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 18,
         "l": 19,
@@ -189,9 +189,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 18,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 9,
         "l": 8,
@@ -267,9 +267,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 30,
+        "total": 29,
         "graded": 26,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 13,
         "l": 11,
@@ -345,9 +345,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 43,
+        "total": 42,
         "graded": 39,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 22,
         "l": 16,
@@ -442,9 +442,9 @@
         }
       },
       "neutral": {
-        "total": 31,
+        "total": 30,
         "graded": 28,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 15,
         "l": 12,
@@ -539,9 +539,9 @@
         }
       },
       "noData": {
-        "total": 12,
+        "total": 11,
         "graded": 9,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 5,
         "l": 4,
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 546,
+      "total": 545,
       "graded": 449,
-      "pending": 97,
+      "pending": 96,
       "voided": 0,
       "w": 253,
       "l": 194,
@@ -601,9 +601,9 @@
         }
       },
       "NBA": {
-        "total": 230,
+        "total": 229,
         "graded": 202,
-        "pending": 28,
+        "pending": 27,
         "voided": 0,
         "w": 110,
         "l": 92,
@@ -698,9 +698,9 @@
         }
       },
       "total": {
-        "total": 178,
+        "total": 177,
         "graded": 147,
-        "pending": 31,
+        "pending": 30,
         "voided": 0,
         "w": 78,
         "l": 69,
@@ -738,9 +738,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 18,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 9,
         "l": 8,
@@ -816,9 +816,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 30,
+        "total": 29,
         "graded": 26,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 13,
         "l": 11,
@@ -894,9 +894,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 98,
+        "total": 97,
         "graded": 81,
-        "pending": 17,
+        "pending": 16,
         "voided": 0,
         "w": 41,
         "l": 39,
@@ -991,9 +991,9 @@
         }
       },
       "neutral": {
-        "total": 228,
+        "total": 227,
         "graded": 178,
-        "pending": 50,
+        "pending": 49,
         "voided": 0,
         "w": 99,
         "l": 78,
@@ -1088,9 +1088,9 @@
         }
       },
       "noData": {
-        "total": 204,
+        "total": 203,
         "graded": 135,
-        "pending": 69,
+        "pending": 68,
         "voided": 0,
         "w": 73,
         "l": 62,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 546,
+    "flagged": 545,
     "notFlagged": 0,
     "overall": {
       "total": 3,
@@ -1324,9 +1324,9 @@
   },
   "bestPicksOnly": {
     "overall": {
-      "total": 179,
+      "total": 178,
       "graded": 149,
-      "pending": 30,
+      "pending": 29,
       "voided": 0,
       "w": 82,
       "l": 65,
@@ -1363,9 +1363,9 @@
         }
       },
       "NBA": {
-        "total": 74,
+        "total": 73,
         "graded": 66,
-        "pending": 8,
+        "pending": 7,
         "voided": 0,
         "w": 42,
         "l": 24,
@@ -1460,9 +1460,9 @@
         }
       },
       "total": {
-        "total": 90,
+        "total": 89,
         "graded": 74,
-        "pending": 16,
+        "pending": 15,
         "voided": 0,
         "w": 36,
         "l": 38,
@@ -1500,9 +1500,9 @@
         }
       },
       "4★": {
-        "total": 20,
+        "total": 19,
         "graded": 17,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 9,
         "l": 7,
@@ -1578,9 +1578,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 28,
+        "total": 27,
         "graded": 24,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 13,
         "l": 9,
@@ -1656,9 +1656,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 67,
+        "total": 66,
         "graded": 56,
-        "pending": 11,
+        "pending": 10,
         "voided": 0,
         "w": 33,
         "l": 22,
@@ -1753,9 +1753,9 @@
         }
       },
       "neutral": {
-        "total": 79,
+        "total": 78,
         "graded": 63,
-        "pending": 16,
+        "pending": 15,
         "voided": 0,
         "w": 34,
         "l": 28,
@@ -1850,9 +1850,9 @@
         }
       },
       "noData": {
-        "total": 69,
+        "total": 68,
         "graded": 47,
-        "pending": 22,
+        "pending": 21,
         "voided": 0,
         "w": 26,
         "l": 21,
@@ -5359,124 +5359,6 @@
         "restPicked": 4,
         "restOpp": 2,
         "restAdv": 2,
-        "prevGameHome": "2026-12-25T22:00Z",
-        "prevGameAway": "2026-12-24T01:00Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401910206|total",
-      "L": "NBA",
-      "gid": "401910206",
-      "date": "2026-12-28T02:00Z",
-      "localDate": "2026-12-27",
-      "away": "MEM",
-      "home": "LAL",
-      "awayName": "Memphis Grizzlies",
-      "homeName": "Los Angeles Lakers",
-      "market": "total",
-      "side": "over",
-      "line": 220.5,
-      "odds": -114,
-      "provider": "DraftKings",
-      "label": "Over 220.5",
-      "baseStars": 4,
-      "stars": 4,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "baseStars": 4,
-        "finalStars": 4,
-        "alignedScore": -0.13,
-        "summary": "Player depth is neutral on the total.",
-        "note": "Player depth does not strongly push this total Over or Under.",
-        "awayFactors": [
-          "Quinten Post (C) — Out (Ankle)",
-          "Karim Lopez (F) — Out (Hamstring)",
-          "Ty Jerome (G) — Out (Hamstring)",
-          "+1 more MEM out — 4 total players out or doubtful"
-        ],
-        "homeFactors": [
-          "Luka Doncic (G) — Key leader active, clean injury report"
-        ]
-      },
-      "publicBets": {
-        "available": false,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 0,
-        "netDelta": null,
-        "starsBeforePublic": null,
-        "betsPct": null,
-        "moneyPct": null,
-        "sides": null,
-        "blocksLock": false,
-        "source": null,
-        "sourceUpdatedAt": null,
-        "summary": "",
-        "note": ""
-      },
-      "leanStars": 4,
-      "valueCap": 5,
-      "rating": "Strong",
-      "verdict": "Good value",
-      "recommended": true,
-      "isBestPick": true,
-      "noEdge": false,
-      "conf": 68,
-      "score": 0.36417,
-      "prob": 0.6,
-      "modelProb": 0.5635,
-      "implied": 0.5327,
-      "ev": 0.1262,
-      "coverage": 0.86,
-      "proj": {
-        "away": 113.27,
-        "home": 114.19,
-        "margin": 0.92,
-        "total": 227.46
-      },
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        }
-      ],
-      "first": {
-        "line": 220.5,
-        "odds": -114,
-        "at": "2026-12-27T02:52:53.752Z"
-      },
-      "savedAt": "2026-12-27T02:52:53.752Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "4-star pick without a player-depth plus; totals are never Locks",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": true,
-        "market": "total",
-        "side": "over",
-        "modelEdge": 0.635,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 2,
-        "restAway": 4,
-        "restPicked": null,
-        "restOpp": null,
-        "restAdv": null,
         "prevGameHome": "2026-12-25T22:00Z",
         "prevGameAway": "2026-12-24T01:00Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
@@ -70360,6 +70242,27 @@
       "pulledLine": 221.5
     },
     {
+      "id": "NBA|401910206|total",
+      "L": "NBA",
+      "gid": "401910206",
+      "date": "2026-12-28T02:00Z",
+      "localDate": "2026-12-27",
+      "away": "MEM",
+      "home": "LAL",
+      "market": "total",
+      "side": "over",
+      "line": 220.5,
+      "odds": -114,
+      "label": "Over 220.5",
+      "stars": 4,
+      "verdict": "Good value",
+      "recommendedBeforePull": true,
+      "pulled": true,
+      "pulledAt": "2026-12-27T20:08:20.418Z",
+      "pulledReason": "Line moved from 220.5 to 222.5. Re-check no longer rates it a recommended pick with good value.",
+      "pulledLine": 222.5
+    },
+    {
       "id": "NBA|401910204|total",
       "L": "NBA",
       "gid": "401910204",
@@ -70786,40 +70689,6 @@
     }
   ],
   "proofPicksMap": {
-    "NBA|401910206|total": {
-      "id": "NBA|401910206|total",
-      "L": "NBA",
-      "gid": "401910206",
-      "date": "2026-12-28T02:00Z",
-      "away": "MEM",
-      "home": "LAL",
-      "market": "total",
-      "side": "over",
-      "line": 220.5,
-      "odds": -114,
-      "conf": 68,
-      "stars": 4,
-      "label": "Over 220.5",
-      "prob": 0.6,
-      "implied": 0.5327,
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        }
-      ],
-      "first": {
-        "line": 220.5,
-        "odds": -114,
-        "at": "2026-12-27T02:52:53.752Z"
-      },
-      "savedAt": "2026-12-27T02:52:53.752Z",
-      "updatedAt": "2026-12-27T02:52:53.752Z"
-    },
     "NBA|401910198|spread": {
       "id": "NBA|401910198|spread",
       "L": "NBA",
