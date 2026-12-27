@@ -1467,8 +1467,210 @@
    "result": null,
    "units": null,
    "label": "Under 19.5 Pts + Reb + Ast"
+  },
+  "NBA|401910203|3138196|pts": {
+   "id": "NBA|401910203|3138196|pts",
+   "L": "NBA",
+   "gid": "401910203",
+   "date": "2026-12-28T01:00Z",
+   "localDate": "2026-12-27",
+   "away": "IND",
+   "home": "DEN",
+   "pid": "3138196",
+   "player": "Cameron Johnson",
+   "pos": "F",
+   "team": "DEN",
+   "opp": "IND",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 14.5,
+   "odds": -123,
+   "stars": 4,
+   "prob": 0.619,
+   "implied": 0.552,
+   "proj": 11.766,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    7,
+    26
+   ],
+   "dvp": {
+    "avg": 40,
+    "rank": 8,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T08:58:21.137Z",
+   "result": null,
+   "units": null,
+   "label": "Under 14.5 Points"
+  },
+  "NBA|401910203|3112335|pra": {
+   "id": "NBA|401910203|3112335|pra",
+   "L": "NBA",
+   "gid": "401910203",
+   "date": "2026-12-28T01:00Z",
+   "localDate": "2026-12-27",
+   "away": "IND",
+   "home": "DEN",
+   "pid": "3112335",
+   "player": "Nikola Jokic",
+   "pos": "C",
+   "team": "DEN",
+   "opp": "IND",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 47.5,
+   "odds": -121,
+   "stars": 4,
+   "prob": 0.622,
+   "implied": 0.548,
+   "proj": 40.547,
+   "status": null,
+   "l10": [
+    3,
+    10
+   ],
+   "season": [
+    9,
+    29
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-27T08:58:21.137Z",
+   "result": null,
+   "units": null,
+   "label": "Under 47.5 Pts + Reb + Ast"
+  },
+  "NBA|401910203|4431767|pra": {
+   "id": "NBA|401910203|4431767|pra",
+   "L": "NBA",
+   "gid": "401910203",
+   "date": "2026-12-28T01:00Z",
+   "localDate": "2026-12-27",
+   "away": "IND",
+   "home": "DEN",
+   "pid": "4431767",
+   "player": "Christian Braun",
+   "pos": "G",
+   "team": "DEN",
+   "opp": "IND",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 19.5,
+   "odds": -108,
+   "stars": 4,
+   "prob": 0.578,
+   "implied": 0.519,
+   "proj": 16.804,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    12,
+    28
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-27T08:58:21.137Z",
+   "result": null,
+   "units": null,
+   "label": "Under 19.5 Pts + Reb + Ast"
+  },
+  "NBA|401910206|5041935|reb": {
+   "id": "NBA|401910206|5041935|reb",
+   "L": "NBA",
+   "gid": "401910206",
+   "date": "2026-12-28T02:00Z",
+   "localDate": "2026-12-27",
+   "away": "MEM",
+   "home": "LAL",
+   "pid": "5041935",
+   "player": "Cameron Boozer",
+   "pos": "F",
+   "team": "MEM",
+   "opp": "LAL",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "over",
+   "line": 5.5,
+   "odds": -147,
+   "stars": 4,
+   "prob": 0.679,
+   "implied": 0.595,
+   "proj": 7.776,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    18,
+    19
+   ],
+   "dvp": {
+    "avg": 17.7,
+    "rank": 14,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T08:58:21.138Z",
+   "result": null,
+   "units": null,
+   "label": "Over 5.5 Rebounds"
+  },
+  "NHL|401893005|3735|ast": {
+   "id": "NHL|401893005|3735|ast",
+   "L": "NHL",
+   "gid": "401893005",
+   "date": "2026-12-27T20:00Z",
+   "localDate": "2026-12-27",
+   "away": "PHI",
+   "home": "CHI",
+   "pid": "3735",
+   "player": "Patrick Kane",
+   "pos": "RW",
+   "team": "CHI",
+   "opp": "PHI",
+   "key": "ast",
+   "stat": "Assists",
+   "side": "over",
+   "line": 0.5,
+   "odds": -110,
+   "stars": 4,
+   "prob": 0.597,
+   "implied": 0.524,
+   "proj": 0.914,
+   "status": null,
+   "l10": [
+    7,
+    10
+   ],
+   "season": [
+    13,
+    22
+   ],
+   "dvp": {
+    "avg": 3.7,
+    "rank": 17,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T08:58:21.144Z",
+   "result": null,
+   "units": null,
+   "label": "Over 0.5 Assists"
   }
  },
- "lastSnapshotAt": "2026-12-27T08:48:48.266Z",
- "lastGradeAt": "2026-12-27T08:48:48.410Z"
+ "lastSnapshotAt": "2026-12-27T08:58:21.144Z",
+ "lastGradeAt": "2026-12-27T08:58:18.616Z"
 }
