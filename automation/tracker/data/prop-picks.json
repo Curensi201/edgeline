@@ -418,9 +418,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-26T13:05:53.594Z",
-   "result": null,
-   "units": null,
-   "label": "Under 13.5 Points"
+   "result": "W",
+   "units": 0.85,
+   "label": "Under 13.5 Points",
+   "actual": 10,
+   "gradedAt": "2026-12-27T06:57:07.135Z"
   },
   "NBA|401910194|5254165|pts": {
    "id": "NBA|401910194|5254165|pts",
@@ -505,9 +507,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-26T13:05:53.595Z",
-   "result": null,
-   "units": null,
-   "label": "Over 3.5 Assists"
+   "result": "L",
+   "units": -1,
+   "label": "Over 3.5 Assists",
+   "actual": 1,
+   "gradedAt": "2026-12-27T06:57:07.135Z"
   },
   "NBA|401910194|3913176|reb": {
    "id": "NBA|401910194|3913176|reb",
@@ -588,9 +592,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-26T13:05:53.595Z",
-   "result": null,
-   "units": null,
-   "label": "Under 22.5 Pts + Reb + Ast"
+   "result": "W",
+   "units": 0.81,
+   "label": "Under 22.5 Pts + Reb + Ast",
+   "actual": 19,
+   "gradedAt": "2026-12-27T06:57:07.135Z"
   },
   "NBA|401910194|5041935|pra": {
    "id": "NBA|401910194|5041935|pra",
@@ -626,9 +632,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-26T13:05:53.595Z",
-   "result": null,
-   "units": null,
-   "label": "Over 22.5 Pts + Reb + Ast"
+   "result": "L",
+   "units": -1,
+   "label": "Over 22.5 Pts + Reb + Ast",
+   "actual": 18,
+   "gradedAt": "2026-12-27T06:57:07.135Z"
   },
   "NBA|401910194|5254165|pra": {
    "id": "NBA|401910194|5254165|pra",
@@ -664,9 +672,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-26T13:05:53.595Z",
-   "result": null,
-   "units": null,
-   "label": "Under 22.5 Pts + Reb + Ast"
+   "result": "W",
+   "units": 0.93,
+   "label": "Under 22.5 Pts + Reb + Ast",
+   "actual": 12,
+   "gradedAt": "2026-12-27T06:57:07.135Z"
   },
   "NBA|401910194|3913176|pts": {
    "id": "NBA|401910194|3913176|pts",
@@ -971,6 +981,6 @@
    "gradedAt": "2026-12-27T03:53:26.041Z"
   }
  },
- "lastSnapshotAt": "2026-12-27T05:47:30.702Z",
- "lastGradeAt": "2026-12-27T05:47:31.038Z"
+ "lastSnapshotAt": "2026-12-27T06:57:06.862Z",
+ "lastGradeAt": "2026-12-27T06:57:07.135Z"
 }
