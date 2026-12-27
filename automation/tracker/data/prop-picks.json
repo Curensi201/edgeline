@@ -706,7 +706,10 @@
    "savedAt": "2026-12-26T14:53:13.342Z",
    "result": null,
    "units": null,
-   "label": "Under 19.5 Points"
+   "label": "Under 19.5 Points",
+   "pulled": true,
+   "pulledAt": "2026-12-27T03:02:18.342Z",
+   "pulledReason": "Line moved from 19.5 to 18.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910194|3913176|pra": {
    "id": "NBA|401910194|3913176|pra",
@@ -744,7 +747,10 @@
    "savedAt": "2026-12-26T14:53:13.342Z",
    "result": null,
    "units": null,
-   "label": "Under 28.5 Pts + Reb + Ast"
+   "label": "Under 28.5 Pts + Reb + Ast",
+   "pulled": true,
+   "pulledAt": "2026-12-27T03:02:18.342Z",
+   "pulledReason": "Line moved from 28.5 to 27.5. Re-check no longer rates it a recommended pick."
   },
   "NHL|401893004|5361709|pts": {
    "id": "NHL|401893004|5361709|pts",
@@ -957,6 +963,6 @@
    "label": "Over 13.5 Points"
   }
  },
- "lastSnapshotAt": "2026-12-27T02:52:54.384Z",
- "lastGradeAt": "2026-12-27T02:52:54.734Z"
+ "lastSnapshotAt": "2026-12-27T03:02:18.342Z",
+ "lastGradeAt": "2026-12-27T03:02:16.169Z"
 }

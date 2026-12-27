@@ -10,7 +10,7 @@
    "home": "NYJ",
    "team": "NYJ",
    "flaggedAt": "2026-12-24T09:05:37.167Z",
-   "lastSeenAt": "2026-12-27T02:52:54.386Z",
+   "lastSeenAt": "2026-12-27T03:02:18.345Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -34,8 +34,8 @@
    "team": "TOR",
    "flaggedAt": "2026-12-26T08:47:49.210Z",
    "lastSeenAt": "2026-12-26T18:59:30.541Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "W",
    "side": "away",
    "betsPct": 10,
    "moneyPct": 4,
@@ -45,7 +45,10 @@
    "openMlAway": 160,
    "openMlHome": -192,
    "mlAway": 154,
-   "mlHome": -185
+   "mlHome": -185,
+   "final": "TOR 2 - MTL 3",
+   "spreadLine": 1.5,
+   "gradedAt": "2026-12-27T03:02:16.196Z"
   }
  ]
 }
