@@ -1684,9 +1684,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T08:58:21.144Z",
-   "result": null,
-   "units": null,
-   "label": "Over 0.5 Assists"
+   "result": "L",
+   "units": -1,
+   "label": "Over 0.5 Assists",
+   "actual": 0,
+   "gradedAt": "2026-12-27T22:51:35.448Z"
   },
   "NBA|401910202|3064560|pts": {
    "id": "NBA|401910202|3064560|pts",
@@ -2473,7 +2475,10 @@
    "savedAt": "2026-12-27T19:00:10.168Z",
    "result": null,
    "units": null,
-   "label": "Under 4.5 Rebounds"
+   "label": "Under 4.5 Rebounds",
+   "pulled": true,
+   "pulledAt": "2026-12-27T22:51:38.708Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910197|4576060|pts": {
    "id": "NBA|401910197|4576060|pts",
@@ -2764,8 +2769,210 @@
    "result": null,
    "units": null,
    "label": "Over 1.5 3-Pointers Made"
+  },
+  "NBA|401910202|4395630|pra": {
+   "id": "NBA|401910202|4395630|pra",
+   "L": "NBA",
+   "gid": "401910202",
+   "date": "2026-12-28T00:00Z",
+   "localDate": "2026-12-27",
+   "away": "ATL",
+   "home": "SA",
+   "pid": "4395630",
+   "player": "Devin Vassell",
+   "pos": "G",
+   "team": "SA",
+   "opp": "ATL",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 23.5,
+   "odds": -127,
+   "stars": 4,
+   "prob": 0.644,
+   "implied": 0.559,
+   "proj": 18.962,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    6,
+    31
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-27T22:51:38.708Z",
+   "result": null,
+   "units": null,
+   "label": "Under 23.5 Pts + Reb + Ast"
+  },
+  "NBA|401910203|4278355|pts": {
+   "id": "NBA|401910203|4278355|pts",
+   "L": "NBA",
+   "gid": "401910203",
+   "date": "2026-12-28T01:00Z",
+   "localDate": "2026-12-27",
+   "away": "IND",
+   "home": "DEN",
+   "pid": "4278355",
+   "player": "Obi Toppin",
+   "pos": "F",
+   "team": "IND",
+   "opp": "DEN",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 16.5,
+   "odds": -119,
+   "stars": 4,
+   "prob": 0.666,
+   "implied": 0.543,
+   "proj": 12.184,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    4,
+    28
+   ],
+   "dvp": {
+    "avg": 49.5,
+    "rank": 30,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T22:51:38.708Z",
+   "result": null,
+   "units": null,
+   "label": "Under 16.5 Points"
+  },
+  "NBA|401910203|4278355|pra": {
+   "id": "NBA|401910203|4278355|pra",
+   "L": "NBA",
+   "gid": "401910203",
+   "date": "2026-12-28T01:00Z",
+   "localDate": "2026-12-27",
+   "away": "IND",
+   "home": "DEN",
+   "pid": "4278355",
+   "player": "Obi Toppin",
+   "pos": "F",
+   "team": "IND",
+   "opp": "DEN",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 23.5,
+   "odds": -113,
+   "stars": 4,
+   "prob": 0.663,
+   "implied": 0.531,
+   "proj": 17.794,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    5,
+    28
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-27T22:51:38.708Z",
+   "result": null,
+   "units": null,
+   "label": "Under 23.5 Pts + Reb + Ast"
+  },
+  "NBA|401910205|3064290|pts": {
+   "id": "NBA|401910205|3064290|pts",
+   "L": "NBA",
+   "gid": "401910205",
+   "date": "2026-12-28T02:00Z",
+   "localDate": "2026-12-27",
+   "away": "PHI",
+   "home": "LAC",
+   "pid": "3064290",
+   "player": "Aaron Gordon",
+   "pos": "F",
+   "team": "LAC",
+   "opp": "PHI",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 13.5,
+   "odds": -107,
+   "stars": 4,
+   "prob": 0.619,
+   "implied": 0.517,
+   "proj": 10.131,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    7,
+    26
+   ],
+   "dvp": {
+    "avg": 41.8,
+    "rank": 17,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T22:51:38.709Z",
+   "result": null,
+   "units": null,
+   "label": "Under 13.5 Points"
+  },
+  "NBA|401910205|5254165|pts": {
+   "id": "NBA|401910205|5254165|pts",
+   "L": "NBA",
+   "gid": "401910205",
+   "date": "2026-12-28T02:00Z",
+   "localDate": "2026-12-27",
+   "away": "PHI",
+   "home": "LAC",
+   "pid": "5254165",
+   "player": "Keaton Wagler",
+   "pos": "G",
+   "team": "LAC",
+   "opp": "PHI",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 15.5,
+   "odds": -119,
+   "stars": 4,
+   "prob": 0.656,
+   "implied": 0.543,
+   "proj": 11.444,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    3,
+    29
+   ],
+   "dvp": {
+    "avg": 55.2,
+    "rank": 13,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T22:51:38.709Z",
+   "result": null,
+   "units": null,
+   "label": "Under 15.5 Points"
   }
  },
- "lastSnapshotAt": "2026-12-27T22:10:40.545Z",
- "lastGradeAt": "2026-12-27T22:10:40.995Z"
+ "lastSnapshotAt": "2026-12-27T22:51:38.723Z",
+ "lastGradeAt": "2026-12-27T22:51:35.448Z"
 }
