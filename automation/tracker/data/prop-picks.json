@@ -328,9 +328,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-26T10:50:00.610Z",
-   "result": null,
-   "units": null,
-   "label": "Over 1.5 3-Pointers Made"
+   "result": "L",
+   "units": -1,
+   "label": "Over 1.5 3-Pointers Made",
+   "actual": 1,
+   "gradedAt": "2026-12-27T01:22:05.935Z"
   },
   "NBA|401910191|4066320|threes": {
    "id": "NBA|401910191|4066320|threes",
@@ -949,6 +951,6 @@
    "label": "Over 13.5 Points"
   }
  },
- "lastSnapshotAt": "2026-12-27T00:09:50.785Z",
- "lastGradeAt": "2026-12-27T00:09:51.122Z"
+ "lastSnapshotAt": "2026-12-27T01:22:08.717Z",
+ "lastGradeAt": "2026-12-27T01:22:06.010Z"
 }
