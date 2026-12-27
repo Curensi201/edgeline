@@ -2264,8 +2264,130 @@
    "result": null,
    "units": null,
    "label": "Over 0.5 Points"
+  },
+  "NBA|401910199|2991043|pts": {
+   "id": "NBA|401910199|2991043|pts",
+   "L": "NBA",
+   "gid": "401910199",
+   "date": "2026-12-27T23:00Z",
+   "localDate": "2026-12-27",
+   "away": "MIL",
+   "home": "ORL",
+   "pid": "2991043",
+   "player": "Caris LeVert",
+   "pos": "G",
+   "team": "MIL",
+   "opp": "ORL",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 6.5,
+   "odds": -110,
+   "stars": 5,
+   "prob": 0.719,
+   "implied": 0.524,
+   "proj": 2.508,
+   "status": null,
+   "l10": [
+    0,
+    10
+   ],
+   "season": [
+    1,
+    11
+   ],
+   "dvp": {
+    "avg": 51.1,
+    "rank": 3,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T17:36:59.419Z",
+   "result": null,
+   "units": null,
+   "label": "Under 6.5 Points"
+  },
+  "NBA|401910199|2991043|ast": {
+   "id": "NBA|401910199|2991043|ast",
+   "L": "NBA",
+   "gid": "401910199",
+   "date": "2026-12-27T23:00Z",
+   "localDate": "2026-12-27",
+   "away": "MIL",
+   "home": "ORL",
+   "pid": "2991043",
+   "player": "Caris LeVert",
+   "pos": "G",
+   "team": "MIL",
+   "opp": "ORL",
+   "key": "ast",
+   "stat": "Assists",
+   "side": "under",
+   "line": 2.5,
+   "odds": -193,
+   "stars": 5,
+   "prob": 0.744,
+   "implied": 0.659,
+   "proj": 0.895,
+   "status": null,
+   "l10": [
+    0,
+    10
+   ],
+   "season": [
+    0,
+    11
+   ],
+   "dvp": {
+    "avg": 14.2,
+    "rank": 6,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-27T17:36:59.419Z",
+   "result": null,
+   "units": null,
+   "label": "Under 2.5 Assists"
+  },
+  "NBA|401910199|2991043|pra": {
+   "id": "NBA|401910199|2991043|pra",
+   "L": "NBA",
+   "gid": "401910199",
+   "date": "2026-12-27T23:00Z",
+   "localDate": "2026-12-27",
+   "away": "MIL",
+   "home": "ORL",
+   "pid": "2991043",
+   "player": "Caris LeVert",
+   "pos": "G",
+   "team": "MIL",
+   "opp": "ORL",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 11.5,
+   "odds": -126,
+   "stars": 5,
+   "prob": 0.723,
+   "implied": 0.558,
+   "proj": 4.8,
+   "status": null,
+   "l10": [
+    0,
+    10
+   ],
+   "season": [
+    1,
+    11
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-27T17:36:59.419Z",
+   "result": null,
+   "units": null,
+   "label": "Under 11.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-27T16:52:39.725Z",
- "lastGradeAt": "2026-12-27T16:52:36.117Z"
+ "lastSnapshotAt": "2026-12-27T17:36:59.439Z",
+ "lastGradeAt": "2026-12-27T17:36:59.647Z"
 }
