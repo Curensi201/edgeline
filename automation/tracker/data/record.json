@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T05:12:58.900Z",
+  "generatedAt": "2026-12-28T05:25:40.398Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-28T05:12:56.473Z",
-  "lastGradeAt": "2026-12-28T05:12:58.883Z",
+  "lastSnapshotAt": "2026-12-28T05:25:40.246Z",
+  "lastGradeAt": "2026-12-28T05:25:39.174Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
     "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
@@ -13,9 +13,9 @@
   },
   "recommended": {
     "overall": {
-      "total": 56,
+      "total": 55,
       "graded": 55,
-      "pending": 1,
+      "pending": 0,
       "voided": 0,
       "w": 28,
       "l": 25,
@@ -52,9 +52,9 @@
         }
       },
       "NBA": {
-        "total": 30,
+        "total": 29,
         "graded": 29,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 14,
         "l": 15,
@@ -149,9 +149,9 @@
         }
       },
       "total": {
-        "total": 40,
+        "total": 39,
         "graded": 39,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 18,
         "l": 21,
@@ -189,9 +189,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 20,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 9,
         "l": 10,
@@ -267,9 +267,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 29,
+        "total": 28,
         "graded": 28,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 13,
         "l": 13,
@@ -345,9 +345,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 42,
+        "total": 41,
         "graded": 41,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 22,
         "l": 18,
@@ -423,9 +423,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 6,
+        "total": 5,
         "graded": 5,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 3,
         "l": 2,
@@ -539,9 +539,9 @@
         }
       },
       "noData": {
-        "total": 11,
+        "total": 10,
         "graded": 10,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 5,
         "l": 5,
@@ -562,9 +562,9 @@
   },
   "allPicks": {
     "overall": {
-      "total": 554,
+      "total": 553,
       "graded": 518,
-      "pending": 36,
+      "pending": 35,
       "voided": 0,
       "w": 292,
       "l": 224,
@@ -601,9 +601,9 @@
         }
       },
       "NBA": {
-        "total": 238,
+        "total": 237,
         "graded": 226,
-        "pending": 12,
+        "pending": 11,
         "voided": 0,
         "w": 126,
         "l": 100,
@@ -698,9 +698,9 @@
         }
       },
       "total": {
-        "total": 180,
+        "total": 179,
         "graded": 168,
-        "pending": 12,
+        "pending": 11,
         "voided": 0,
         "w": 87,
         "l": 81,
@@ -738,9 +738,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 20,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 9,
         "l": 10,
@@ -816,9 +816,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 29,
+        "total": 28,
         "graded": 28,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 13,
         "l": 13,
@@ -894,9 +894,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 100,
+        "total": 99,
         "graded": 95,
-        "pending": 5,
+        "pending": 4,
         "voided": 0,
         "w": 48,
         "l": 46,
@@ -972,9 +972,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 122,
+        "total": 121,
         "graded": 110,
-        "pending": 12,
+        "pending": 11,
         "voided": 0,
         "w": 69,
         "l": 41,
@@ -1088,9 +1088,9 @@
         }
       },
       "noData": {
-        "total": 208,
+        "total": 207,
         "graded": 179,
-        "pending": 29,
+        "pending": 28,
         "voided": 0,
         "w": 98,
         "l": 81,
@@ -1111,7 +1111,7 @@
   },
   "locks": {
     "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
-    "flagged": 554,
+    "flagged": 553,
     "notFlagged": 0,
     "overall": {
       "total": 2,
@@ -1308,9 +1308,9 @@
   },
   "bestPicksOnly": {
     "overall": {
-      "total": 180,
+      "total": 179,
       "graded": 168,
-      "pending": 12,
+      "pending": 11,
       "voided": 0,
       "w": 88,
       "l": 78,
@@ -1347,9 +1347,9 @@
         }
       },
       "NBA": {
-        "total": 75,
+        "total": 74,
         "graded": 71,
-        "pending": 4,
+        "pending": 3,
         "voided": 0,
         "w": 44,
         "l": 27,
@@ -1444,9 +1444,9 @@
         }
       },
       "total": {
-        "total": 92,
+        "total": 91,
         "graded": 86,
-        "pending": 6,
+        "pending": 5,
         "voided": 0,
         "w": 39,
         "l": 47,
@@ -1484,9 +1484,9 @@
         }
       },
       "4★": {
-        "total": 20,
+        "total": 19,
         "graded": 19,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 9,
         "l": 9,
@@ -1562,9 +1562,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 27,
+        "total": 26,
         "graded": 26,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 13,
         "l": 11,
@@ -1640,9 +1640,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 67,
+        "total": 66,
         "graded": 64,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 35,
         "l": 28,
@@ -1718,9 +1718,9 @@
     },
     "byPlayerDepth": {
       "plus": {
-        "total": 40,
+        "total": 39,
         "graded": 37,
-        "pending": 3,
+        "pending": 2,
         "voided": 0,
         "w": 19,
         "l": 18,
@@ -1834,9 +1834,9 @@
         }
       },
       "noData": {
-        "total": 70,
+        "total": 69,
         "graded": 59,
-        "pending": 11,
+        "pending": 10,
         "voided": 0,
         "w": 29,
         "l": 30,
@@ -2097,135 +2097,6 @@
         "restPicked": 1,
         "restOpp": 1,
         "restAdv": 0,
-        "prevGameHome": "2026-12-28T01:00Z",
-        "prevGameAway": "2026-12-28T01:30Z",
-        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
-      }
-    },
-    {
-      "id": "NBA|401910210|total",
-      "L": "NBA",
-      "gid": "401910210",
-      "date": "2026-12-29T03:30Z",
-      "localDate": "2026-12-28",
-      "away": "MIN",
-      "home": "DEN",
-      "awayName": "Minnesota Timberwolves",
-      "homeName": "Denver Nuggets",
-      "market": "total",
-      "side": "under",
-      "line": 231.5,
-      "odds": -110,
-      "provider": "DraftKings",
-      "label": "Under 231.5",
-      "baseStars": 3,
-      "stars": 4,
-      "starsBeforeValueCap": null,
-      "playerDepth": {
-        "direction": "plus",
-        "ratingDelta": 1,
-        "baseStars": 3,
-        "finalStars": 4,
-        "alignedScore": 0.27,
-        "summary": "Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
-        "note": "Boosted +1 star: Key offensive absences or strong starters lean toward fewer points/goals (favors Under).",
-        "awayFactors": [
-          "Terrence Shannon Jr. (G) — Out (Wrist)",
-          "Bones Hyland (G) — Out (Ankle)",
-          "Donte DiVincenzo (G) — Out (Achilles)",
-          "+1 more MIN out — 4 total players out or doubtful"
-        ],
-        "homeFactors": [
-          "Rui Hachimura (F) — Out (Illness)",
-          "Spencer Jones (F) — Out (Thumb)",
-          "Trevon Brazile (F) — Out (Thumb)",
-          "+1 more DEN out — 4 total players out or doubtful"
-        ]
-      },
-      "publicBets": {
-        "available": false,
-        "direction": "neutral",
-        "ratingDelta": 0,
-        "depthDelta": 1,
-        "netDelta": null,
-        "starsBeforePublic": null,
-        "betsPct": null,
-        "moneyPct": null,
-        "sides": null,
-        "blocksLock": false,
-        "source": null,
-        "sourceUpdatedAt": null,
-        "summary": "",
-        "note": ""
-      },
-      "leanStars": 3,
-      "valueCap": 5,
-      "rating": "Strong",
-      "verdict": "Good value",
-      "recommended": true,
-      "isBestPick": true,
-      "noEdge": false,
-      "conf": 63,
-      "score": 0.25122,
-      "prob": 0.5641,
-      "modelProb": 0.539,
-      "implied": 0.5238,
-      "ev": 0.0769,
-      "coverage": 0.86,
-      "proj": {
-        "away": 113.47,
-        "home": 113.84,
-        "margin": 0.37,
-        "total": 227.31
-      },
-      "reasons": [
-        {
-          "k": "playerDepth",
-          "l": "Player depth (+)"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        },
-        {
-          "k": "rest",
-          "l": "Rest advantage"
-        }
-      ],
-      "first": {
-        "line": 231.5,
-        "odds": -110,
-        "at": "2026-12-28T05:12:55.744Z"
-      },
-      "savedAt": "2026-12-28T05:12:55.744Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
-      "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
-      "isLock": false,
-      "lockReason": "totals are never Locks",
-      "lockInputs": {
-        "rule": "R5",
-        "recommended": true,
-        "market": "total",
-        "side": "under",
-        "modelEdge": 0.39,
-        "modelEdgeSrc": "model factor at snapshot",
-        "restHome": 1,
-        "restAway": 1,
-        "restPicked": null,
-        "restOpp": null,
-        "restAdv": null,
         "prevGameHome": "2026-12-28T01:00Z",
         "prevGameAway": "2026-12-28T01:30Z",
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
@@ -71716,6 +71587,27 @@
   ],
   "pulledPicks": [
     {
+      "id": "NBA|401910210|total",
+      "L": "NBA",
+      "gid": "401910210",
+      "date": "2026-12-29T03:30Z",
+      "localDate": "2026-12-28",
+      "away": "MIN",
+      "home": "DEN",
+      "market": "total",
+      "side": "under",
+      "line": 231.5,
+      "odds": -110,
+      "label": "Under 231.5",
+      "stars": 4,
+      "verdict": "Good value",
+      "recommendedBeforePull": true,
+      "pulled": true,
+      "pulledAt": "2026-12-28T05:25:40.230Z",
+      "pulledReason": "Line moved from 231.5 to 229.5. Re-check no longer rates it a recommended pick with good value.",
+      "pulledLine": 229.5
+    },
+    {
       "id": "NBA|401910205|total",
       "L": "NBA",
       "gid": "401910205",
@@ -72247,48 +72139,6 @@
     }
   ],
   "proofPicksMap": {
-    "NBA|401910210|total": {
-      "id": "NBA|401910210|total",
-      "L": "NBA",
-      "gid": "401910210",
-      "date": "2026-12-29T03:30Z",
-      "away": "MIN",
-      "home": "DEN",
-      "market": "total",
-      "side": "under",
-      "line": 231.5,
-      "odds": -110,
-      "conf": 63,
-      "stars": 4,
-      "label": "Under 231.5",
-      "prob": 0.5641,
-      "implied": 0.5238,
-      "reasons": [
-        {
-          "k": "playerDepth",
-          "l": "Player depth (+)"
-        },
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        },
-        {
-          "k": "rest",
-          "l": "Rest advantage"
-        }
-      ],
-      "first": {
-        "line": 231.5,
-        "odds": -110,
-        "at": "2026-12-28T05:12:55.744Z"
-      },
-      "savedAt": "2026-12-28T05:12:55.744Z",
-      "updatedAt": "2026-12-28T05:12:55.744Z"
-    },
     "NBA|401910200|total": {
       "id": "NBA|401910200|total",
       "L": "NBA",
