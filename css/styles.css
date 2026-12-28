@@ -2524,3 +2524,22 @@ a.plink:hover{color:var(--accent)}
 @media (min-width:1100px) and (max-width:1400px){
   .gcards .scorebox .sc-mid,.scorebox.card .sc-mid{flex-direction:column;gap:4px}
 }
+
+/* ===== v25.2.5: Today games flow around the sidebar, filter chips, collapsed finals ===== */
+@media (min-width:901px){
+  .today .cols.wrapside{display:block;position:relative}
+  .today .gcards.flow{display:grid;gap:8px}
+}
+.today .gtools{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-width:0}
+@media (max-width:600px){.today .gtools{flex-wrap:wrap}.today .gtools .gchips{flex:1 1 100%}.today .gtools .seg{margin-left:0}}
+.today .gtools .seg{margin-left:auto;flex:none}
+.today .gchips{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+.today .gchips::-webkit-scrollbar{display:none}
+.today .gchips button{flex:none;white-space:nowrap;border:1px solid #2a3039;background:#14171c;color:#c3cbd3;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.today .gchips button b{font-weight:800}
+.today .gchips button.on{background:#b8f23a;border-color:#b8f23a;color:#0b0d10}
+.today .gchips button .livedot{width:7px;height:7px;border-radius:50%;background:#ff4d5e;display:inline-block}
+.today .gchips button.on .livedot{background:#b3122a}
+.today .fins .fn[hidden]{display:none}
+.today .fins-more{margin-top:8px;display:flex;justify-content:center}
+.today .fins-more button{border:1px solid rgba(184,242,58,.45);background:rgba(184,242,58,.08);color:#b8f23a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer}

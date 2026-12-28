@@ -2735,6 +2735,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const segBind = (id, key) => { const el = document.getElementById(id); if (el) el.querySelectorAll("button").forEach((b) => b.onclick = () => { ui[key] = b.dataset.k; render(); }); };
     segBind("mktSeg", "market"); segBind("gvSeg", "gview");
     const gvs = document.getElementById("gvSeg"); if (gvs) gvs.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { try { localStorage.setItem(GVKEY, b.dataset.k); } catch (e) {} }));
+    const tch = document.getElementById("tgChips"); if (tch) tch.querySelectorAll("button").forEach((b) => b.onclick = () => { ui.todayFilter = b.dataset.f; const y = window.scrollY; render(); window.scrollTo(0, y); });
     const tg = document.getElementById("tgSeg"); if (tg) tg.querySelectorAll("button").forEach((b) => b.onclick = () => { try { localStorage.setItem(GVKEY, b.dataset.k); } catch (e) {} const y = window.scrollY; render(); window.scrollTo(0, y); }); segBind("pbpSeg", "pbpMode"); segBind("lmSeg", "lmMarket");
     const pm = document.getElementById("pbpMore"); if (pm) pm.onclick = () => { ui.pbpLimit += 60; render(); }; segBind("stSeg", "standMode"); segBind("pmSeg", "pickMarket"); segBind("ppkSeg", "ppType"); segBind("rkSeg", "rankMode");
     document.querySelectorAll(".pb-ctrl .dates").forEach((d) => { const on = d.querySelector("button.on"); if (on && d.scrollWidth > d.clientWidth) d.scrollLeft = on.offsetLeft - d.offsetLeft - (d.clientWidth - on.offsetWidth) / 2; });
@@ -3326,7 +3327,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const resWord = r ? (r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "Waiting") : "";
       return '<a class="fn" href="' + gHref(L, g, "plays") + '"><div class="d">' + L + " · Final</div>" + row("away") + row("home") + (r ? '<div class="pk">Our pick ' + esc(window.ProofUI.plainPick(r)) + ' <b class="' + esc(r.result) + '">' + resWord + "</b></div>" : "") + "</a>";
     };
-    return '<div class="sec"><h2>Final</h2><span>' + ptDay(list[0].g.date) + '</span></div><div class="fins">' + list.map(card).join("") + "</div>";
+    return '<div class="sec"><h2>Final</h2><span>' + ptDay(list[0].g.date) + '</span></div><div class="fins" id="todayFins">' + list.map(card).join("") + '</div>' + (list.length > 1 ? '<div class="fins-more" id="finsMore" hidden><button type="button" data-open="0">Show all finals (' + list.length + ')</button></div>' : "");
   }
   // v24.4: compact Today strip of recommended prop picks only (4+ stars and Odds: Good price). Hidden when there are none.
   function todayTopProps(dayK) {
@@ -3501,6 +3502,76 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return out.sort((x, y) => y.rank - x.rank || String(y.at).localeCompare(String(x.at))).slice(0, 6);
   }
 
+  // v25.2.5: Today layout. Cards keep one width and flow around the sidebar, then spread across the full width below it.
+  // Finals show one row until "Show all finals" is tapped.
+  function todayLayout() {
+    const cols = document.querySelector(".today .cols"); if (!cols) return;
+    const wide = window.matchMedia && window.matchMedia("(min-width:901px)").matches;
+    const below = cols.querySelector(".tbelow"), side = cols.querySelector(".side"), main = cols.querySelector(".main");
+    cols.classList.remove("wrapside"); cols.style.minHeight = "";
+    if (side) { side.style.position = ""; side.style.top = ""; side.style.right = ""; side.style.width = ""; }
+    if (main) main.style.width = "";
+    if (below) below.querySelectorAll(".sec, .gtools, .gl, .sigp, .fins, .fins-more").forEach((e) => { e.style.width = ""; });
+    const gc = below && below.querySelector(".gcards");
+    const cards = gc ? [...gc.querySelectorAll(".gc")] : [];
+    if (gc) { gc.classList.remove("flow"); gc.style.gridTemplateColumns = ""; }
+    cards.forEach((c) => { c.style.gridColumn = ""; c.style.gridRow = ""; });
+    if (wide && side) {
+      const sideW = side.getBoundingClientRect().width || 384;
+      const gapX = 24;
+      cols.classList.add("wrapside");
+      side.style.position = "absolute"; side.style.top = "0"; side.style.right = "0"; side.style.width = sideW + "px";
+      const colsW = cols.getBoundingClientRect().width;
+      const leftW = colsW - sideW - gapX;
+      if (main) main.style.width = leftW + "px";
+      const sideBot = side.getBoundingClientRect().bottom;
+      if (below) below.querySelectorAll(".sec, .gtools, .gl, .sigp, .fins, .fins-more").forEach((e) => {
+        if (e.getBoundingClientRect().top < sideBot - 2) e.style.width = leftW + "px";
+      });
+      if (gc && cards.length) {
+        const gap = parseFloat(getComputedStyle(gc).columnGap) || 8;
+        const cw = (leftW - 2 * gap) / 3;
+        const fullCols = Math.max(3, Math.floor((colsW + gap) / (cw + gap)));
+        gc.classList.add("flow");
+        gc.style.gridTemplateColumns = "repeat(" + fullCols + ", minmax(0, 1fr))";
+        // place row by row: 3 per row while the row starts beside the sidebar, otherwise a full row
+        let i = 0, row = 1;
+        while (i < cards.length) {
+          cards[i].style.gridColumn = "1"; cards[i].style.gridRow = String(row);
+          const top = cards[i].getBoundingClientRect().top;
+          const beside = top < sideBot - 2;
+          const per = beside ? 3 : fullCols;
+          for (let k = 0; k < per && i < cards.length; k++, i++) {
+            cards[i].style.gridColumn = String(k + 1); cards[i].style.gridRow = String(row);
+          }
+          row++;
+        }
+        // re-check: a row placed as full might start above the sidebar end if earlier rows were short; one more pass
+        const rowsMap = {};
+        cards.forEach((c) => { const r = c.style.gridRow; (rowsMap[r] = rowsMap[r] || []).push(c); });
+      }
+      const bottom = Math.max(side.getBoundingClientRect().bottom, below ? below.getBoundingClientRect().bottom : 0, main ? main.getBoundingClientRect().bottom : 0);
+      cols.style.minHeight = Math.ceil(bottom - cols.getBoundingClientRect().top) + "px";
+    }
+    const fins = document.getElementById("todayFins"), more = document.getElementById("finsMore");
+    if (fins && more) {
+      const items = [...fins.children];
+      items.forEach((f) => { f.hidden = false; });
+      const top0 = items.length ? items[0].offsetTop : 0;
+      const firstRow = items.filter((f) => Math.abs(f.offsetTop - top0) < 2).length;
+      const btn = more.querySelector("button");
+      if (firstRow >= items.length) { more.hidden = true; }
+      else {
+        more.hidden = false;
+        const open = ui.finalsOpen === true;
+        if (!open) items.forEach((f, i) => { f.hidden = i >= firstRow; });
+        btn.textContent = open ? "Show less" : "Show all finals (" + items.length + ")";
+        btn.onclick = () => { ui.finalsOpen = !open; const y = window.scrollY; render(); window.scrollTo(0, y); };
+      }
+    }
+  }
+  if (!window.__todayResize) { window.__todayResize = true; let rt = null; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (document.querySelector(".today .cols")) { try { todayLayout(); } catch (e) {} } }, 120); }); }
+
   function viewToday() {
     const dayK = slateDay();
     const rows = slateGames(dayK, true);
@@ -3515,6 +3586,15 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const bz = newsBuzz(dayK);
     const view = gamesView();
     const lgs = [...new Set(rows.map((r) => r.L))];
+    // v25.2.5: filter chips. All by default; Live only while games are live; a league chip only if it has games today.
+    const liveN = rows.filter((r) => r.g.state === "in").length;
+    const lgChips = LEAGUES.filter((L) => rows.some((r) => r.L === L));
+    let filt = ui.todayFilter || "all";
+    if (filt === "live" && !liveN) filt = "all";
+    if (filt !== "all" && filt !== "live" && !lgChips.includes(filt)) filt = "all";
+    const shown = filt === "all" ? rows : filt === "live" ? rows.filter((r) => r.g.state === "in") : rows.filter((r) => r.L === filt);
+    const chip = (k, lab) => '<button type="button" data-f="' + k + '" class="' + (filt === k ? "on" : "") + '" aria-pressed="' + (filt === k) + '">' + lab + "</button>";
+    const chips = rows.length > 0 && (liveN || lgChips.length > 1) ? '<div class="gchips" id="tgChips" role="group" aria-label="Filter games">' + chip("all", "All") + (liveN ? chip("live", '<i class="livedot"></i>Live <b>' + liveN + "</b>") : "") + lgChips.map((L) => chip(L, L)).join("") + "</div>" : "";
     let h = '<div class="today"><div class="wrap">';
     h += todayStrip(rows, dayK);
     h += todayRecord();
@@ -3529,8 +3609,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     h += '<div class="tbelow">'; // v25.2.4: Games and Final games sit in the main column, beside the sidebar
     if (rows.length) {
       h += '<div class="sec"><h2>Games</h2><span>' + (lgs.length === 1 ? lgs[0] + " · " : "") + ptDay(dayK + "T20:00:00Z") + " · " + rows.length + " game" + (rows.length === 1 ? "" : "s") + "</span></div>";
-      h += '<div class="seg" id="tgSeg" role="group" aria-label="Games layout">' + [["cards", "Cards"], ["list", "List"], ["signals", "Signals"]].map(([k, n]) => '<button type="button" data-k="' + k + '" class="' + (view === k ? "on" : "") + '">' + n + "</button>").join("") + "</div>";
-      h += view === "list" ? todayList(rows) : view === "signals" ? signalsList(rows) : todayCards(rows);
+      h += '<div class="gtools">' + chips + '<div class="seg" id="tgSeg" role="group" aria-label="Games layout">' + [["cards", "Cards"], ["list", "List"], ["signals", "Signals"]].map(([k, n]) => '<button type="button" data-k="' + k + '" class="' + (view === k ? "on" : "") + '">' + n + "</button>").join("") + "</div></div>";
+      h += view === "list" ? todayList(shown) : view === "signals" ? signalsList(shown) : todayCards(shown);
     }
     h += todayFinals();
     h += '</div></div>';
@@ -3555,6 +3635,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (window.Glossary) { window.Glossary.setTeams(route.L, teamsOf(route.L)); window.Glossary.apply($("#app")); window.Glossary.apply($("#scoreStrip")); window.Glossary.apply(document.querySelector(".foot")); }
     if (window.AutoUpdate && window.AutoUpdate.paint) window.AutoUpdate.paint();
     try { tpMount(); } catch (e) { console.error(e); } // v25.2
+    try { todayLayout(); } catch (e) { console.error(e); } // v25.2.5
     fitText(); setTimeout(fitText, 60); // v23.3 (second pass catches cards added right after render, like Locks)
   }
   // v23.3: keep hyphenated records, dates and words (10-5, 8-7-3, 2026-12-21, back-to-back) on one line,
