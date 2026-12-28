@@ -2732,9 +2732,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T20:51:41.448Z",
-   "result": null,
-   "units": null,
-   "label": "Under 16.5 Points"
+   "result": "W",
+   "units": 0.8,
+   "label": "Under 16.5 Points",
+   "actual": 2,
+   "gradedAt": "2026-12-28T03:59:40.026Z"
   },
   "NBA|401910198|3914044|pts": {
    "id": "NBA|401910198|3914044|pts",
@@ -2902,9 +2904,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T22:51:38.708Z",
-   "result": null,
-   "units": null,
-   "label": "Under 16.5 Points"
+   "result": "W",
+   "units": 0.84,
+   "label": "Under 16.5 Points",
+   "actual": 13,
+   "gradedAt": "2026-12-28T03:59:40.026Z"
   },
   "NBA|401910203|4278355|pra": {
    "id": "NBA|401910203|4278355|pra",
@@ -2940,9 +2944,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-27T22:51:38.708Z",
-   "result": null,
-   "units": null,
-   "label": "Under 23.5 Pts + Reb + Ast"
+   "result": "W",
+   "units": 0.88,
+   "label": "Under 23.5 Pts + Reb + Ast",
+   "actual": 19,
+   "gradedAt": "2026-12-28T03:59:40.026Z"
   },
   "NBA|401910205|3064290|pts": {
    "id": "NBA|401910205|3064290|pts",
@@ -3147,6 +3153,6 @@
    "label": "Over 28.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-28T03:05:20.435Z",
- "lastGradeAt": "2026-12-28T03:05:16.475Z"
+ "lastSnapshotAt": "2026-12-28T03:59:39.581Z",
+ "lastGradeAt": "2026-12-28T03:59:40.026Z"
 }
