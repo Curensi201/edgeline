@@ -171,7 +171,9 @@
     for (const e of events) {
       const fresh = parseGame(e, L); const g = byId[e.id];
       if (!g) { league.games.push(fresh); n++; continue; }
-      g.state = fresh.state; g.statusText = fresh.statusText; g.home.score = fresh.home.score; g.away.score = fresh.away.score; g.home.winner = fresh.home.winner; g.away.winner = fresh.away.winner;
+      g.state = fresh.state; g.statusText = fresh.statusText; g.home.score = fresh.home.score; g.away.score = fresh.away.score;
+      g.srcState = fresh.state; g.srcStatusText = fresh.statusText; // v25.2.6: the live scoreboard is the source of truth for state and clock
+      g.home.winner = fresh.home.winner; g.away.winner = fresh.away.winner;
       if (fresh.probables) g.probables = fresh.probables;
       if (fresh.odds && g.state === "pre") { g.odds = Object.assign({}, g.odds || { open: {} }, Object.fromEntries(Object.entries(fresh.odds).filter(([k, v]) => v != null && k !== "open"))); }
       n++;

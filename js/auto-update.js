@@ -39,7 +39,7 @@
     if (lg.games.some((g) => g.state === "pre" && new Date(g.date) - now < 3 * 3600e3)) return P.soon;
     return P.idle;
   }
-  function fingerprint(L) { const lg = D.getLeague(L); return lg ? lg.games.map((g) => g.id + g.state + g.home.score + g.away.score + JSON.stringify(g.odds || "")).join("|") : ""; }
+  function fingerprint(L) { const lg = D.getLeague(L); return lg ? lg.games.map((g) => g.id + g.state + g.statusText + g.home.score + g.away.score + JSON.stringify(g.odds || "")).join("|") : ""; }
 
   function recordLines(L) {
     const lg = D.getLeague(L); if (!lg) return;

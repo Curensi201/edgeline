@@ -2543,3 +2543,58 @@ a.plink:hover{color:var(--accent)}
 .today .fins .fn[hidden]{display:none}
 .today .fins-more{margin-top:8px;display:flex;justify-content:center}
 .today .fins-more button{border:1px solid rgba(184,242,58,.45);background:rgba(184,242,58,.08);color:#b8f23a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer}
+
+/* v25.2.6: Games > List table */
+.today .glist{background:#14171c;border:1px solid #252c35;border-radius:14px;overflow:hidden}
+.today .glt-h,.today .glt-r{display:grid;grid-template-columns:78px 140px 150px minmax(0,1fr);align-items:center;column-gap:8px;padding:0 12px;box-sizing:border-box}
+.today .glt-h{min-height:32px;font-size:10.5px;color:#a3abb7;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid #232a32;background:#11151a}
+.today .glt-hc{text-align:center}
+.today .glt-hp{text-align:right}
+.today .glt-r{height:46px;border-bottom:1px solid #1b2127;color:inherit;text-decoration:none;font-size:14px}
+.today .glt-r:hover{background:#1a1f26;text-decoration:none}
+.today .glt-t{font-size:11.5px;color:#a3abb7;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.today .glt-t.live{color:#ff8a96;font-weight:700}
+.today .glt-g{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:700;min-width:0}
+.today .glt-tm{display:flex;align-items:center;gap:4px}
+.today .glt-g img{width:18px;height:18px;object-fit:contain;flex:none}
+.today .glt-at{color:#6f7984;font-weight:400;margin:0 1px}
+.today .glt-s{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0}
+.today .glt-s b{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;color:#f5f7fa}
+.today .glt-dash{font-weight:800;font-size:16px;margin:0 5px;color:#f5f7fa}
+.today .glt-ln{font-size:11px;color:#a3abb7;white-space:nowrap}
+.today .glt-p{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;text-align:right;min-width:0;line-height:1.15}
+.today .glt-p1{white-space:nowrap;font-weight:700;font-size:12.5px;color:#f5f7fa}
+.today .glt-p1.rec,.today .glt-p1.rec .glt-st{color:#b8f23a}
+.today .glt-p1.pass,.today .glt-p1.pass .glt-st{color:#8b949e;font-weight:600}
+.today .glt-p1.pulled{color:#a3abb7}
+.today .glt-st{font-size:11px;font-weight:800;margin-left:2px}
+.today .glt-pass{font-size:10px;font-weight:800;color:#8b949e;border:1px solid #3a424c;border-radius:999px;padding:0 6px;line-height:14px}
+.today .glt-p2{font-size:10.5px;font-weight:800;white-space:nowrap}
+.today .glt-p2.cov{color:#b8f23a}
+.today .glt-p2.not{color:#ff5c6c}
+.today .glt-res{font-size:10.5px;font-weight:800;border-radius:999px;padding:0 6px;border:1px solid transparent;line-height:15px}
+.today .glt-res.hit{color:#b8f23a;border-color:rgba(184,242,58,.45)}
+.today .glt-res.miss{color:#ff5c6c;border-color:rgba(255,92,108,.5)}
+.today .glt-res.push{color:#a3abb7;border-color:#3a424c}
+.today .glt-grp{padding:6px 12px 4px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#a3abb7;background:#11151a;border-bottom:1px solid #1b2127}
+.today .glt-empty{padding:14px 12px;color:#a3abb7;font-size:13px}
+.ppt-f .pstn{font-weight:800;color:var(--gold);font-size:11px;letter-spacing:0}
+.ppt-f .pstn.hi{color:#b8f23a}
+.ppt-f .pstn.lo{color:#8b949e}
+@media (max-width:600px){
+  .today .glt-h,.today .glt-r{grid-template-columns:52px 62px 70px minmax(0,1fr);column-gap:6px;padding:0 8px}
+  .today .glt-h{font-size:9.5px;letter-spacing:.3px}
+  .today .glt-r{height:54px;font-size:12.5px}
+  .today .glt-t{font-size:10.5px;white-space:normal;flex-wrap:wrap;line-height:1.2}
+  .today .glt-ck{display:flex;flex-direction:column;line-height:1.15}
+  .today .glt-g{flex-direction:column;align-items:flex-start;gap:3px;font-size:12.5px}
+  .today .glt-at{display:none}
+  .today .glt-g img{width:16px;height:16px}
+  .today .glt-s{flex-direction:column;align-items:center;gap:3px;line-height:1.15}
+  .today .glt-s b{font-size:13.5px;line-height:16px}
+  .today .glt-dash{display:none}
+  .today .glt-ln{white-space:normal;display:flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.25}
+  .today .glt-dot{display:none}
+  .today .glt-p1{font-size:11.5px}
+  .today .glt-grp{padding:5px 8px 4px;font-size:10px}
+}
