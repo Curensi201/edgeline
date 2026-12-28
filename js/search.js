@@ -184,6 +184,8 @@
     box.innerHTML = '<input id="gsearchIn" type="search" placeholder="Search team, player, date" aria-label="Search teams, players or game dates" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gsearchList" aria-autocomplete="list">'
       + '<ul id="gsearchList" class="gsearch-list" role="listbox" hidden></ul>';
     top.insertAdjacentElement("afterend", box);
+    place();
+    window.addEventListener("resize", place);
     input = box.querySelector("input");
     list = box.querySelector("ul");
     input.addEventListener("input", render);
@@ -207,6 +209,22 @@
     });
     document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
   }
+  // v25.2.8: on wider screens the search sits in the top bar, between the Live chip and Refresh.
+  // On phones (<=720px) it keeps its own full-width line under the header.
+  var mq = window.matchMedia("(max-width: 720px)");
+  function place() {
+    if (!box) return;
+    var top = document.querySelector("header.top");
+    var ds = document.getElementById("dataStatus");
+    if (!mq.matches && ds) {
+      var rb = document.getElementById("refreshBtn");
+      if (box.parentNode !== ds || (rb && box.nextElementSibling !== rb)) { if (rb) ds.insertBefore(box, rb); else ds.appendChild(box); }
+      box.classList.add("in-bar");
+    } else if (top && box.previousElementSibling !== top) {
+      top.insertAdjacentElement("afterend", box);
+      box.classList.remove("in-bar");
+    } else if (top) box.classList.remove("in-bar");
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
-  window.EdgeLineSearch = { search: search };
+  window.EdgeLineSearch = { search: search, place: place };
 })();

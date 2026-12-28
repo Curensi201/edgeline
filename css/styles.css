@@ -2598,3 +2598,42 @@ a.plink:hover{color:var(--accent)}
   .today .glt-p1{font-size:11.5px}
   .today .glt-grp{padding:5px 8px 4px;font-size:10px}
 }
+
+/* ===== v25.2.8: homepage header, Upcoming strip paging, centered track record, Games grid, compact stars ===== */
+.gsearch.in-bar{position:relative;flex:1 1 200px;min-width:120px;max-width:520px;margin:0 4px 0 auto;padding:0;display:block}
+.gsearch.in-bar input{width:100%;min-height:34px;font-size:14px;border-radius:6px}
+.gsearch.in-bar .gsearch-list{left:0;right:auto;top:calc(100% + 6px);width:380px;max-width:min(380px,calc(100vw - 32px))}
+.top .data-status{flex:1 1 auto;min-width:0}
+@media(min-width:721px){.top .data-status{flex:1 1 420px}}
+@media(max-width:720px){.gsearch.in-bar{margin:0}}
+
+.today .striprow{display:flex;align-items:center;gap:6px;padding:0 12px;min-width:0}
+.today .striprow .strip{flex:1 1 auto;min-width:0;padding:0;overflow-x:auto;overflow-y:hidden;scroll-behavior:auto}
+.today .striprow .sc{box-sizing:border-box}
+.today .snav{flex:none;width:26px;height:44px;border-radius:8px;border:1px solid #2a3039;background:#14171c;color:#c9f562;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 2px}
+.today .snav:hover{border-color:#b8f23a}
+.today .snav[hidden]{display:none}
+@media(max-width:480px){.today .striprow{gap:4px;padding:0 8px}.today .snav{width:22px;font-size:18px}}
+
+.today .trec{justify-content:center}
+.today .tr1{justify-content:center}
+.today .tr2{justify-content:center}
+.today .trec .go{margin-left:0}
+@media(min-width:901px){.today .trec{justify-content:center}.today .tr1{justify-content:flex-start}}
+
+.today .gc .gg .t{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;column-gap:8px;gap:8px}
+.today .gc .gg .t b{min-width:0;overflow-wrap:anywhere}
+.today .gc .gg .t small{margin-left:0;text-align:right;white-space:nowrap}
+.today .gp .lbl{min-width:52px}
+.today .gp .cst,.today .cst{font-weight:800;letter-spacing:0;white-space:nowrap}
+.today .gp .cst.lo,.today .sgr-r .cst.lo{color:#8b949e}
+.today .sgr-r .glt-pass{margin-left:4px}
+.jump-hi{outline:2px solid #b8f23a !important;outline-offset:2px;box-shadow:0 0 0 4px rgba(184,242,58,.18) !important;transition:outline-color .3s}
+/* v25.2.8: game card header stays on one line; pick row keeps stars and Pass on the same line */
+.today .gc-top{flex-wrap:nowrap;gap:6px}
+.today .gc-top .gd,.today .gc-top .gt,.today .gc-top .mb{white-space:nowrap;flex:none}
+.today .gc-top .mb{margin-left:auto}
+.today .gc .gp{flex-wrap:nowrap;gap:6px}
+.today .gc .gp>b{min-width:0;overflow-wrap:anywhere}
+.today .gc .gp .st,.today .gc .gp .rt,.today .gc .gp .glt-pass,.today .gc .gp .muted{flex:none;white-space:nowrap}
+.today .gc .gp .pulltag{flex:none}

@@ -173,7 +173,9 @@
     $("#leagueNav").innerHTML = LEAGUES.map((L) => `<button class="${L === route.L && !today ? "on" : ""}" data-l="${L}" aria-pressed="${L === route.L}"><b>${L}</b><span>${LNAME[L]}</span></button>`).join("");
     $("#leagueNav").querySelectorAll("button").forEach((b) => b.onclick = () => { go("#/" + b.dataset.l + "/" + (route.view === "team" ? "standings" : route.view === "game" || route.view === "today" ? "odds" : route.view === "player" ? "proppicks" : route.view)); if (ui.pb) { ui.pb.all = false; ui.pb.game = "all"; } });
     $("#tabNav").innerHTML = SECTIONS.map(([n, , first]) => `<a href="${first === "today" ? "#/today" : "#/" + route.L + "/" + first}" class="${n === sec[0] ? "on" : ""}">${n}</a>`).join("");
-    $("#dataStatus").innerHTML = `<button class="demochip" data-about title="Picks come from our own model. No pick is guaranteed. Click to learn more.">Our model</button><span id="autoStatus" class="status">Loading…</span><button class="btn" id="refreshBtn" title="Fetch the latest data now (free, no key)">↻ Refresh</button>`;
+    const gsKeep = document.getElementById("gsearch"); if (gsKeep && gsKeep.parentNode === $("#dataStatus")) gsKeep.remove(); // v25.2.8: keep the search box alive across re-renders
+    $("#dataStatus").innerHTML = `<span id="autoStatus" class="status">Loading…</span><button class="btn" id="refreshBtn" title="Fetch the latest data now (free, no key)">↻ Refresh</button>`;
+    if (window.EdgeLineSearch && window.EdgeLineSearch.place) window.EdgeLineSearch.place(); // v25.2.8: search lives in the top bar on wider screens
     $("#refreshBtn").onclick = () => { if (window.EdgeLineVersion) window.EdgeLineVersion.onRefresh(route.L); else if (window.AutoUpdate) window.AutoUpdate.refreshNow(route.L); };
     renderStrip();
     const stripEl = document.getElementById("scoreStrip"); if (stripEl && today) { stripEl.hidden = true; }
@@ -557,7 +559,8 @@
       <div><b>Line & key number</b><div class="kv"><div>Line move (real)</div><div>${o.open?.spreadHome == null || o.spreadHome == null ? "–" : (o.open.spreadHome === o.spreadHome ? "No change" : "From " + (o.open.spreadHome === 0 ? "pick'em" : esc((o.open.spreadHome < 0 ? a.th : a.ta).abbr) + " " + ln(-Math.abs(o.open.spreadHome))) + " to " + (o.spreadHome === 0 ? "pick'em" : esc((o.spreadHome < 0 ? a.th : a.ta).abbr) + " " + ln(-Math.abs(o.spreadHome))))}</div>${L === "NFL" && keyNoteTxt ? `<div>Key number</div><div>${esc(keyNoteTxt)}</div>` : ""}</div>${moneyTickets(a)}</div>
     </div>`;
   }
-  const WORD = (s) => s >= 4 ? "Strong" : s === 3 ? "Solid" : "Lean";
+  const WORD = (s) => s >= 4 ? "Strong" : s === 3 ? "Solid" : "Pass"; // v25.2.8: 1-2 star picks say Pass (never "Lean")
+  const gid = (L, g) => "tg-" + L + "-" + String(g.id).replace(/[^A-Za-z0-9_-]/g, "");
   // One strength signal: stars + word. "No value" when the price takes away the edge.
   const RATING = (p) => WORD(p.stars);
   const gapPts = (p) => ((p.prob - p.implied) * 100).toFixed(1);
@@ -3151,10 +3154,69 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const card = ({ L, g }) => {
       const lv = g.state === "in";
       const tm = (s) => '<div class="r">' + teamLogoT(g[s]) + "<b>" + esc(g[s].abbr) + "</b>" + (lv && g[s].score != null ? "<em>" + esc(String(g[s].score)) + "</em>" : "") + "</div>";
-      return '<a class="sc" href="' + gHref(L, g, lv ? "plays" : "matchup") + '"><div class="d' + (lv ? " f" : "") + '">' + (lv ? '<i class="livedot"></i>LIVE · ' : "") + L + " · " + ptTime(g.date) + "</div>" + tm("away") + tm("home") + "</a>";
+      return '<a class="sc" href="#' + gid(L, g) + '" data-gjump="' + gid(L, g) + '" title="Jump to this game below"><div class="d' + (lv ? " f" : "") + '">' + (lv ? '<i class="livedot"></i>LIVE · ' : "") + L + " · " + ptTime(g.date) + "</div>" + tm("away") + tm("home") + "</a>";
     };
-    return '<div class="stripwrap"><div class="sl"><span>' + (live.length ? "Live & upcoming" : "Upcoming") + " · " + ptDay(dayK + "T20:00:00Z") + "</span><b>" + all.length + " game" + (all.length === 1 ? "" : "s") + (lgs.length === 1 ? " · " + lgs[0] : "") + " · times PT</b></div><div class=\"strip\">" + all.map(card).join("") + "</div></div>";
+    return '<div class="stripwrap"><div class="sl"><span>' + (live.length ? "Live & upcoming" : "Upcoming") + " · " + ptDay(dayK + "T20:00:00Z") + "</span><b>" + all.length + " game" + (all.length === 1 ? "" : "s") + (lgs.length === 1 ? " · " + lgs[0] : "") + " · times PT</b></div><div class=\"striprow\"><button type=\"button\" class=\"snav snav-l\" aria-label=\"Previous games\" hidden>‹</button><div class=\"strip\">" + all.map(card).join("") + "</div><button type=\"button\" class=\"snav snav-r\" aria-label=\"Next games\" hidden>›</button></div></div>";
   }
+  // v25.2.8: homepage Upcoming strip shows only whole cards. Cards share one equal width sized so a whole
+  // number of them fills the row; arrows page by that number. Arrows hide when every card fits.
+  function stripFit() {
+    const wrap = document.querySelector(".today .stripwrap"); if (!wrap) return;
+    const row = wrap.querySelector(".striprow"), strip = wrap.querySelector(".strip"); if (!row || !strip) return;
+    const cards = [...strip.children].filter((c) => c.classList.contains("sc")); if (!cards.length) return;
+    const bl = row.querySelector(".snav-l"), br = row.querySelector(".snav-r");
+    cards.forEach((c) => { c.style.flex = ""; c.style.width = ""; });
+    bl.hidden = true; br.hidden = true;
+    const gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+    let nat = 0; cards.forEach((c) => { nat = Math.max(nat, c.getBoundingClientRect().width); });
+    const full = strip.clientWidth;
+    const fit = (w) => Math.max(1, Math.floor((w + gap + 0.5) / (nat + gap)));
+    let n = fit(full), avail = full, arrows = false;
+    if (n < cards.length) {
+      arrows = true; bl.hidden = false; br.hidden = false;
+      avail = strip.clientWidth; // arrows now take their space
+      n = Math.min(fit(avail), cards.length - 1);
+    }
+    n = Math.max(1, Math.min(n, cards.length));
+    const cw = Math.floor(((avail - gap * (n - 1)) / n) * 100) / 100;
+    cards.forEach((c) => { c.style.flex = "0 0 " + cw + "px"; c.style.width = cw + "px"; });
+    const pages = Math.ceil(cards.length / n);
+    let page = Math.min(+(wrap.dataset.page || 0), pages - 1); if (!arrows) page = 0;
+    const show = () => {
+      wrap.dataset.page = page;
+      const start = Math.min(page * n, Math.max(0, cards.length - n));
+      strip.scrollLeft = start > 0 ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
+      if (arrows) { bl.style.visibility = page > 0 ? "" : "hidden"; br.style.visibility = page < pages - 1 ? "" : "hidden"; }
+    };
+    bl.onclick = () => { if (page > 0) { page--; show(); } };
+    br.onclick = () => { if (page < pages - 1) { page++; show(); } };
+    show();
+  }
+  // v25.2.8: tapping an Upcoming strip card scrolls to that game in the Games section and highlights it.
+  function findTodayGame(key) {
+    const byId = document.getElementById(key); if (byId) return byId;
+    const rows = [...document.querySelectorAll('.today .sigp [data-tg="' + key + '"]')];
+    if (!rows.length) return null;
+    rows[0].id = key; return rows[0];
+  }
+  function jumpToTodayGame(key) {
+    let el = findTodayGame(key);
+    if (!el && (ui.todayFilter || "all") !== "all") { ui.todayFilter = "all"; render(); el = findTodayGame(key); }
+    if (!el) el = document.querySelector(".today .tbelow .gcards, .today .tbelow .glist, .today .tbelow .sigp, .today .tbelow");
+    if (!el) return;
+    const top = document.querySelector("header.top");
+    const off = (top ? top.getBoundingClientRect().height : 0) + 12;
+    const y = el.getBoundingClientRect().top + window.scrollY - off;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    el.classList.remove("jump-hi"); void el.offsetWidth; el.classList.add("jump-hi");
+    clearTimeout(el.__jumpT); el.__jumpT = setTimeout(() => el.classList.remove("jump-hi"), 1500);
+  }
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest && e.target.closest(".today .strip .sc[data-gjump]");
+    if (!c) return;
+    e.preventDefault();
+    jumpToTodayGame(c.dataset.gjump);
+  });
   function todayRecord() {
     const R = window.ProofUI ? window.ProofUI.getRecord() : null; if (!R) return "";
     const o = R.recommended.overall || {};
@@ -3200,7 +3262,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const tr = supportTrends(L, g, a, p)[0];
       const fst = featuredStatus(h);
       return '<a class="tp" href="' + gHref(L, g, "prediction") + '"><div class="lg">' + teamLogoT(a.ta) + teamLogoT(a.th) + '</div><div class="m"><div class="g">' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + " · " + L + '<span class="tpd">' + topDayLabel(g.date) + " · " + ptTime(g.date).replace(/ /g, "\u00a0") + "</span>" + (isLockPick(L, g, p) ? ' · <b class="locktag">Lock</b>' : "") + '</div><div class="p">' + esc(pickLabel(L, g, p, a)) + (p.odds != null ? " <small>(" + odds(p.odds) + ")</small>" : "") + '</div><div class="w">' + esc(projSentence(L, g, p, a)) + "</div>"
-        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + (p.pulled ? '<div class="fstat">' + pulledTag(p) + "</div>" : "") + '</div><div class="s"><div class="st">' + starsT(p.stars) + "</div><small>" + esc(RATING(p)) + "</small>" + (oddsShown(p) ? verdictChip(p) : "") + "</div></a>";;
+        + (tr ? '<div class="ttr"><span class="tk">Trend</span>' + esc(trendShort(L, tr)) + "</div>" : "") + featStatusHtml(fst, "fstat tp-stat") + (p.pulled ? '<div class="fstat">' + pulledTag(p) + "</div>" : "") + '</div><div class="s"><div class="st cst">' + (Number(p.stars) || 0) + '★</div><small>' + esc(RATING(p)) + "</small>" + (oddsShown(p) ? verdictChip(p) : "") + "</div></a>";;
     }).join("") + "</div>";
   }
 
@@ -3401,7 +3463,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const parts = listLineParts(g, a);
       mid = '<span class="glt-s"><span class="glt-ln">' + parts.map((x) => "<span>" + esc(x) + "</span>").join('<span class="glt-dot"> · </span>') + "</span></span>";
     } else mid = listScoreCell(g);
-    return '<a class="glt-r" href="' + gHref(L, g, "matchup") + '">' + time + listGameCell(a) + mid + '<span class="glt-p">' + listPickHtml(L, g, a, p, kind) + "</span></a>";
+    return '<a class="glt-r" id="' + gid(L, g) + '" href="' + gHref(L, g, "matchup") + '">' + time + listGameCell(a) + mid + '<span class="glt-p">' + listPickHtml(L, g, a, p, kind) + "</span></a>";
   }
   function listFinalRows(dayK, filt) {
     const hasScore = (v) => v != null && v !== "" && isFinite(Number(v));
@@ -3438,8 +3500,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const tnum = (sd) => g[sd].score != null && g[sd].score !== "" && isFinite(Number(g[sd].score)) ? Number(g[sd].score) : null;
       const tlead = (sd) => { const x = tnum("away"), y = tnum("home"); if (x == null || y == null || x === y) return ""; return (sd === "away" ? x > y : y > x) ? " lead" : " trail"; };
       const tm = (s) => { const t = s === "home" ? a.th : a.ta; return '<div class="gg"' + tcStyle(L, t) + '><div class="t">' + teamLogoT(t) + "<b>" + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + "</small></div>" + (live && g[s].score != null ? '<div class="sc live-sc' + tlead(s) + '">' + esc(String(g[s].score)) + "</div>" : "") + "</div>"; };
-      const pk = live ? '<div class="gp"><span class="lbl">Live</span><b class="sc-clock">' + esc(liveClockText(g.statusText) || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st">' + starsT(best.stars) + '</span><span class="rt">' + RATING(best) + "</span>" + pulledTag(best) + "</div>" : "";
-      return '<a class="gc' + (live ? " live" : "") + '" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="mb">' + L + " · Matchup ›</span></div>" + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
+      const pk = live ? '<div class="gp"><span class="lbl">Live</span><b class="sc-clock">' + esc(liveClockText(g.statusText) || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st cst' + ((Number(best.stars) || 0) <= 2 ? " lo" : "") + '">' + (Number(best.stars) || 0) + '★</span>' + ((Number(best.stars) || 0) <= 2 && !best.pulled ? '<span class="glt-pass">Pass</span>' : '<span class="rt">' + RATING(best) + "</span>") + pulledTag(best) + "</div>" : ""; // v25.2.8 compact stars
+      return '<a class="gc' + (live ? " live" : "") + '" id="' + gid(L, g) + '" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="mb">' + L + " · Matchup ›</span></div>" + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
     }).join("") + "</div>";
   }
   function signalsList(rows) {
@@ -3462,9 +3524,9 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     items.sort((x, y) => y.p.stars - x.p.stars || (y.t.pct - x.t.pct) || x.r.g.date.localeCompare(y.r.g.date));
     return '<div class="sigp sigrows">' + items.map(({ r, p, reason }) => {
       const { L, g, a } = r, hi = isRec(p);
-      return '<a class="sgr" href="' + gHref(L, g, "matchup") + '"><span class="sgr-l"><b>' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + "</b><small>" + ptDay(g.date) + "</small><small>" + ptTime(g.date) + '</small></span>'
+      return '<a class="sgr" data-tg="' + gid(L, g) + '" href="' + gHref(L, g, "matchup") + '"><span class="sgr-l"><b>' + esc(a.ta.abbr) + " @ " + esc(a.th.abbr) + "</b><small>" + ptDay(g.date) + "</small><small>" + ptTime(g.date) + '</small></span>'
         + '<span class="sgr-m"><span class="tk">Trend</span><span class="sgr-why">' + esc(reason) + "</span></span>"
-        + '<span class="sgr-r' + (hi ? "" : " lo") + '"><b>' + esc(pickLabel(L, g, p, a)) + '</b><span class="st">' + starsT(p.stars) + "</span></span></a>";
+        + '<span class="sgr-r' + (hi ? "" : " lo") + '"><b>' + esc(pickLabel(L, g, p, a)) + '</b><span class="st cst' + ((Number(p.stars) || 0) <= 2 ? " lo" : "") + '">' + (Number(p.stars) || 0) + '★</span>' + ((Number(p.stars) || 0) <= 2 && !p.pulled ? '<span class="glt-pass">Pass</span>' : "") + "</span></a>";
     }).join("") + "</div>";
   }
   // v25.2.3: when no trend backs a 3+ star pick, list real team trends as facts only (no stars, no pick).
@@ -3481,7 +3543,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     }
     if (!out.length) return "";
     out.sort((x, y) => (y.t.pct - x.t.pct) || (y.t.n - x.t.n) || x.r.g.date.localeCompare(y.r.g.date));
-    return '<div class="sigp sigknow"><div class="sk-h">Trends to know</div>' + out.slice(0, 8).map(({ r, txt }) => '<a class="sk-r" href="' + gHref(r.L, r.g, 'matchup') + '"><span class="sk-g">' + esc(r.a.ta.abbr) + ' @ ' + esc(r.a.th.abbr) + '<small>' + r.L + ' · ' + ptDay(r.g.date) + '</small></span><span class="sk-t">' + esc(txt) + '</span></a>').join('') + '</div>';
+    return '<div class="sigp sigknow"><div class="sk-h">Trends to know</div>' + out.slice(0, 8).map(({ r, txt }) => '<a class="sk-r" data-tg="' + gid(r.L, r.g) + '" href="' + gHref(r.L, r.g, 'matchup') + '"><span class="sk-g">' + esc(r.a.ta.abbr) + ' @ ' + esc(r.a.th.abbr) + '<small>' + r.L + ' · ' + ptDay(r.g.date) + '</small></span><span class="sk-t">' + esc(txt) + '</span></a>').join('') + '</div>';
   }
   function trendReason(L, t) {
     const lab = String(t.label || "").replace(/^in /, "in ");
@@ -3531,7 +3593,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (!list.length) return "";
     list.sort((x, y) => y.p.stars - x.p.stars || x.g.date.localeCompare(y.g.date) || y.p.score - x.p.score);
     const top = list.slice(0, 4);
-    return '<div class="sec tprops-h"><h2>Top prop picks</h2><span>Recommended · 4★+ · Good price</span></div><div class="tprops">' + top.map((r) => '<a class="tpp" href="' + playerHref(r.L, r.log.name, r.x.pid, r.x.key) + '"><span class="tpp-p">' + esc(r.log.name) + '</span> <span class="tpp-l">' + (r.p.side === "over" ? "Over " : "Under ") + r.p.line + " " + esc(UNIT[r.x.key] || "") + ' <small>(' + odds(r.p.odds) + ')</small></span><span class="tpp-m">' + esc(r.tm.abbr) + " · " + r.L + " · " + topDayLabel(r.g.date) + " · " + esc(r.x.label) + '</span><span class="tpp-s">' + stars(r.p.stars) + verdictChip(r.p) + "</span></a>").join("") + '</div><div class="tprops-more"><a href="#/' + top[0].L + '/proppicks">See all prop picks ›</a></div>';
+    return '<div class="sec tprops-h"><h2>Top prop picks</h2><span>Recommended · 4★+ · Good price</span></div><div class="tprops">' + top.map((r) => '<a class="tpp" href="' + playerHref(r.L, r.log.name, r.x.pid, r.x.key) + '"><span class="tpp-p">' + esc(r.log.name) + '</span> <span class="tpp-l">' + (r.p.side === "over" ? "Over " : "Under ") + r.p.line + " " + esc(UNIT[r.x.key] || "") + ' <small>(' + odds(r.p.odds) + ')</small></span><span class="tpp-m">' + esc(r.tm.abbr) + " · " + r.L + " · " + topDayLabel(r.g.date) + " · " + esc(r.x.label) + '</span><span class="tpp-s">' + '<span class="cst">' + (Number(r.p.stars) || 0) + '★</span> ' + verdictChip(r.p) + "</span></a>").join("") + '</div><div class="tprops-more"><a href="#/' + top[0].L + '/proppicks">See all prop picks ›</a></div>';
   }
   function slateHas(dayK, L, g) { try { return slateGames(dayK, true).some((x) => x.L === L && x.g.id === g.id); } catch (e) { return false; } }
 
@@ -3702,7 +3764,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (below) below.querySelectorAll(".sec, .gtools, .gl, .glist, .sigp, .fins, .fins-more").forEach((e) => { e.style.width = ""; });
     const gc = below && below.querySelector(".gcards");
     const cards = gc ? [...gc.querySelectorAll(".gc")] : [];
-    if (gc) { gc.classList.remove("flow"); gc.style.gridTemplateColumns = ""; }
+    if (gc) { gc.classList.remove("flow"); gc.style.gridTemplateColumns = ""; gc.style.width = ""; }
     cards.forEach((c) => { c.style.gridColumn = ""; c.style.gridRow = ""; });
     if (wide && side) {
       const sideW = side.getBoundingClientRect().width || 384;
@@ -3714,29 +3776,16 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (main) main.style.width = leftW + "px";
       const sideBot = side.getBoundingClientRect().bottom;
       if (below) below.querySelectorAll(".sec, .gtools, .gl, .glist, .sigp, .fins, .fins-more").forEach((e) => {
-        if (e.getBoundingClientRect().top < sideBot - 2) e.style.width = leftW + "px";
+        e.style.width = leftW + "px"; // v25.2.8: the whole Games block stays in the main column
       });
       if (gc && cards.length) {
+        // v25.2.8: Games stay inside the main column (never under the sidebar). Equal-width cards, fewer columns when tight.
         const gap = parseFloat(getComputedStyle(gc).columnGap) || 8;
-        const cw = (leftW - 2 * gap) / 3;
-        const fullCols = Math.max(3, Math.floor((colsW + gap) / (cw + gap)));
+        const minCw = 210;
+        const per = Math.max(1, Math.min(3, Math.floor((leftW + gap) / (minCw + gap))));
         gc.classList.add("flow");
-        gc.style.gridTemplateColumns = "repeat(" + fullCols + ", minmax(0, 1fr))";
-        // place row by row: 3 per row while the row starts beside the sidebar, otherwise a full row
-        let i = 0, row = 1;
-        while (i < cards.length) {
-          cards[i].style.gridColumn = "1"; cards[i].style.gridRow = String(row);
-          const top = cards[i].getBoundingClientRect().top;
-          const beside = top < sideBot - 2;
-          const per = beside ? 3 : fullCols;
-          for (let k = 0; k < per && i < cards.length; k++, i++) {
-            cards[i].style.gridColumn = String(k + 1); cards[i].style.gridRow = String(row);
-          }
-          row++;
-        }
-        // re-check: a row placed as full might start above the sidebar end if earlier rows were short; one more pass
-        const rowsMap = {};
-        cards.forEach((c) => { const r = c.style.gridRow; (rowsMap[r] = rowsMap[r] || []).push(c); });
+        gc.style.width = leftW + "px";
+        gc.style.gridTemplateColumns = "repeat(" + per + ", minmax(0, 1fr))";
       }
       const bottom = Math.max(side.getBoundingClientRect().bottom, below ? below.getBoundingClientRect().bottom : 0, main ? main.getBoundingClientRect().bottom : 0);
       cols.style.minHeight = Math.ceil(bottom - cols.getBoundingClientRect().top) + "px";
@@ -3758,7 +3807,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       }
     }
   }
-  if (!window.__todayResize) { window.__todayResize = true; let rt = null; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (document.querySelector(".today .cols")) { try { todayLayout(); } catch (e) {} } try { ppFitRows(); } catch (e) {} }, 120); }); }
+  if (!window.__todayResize) { window.__todayResize = true; let rt = null; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (document.querySelector(".today .cols")) { try { todayLayout(); } catch (e) {} } try { ppFitRows(); } catch (e) {} try { stripFit(); } catch (e) {} }, 120); }); }
 
   function viewToday() {
     const dayK = slateDay();
@@ -3856,6 +3905,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (window.AutoUpdate && window.AutoUpdate.paint) window.AutoUpdate.paint();
     try { tpMount(); } catch (e) { console.error(e); } // v25.2
     try { todayLayout(); } catch (e) { console.error(e); } // v25.2.5
+    try { stripFit(); } catch (e) { console.error(e); } // v25.2.8
     try { ppFitRows(); } catch (e) { console.error(e); } // v25.2.6
     fitText(); setTimeout(fitText, 60); // v23.3 (second pass catches cards added right after render, like Locks)
   }
