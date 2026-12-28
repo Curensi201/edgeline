@@ -164,8 +164,8 @@
    "team": "ATL",
    "flaggedAt": "2026-12-27T08:48:48.269Z",
    "lastSeenAt": "2026-12-27T16:52:39.730Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "L",
    "side": "away",
    "betsPct": 2,
    "moneyPct": 1,
@@ -175,7 +175,10 @@
    "openMlAway": 203,
    "openMlHome": -246,
    "mlAway": 188,
-   "mlHome": -227
+   "mlHome": -227,
+   "final": "ATL 96 - SA 132",
+   "spreadLine": 5.5,
+   "gradedAt": "2026-12-28T02:54:56.404Z"
   }
  ]
 }
