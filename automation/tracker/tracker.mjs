@@ -16,6 +16,8 @@ import { fileURLToPath } from "node:url";
 import { DEFAULT_APP_DIR, LEAGUES, loadAppSandbox } from "./lib/app-bridge.mjs";
 import { fetchPublicBets } from "./lib/fetch-public-bets.mjs";
 import { snapshotProps, gradeProps, propExport } from "./lib/prop-picks.mjs";
+import { addTeamIds, stampEnvelope } from "./lib/team-ids.mjs";
+import { exportContracts } from "../../tools/export-contracts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, "data");
@@ -86,6 +88,9 @@ function atomicWrite(filePath, content) {
 
 function saveStore(store) {
   ensureDirs();
+  // Shared data spine: envelope + ESPN team ids paired with the existing abbreviations.
+  stampEnvelope(store);
+  for (const r of Object.values(store.picks || {})) addTeamIds(r);
   const payload = JSON.stringify(store, null, 2) + "\n";
   atomicWrite(PICKS_FILE, payload);
   const todayKey = localDateKey(new Date());
@@ -462,6 +467,7 @@ function buildExports(store, app) {
 
   const record = {
     schemaVersion: 1,
+    sourceMachine: "edgeline",
     generatedAt,
     firstSavedAt,
     lastSnapshotAt: store.lastSnapshotAt,
@@ -483,11 +489,19 @@ function buildExports(store, app) {
   };
   try { record.props = propExport(); } catch (e) { console.log("  [props] export failed: " + e.message); } // v25.1: recommended player props
 
+  // Shared data spine: pair ESPN team ids with abbreviations on every exported pick (pulled and proof picks included).
+  for (const r of record.picks || []) addTeamIds(r);
+  for (const r of record.pulledPicks || []) addTeamIds(r);
+  for (const r of Object.values(record.proofPicksMap || {})) addTeamIds(r);
+  if (record.props) { for (const r of record.props.picks || []) addTeamIds(r); for (const r of record.props.pulled || []) addTeamIds(r); }
+
   atomicWrite(RECORD_JSON, JSON.stringify(record, null, 2) + "\n");
   atomicWrite(
     RECORD_JS,
     `// EdgeLine Sports live track record export. Generated ${generatedAt}\nwindow.EDGELINE_LIVE_RECORD = ${JSON.stringify(record)};\n`
   );
+  // Shared data spine: refresh data/contracts/*.json (never fails the tracker).
+  try { exportContracts(); } catch (e) { console.log("  [contracts] export failed: " + e.message); }
 
   // CSV export
   const cols = [
@@ -633,6 +647,7 @@ function recordInjuryHistory(app) {
   if (hist.runs.length > 3000) hist.runs = hist.runs.slice(-3000);
   hist.latest = teams;
   hist.updatedAt = now;
+  stampEnvelope(hist);
   atomicWrite(INJ_HIST_FILE, JSON.stringify(hist) + "\n");
   console.log("  [injuries] history saved: " + Object.keys(changes).length + " team(s) changed");
 }

@@ -3,11 +3,12 @@
 import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { addTeamIds, stampEnvelope } from "./team-ids.mjs";
 const FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../data/prop-picks.json");
 export const PROP_RULE = "Recommended player props only: 4+ stars, a real posted price and Good value at that price. Saved before the game, re-checked until it starts, graded from the real box score. A player who does not play is a void, not a win or loss.";
 const MAX_LINE_AGE = 8 * 3600e3; // never save from a line that has not been confirmed recently
 export function loadProps() { if (existsSync(FILE)) return JSON.parse(readFileSync(FILE, "utf8")); return { schemaVersion: 1, createdAt: new Date().toISOString(), picks: {} }; }
-function save(s) { writeFileSync(FILE + ".tmp", JSON.stringify(s, null, 1) + "\n"); renameSync(FILE + ".tmp", FILE); }
+function save(s) { stampEnvelope(s); for (const r of Object.values(s.picks || {})) addTeamIds(r); writeFileSync(FILE + ".tmp", JSON.stringify(s, null, 1) + "\n"); renameSync(FILE + ".tmp", FILE); }
 const r3 = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
 const label = (r) => (r.side === "over" ? "Over " : "Under ") + r.line + " " + r.stat;
 

@@ -44,7 +44,11 @@
    "units": -1,
    "label": "Under 13.5 Points",
    "actual": 14,
-   "gradedAt": "2026-12-26T01:01:47.169Z"
+   "gradedAt": "2026-12-26T01:01:47.169Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:13",
+   "teamId": "NBA:13",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401909099|4277811|pra": {
    "id": "NBA|401909099|4277811|pra",
@@ -84,7 +88,11 @@
    "units": -1,
    "label": "Under 18.5 Pts + Reb + Ast",
    "actual": 23,
-   "gradedAt": "2026-12-26T01:01:47.169Z"
+   "gradedAt": "2026-12-26T01:01:47.169Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:13",
+   "teamId": "NBA:13",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401909101|3112335|pra": {
    "id": "NBA|401909101|3112335|pra",
@@ -124,7 +132,11 @@
    "units": -1,
    "label": "Under 44.5 Pts + Reb + Ast",
    "actual": 50,
-   "gradedAt": "2026-12-26T06:58:17.210Z"
+   "gradedAt": "2026-12-26T06:58:17.210Z",
+   "awayTeamId": "NBA:7",
+   "homeTeamId": "NBA:9",
+   "teamId": "NBA:7",
+   "oppTeamId": "NBA:9"
   },
   "NHL|401893004|5206628|ast": {
    "id": "NHL|401893004|5206628|ast",
@@ -164,7 +176,11 @@
    "units": 0.77,
    "label": "Over 0.5 Assists",
    "actual": 1,
-   "gradedAt": "2026-12-27T05:47:30.975Z"
+   "gradedAt": "2026-12-27T05:47:30.975Z",
+   "awayTeamId": "NHL:37",
+   "homeTeamId": "NHL:18",
+   "teamId": "NHL:18",
+   "oppTeamId": "NHL:37"
   },
   "NBA|401909100|3934673|threes": {
    "id": "NBA|401909100|3934673|threes",
@@ -208,7 +224,11 @@
    "units": 0.65,
    "label": "Over 1.5 3-Pointers Made",
    "actual": 4,
-   "gradedAt": "2026-12-26T03:49:52.497Z"
+   "gradedAt": "2026-12-26T03:49:52.497Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:16",
+   "teamId": "NBA:16",
+   "oppTeamId": "NBA:25"
   },
   "NBA|401910193|3907497|pra": {
    "id": "NBA|401910193|3907497|pra",
@@ -249,7 +269,11 @@
    "label": "Under 23.5 Pts + Reb + Ast",
    "pulled": true,
    "pulledAt": "2026-12-26T13:05:53.593Z",
-   "pulledReason": "Line moved from 23.5 to 22.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 23.5 to 22.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:21",
+   "homeTeamId": "NBA:6",
+   "teamId": "NBA:21",
+   "oppTeamId": "NBA:6"
   },
   "NBA|401910193|4873153|pra": {
    "id": "NBA|401910193|4873153|pra",
@@ -290,7 +314,11 @@
    "label": "Under 22.5 Pts + Reb + Ast",
    "pulled": true,
    "pulledAt": "2026-12-26T13:05:53.593Z",
-   "pulledReason": "Line moved from 22.5 to 21.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 22.5 to 21.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:21",
+   "homeTeamId": "NBA:6",
+   "teamId": "NBA:6",
+   "oppTeamId": "NBA:21"
   },
   "NBA|401910189|4278355|threes": {
    "id": "NBA|401910189|4278355|threes",
@@ -334,7 +362,11 @@
    "units": -1,
    "label": "Over 1.5 3-Pointers Made",
    "actual": 1,
-   "gradedAt": "2026-12-27T01:22:05.935Z"
+   "gradedAt": "2026-12-27T01:22:05.935Z",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:26",
+   "teamId": "NBA:11",
+   "oppTeamId": "NBA:26"
   },
   "NBA|401910191|4066320|threes": {
    "id": "NBA|401910191|4066320|threes",
@@ -378,7 +410,11 @@
    "units": -1,
    "label": "Over 3.5 3-Pointers Made",
    "actual": 3,
-   "gradedAt": "2026-12-27T02:52:54.705Z"
+   "gradedAt": "2026-12-27T02:52:54.705Z",
+   "awayTeamId": "NBA:28",
+   "homeTeamId": "NBA:19",
+   "teamId": "NBA:19",
+   "oppTeamId": "NBA:28"
   },
   "NBA|401910194|3064290|pts": {
    "id": "NBA|401910194|3064290|pts",
@@ -422,7 +458,11 @@
    "units": 0.85,
    "label": "Under 13.5 Points",
    "actual": 10,
-   "gradedAt": "2026-12-27T06:57:07.135Z"
+   "gradedAt": "2026-12-27T06:57:07.135Z",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:29"
   },
   "NBA|401910194|5254165|pts": {
    "id": "NBA|401910194|5254165|pts",
@@ -467,7 +507,11 @@
    "label": "Under 15.5 Points",
    "pulled": true,
    "pulledAt": "2026-12-26T14:53:13.341Z",
-   "pulledReason": "Line moved from 15.5 to 14.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 15.5 to 14.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:29"
   },
   "NBA|401910194|5041935|ast": {
    "id": "NBA|401910194|5041935|ast",
@@ -511,7 +555,11 @@
    "units": -1,
    "label": "Over 3.5 Assists",
    "actual": 1,
-   "gradedAt": "2026-12-27T06:57:07.135Z"
+   "gradedAt": "2026-12-27T06:57:07.135Z",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:29",
+   "oppTeamId": "NBA:12"
   },
   "NBA|401910194|3913176|reb": {
    "id": "NBA|401910194|3913176|reb",
@@ -556,7 +604,11 @@
    "label": "Under 5.5 Rebounds",
    "pulled": true,
    "pulledAt": "2026-12-26T14:53:13.341Z",
-   "pulledReason": "Line moved from 5.5 to 4.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 5.5 to 4.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:29"
   },
   "NBA|401910194|3064290|pra": {
    "id": "NBA|401910194|3064290|pra",
@@ -596,7 +648,11 @@
    "units": 0.81,
    "label": "Under 22.5 Pts + Reb + Ast",
    "actual": 19,
-   "gradedAt": "2026-12-27T06:57:07.135Z"
+   "gradedAt": "2026-12-27T06:57:07.135Z",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:29"
   },
   "NBA|401910194|5041935|pra": {
    "id": "NBA|401910194|5041935|pra",
@@ -636,7 +692,11 @@
    "units": -1,
    "label": "Over 22.5 Pts + Reb + Ast",
    "actual": 18,
-   "gradedAt": "2026-12-27T06:57:07.135Z"
+   "gradedAt": "2026-12-27T06:57:07.135Z",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:29",
+   "oppTeamId": "NBA:12"
   },
   "NBA|401910194|5254165|pra": {
    "id": "NBA|401910194|5254165|pra",
@@ -676,7 +736,11 @@
    "units": 0.93,
    "label": "Under 22.5 Pts + Reb + Ast",
    "actual": 12,
-   "gradedAt": "2026-12-27T06:57:07.135Z"
+   "gradedAt": "2026-12-27T06:57:07.135Z",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:29"
   },
   "NBA|401910194|3913176|pts": {
    "id": "NBA|401910194|3913176|pts",
@@ -721,7 +785,11 @@
    "label": "Under 19.5 Points",
    "pulled": true,
    "pulledAt": "2026-12-27T03:02:18.342Z",
-   "pulledReason": "Line moved from 19.5 to 18.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 19.5 to 18.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:29"
   },
   "NBA|401910194|3913176|pra": {
    "id": "NBA|401910194|3913176|pra",
@@ -762,7 +830,11 @@
    "label": "Under 28.5 Pts + Reb + Ast",
    "pulled": true,
    "pulledAt": "2026-12-27T03:02:18.342Z",
-   "pulledReason": "Line moved from 28.5 to 27.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 28.5 to 27.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:29"
   },
   "NHL|401893004|5361709|pts": {
    "id": "NHL|401893004|5361709|pts",
@@ -806,7 +878,11 @@
    "units": 0.69,
    "label": "Over 0.5 Points",
    "actual": 1,
-   "gradedAt": "2026-12-27T05:47:30.976Z"
+   "gradedAt": "2026-12-27T05:47:30.976Z",
+   "awayTeamId": "NHL:37",
+   "homeTeamId": "NHL:18",
+   "teamId": "NHL:18",
+   "oppTeamId": "NHL:37"
   },
   "NBA|401910192|4395626|pts": {
    "id": "NBA|401910192|4395626|pts",
@@ -850,7 +926,11 @@
    "units": 0.82,
    "label": "Over 10.5 Points",
    "actual": 15,
-   "gradedAt": "2026-12-27T03:53:26.040Z"
+   "gradedAt": "2026-12-27T03:53:26.040Z",
+   "awayTeamId": "NBA:8",
+   "homeTeamId": "NBA:4",
+   "teamId": "NBA:4",
+   "oppTeamId": "NBA:8"
   },
   "NBA|401910190|5061589|reb": {
    "id": "NBA|401910190|5061589|reb",
@@ -894,7 +974,11 @@
    "units": 0.63,
    "label": "Over 3.5 Rebounds",
    "actual": 6,
-   "gradedAt": "2026-12-27T01:40:07.420Z"
+   "gradedAt": "2026-12-27T01:40:07.420Z",
+   "awayTeamId": "NBA:3",
+   "homeTeamId": "NBA:17",
+   "teamId": "NBA:3",
+   "oppTeamId": "NBA:17"
   },
   "NBA|401910190|5061589|pra": {
    "id": "NBA|401910190|5061589|pra",
@@ -934,7 +1018,11 @@
    "units": 0.77,
    "label": "Over 8.5 Pts + Reb + Ast",
    "actual": 12,
-   "gradedAt": "2026-12-27T01:40:07.421Z"
+   "gradedAt": "2026-12-27T01:40:07.421Z",
+   "awayTeamId": "NBA:3",
+   "homeTeamId": "NBA:17",
+   "teamId": "NBA:3",
+   "oppTeamId": "NBA:17"
   },
   "NBA|401910192|5095151|pts": {
    "id": "NBA|401910192|5095151|pts",
@@ -978,7 +1066,11 @@
    "units": -1,
    "label": "Over 13.5 Points",
    "actual": 8,
-   "gradedAt": "2026-12-27T03:53:26.041Z"
+   "gradedAt": "2026-12-27T03:53:26.041Z",
+   "awayTeamId": "NBA:8",
+   "homeTeamId": "NBA:4",
+   "teamId": "NBA:4",
+   "oppTeamId": "NBA:8"
   },
   "NBA|401910195|3133626|pts": {
    "id": "NBA|401910195|3133626|pts",
@@ -1022,7 +1114,11 @@
    "units": 0.94,
    "label": "Under 12.5 Points",
    "actual": 10,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5159925|pts": {
    "id": "NBA|401910195|5159925|pts",
@@ -1066,7 +1162,11 @@
    "units": -1,
    "label": "Under 9.5 Points",
    "actual": 20,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5174983|pts": {
    "id": "NBA|401910195|5174983|pts",
@@ -1111,7 +1211,11 @@
    "label": "Under 17.5 Points",
    "pulled": true,
    "pulledAt": "2026-12-27T14:51:35.841Z",
-   "pulledReason": "Line moved from 17.5 to 15.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 17.5 to 15.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5241364|pts": {
    "id": "NBA|401910195|5241364|pts",
@@ -1155,7 +1259,11 @@
    "units": -1,
    "label": "Under 12.5 Points",
    "actual": 19,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5159925|ast": {
    "id": "NBA|401910195|5159925|ast",
@@ -1199,7 +1307,11 @@
    "units": 1.09,
    "label": "Under 4.5 Assists",
    "actual": 1,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5241364|ast": {
    "id": "NBA|401910195|5241364|ast",
@@ -1243,7 +1355,11 @@
    "units": -1,
    "label": "Under 3.5 Assists",
    "actual": 8,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5159925|reb": {
    "id": "NBA|401910195|5159925|reb",
@@ -1287,7 +1403,11 @@
    "units": 0.68,
    "label": "Under 3.5 Rebounds",
    "actual": 3,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5174983|reb": {
    "id": "NBA|401910195|5174983|reb",
@@ -1332,7 +1452,11 @@
    "label": "Under 10.5 Rebounds",
    "pulled": true,
    "pulledAt": "2026-12-27T13:09:10.845Z",
-   "pulledReason": "Line moved from 10.5 to 9.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 10.5 to 9.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|3133626|pra": {
    "id": "NBA|401910195|3133626|pra",
@@ -1372,7 +1496,11 @@
    "units": 0.87,
    "label": "Under 21.5 Pts + Reb + Ast",
    "actual": 15,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5159925|pra": {
    "id": "NBA|401910195|5159925|pra",
@@ -1412,7 +1540,11 @@
    "units": -1,
    "label": "Under 17.5 Pts + Reb + Ast",
    "actual": 24,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5174983|pra": {
    "id": "NBA|401910195|5174983|pra",
@@ -1453,7 +1585,11 @@
    "label": "Under 30.5 Pts + Reb + Ast",
    "pulled": true,
    "pulledAt": "2026-12-27T16:52:39.708Z",
-   "pulledReason": "Line moved from 30.5 to 28.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 30.5 to 28.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910195|5241364|pra": {
    "id": "NBA|401910195|5241364|pra",
@@ -1493,7 +1629,11 @@
    "units": -1,
    "label": "Under 19.5 Pts + Reb + Ast",
    "actual": 32,
-   "gradedAt": "2026-12-27T23:09:30.880Z"
+   "gradedAt": "2026-12-27T23:09:30.880Z",
+   "awayTeamId": "NBA:25",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:25",
+   "oppTeamId": "NBA:10"
   },
   "NBA|401910203|3138196|pts": {
    "id": "NBA|401910203|3138196|pts",
@@ -1538,7 +1678,11 @@
    "label": "Under 14.5 Points",
    "pulled": true,
    "pulledAt": "2026-12-27T14:51:35.841Z",
-   "pulledReason": "Line moved from 14.5 to 13.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 14.5 to 13.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:7",
+   "oppTeamId": "NBA:11"
   },
   "NBA|401910203|3112335|pra": {
    "id": "NBA|401910203|3112335|pra",
@@ -1579,7 +1723,11 @@
    "label": "Under 47.5 Pts + Reb + Ast",
    "pulled": true,
    "pulledAt": "2026-12-27T13:09:10.845Z",
-   "pulledReason": "Line moved from 47.5 to 46.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 47.5 to 46.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:7",
+   "oppTeamId": "NBA:11"
   },
   "NBA|401910203|4431767|pra": {
    "id": "NBA|401910203|4431767|pra",
@@ -1620,7 +1768,11 @@
    "label": "Under 19.5 Pts + Reb + Ast",
    "pulled": true,
    "pulledAt": "2026-12-27T14:51:35.841Z",
-   "pulledReason": "Line moved from 19.5 to 18.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 19.5 to 18.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:7",
+   "oppTeamId": "NBA:11"
   },
   "NBA|401910206|5041935|reb": {
    "id": "NBA|401910206|5041935|reb",
@@ -1664,7 +1816,11 @@
    "units": -1,
    "label": "Over 5.5 Rebounds",
    "actual": 2,
-   "gradedAt": "2026-12-28T05:12:56.790Z"
+   "gradedAt": "2026-12-28T05:12:56.790Z",
+   "awayTeamId": "NBA:29",
+   "homeTeamId": "NBA:13",
+   "teamId": "NBA:29",
+   "oppTeamId": "NBA:13"
   },
   "NHL|401893005|3735|ast": {
    "id": "NHL|401893005|3735|ast",
@@ -1708,7 +1864,11 @@
    "units": -1,
    "label": "Over 0.5 Assists",
    "actual": 0,
-   "gradedAt": "2026-12-27T22:51:35.448Z"
+   "gradedAt": "2026-12-27T22:51:35.448Z",
+   "awayTeamId": "NHL:15",
+   "homeTeamId": "NHL:4",
+   "teamId": "NHL:4",
+   "oppTeamId": "NHL:15"
   },
   "NBA|401910202|3064560|pts": {
    "id": "NBA|401910202|3064560|pts",
@@ -1752,7 +1912,11 @@
    "units": 0.8,
    "label": "Under 7.5 Points",
    "actual": 2,
-   "gradedAt": "2026-12-28T02:54:56.154Z"
+   "gradedAt": "2026-12-28T02:54:56.154Z",
+   "awayTeamId": "NBA:1",
+   "homeTeamId": "NBA:24",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:1"
   },
   "NBA|401910202|3064560|reb": {
    "id": "NBA|401910202|3064560|reb",
@@ -1796,7 +1960,11 @@
    "units": 0.7,
    "label": "Under 6.5 Rebounds",
    "actual": 6,
-   "gradedAt": "2026-12-28T02:54:56.154Z"
+   "gradedAt": "2026-12-28T02:54:56.154Z",
+   "awayTeamId": "NBA:1",
+   "homeTeamId": "NBA:24",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:1"
   },
   "NBA|401910202|5037871|threes": {
    "id": "NBA|401910202|5037871|threes",
@@ -1840,7 +2008,11 @@
    "units": -1,
    "label": "Under 1.5 3-Pointers Made",
    "actual": 4,
-   "gradedAt": "2026-12-28T02:54:56.154Z"
+   "gradedAt": "2026-12-28T02:54:56.154Z",
+   "awayTeamId": "NBA:1",
+   "homeTeamId": "NBA:24",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:1"
   },
   "NBA|401910202|3064560|pra": {
    "id": "NBA|401910202|3064560|pra",
@@ -1880,7 +2052,11 @@
    "units": 0.79,
    "label": "Under 15.5 Pts + Reb + Ast",
    "actual": 9,
-   "gradedAt": "2026-12-28T02:54:56.154Z"
+   "gradedAt": "2026-12-28T02:54:56.154Z",
+   "awayTeamId": "NBA:1",
+   "homeTeamId": "NBA:24",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:1"
   },
   "NBA|401910202|4845367|pra": {
    "id": "NBA|401910202|4845367|pra",
@@ -1920,7 +2096,11 @@
    "units": 0.82,
    "label": "Under 34.5 Pts + Reb + Ast",
    "actual": 32,
-   "gradedAt": "2026-12-28T02:54:56.154Z"
+   "gradedAt": "2026-12-28T02:54:56.154Z",
+   "awayTeamId": "NBA:1",
+   "homeTeamId": "NBA:24",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:1"
   },
   "NBA|401910202|5037871|pra": {
    "id": "NBA|401910202|5037871|pra",
@@ -1960,7 +2140,11 @@
    "units": -1,
    "label": "Under 36.5 Pts + Reb + Ast",
    "actual": 38,
-   "gradedAt": "2026-12-28T02:54:56.154Z"
+   "gradedAt": "2026-12-28T02:54:56.154Z",
+   "awayTeamId": "NBA:1",
+   "homeTeamId": "NBA:24",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:1"
   },
   "NBA|401910203|3112335|pts": {
    "id": "NBA|401910203|3112335|pts",
@@ -2005,7 +2189,11 @@
    "label": "Under 26.5 Points",
    "pulled": true,
    "pulledAt": "2026-12-27T13:09:10.845Z",
-   "pulledReason": "Line moved from 26.5 to 25.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 26.5 to 25.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:7",
+   "oppTeamId": "NBA:11"
   },
   "NBA|401910205|5254165|ast": {
    "id": "NBA|401910205|5254165|ast",
@@ -2049,7 +2237,11 @@
    "units": -1,
    "label": "Under 3.5 Assists",
    "actual": 5,
-   "gradedAt": "2026-12-28T05:12:56.840Z"
+   "gradedAt": "2026-12-28T05:12:56.840Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401910205|1966|threes": {
    "id": "NBA|401910205|1966|threes",
@@ -2095,7 +2287,11 @@
    "pulled": true,
    "pulledAt": "2026-12-27T22:10:40.525Z",
    "pulledReason": "LeBron James is listed out.",
-   "pulledByInjury": true
+   "pulledByInjury": true,
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:20",
+   "oppTeamId": "NBA:12"
   },
   "NBA|401910205|3064290|pra": {
    "id": "NBA|401910205|3064290|pra",
@@ -2136,7 +2332,11 @@
    "label": "Under 21.5 Pts + Reb + Ast",
    "pulled": true,
    "pulledAt": "2026-12-27T13:09:10.845Z",
-   "pulledReason": "Line moved from 21.5 to 20.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 21.5 to 20.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401910205|5254165|pra": {
    "id": "NBA|401910205|5254165|pra",
@@ -2176,7 +2376,11 @@
    "units": -1,
    "label": "Under 23.5 Pts + Reb + Ast",
    "actual": 29,
-   "gradedAt": "2026-12-28T05:12:56.840Z"
+   "gradedAt": "2026-12-28T05:12:56.840Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401910201|4431736|pts": {
    "id": "NBA|401910201|4431736|pts",
@@ -2221,7 +2425,11 @@
    "label": "Over 12.5 Points",
    "pulled": true,
    "pulledAt": "2026-12-27T14:51:35.841Z",
-   "pulledReason": "Line moved from 12.5 to 13.5. Re-check no longer rates it a recommended pick."
+   "pulledReason": "Line moved from 12.5 to 13.5. Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:22",
+   "homeTeamId": "NBA:8",
+   "teamId": "NBA:22",
+   "oppTeamId": "NBA:8"
   },
   "NBA|401910201|4431736|threes": {
    "id": "NBA|401910201|4431736|threes",
@@ -2265,7 +2473,11 @@
    "units": 0.92,
    "label": "Over 2.5 3-Pointers Made",
    "actual": 6,
-   "gradedAt": "2026-12-28T02:54:56.229Z"
+   "gradedAt": "2026-12-28T02:54:56.229Z",
+   "awayTeamId": "NBA:22",
+   "homeTeamId": "NBA:8",
+   "teamId": "NBA:22",
+   "oppTeamId": "NBA:8"
   },
   "NHL|401893009|4915855|pts": {
    "id": "NHL|401893009|4915855|pts",
@@ -2309,7 +2521,11 @@
    "units": 0.95,
    "label": "Over 0.5 Points",
    "actual": 1,
-   "gradedAt": "2026-12-28T02:54:56.309Z"
+   "gradedAt": "2026-12-28T02:54:56.309Z",
+   "awayTeamId": "NHL:1",
+   "homeTeamId": "NHL:11",
+   "teamId": "NHL:11",
+   "oppTeamId": "NHL:1"
   },
   "NBA|401910199|2991043|pts": {
    "id": "NBA|401910199|2991043|pts",
@@ -2353,7 +2569,11 @@
    "units": 0,
    "label": "Under 6.5 Points",
    "voidReason": "did not play",
-   "gradedAt": "2026-12-28T01:29:58.839Z"
+   "gradedAt": "2026-12-28T01:29:58.839Z",
+   "awayTeamId": "NBA:15",
+   "homeTeamId": "NBA:19",
+   "teamId": "NBA:15",
+   "oppTeamId": "NBA:19"
   },
   "NBA|401910199|2991043|ast": {
    "id": "NBA|401910199|2991043|ast",
@@ -2397,7 +2617,11 @@
    "units": 0,
    "label": "Under 2.5 Assists",
    "voidReason": "did not play",
-   "gradedAt": "2026-12-28T01:29:58.839Z"
+   "gradedAt": "2026-12-28T01:29:58.839Z",
+   "awayTeamId": "NBA:15",
+   "homeTeamId": "NBA:19",
+   "teamId": "NBA:15",
+   "oppTeamId": "NBA:19"
   },
   "NBA|401910199|2991043|pra": {
    "id": "NBA|401910199|2991043|pra",
@@ -2437,7 +2661,11 @@
    "units": 0,
    "label": "Under 11.5 Pts + Reb + Ast",
    "voidReason": "did not play",
-   "gradedAt": "2026-12-28T01:29:58.839Z"
+   "gradedAt": "2026-12-28T01:29:58.839Z",
+   "awayTeamId": "NBA:15",
+   "homeTeamId": "NBA:19",
+   "teamId": "NBA:15",
+   "oppTeamId": "NBA:19"
   },
   "NBA|401910197|4066218|reb": {
    "id": "NBA|401910197|4066218|reb",
@@ -2481,7 +2709,11 @@
    "units": -1,
    "label": "Under 4.5 Rebounds",
    "actual": 6,
-   "gradedAt": "2026-12-28T01:50:02.114Z"
+   "gradedAt": "2026-12-28T01:50:02.114Z",
+   "awayTeamId": "NBA:30",
+   "homeTeamId": "NBA:14",
+   "teamId": "NBA:30",
+   "oppTeamId": "NBA:14"
   },
   "NBA|401910199|4066320|reb": {
    "id": "NBA|401910199|4066320|reb",
@@ -2526,7 +2758,11 @@
    "label": "Under 4.5 Rebounds",
    "pulled": true,
    "pulledAt": "2026-12-27T22:51:38.708Z",
-   "pulledReason": "Re-check no longer rates it a recommended pick."
+   "pulledReason": "Re-check no longer rates it a recommended pick.",
+   "awayTeamId": "NBA:15",
+   "homeTeamId": "NBA:19",
+   "teamId": "NBA:19",
+   "oppTeamId": "NBA:15"
   },
   "NBA|401910197|4576060|pts": {
    "id": "NBA|401910197|4576060|pts",
@@ -2570,7 +2806,11 @@
    "units": 0.71,
    "label": "Under 8.5 Points",
    "actual": 6,
-   "gradedAt": "2026-12-28T01:50:02.115Z"
+   "gradedAt": "2026-12-28T01:50:02.115Z",
+   "awayTeamId": "NBA:30",
+   "homeTeamId": "NBA:14",
+   "teamId": "NBA:30",
+   "oppTeamId": "NBA:14"
   },
   "NBA|401910201|4278562|pts": {
    "id": "NBA|401910201|4278562|pts",
@@ -2614,7 +2854,11 @@
    "units": -1,
    "label": "Under 13.5 Points",
    "actual": 15,
-   "gradedAt": "2026-12-28T02:54:56.229Z"
+   "gradedAt": "2026-12-28T02:54:56.229Z",
+   "awayTeamId": "NBA:22",
+   "homeTeamId": "NBA:8",
+   "teamId": "NBA:8",
+   "oppTeamId": "NBA:22"
   },
   "NBA|401910201|4278562|reb": {
    "id": "NBA|401910201|4278562|reb",
@@ -2658,7 +2902,11 @@
    "units": -1,
    "label": "Under 7.5 Rebounds",
    "actual": 11,
-   "gradedAt": "2026-12-28T02:54:56.229Z"
+   "gradedAt": "2026-12-28T02:54:56.229Z",
+   "awayTeamId": "NBA:22",
+   "homeTeamId": "NBA:8",
+   "teamId": "NBA:8",
+   "oppTeamId": "NBA:22"
   },
   "NBA|401910201|4278562|pra": {
    "id": "NBA|401910201|4278562|pra",
@@ -2698,7 +2946,11 @@
    "units": -1,
    "label": "Under 23.5 Pts + Reb + Ast",
    "actual": 27,
-   "gradedAt": "2026-12-28T02:54:56.229Z"
+   "gradedAt": "2026-12-28T02:54:56.229Z",
+   "awayTeamId": "NBA:22",
+   "homeTeamId": "NBA:8",
+   "teamId": "NBA:8",
+   "oppTeamId": "NBA:22"
   },
   "NBA|401910203|4395712|pts": {
    "id": "NBA|401910203|4395712|pts",
@@ -2742,7 +2994,11 @@
    "units": 0.8,
    "label": "Under 16.5 Points",
    "actual": 2,
-   "gradedAt": "2026-12-28T03:59:40.026Z"
+   "gradedAt": "2026-12-28T03:59:40.026Z",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:11",
+   "oppTeamId": "NBA:7"
   },
   "NBA|401910198|3914044|pts": {
    "id": "NBA|401910198|3914044|pts",
@@ -2786,7 +3042,11 @@
    "units": -1,
    "label": "Over 7.5 Points",
    "actual": 6,
-   "gradedAt": "2026-12-28T01:50:02.220Z"
+   "gradedAt": "2026-12-28T01:50:02.220Z",
+   "awayTeamId": "NBA:17",
+   "homeTeamId": "NBA:18",
+   "teamId": "NBA:18",
+   "oppTeamId": "NBA:17"
   },
   "NBA|401910198|3914044|threes": {
    "id": "NBA|401910198|3914044|threes",
@@ -2830,7 +3090,11 @@
    "units": 0.65,
    "label": "Over 1.5 3-Pointers Made",
    "actual": 2,
-   "gradedAt": "2026-12-28T01:50:02.220Z"
+   "gradedAt": "2026-12-28T01:50:02.220Z",
+   "awayTeamId": "NBA:17",
+   "homeTeamId": "NBA:18",
+   "teamId": "NBA:18",
+   "oppTeamId": "NBA:17"
   },
   "NBA|401910202|4395630|pra": {
    "id": "NBA|401910202|4395630|pra",
@@ -2870,7 +3134,11 @@
    "units": 0.79,
    "label": "Under 23.5 Pts + Reb + Ast",
    "actual": 23,
-   "gradedAt": "2026-12-28T02:54:56.154Z"
+   "gradedAt": "2026-12-28T02:54:56.154Z",
+   "awayTeamId": "NBA:1",
+   "homeTeamId": "NBA:24",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:1"
   },
   "NBA|401910203|4278355|pts": {
    "id": "NBA|401910203|4278355|pts",
@@ -2914,7 +3182,11 @@
    "units": 0.84,
    "label": "Under 16.5 Points",
    "actual": 13,
-   "gradedAt": "2026-12-28T03:59:40.026Z"
+   "gradedAt": "2026-12-28T03:59:40.026Z",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:11",
+   "oppTeamId": "NBA:7"
   },
   "NBA|401910203|4278355|pra": {
    "id": "NBA|401910203|4278355|pra",
@@ -2954,7 +3226,11 @@
    "units": 0.88,
    "label": "Under 23.5 Pts + Reb + Ast",
    "actual": 19,
-   "gradedAt": "2026-12-28T03:59:40.026Z"
+   "gradedAt": "2026-12-28T03:59:40.026Z",
+   "awayTeamId": "NBA:11",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:11",
+   "oppTeamId": "NBA:7"
   },
   "NBA|401910205|3064290|pts": {
    "id": "NBA|401910205|3064290|pts",
@@ -2998,7 +3274,11 @@
    "units": 0.93,
    "label": "Under 13.5 Points",
    "actual": 13,
-   "gradedAt": "2026-12-28T05:12:56.840Z"
+   "gradedAt": "2026-12-28T05:12:56.840Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401910205|5254165|pts": {
    "id": "NBA|401910205|5254165|pts",
@@ -3042,7 +3322,11 @@
    "units": -1,
    "label": "Under 15.5 Points",
    "actual": 19,
-   "gradedAt": "2026-12-28T05:12:56.840Z"
+   "gradedAt": "2026-12-28T05:12:56.840Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401910205|4065778|ast": {
    "id": "NBA|401910205|4065778|ast",
@@ -3086,7 +3370,11 @@
    "units": -1,
    "label": "Under 3.5 Assists",
    "actual": 4,
-   "gradedAt": "2026-12-28T05:12:56.840Z"
+   "gradedAt": "2026-12-28T05:12:56.840Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401910205|4702352|pra": {
    "id": "NBA|401910205|4702352|pra",
@@ -3126,7 +3414,11 @@
    "units": -1,
    "label": "Under 15.5 Pts + Reb + Ast",
    "actual": 17,
-   "gradedAt": "2026-12-28T05:12:56.840Z"
+   "gradedAt": "2026-12-28T05:12:56.840Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:20"
   },
   "NBA|401910205|3059318|pra": {
    "id": "NBA|401910205|3059318|pra",
@@ -3166,9 +3458,14 @@
    "units": 0.85,
    "label": "Over 28.5 Pts + Reb + Ast",
    "actual": 30,
-   "gradedAt": "2026-12-28T05:12:56.840Z"
+   "gradedAt": "2026-12-28T05:12:56.840Z",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:12",
+   "teamId": "NBA:20",
+   "oppTeamId": "NBA:12"
   }
  },
  "lastSnapshotAt": "2026-12-28T05:25:40.242Z",
- "lastGradeAt": "2026-12-28T05:25:38.488Z"
+ "lastGradeAt": "2026-12-28T05:25:38.488Z",
+ "sourceMachine": "edgeline"
 }
