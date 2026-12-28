@@ -2327,9 +2327,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T17:36:59.419Z",
-   "result": null,
-   "units": null,
-   "label": "Under 6.5 Points"
+   "result": "V",
+   "units": 0,
+   "label": "Under 6.5 Points",
+   "voidReason": "did not play",
+   "gradedAt": "2026-12-28T01:29:58.839Z"
   },
   "NBA|401910199|2991043|ast": {
    "id": "NBA|401910199|2991043|ast",
@@ -2369,9 +2371,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T17:36:59.419Z",
-   "result": null,
-   "units": null,
-   "label": "Under 2.5 Assists"
+   "result": "V",
+   "units": 0,
+   "label": "Under 2.5 Assists",
+   "voidReason": "did not play",
+   "gradedAt": "2026-12-28T01:29:58.839Z"
   },
   "NBA|401910199|2991043|pra": {
    "id": "NBA|401910199|2991043|pra",
@@ -2407,9 +2411,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-27T17:36:59.419Z",
-   "result": null,
-   "units": null,
-   "label": "Under 11.5 Pts + Reb + Ast"
+   "result": "V",
+   "units": 0,
+   "label": "Under 11.5 Pts + Reb + Ast",
+   "voidReason": "did not play",
+   "gradedAt": "2026-12-28T01:29:58.839Z"
   },
   "NBA|401910197|4066218|reb": {
    "id": "NBA|401910197|4066218|reb",
@@ -2989,8 +2995,88 @@
    "result": null,
    "units": null,
    "label": "Under 15.5 Points"
+  },
+  "NBA|401910205|4065778|ast": {
+   "id": "NBA|401910205|4065778|ast",
+   "L": "NBA",
+   "gid": "401910205",
+   "date": "2026-12-28T02:00Z",
+   "localDate": "2026-12-27",
+   "away": "PHI",
+   "home": "LAC",
+   "pid": "4065778",
+   "player": "Max Strus",
+   "pos": "G",
+   "team": "LAC",
+   "opp": "PHI",
+   "key": "ast",
+   "stat": "Assists",
+   "side": "under",
+   "line": 3.5,
+   "odds": -140,
+   "stars": 4,
+   "prob": 0.614,
+   "implied": 0.583,
+   "proj": 2.424,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    8,
+    24
+   ],
+   "dvp": {
+    "avg": 15.4,
+    "rank": 19,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-28T01:30:02.707Z",
+   "result": null,
+   "units": null,
+   "label": "Under 3.5 Assists"
+  },
+  "NBA|401910205|4702352|pra": {
+   "id": "NBA|401910205|4702352|pra",
+   "L": "NBA",
+   "gid": "401910205",
+   "date": "2026-12-28T02:00Z",
+   "localDate": "2026-12-27",
+   "away": "PHI",
+   "home": "LAC",
+   "pid": "4702352",
+   "player": "Kobe Sanders",
+   "pos": "G",
+   "team": "LAC",
+   "opp": "PHI",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 15.5,
+   "odds": -114,
+   "stars": 4,
+   "prob": 0.646,
+   "implied": 0.533,
+   "proj": 10.496,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    5,
+    29
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-28T01:30:02.707Z",
+   "result": null,
+   "units": null,
+   "label": "Under 15.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-28T00:09:28.486Z",
- "lastGradeAt": "2026-12-28T00:09:29.074Z"
+ "lastSnapshotAt": "2026-12-28T01:30:02.708Z",
+ "lastGradeAt": "2026-12-28T01:29:58.980Z"
 }
