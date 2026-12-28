@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "edgeline-props.v1.json",
+  "type": "object",
+  "required": [
+    "version",
+    "schemaVersion",
+    "sourceMachine",
+    "generatedAt",
+    "sport",
+    "picks",
+    "pulledPicks"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceMachine": {
+      "type": "string",
+      "pattern": "^[a-z]+$"
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "sport": {
+      "enum": [
+        "NFL",
+        "NBA",
+        "NHL",
+        "MLB",
+        "multi"
+      ]
+    },
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sport",
+          "gameId",
+          "playerId",
+          "key",
+          "marketType",
+          "side"
+        ],
+        "properties": {
+          "sport": {
+            "enum": [
+              "NFL",
+              "NBA",
+              "NHL",
+              "MLB"
+            ]
+          },
+          "gameId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "awayTeamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "homeTeamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "playerId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "teamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "oppTeamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "marketType": {
+            "enum": [
+              "points",
+              "rebounds",
+              "assists",
+              "points_rebounds_assists",
+              "threes_made",
+              "passing_yards",
+              "passing_touchdowns",
+              "rush_attempts",
+              "rushing_yards",
+              "receiving_yards",
+              "receptions"
+            ]
+          },
+          "confidence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "pulledPicks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sport",
+          "gameId",
+          "playerId",
+          "key",
+          "marketType",
+          "side"
+        ],
+        "properties": {
+          "sport": {
+            "enum": [
+              "NFL",
+              "NBA",
+              "NHL",
+              "MLB"
+            ]
+          },
+          "gameId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "awayTeamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "homeTeamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "playerId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "teamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "oppTeamId": {
+            "type": "string",
+            "pattern": "^(NFL|NBA|NHL|MLB):[0-9]+$"
+          },
+          "marketType": {
+            "enum": [
+              "points",
+              "rebounds",
+              "assists",
+              "points_rebounds_assists",
+              "threes_made",
+              "passing_yards",
+              "passing_touchdowns",
+              "rush_attempts",
+              "rushing_yards",
+              "receiving_yards",
+              "receptions"
+            ]
+          },
+          "confidence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}
