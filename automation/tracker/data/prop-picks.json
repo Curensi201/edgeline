@@ -1660,9 +1660,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T08:58:21.138Z",
-   "result": null,
-   "units": null,
-   "label": "Over 5.5 Rebounds"
+   "result": "L",
+   "units": -1,
+   "label": "Over 5.5 Rebounds",
+   "actual": 2,
+   "gradedAt": "2026-12-28T05:12:56.790Z"
   },
   "NHL|401893005|3735|ast": {
    "id": "NHL|401893005|3735|ast",
@@ -2043,9 +2045,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T10:51:02.812Z",
-   "result": null,
-   "units": null,
-   "label": "Under 3.5 Assists"
+   "result": "L",
+   "units": -1,
+   "label": "Under 3.5 Assists",
+   "actual": 5,
+   "gradedAt": "2026-12-28T05:12:56.840Z"
   },
   "NBA|401910205|1966|threes": {
    "id": "NBA|401910205|1966|threes",
@@ -2168,9 +2172,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-27T10:51:02.812Z",
-   "result": null,
-   "units": null,
-   "label": "Under 23.5 Pts + Reb + Ast"
+   "result": "L",
+   "units": -1,
+   "label": "Under 23.5 Pts + Reb + Ast",
+   "actual": 29,
+   "gradedAt": "2026-12-28T05:12:56.840Z"
   },
   "NBA|401910201|4431736|pts": {
    "id": "NBA|401910201|4431736|pts",
@@ -2988,9 +2994,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T22:51:38.709Z",
-   "result": null,
-   "units": null,
-   "label": "Under 13.5 Points"
+   "result": "W",
+   "units": 0.93,
+   "label": "Under 13.5 Points",
+   "actual": 13,
+   "gradedAt": "2026-12-28T05:12:56.840Z"
   },
   "NBA|401910205|5254165|pts": {
    "id": "NBA|401910205|5254165|pts",
@@ -3030,9 +3038,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T22:51:38.709Z",
-   "result": null,
-   "units": null,
-   "label": "Under 15.5 Points"
+   "result": "L",
+   "units": -1,
+   "label": "Under 15.5 Points",
+   "actual": 19,
+   "gradedAt": "2026-12-28T05:12:56.840Z"
   },
   "NBA|401910205|4065778|ast": {
    "id": "NBA|401910205|4065778|ast",
@@ -3072,9 +3082,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-28T01:30:02.707Z",
-   "result": null,
-   "units": null,
-   "label": "Under 3.5 Assists"
+   "result": "L",
+   "units": -1,
+   "label": "Under 3.5 Assists",
+   "actual": 4,
+   "gradedAt": "2026-12-28T05:12:56.840Z"
   },
   "NBA|401910205|4702352|pra": {
    "id": "NBA|401910205|4702352|pra",
@@ -3110,9 +3122,11 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-28T01:30:02.707Z",
-   "result": null,
-   "units": null,
-   "label": "Under 15.5 Pts + Reb + Ast"
+   "result": "L",
+   "units": -1,
+   "label": "Under 15.5 Pts + Reb + Ast",
+   "actual": 17,
+   "gradedAt": "2026-12-28T05:12:56.840Z"
   },
   "NBA|401910205|3059318|pra": {
    "id": "NBA|401910205|3059318|pra",
@@ -3148,11 +3162,13 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-28T01:50:01.585Z",
-   "result": null,
-   "units": null,
-   "label": "Over 28.5 Pts + Reb + Ast"
+   "result": "W",
+   "units": 0.85,
+   "label": "Over 28.5 Pts + Reb + Ast",
+   "actual": 30,
+   "gradedAt": "2026-12-28T05:12:56.840Z"
   }
  },
- "lastSnapshotAt": "2026-12-28T03:59:39.581Z",
- "lastGradeAt": "2026-12-28T03:59:40.026Z"
+ "lastSnapshotAt": "2026-12-28T05:12:56.468Z",
+ "lastGradeAt": "2026-12-28T05:12:56.840Z"
 }
