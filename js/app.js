@@ -3171,22 +3171,26 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     let nat = 0; cards.forEach((c) => { nat = Math.max(nat, c.getBoundingClientRect().width); });
     const full = strip.clientWidth;
     const fit = (w) => Math.max(1, Math.floor((w + gap + 0.5) / (nat + gap)));
-    let n = fit(full), avail = full, arrows = false;
-    if (n < cards.length) {
-      arrows = true; bl.hidden = false; br.hidden = false;
-      avail = strip.clientWidth; // arrows now take their space
-      n = Math.min(fit(avail), cards.length - 1);
-    }
+    let arrows = fit(full) < cards.length;
+    if (arrows) { br.hidden = false; }
+    // v25.2.9: the left arrow only takes space while it is visible (page > 0).
+    // Page size is based on the narrower layout (both arrows) so every page shows whole cards.
+    bl.hidden = false;
+    const both = arrows ? strip.clientWidth : full;
+    bl.hidden = true;
+    let n = arrows ? Math.min(fit(both), cards.length - 1) : cards.length;
     n = Math.max(1, Math.min(n, cards.length));
-    const cw = Math.floor(((avail - gap * (n - 1)) / n) * 100) / 100;
-    cards.forEach((c) => { c.style.flex = "0 0 " + cw + "px"; c.style.width = cw + "px"; });
     const pages = Math.ceil(cards.length / n);
     let page = Math.min(+(wrap.dataset.page || 0), pages - 1); if (!arrows) page = 0;
     const show = () => {
       wrap.dataset.page = page;
+      if (arrows) { bl.hidden = page === 0; br.hidden = false; }
+      const avail = strip.clientWidth;
+      const cw = Math.floor(((avail - gap * (n - 1)) / n) * 100) / 100;
+      cards.forEach((c) => { c.style.flex = "0 0 " + cw + "px"; c.style.width = cw + "px"; });
       const start = Math.min(page * n, Math.max(0, cards.length - n));
       strip.scrollLeft = start > 0 ? cards[start].offsetLeft - cards[0].offsetLeft : 0;
-      if (arrows) { bl.style.visibility = page > 0 ? "" : "hidden"; br.style.visibility = page < pages - 1 ? "" : "hidden"; }
+      if (arrows) br.style.visibility = page < pages - 1 ? "" : "hidden";
     };
     bl.onclick = () => { if (page > 0) { page--; show(); } };
     br.onclick = () => { if (page < pages - 1) { page++; show(); } };
@@ -3501,7 +3505,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const tlead = (sd) => { const x = tnum("away"), y = tnum("home"); if (x == null || y == null || x === y) return ""; return (sd === "away" ? x > y : y > x) ? " lead" : " trail"; };
       const tm = (s) => { const t = s === "home" ? a.th : a.ta; return '<div class="gg"' + tcStyle(L, t) + '><div class="t">' + teamLogoT(t) + "<b>" + esc(t.name) + "</b><small>" + esc(gRec(g, s, t)) + "</small></div>" + (live && g[s].score != null ? '<div class="sc live-sc' + tlead(s) + '">' + esc(String(g[s].score)) + "</div>" : "") + "</div>"; };
       const pk = live ? '<div class="gp"><span class="lbl">Live</span><b class="sc-clock">' + esc(liveClockText(g.statusText) || "In progress") + "</b></div>" : best ? '<div class="gp' + (hi ? "" : " lo") + '"><span class="lbl">Our pick</span><b>' + esc(pickLabel(L, g, best, a)) + "</b> " + (best.odds != null ? '<span class="muted">(' + odds(best.odds) + ")</span> " : "") + '<span class="st cst' + ((Number(best.stars) || 0) <= 2 ? " lo" : "") + '">' + (Number(best.stars) || 0) + '★</span>' + ((Number(best.stars) || 0) <= 2 && !best.pulled ? '<span class="glt-pass">Pass</span>' : '<span class="rt">' + RATING(best) + "</span>") + pulledTag(best) + "</div>" : ""; // v25.2.8 compact stars
-      return '<a class="gc' + (live ? " live" : "") + '" id="' + gid(L, g) + '" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="mb">' + L + " · Matchup ›</span></div>" + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
+      return '<a class="gc' + (live ? " live" : "") + '" id="' + gid(L, g) + '" href="' + gHref(L, g, "matchup") + '"><div class="gc-top"><span class="gd">' + ptDay(g.date) + '</span><span class="gt">' + (live ? '<i class="livedot"></i>LIVE' : ptTime(g.date)) + '</span><span class="glg">' + L + '</span><span class="mb">Matchup ›</span></div>' + tm("away") + tm("home") + pk + '<div class="pad"></div></a>';
     }).join("") + "</div>";
   }
   function signalsList(rows) {
@@ -3781,7 +3785,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (gc && cards.length) {
         // v25.2.8: Games stay inside the main column (never under the sidebar). Equal-width cards, fewer columns when tight.
         const gap = parseFloat(getComputedStyle(gc).columnGap) || 8;
-        const minCw = 210;
+        const minCw = 256; // v25.2.9: wide enough for the card header (date, time, league, Matchup)
         const per = Math.max(1, Math.min(3, Math.floor((leftW + gap) / (minCw + gap))));
         gc.classList.add("flow");
         gc.style.width = leftW + "px";

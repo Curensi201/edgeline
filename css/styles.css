@@ -2637,3 +2637,11 @@ a.plink:hover{color:var(--accent)}
 .today .gc .gp>b{min-width:0;overflow-wrap:anywhere}
 .today .gc .gp .st,.today .gc .gp .rt,.today .gc .gp .glt-pass,.today .gc .gp .muted{flex:none;white-space:nowrap}
 .today .gc .gp .pulltag{flex:none}
+
+/* v25.2.9: game card header always fits: league as a small tag after the date, button says "Matchup ›" */
+.today .gc-top .glg{flex:none;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.5px;color:#a3abb7}
+.today .gc .gp:has(.pulltag){flex-wrap:wrap}
+.today .gc .gp:has(.pulltag)>b{flex:none;white-space:nowrap}
+.today .gc-top{padding-left:8px;padding-right:8px;gap:5px}
+.today .gc-top .mb{padding-left:6px;padding-right:6px}
+.today .gc-top .gd{padding-left:4px;padding-right:4px}
