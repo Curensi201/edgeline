@@ -3392,7 +3392,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (kind === "live") {
       const ck = listClockText(g.srcStatusText && /^live$/i.test(String(g.statusText || "")) ? g.srcStatusText : g.statusText);
       const bits = ck.split(" ");
-      const inner = bits.length === 2 ? '<span class="glt-ck"><span>' + esc(bits[0]) + "</span><span>" + esc(bits[1]) + "</span></span>" : '<span class="glt-ck">' + esc(ck) + "</span>";
+      const inner = bits.length === 2 ? '<span class="glt-ck"><span>' + esc(bits[0]) + "</span> <span>" + esc(bits[1]) + "</span></span>" : '<span class="glt-ck">' + esc(ck) + "</span>";
       time = '<span class="glt-t live"><i class="livedot"></i>' + inner + "</span>";
     } else if (kind === "final") time = '<span class="glt-t">Final</span>';
     else time = '<span class="glt-t">' + esc(ptClock(g.date)) + "</span>";
