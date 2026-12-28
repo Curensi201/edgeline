@@ -2455,9 +2455,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T19:00:10.167Z",
-   "result": null,
-   "units": null,
-   "label": "Under 4.5 Rebounds"
+   "result": "L",
+   "units": -1,
+   "label": "Under 4.5 Rebounds",
+   "actual": 6,
+   "gradedAt": "2026-12-28T01:50:02.114Z"
   },
   "NBA|401910199|4066320|reb": {
    "id": "NBA|401910199|4066320|reb",
@@ -2542,9 +2544,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T20:51:41.447Z",
-   "result": null,
-   "units": null,
-   "label": "Under 8.5 Points"
+   "result": "W",
+   "units": 0.71,
+   "label": "Under 8.5 Points",
+   "actual": 6,
+   "gradedAt": "2026-12-28T01:50:02.115Z"
   },
   "NBA|401910201|4278562|pts": {
    "id": "NBA|401910201|4278562|pts",
@@ -2748,9 +2752,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T22:10:40.525Z",
-   "result": null,
-   "units": null,
-   "label": "Over 7.5 Points"
+   "result": "L",
+   "units": -1,
+   "label": "Over 7.5 Points",
+   "actual": 6,
+   "gradedAt": "2026-12-28T01:50:02.220Z"
   },
   "NBA|401910198|3914044|threes": {
    "id": "NBA|401910198|3914044|threes",
@@ -2790,9 +2796,11 @@
    },
    "recommended": true,
    "savedAt": "2026-12-27T22:10:40.526Z",
-   "result": null,
-   "units": null,
-   "label": "Over 1.5 3-Pointers Made"
+   "result": "W",
+   "units": 0.65,
+   "label": "Over 1.5 3-Pointers Made",
+   "actual": 2,
+   "gradedAt": "2026-12-28T01:50:02.220Z"
   },
   "NBA|401910202|4395630|pra": {
    "id": "NBA|401910202|4395630|pra",
@@ -3075,8 +3083,46 @@
    "result": null,
    "units": null,
    "label": "Under 15.5 Pts + Reb + Ast"
+  },
+  "NBA|401910205|3059318|pra": {
+   "id": "NBA|401910205|3059318|pra",
+   "L": "NBA",
+   "gid": "401910205",
+   "date": "2026-12-28T02:00Z",
+   "localDate": "2026-12-27",
+   "away": "PHI",
+   "home": "LAC",
+   "pid": "3059318",
+   "player": "Joel Embiid",
+   "pos": "C",
+   "team": "PHI",
+   "opp": "LAC",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "over",
+   "line": 28.5,
+   "odds": -118,
+   "stars": 4,
+   "prob": 0.609,
+   "implied": 0.541,
+   "proj": 34.189,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    14,
+    21
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-28T01:50:01.585Z",
+   "result": null,
+   "units": null,
+   "label": "Over 28.5 Pts + Reb + Ast"
   }
  },
- "lastSnapshotAt": "2026-12-28T01:30:02.708Z",
- "lastGradeAt": "2026-12-28T01:29:58.980Z"
+ "lastSnapshotAt": "2026-12-28T01:50:01.585Z",
+ "lastGradeAt": "2026-12-28T01:50:02.220Z"
 }
