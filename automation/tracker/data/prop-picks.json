@@ -3463,9 +3463,101 @@
    "homeTeamId": "NBA:12",
    "teamId": "NBA:20",
    "oppTeamId": "NBA:12"
+  },
+  "NHL|401893018|3891922|pts": {
+   "id": "NHL|401893018|3891922|pts",
+   "L": "NHL",
+   "gid": "401893018",
+   "date": "2026-12-29T02:30Z",
+   "localDate": "2026-12-28",
+   "away": "LA",
+   "home": "VAN",
+   "pid": "3891922",
+   "player": "Erik Gustafsson",
+   "pos": "D",
+   "team": "LA",
+   "opp": "VAN",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 0.5,
+   "odds": 130,
+   "stars": 4,
+   "prob": 0.569,
+   "implied": 0.435,
+   "proj": 0.744,
+   "status": null,
+   "l10": [
+    7,
+    10
+   ],
+   "season": [
+    12,
+    23
+   ],
+   "dvp": {
+    "avg": 2.7,
+    "rank": 32,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T02:04:40.495Z",
+   "result": null,
+   "units": null,
+   "label": "Over 0.5 Points",
+   "awayTeamId": "NHL:8",
+   "homeTeamId": "NHL:22",
+   "teamId": "NHL:8",
+   "oppTeamId": "NHL:22"
+  },
+  "NHL|401893018|3114802|sog": {
+   "id": "NHL|401893018|3114802|sog",
+   "L": "NHL",
+   "gid": "401893018",
+   "date": "2026-12-29T02:30Z",
+   "localDate": "2026-12-28",
+   "away": "LA",
+   "home": "VAN",
+   "pid": "3114802",
+   "player": "Adrian Kempe",
+   "pos": "RW",
+   "team": "LA",
+   "opp": "VAN",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "over",
+   "line": 2.5,
+   "odds": -140,
+   "stars": 5,
+   "prob": 0.628,
+   "implied": 0.583,
+   "proj": 3.69,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    23,
+    35
+   ],
+   "dvp": {
+    "avg": 22.2,
+    "rank": 30,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T02:04:40.495Z",
+   "result": null,
+   "units": null,
+   "label": "Over 2.5 Shots on Goal",
+   "awayTeamId": "NHL:8",
+   "homeTeamId": "NHL:22",
+   "teamId": "NHL:8",
+   "oppTeamId": "NHL:22"
   }
  },
- "lastSnapshotAt": "2026-12-28T05:25:40.242Z",
- "lastGradeAt": "2026-12-28T05:25:38.488Z",
+ "lastSnapshotAt": "2026-12-29T02:04:40.495Z",
+ "lastGradeAt": "2026-12-29T02:04:31.701Z",
  "sourceMachine": "edgeline"
 }
