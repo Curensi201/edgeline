@@ -4216,7 +4216,10 @@
    "awayTeamId": "NBA:24",
    "homeTeamId": "NBA:29",
    "teamId": "NBA:24",
-   "oppTeamId": "NBA:29"
+   "oppTeamId": "NBA:29",
+   "pulled": true,
+   "pulledAt": "2026-12-29T22:52:32.225Z",
+   "pulledReason": "Line moved from 4.5 to 5.5. Re-check no longer rates it a recommended pick."
   },
   "NHL|401893023|4697396|pts": {
    "id": "NHL|401893023|4697396|pts",
@@ -4351,9 +4354,55 @@
    "homeTeamId": "NBA:22",
    "teamId": "NBA:22",
    "oppTeamId": "NBA:17"
+  },
+  "NHL|401893025|5206628|ast": {
+   "id": "NHL|401893025|5206628|ast",
+   "L": "NHL",
+   "gid": "401893025",
+   "date": "2026-12-30T01:00Z",
+   "localDate": "2026-12-29",
+   "away": "SJ",
+   "home": "CGY",
+   "pid": "5206628",
+   "player": "Macklin Celebrini",
+   "pos": "C",
+   "team": "SJ",
+   "opp": "CGY",
+   "key": "ast",
+   "stat": "Assists",
+   "side": "over",
+   "line": 0.5,
+   "odds": -140,
+   "stars": 4,
+   "prob": 0.623,
+   "implied": 0.583,
+   "proj": 1.18,
+   "status": null,
+   "l10": [
+    10,
+    10
+   ],
+   "season": [
+    26,
+    40
+   ],
+   "dvp": {
+    "avg": 3.8,
+    "rank": 21,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T22:52:32.268Z",
+   "result": null,
+   "units": null,
+   "label": "Over 0.5 Assists",
+   "awayTeamId": "NHL:18",
+   "homeTeamId": "NHL:3",
+   "teamId": "NHL:18",
+   "oppTeamId": "NHL:3"
   }
  },
- "lastSnapshotAt": "2026-12-29T22:11:26.273Z",
- "lastGradeAt": "2026-12-29T22:11:26.550Z",
+ "lastSnapshotAt": "2026-12-29T22:52:32.269Z",
+ "lastGradeAt": "2026-12-29T22:52:27.415Z",
  "sourceMachine": "edgeline"
 }
