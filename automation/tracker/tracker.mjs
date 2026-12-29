@@ -95,7 +95,7 @@ function saveStore(store) {
   // Shared data spine: envelope + ESPN team ids paired with the existing abbreviations.
   stampEnvelope(store);
   for (const r of Object.values(store.picks || {})) addTeamIds(r);
-  const payload = JSON.stringify(store, null, 2) + "\n";
+  const payload = JSON.stringify(store) + "\n";
   atomicWrite(PICKS_FILE, payload);
   const todayKey = localDateKey(new Date());
   const backupPath = path.join(BACKUP_DIR, `picks-${todayKey}.json`);
@@ -528,7 +528,7 @@ function buildExports(store, app) {
   for (const r of Object.values(record.proofPicksMap || {})) addTeamIds(r);
   if (record.props) { for (const r of record.props.picks || []) addTeamIds(r); for (const r of record.props.pulled || []) addTeamIds(r); }
 
-  atomicWrite(RECORD_JSON, JSON.stringify(record, null, 2) + "\n");
+  atomicWrite(RECORD_JSON, JSON.stringify(record) + "\n");
   atomicWrite(
     RECORD_JS,
     `// EdgeLine Sports live track record export. Generated ${generatedAt}\nwindow.EDGELINE_LIVE_RECORD = ${JSON.stringify(record)};\n`

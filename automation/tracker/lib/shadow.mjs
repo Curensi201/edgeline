@@ -118,7 +118,7 @@ export function saveShadowStore(shadowFile, store) {
   mkdirSync(path.dirname(shadowFile), { recursive: true });
   summarizeShadow(store);
   const tmp = shadowFile + ".tmp";
-  writeFileSync(tmp, JSON.stringify(store, null, 2) + "\n", "utf8");
+  writeFileSync(tmp, JSON.stringify(store) + "\n", "utf8");
   renameSync(tmp, shadowFile);
 }
 

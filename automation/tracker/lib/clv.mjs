@@ -135,7 +135,7 @@ export function buildClvSummary(picksMap) {
 export function writeClvSummary(filePath, picksMap) {
   const summary = buildClvSummary(picksMap);
   const tmp = filePath + ".tmp";
-  writeFileSync(tmp, JSON.stringify(summary, null, 2) + "\n", "utf8");
+  writeFileSync(tmp, JSON.stringify(summary) + "\n", "utf8");
   renameSync(tmp, filePath);
   return summary;
 }
