@@ -3604,7 +3604,10 @@
    "awayTeamId": "NHL:9",
    "homeTeamId": "NHL:14",
    "teamId": "NHL:14",
-   "oppTeamId": "NHL:9"
+   "oppTeamId": "NHL:9",
+   "pulled": true,
+   "pulledAt": "2026-12-29T17:04:27.431Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910218|1966|threes": {
    "id": "NBA|401910218|1966|threes",
@@ -3890,9 +3893,55 @@
    "homeTeamId": "NBA:30",
    "teamId": "NBA:19",
    "oppTeamId": "NBA:30"
+  },
+  "NHL|401893021|5436|sog": {
+   "id": "NHL|401893021|5436|sog",
+   "L": "NHL",
+   "gid": "401893021",
+   "date": "2026-12-30T00:00Z",
+   "localDate": "2026-12-29",
+   "away": "NSH",
+   "home": "TB",
+   "pid": "5436",
+   "player": "Roman Josi",
+   "pos": "D",
+   "team": "NSH",
+   "opp": "TB",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "over",
+   "line": 2.5,
+   "odds": -120,
+   "stars": 4,
+   "prob": 0.593,
+   "implied": 0.545,
+   "proj": 3.638,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    21,
+    39
+   ],
+   "dvp": {
+    "avg": 7.7,
+    "rank": 17,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T17:04:27.432Z",
+   "result": null,
+   "units": null,
+   "label": "Over 2.5 Shots on Goal",
+   "awayTeamId": "NHL:27",
+   "homeTeamId": "NHL:20",
+   "teamId": "NHL:27",
+   "oppTeamId": "NHL:20"
   }
  },
- "lastSnapshotAt": "2026-12-29T16:34:09.686Z",
- "lastGradeAt": "2026-12-29T16:34:10.003Z",
+ "lastSnapshotAt": "2026-12-29T17:04:27.432Z",
+ "lastGradeAt": "2026-12-29T17:04:21.912Z",
  "sourceMachine": "edgeline"
 }
