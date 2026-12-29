@@ -231,6 +231,29 @@
    "openMlHome": 165,
    "mlAway": -184,
    "mlHome": 154
+  },
+  {
+   "key": "NHL|401893024|home",
+   "L": "NHL",
+   "gid": "401893024",
+   "date": "2026-12-30T01:00Z",
+   "away": "VGK",
+   "home": "CHI",
+   "team": "CHI",
+   "flaggedAt": "2026-12-29T15:02:55.715Z",
+   "lastSeenAt": "2026-12-29T15:02:55.715Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "home",
+   "betsPct": 7,
+   "moneyPct": 0,
+   "movedBy": "moneyline",
+   "openSpreadHome": 1.5,
+   "spreadHome": 1.5,
+   "openMlAway": -185,
+   "openMlHome": 154,
+   "mlAway": -180,
+   "mlHome": 150
   }
  ]
 }

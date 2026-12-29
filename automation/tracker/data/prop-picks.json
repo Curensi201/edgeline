@@ -3791,7 +3791,10 @@
    "awayTeamId": "NHL:15",
    "homeTeamId": "NHL:124292",
    "teamId": "NHL:124292",
-   "oppTeamId": "NHL:15"
+   "oppTeamId": "NHL:15",
+   "pulled": true,
+   "pulledAt": "2026-12-29T15:02:55.685Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910217|4431736|threes": {
    "id": "NBA|401910217|4431736|threes",
@@ -3837,10 +3840,59 @@
    "awayTeamId": "NBA:17",
    "homeTeamId": "NBA:22",
    "teamId": "NBA:22",
-   "oppTeamId": "NBA:17"
+   "oppTeamId": "NBA:17",
+   "pulled": true,
+   "pulledAt": "2026-12-29T15:02:55.647Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
+  },
+  "NBA|401910212|4066320|pts": {
+   "id": "NBA|401910212|4066320|pts",
+   "L": "NBA",
+   "gid": "401910212",
+   "date": "2026-12-30T00:00Z",
+   "localDate": "2026-12-29",
+   "away": "ORL",
+   "home": "CHA",
+   "pid": "4066320",
+   "player": "Desmond Bane",
+   "pos": "G",
+   "team": "ORL",
+   "opp": "CHA",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 18.5,
+   "odds": -124,
+   "stars": 4,
+   "prob": 0.607,
+   "implied": 0.554,
+   "proj": 21.59,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    20,
+    30
+   ],
+   "dvp": {
+    "avg": 55.9,
+    "rank": 15,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T15:02:55.648Z",
+   "result": null,
+   "units": null,
+   "label": "Over 18.5 Points",
+   "awayTeamId": "NBA:19",
+   "homeTeamId": "NBA:30",
+   "teamId": "NBA:19",
+   "oppTeamId": "NBA:30"
   }
  },
- "lastSnapshotAt": "2026-12-29T14:15:45.397Z",
- "lastGradeAt": "2026-12-29T14:15:45.784Z",
+ "lastSnapshotAt": "2026-12-29T15:02:55.686Z",
+ "lastGradeAt": "2026-12-29T15:02:52.003Z",
  "sourceMachine": "edgeline"
 }
