@@ -17,7 +17,7 @@ import { DEFAULT_APP_DIR, LEAGUES, loadAppSandbox } from "./lib/app-bridge.mjs";
 import { fetchPublicBets } from "./lib/fetch-public-bets.mjs";
 import { snapshotProps, gradeProps, propExport } from "./lib/prop-picks.mjs";
 import { addTeamIds, stampEnvelope } from "./lib/team-ids.mjs";
-import { exportContracts } from "../../tools/export-contracts.mjs";
+import { exportContracts } from "../tools/export-contracts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, "data");
