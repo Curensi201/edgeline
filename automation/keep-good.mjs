@@ -121,3 +121,12 @@ if (which === "player-props") {
   const age = c && c.fetchedAt ? Date.now() - new Date(c.fetchedAt).getTime() : Infinity;
   if (age > 18 * 3600 * 1000) { try { execFileSync(process.execPath, ["automation/keep-good.mjs", "player-context"], { cwd: ROOT, stdio: "inherit", timeout: 12 * 60 * 1000 }); } catch (e) { console.log("::warning::player-context step failed: " + e.message); } }
 }
+
+if (name === "espn") {
+  try {
+    console.log("  [history-backfill] running incremental H2H / NBA pace / NHL goalie update...");
+    execFileSync(process.execPath, ["automation/tools/fetch-history-backfill.mjs"], { stdio: "inherit" });
+  } catch (e) {
+    console.log("  [history-backfill] skipped: " + e.message);
+  }
+}
