@@ -193,8 +193,8 @@
    "team": "NO",
    "flaggedAt": "2026-12-28T05:12:56.469Z",
    "lastSeenAt": "2026-12-28T05:12:56.469Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "L",
    "side": "away",
    "betsPct": 10,
    "moneyPct": 7,
@@ -204,7 +204,10 @@
    "openMlAway": 195,
    "openMlHome": -236,
    "mlAway": 181,
-   "mlHome": -218
+   "mlHome": -218,
+   "final": "NO 95 - TOR 108",
+   "spreadLine": 5.5,
+   "gradedAt": "2026-12-29T03:29:03.958Z"
   }
  ]
 }
