@@ -3892,7 +3892,10 @@
    "awayTeamId": "NBA:19",
    "homeTeamId": "NBA:30",
    "teamId": "NBA:19",
-   "oppTeamId": "NBA:30"
+   "oppTeamId": "NBA:30",
+   "pulled": true,
+   "pulledAt": "2026-12-29T20:58:50.106Z",
+   "pulledReason": "Line moved from 18.5 to 19.5. Re-check no longer rates it a recommended pick."
   },
   "NHL|401893021|5436|sog": {
    "id": "NHL|401893021|5436|sog",
@@ -3984,7 +3987,10 @@
    "awayTeamId": "NBA:12",
    "homeTeamId": "NBA:11",
    "teamId": "NBA:12",
-   "oppTeamId": "NBA:11"
+   "oppTeamId": "NBA:11",
+   "pulled": true,
+   "pulledAt": "2026-12-29T20:58:50.106Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910213|5254165|pra": {
    "id": "NBA|401910213|5254165|pra",
@@ -4119,9 +4125,147 @@
    "homeTeamId": "NHL:25",
    "teamId": "NHL:25",
    "oppTeamId": "NHL:21"
+  },
+  "NBA|401910213|3064290|threes": {
+   "id": "NBA|401910213|3064290|threes",
+   "L": "NBA",
+   "gid": "401910213",
+   "date": "2026-12-30T00:00Z",
+   "localDate": "2026-12-29",
+   "away": "LAC",
+   "home": "IND",
+   "pid": "3064290",
+   "player": "Aaron Gordon",
+   "pos": "F",
+   "team": "LAC",
+   "opp": "IND",
+   "key": "threes",
+   "stat": "3-Pointers Made",
+   "side": "under",
+   "line": 1.5,
+   "odds": -174,
+   "stars": 5,
+   "prob": 0.667,
+   "implied": 0.635,
+   "proj": 0.756,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    5,
+    27
+   ],
+   "dvp": {
+    "avg": 4.6,
+    "rank": 12,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T20:58:50.107Z",
+   "result": null,
+   "units": null,
+   "label": "Under 1.5 3-Pointers Made",
+   "awayTeamId": "NBA:12",
+   "homeTeamId": "NBA:11",
+   "teamId": "NBA:12",
+   "oppTeamId": "NBA:11"
+  },
+  "NBA|401910215|6440|reb": {
+   "id": "NBA|401910215|6440|reb",
+   "L": "NBA",
+   "gid": "401910215",
+   "date": "2026-12-30T01:00Z",
+   "localDate": "2026-12-29",
+   "away": "SA",
+   "home": "MEM",
+   "pid": "6440",
+   "player": "Tobias Harris",
+   "pos": "F",
+   "team": "SA",
+   "opp": "MEM",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "over",
+   "line": 4.5,
+   "odds": -124,
+   "stars": 4,
+   "prob": 0.629,
+   "implied": 0.554,
+   "proj": 7.006,
+   "status": null,
+   "l10": [
+    5,
+    7
+   ],
+   "season": [
+    5,
+    7
+   ],
+   "dvp": {
+    "avg": 18.4,
+    "rank": 19,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T20:58:50.107Z",
+   "result": null,
+   "units": null,
+   "label": "Over 4.5 Rebounds",
+   "awayTeamId": "NBA:24",
+   "homeTeamId": "NBA:29",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:29"
+  },
+  "NHL|401893023|4697396|pts": {
+   "id": "NHL|401893023|4697396|pts",
+   "L": "NHL",
+   "gid": "401893023",
+   "date": "2026-12-30T00:00Z",
+   "localDate": "2026-12-29",
+   "away": "CAR",
+   "home": "PIT",
+   "pid": "4697396",
+   "player": "Seth Jarvis",
+   "pos": "C",
+   "team": "CAR",
+   "opp": "PIT",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 0.5,
+   "odds": -130,
+   "stars": 4,
+   "prob": 0.607,
+   "implied": 0.565,
+   "proj": 1.051,
+   "status": null,
+   "l10": [
+    7,
+    10
+   ],
+   "season": [
+    17,
+    27
+   ],
+   "dvp": {
+    "avg": 7,
+    "rank": 27,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T20:58:50.135Z",
+   "result": null,
+   "units": null,
+   "label": "Over 0.5 Points",
+   "awayTeamId": "NHL:7",
+   "homeTeamId": "NHL:16",
+   "teamId": "NHL:7",
+   "oppTeamId": "NHL:16"
   }
  },
- "lastSnapshotAt": "2026-12-29T20:45:01.896Z",
- "lastGradeAt": "2026-12-29T20:45:02.172Z",
+ "lastSnapshotAt": "2026-12-29T20:58:50.135Z",
+ "lastGradeAt": "2026-12-29T20:58:44.722Z",
  "sourceMachine": "edgeline"
 }
