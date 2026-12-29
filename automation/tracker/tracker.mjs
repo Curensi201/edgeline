@@ -18,6 +18,8 @@ import { fetchPublicBets } from "./lib/fetch-public-bets.mjs";
 import { snapshotProps, gradeProps, propExport } from "./lib/prop-picks.mjs";
 import { addTeamIds, stampEnvelope } from "./lib/team-ids.mjs";
 import { exportContracts } from "../tools/export-contracts.mjs";
+import { computeClv, writeClvSummary } from "./lib/clv.mjs";
+import { snapshotShadow, gradeShadow, loadShadowStore } from "./lib/shadow.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, "data");
@@ -26,6 +28,8 @@ const PICKS_FILE = path.join(DATA_DIR, "picks.json");
 const RECORD_JSON = path.join(DATA_DIR, "record.json");
 const RECORD_JS = path.join(DATA_DIR, "record.js");
 const PICKS_CSV = path.join(DATA_DIR, "picks.csv");
+const SHADOW_FILE = path.join(DATA_DIR, "shadow-picks.json");
+const CLV_SUMMARY_FILE = path.join(DATA_DIR, "clv-summary.json");
 
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports";
 
@@ -1186,6 +1190,7 @@ async function runSnapshot(app, opts) {
   try { recordInjuryHistory(app); } catch (e) { console.log("  [injuries] history failed: " + e.message); }
   try { snapshotProps(app, (g) => targetDates.has(localDateKey(g.date)), localDateKey); } catch (e) { console.log("  [props] snapshot failed: " + e.message); }
   try { recordUpsetWatch(app); } catch (e) { console.log("  [upset watch] failed: " + e.message); }
+  try { const sh = snapshotShadow(SHADOW_FILE, app, DEFAULT_APP_DIR, targetDates, localDateKey); console.log(`  [shadow] ${sh.added} new shadow pick(s) (${sh.total} total in shadow-picks.json)`); } catch (e) { console.log("  [shadow] snapshot failed: " + e.message); }
 
   // Backfill the Lock flag onto picks recorded before the Lock tier existed.
   // Only games that have not started; only Lock fields are added; nothing else changes.
@@ -1350,6 +1355,19 @@ async function runGrade(app) {
   });
   if (store.runs.length > 200) store.runs = store.runs.slice(-200);
 
+  // Record CLV (points + implied prob delta) on all closed picks (never alters stars/record)
+  for (const r of Object.values(store.picks || {})) {
+    if (r.close && !r.clv) r.clv = computeClv(r);
+  }
+  try { writeClvSummary(CLV_SUMMARY_FILE, store.picks); } catch (e) { console.log("  [clv] summary failed: " + e.message); }
+  try {
+    const sh = await gradeShadow(SHADOW_FILE, app, async (L, gid) => {
+      const sp = app.ESPN_SPORT?.[L];
+      return sp ? await fetchJSON(`${ESPN_BASE}/${sp}/summary?event=${gid}`) : null;
+    });
+    if (sh.graded || sh.closes) console.log(`  [shadow] graded ${sh.graded} pick(s), ${sh.closes} close(s)`);
+  } catch (e) { console.log("  [shadow] grade failed: " + e.message); }
+
   const backupPath = saveStore(store);
   buildExports(store, app);
 
@@ -1391,7 +1409,11 @@ function runSummary(app) {
   const totalsCapFixed = enforceTotalsCap(store, app);
   const valueCapFixed = enforceValueCap(store, app);
   const lockRuleFixed = enforceLockRule(store);
-  if (lockRuleFixed.length || valueCapFixed.length || totalsCapFixed.length) saveStore(store);
+  let clvBackfilled = 0;
+  for (const r of Object.values(store.picks || {})) { if (r.close && !r.clv) { r.clv = computeClv(r); clvBackfilled++; } }
+  if (lockRuleFixed.length || valueCapFixed.length || totalsCapFixed.length || clvBackfilled) saveStore(store);
+  try { const cs = writeClvSummary(CLV_SUMMARY_FILE, store.picks); console.log(`\n[clv] Recommended: beat ${cs.recommended.clvBeat}/${cs.recommended.clvN - cs.recommended.clvSame} (${cs.recommended.clvBeatPct ?? '—'}%, avgProb ${cs.recommended.avgProbDelta >= 0 ? '+' : ''}${cs.recommended.avgProbDelta ?? '—'}%, avgPts ${cs.recommended.avgPts >= 0 ? '+' : ''}${cs.recommended.avgPts ?? '—'})`); } catch {}
+  try { if (existsSync(SHADOW_FILE)) { const sh = loadShadowStore(SHADOW_FILE); console.log('[shadow] Active candidates: ' + Object.entries(sh.summary || {}).map(([id, s]) => `${id} (${s.w}-${s.l}, pending=${s.pending})`).join(' | ')); } } catch {}
   const record = buildExports(store, app);
   try { upsetSummary(); } catch (e) { console.log("  [upset watch] summary failed: " + e.message); }
 
