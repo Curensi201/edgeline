@@ -3559,9 +3559,55 @@
    "oppTeamId": "NHL:22",
    "actual": 3,
    "gradedAt": "2026-12-29T05:20:35.869Z"
+  },
+  "NHL|401893020|3900219|sog": {
+   "id": "NHL|401893020|3900219|sog",
+   "L": "NHL",
+   "gid": "401893020",
+   "date": "2026-12-30T00:00Z",
+   "localDate": "2026-12-29",
+   "away": "DAL",
+   "home": "OTT",
+   "pid": "3900219",
+   "player": "Thomas Chabot",
+   "pos": "D",
+   "team": "OTT",
+   "opp": "DAL",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "under",
+   "line": 1.5,
+   "odds": -120,
+   "stars": 4,
+   "prob": 0.583,
+   "implied": 0.545,
+   "proj": 1.183,
+   "status": null,
+   "l10": [
+    0,
+    10
+   ],
+   "season": [
+    11,
+    35
+   ],
+   "dvp": {
+    "avg": 6.9,
+    "rank": 4,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T09:12:44.147Z",
+   "result": null,
+   "units": null,
+   "label": "Under 1.5 Shots on Goal",
+   "awayTeamId": "NHL:9",
+   "homeTeamId": "NHL:14",
+   "teamId": "NHL:14",
+   "oppTeamId": "NHL:9"
   }
  },
- "lastSnapshotAt": "2026-12-29T08:54:33.201Z",
- "lastGradeAt": "2026-12-29T08:54:33.540Z",
+ "lastSnapshotAt": "2026-12-29T09:12:44.147Z",
+ "lastGradeAt": "2026-12-29T09:12:42.319Z",
  "sourceMachine": "edgeline"
 }
