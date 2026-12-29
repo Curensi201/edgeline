@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "createdAt": "2026-12-17T23:04:20.942Z",
-  "lastSnapshotAt": "2026-12-29T03:29:03.411Z",
-  "lastGradeAt": "2026-12-29T03:29:06.457Z",
+  "lastSnapshotAt": "2026-12-29T04:20:59.503Z",
+  "lastGradeAt": "2026-12-29T04:20:57.617Z",
   "picks": {
     "NFL|401873124|spread": {
       "id": "NFL|401873124|spread",
@@ -73445,16 +73445,21 @@
         "at": "2026-12-28T03:59:38.410Z"
       },
       "savedAt": "2026-12-28T03:59:38.410Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.91,
+      "final": "CLE 120 – BOS 134",
+      "homeScore": 134,
+      "awayScore": 120,
+      "gradedAt": "2026-12-29T04:20:57.552Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": -10.5,
+        "odds": -106,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-29T04:20:57.552Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); our projected score does not agree with the pick (modelEdge -0.166)",
       "lockInputs": {
@@ -73590,16 +73595,21 @@
         "at": "2026-12-28T03:59:38.523Z"
       },
       "savedAt": "2026-12-28T03:59:38.523Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.24,
+      "final": "CLE 120 – BOS 134",
+      "homeScore": 134,
+      "awayScore": 120,
+      "gradedAt": "2026-12-29T04:20:57.552Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": null,
+        "odds": -394,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-29T04:20:57.552Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus)",
       "lockInputs": {
@@ -73712,16 +73722,21 @@
         "at": "2026-12-28T03:59:38.524Z"
       },
       "savedAt": "2026-12-28T03:59:38.524Z",
-      "result": null,
-      "units": null,
-      "final": null,
-      "homeScore": null,
-      "awayScore": null,
-      "gradedAt": null,
+      "result": "W",
+      "units": 0.87,
+      "final": "CLE 120 – BOS 134",
+      "homeScore": 134,
+      "awayScore": 120,
+      "gradedAt": "2026-12-29T04:20:57.552Z",
       "voidReason": null,
-      "close": null,
-      "closeChecked": false,
-      "closeAt": null,
+      "close": {
+        "line": 221.5,
+        "odds": -120,
+        "book": "DraftKings",
+        "src": "ESPN game summary (closing line)"
+      },
+      "closeChecked": true,
+      "closeAt": "2026-12-29T04:20:57.552Z",
       "isLock": false,
       "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
       "lockInputs": {
@@ -81816,91 +81831,370 @@
       },
       "awayTeamId": "NBA:10",
       "homeTeamId": "NBA:13"
+    },
+    "NBA|401910218|spread": {
+      "id": "NBA|401910218|spread",
+      "L": "NBA",
+      "gid": "401910218",
+      "date": "2026-12-30T03:00Z",
+      "localDate": "2026-12-29",
+      "away": "PHI",
+      "home": "SAC",
+      "awayName": "Philadelphia 76ers",
+      "homeName": "Sacramento Kings",
+      "market": "spread",
+      "side": "home",
+      "line": 8.5,
+      "odds": -115,
+      "provider": "DraftKings",
+      "label": "SAC +8.5",
+      "baseStars": 1,
+      "stars": 1,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 1,
+        "finalStars": 1,
+        "alignedScore": 0.03,
+        "summary": "Player depth is roughly even between PHI and SAC.",
+        "note": "Player depth is balanced between PHI and SAC.",
+        "awayFactors": [
+          "Ariel Hukporti (C) — Out (Achilles)",
+          "Joel Embiid (C) — Day-To-Day (Ankle)"
+        ],
+        "homeFactors": [
+          "Leaky Black (F) — Out (Ankle)",
+          "Keegan Murray (F) — Out (Ankle)",
+          "Ben Simmons (G) — Out (Achilles)"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 1,
+      "valueCap": 4,
+      "rating": "Lean",
+      "verdict": "Some value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": false,
+      "conf": 52,
+      "score": 0.04499,
+      "prob": 0.5638,
+      "modelProb": 0.5593,
+      "implied": 0.5349,
+      "ev": 0.0541,
+      "coverage": 0.8,
+      "proj": {
+        "away": 114.05,
+        "home": 110.31,
+        "margin": -3.74,
+        "total": 224.37
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        }
+      ],
+      "first": {
+        "line": 8.5,
+        "odds": -115,
+        "at": "2026-12-29T04:20:58.652Z"
+      },
+      "savedAt": "2026-12-29T04:20:58.652Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 1-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "spread",
+        "side": "home",
+        "modelEdge": 0.593,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-27T23:00Z",
+        "prevGameAway": "2026-12-28T02:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      },
+      "awayTeamId": "NBA:20",
+      "homeTeamId": "NBA:23"
+    },
+    "NBA|401910218|moneyline": {
+      "id": "NBA|401910218|moneyline",
+      "L": "NBA",
+      "gid": "401910218",
+      "date": "2026-12-30T03:00Z",
+      "localDate": "2026-12-29",
+      "away": "PHI",
+      "home": "SAC",
+      "awayName": "Philadelphia 76ers",
+      "homeName": "Sacramento Kings",
+      "market": "moneyline",
+      "side": "away",
+      "line": null,
+      "odds": -332,
+      "provider": "DraftKings",
+      "label": "PHI ML",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": -0.03,
+        "summary": "Player depth is roughly even between PHI and SAC.",
+        "note": "Player depth is balanced between PHI and SAC.",
+        "awayFactors": [
+          "Ariel Hukporti (C) — Out (Achilles)",
+          "Joel Embiid (C) — Day-To-Day (Ankle)"
+        ],
+        "homeFactors": [
+          "Leaky Black (F) — Out (Ankle)",
+          "Keegan Murray (F) — Out (Ankle)",
+          "Ben Simmons (G) — Out (Achilles)"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 4,
+      "valueCap": 2,
+      "rating": "No value",
+      "verdict": "No value",
+      "recommended": false,
+      "isBestPick": false,
+      "noEdge": true,
+      "conf": 68,
+      "score": 0.36627,
+      "prob": 0.5837,
+      "modelProb": 0.547,
+      "implied": 0.7685,
+      "ev": -0.2405,
+      "coverage": 0.93,
+      "proj": {
+        "away": 114.05,
+        "home": 110.31,
+        "margin": -3.74,
+        "total": 224.37
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "homeRoadSplit",
+          "l": "Home and road records"
+        },
+        {
+          "k": "recentForm",
+          "l": "Recent form"
+        }
+      ],
+      "first": {
+        "line": null,
+        "odds": -332,
+        "at": "2026-12-29T04:20:58.750Z"
+      },
+      "savedAt": "2026-12-29T04:20:58.750Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); picked team does not have at least 1 more day of rest (2 vs 2)",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "moneyline",
+        "side": "away",
+        "modelEdge": 0.47,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": 2,
+        "restOpp": 2,
+        "restAdv": 0,
+        "prevGameHome": "2026-12-27T23:00Z",
+        "prevGameAway": "2026-12-28T02:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      },
+      "awayTeamId": "NBA:20",
+      "homeTeamId": "NBA:23"
+    },
+    "NBA|401910218|total": {
+      "id": "NBA|401910218|total",
+      "L": "NBA",
+      "gid": "401910218",
+      "date": "2026-12-30T03:00Z",
+      "localDate": "2026-12-29",
+      "away": "PHI",
+      "home": "SAC",
+      "awayName": "Philadelphia 76ers",
+      "homeName": "Sacramento Kings",
+      "market": "total",
+      "side": "under",
+      "line": 227.5,
+      "odds": -110,
+      "provider": "DraftKings",
+      "label": "Under 227.5",
+      "baseStars": 2,
+      "stars": 2,
+      "starsBeforeValueCap": null,
+      "playerDepth": {
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "baseStars": 2,
+        "finalStars": 2,
+        "alignedScore": 0.13,
+        "summary": "Player depth is neutral on the total.",
+        "note": "Player depth does not strongly push this total Over or Under.",
+        "awayFactors": [
+          "Ariel Hukporti (C) — Out (Achilles)",
+          "Joel Embiid (C) — Day-To-Day (Ankle)"
+        ],
+        "homeFactors": [
+          "Leaky Black (F) — Out (Ankle)",
+          "Keegan Murray (F) — Out (Ankle)",
+          "Ben Simmons (G) — Out (Achilles)"
+        ]
+      },
+      "publicBets": {
+        "available": false,
+        "direction": "neutral",
+        "ratingDelta": 0,
+        "depthDelta": 0,
+        "netDelta": null,
+        "starsBeforePublic": null,
+        "betsPct": null,
+        "moneyPct": null,
+        "sides": null,
+        "blocksLock": false,
+        "source": null,
+        "sourceUpdatedAt": null,
+        "summary": "",
+        "note": ""
+      },
+      "leanStars": 2,
+      "valueCap": 4,
+      "rating": "Lean",
+      "verdict": "Some value",
+      "recommended": false,
+      "totalsCapNote": "Totals capped at 3★ while the totals model is reworked",
+      "isBestPick": true,
+      "noEdge": false,
+      "conf": 57,
+      "score": 0.13581000000000001,
+      "prob": 0.5428,
+      "modelProb": 0.5293,
+      "implied": 0.5238,
+      "ev": 0.0363,
+      "coverage": 0.86,
+      "proj": {
+        "away": 114.05,
+        "home": 110.31,
+        "margin": -3.74,
+        "total": 224.37
+      },
+      "reasons": [
+        {
+          "k": "modelEdge",
+          "l": "Our projected score"
+        },
+        {
+          "k": "scoringEnv",
+          "l": "Scoring environment"
+        }
+      ],
+      "first": {
+        "line": 227.5,
+        "odds": -110,
+        "at": "2026-12-29T04:20:58.750Z"
+      },
+      "savedAt": "2026-12-29T04:20:58.750Z",
+      "result": null,
+      "units": null,
+      "final": null,
+      "homeScore": null,
+      "awayScore": null,
+      "gradedAt": null,
+      "voidReason": null,
+      "close": null,
+      "closeChecked": false,
+      "closeAt": null,
+      "isLock": false,
+      "lockReason": "not a recommended pick (needs 4+ stars and positive value); 2-star pick (a Lock needs 5 stars, or 4 stars with a stacking-layer plus); totals are never Locks",
+      "lockInputs": {
+        "rule": "R5",
+        "recommended": false,
+        "market": "total",
+        "side": "under",
+        "modelEdge": 0.293,
+        "modelEdgeSrc": "model factor at snapshot",
+        "restHome": 2,
+        "restAway": 2,
+        "restPicked": null,
+        "restOpp": null,
+        "restAdv": null,
+        "prevGameHome": "2026-12-27T23:00Z",
+        "prevGameAway": "2026-12-28T02:00Z",
+        "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
+      },
+      "awayTeamId": "NBA:20",
+      "homeTeamId": "NBA:23"
     }
   },
   "runs": [
-    {
-      "type": "grade",
-      "at": "2026-12-25T07:28:33.350Z",
-      "checkedGames": 0,
-      "skippedFuture": 8,
-      "newlyGraded": 0,
-      "newlyVoided": 0,
-      "closesCaptured": 0,
-      "stillPending": 24
-    },
-    {
-      "type": "snapshot",
-      "at": "2026-12-25T07:28:33.434Z",
-      "targetDates": [
-        "2026-12-24",
-        "2026-12-25"
-      ],
-      "leagues": {
-        "NFL": {
-          "status": "in-season",
-          "gamesInWindow": 4,
-          "upcomingInWindow": 3,
-          "startedOrFinalInWindow": 1,
-          "gamesWithOdds": 3,
-          "gamesMissingOdds": [],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 9,
-          "recommendedNew": 0,
-          "error": null
-        },
-        "NBA": {
-          "status": "in-season",
-          "gamesInWindow": 5,
-          "upcomingInWindow": 5,
-          "startedOrFinalInWindow": 0,
-          "gamesWithOdds": 5,
-          "gamesMissingOdds": [],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 15,
-          "recommendedNew": 0,
-          "error": null
-        },
-        "NHL": {
-          "status": "in-season",
-          "gamesInWindow": 0,
-          "upcomingInWindow": 0,
-          "startedOrFinalInWindow": 0,
-          "gamesWithOdds": 0,
-          "gamesMissingOdds": [],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 0,
-          "recommendedNew": 0,
-          "error": null
-        },
-        "MLB": {
-          "status": "offseason",
-          "gamesInWindow": 0,
-          "upcomingInWindow": 0,
-          "startedOrFinalInWindow": 0,
-          "gamesWithOdds": 0,
-          "gamesMissingOdds": [],
-          "partialMarkets": [],
-          "newPicks": 0,
-          "existingPicks": 0,
-          "recommendedNew": 0,
-          "error": null
-        }
-      },
-      "totalNew": 0,
-      "totalExisting": 24,
-      "totalRecommendedNew": 0,
-      "lockBackfill": {
-        "checked": 0,
-        "flagged": 0,
-        "locks": 0,
-        "skippedStarted": 0,
-        "skippedNoGameData": 0
-      }
-    },
     {
       "type": "grade",
       "at": "2026-12-25T09:01:53.476Z",
@@ -90952,6 +91246,88 @@
       "newlyVoided": 0,
       "closesCaptured": 6,
       "stillPending": 72
+    },
+    {
+      "type": "grade",
+      "at": "2026-12-29T04:20:57.617Z",
+      "checkedGames": 25,
+      "skippedFuture": 19,
+      "newlyGraded": 3,
+      "newlyVoided": 0,
+      "closesCaptured": 3,
+      "stillPending": 69
+    },
+    {
+      "type": "snapshot",
+      "at": "2026-12-29T04:20:57.885Z",
+      "targetDates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "leagues": {
+        "NFL": {
+          "status": "in-season",
+          "gamesInWindow": 1,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 1,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NBA": {
+          "status": "in-season",
+          "gamesInWindow": 13,
+          "upcomingInWindow": 9,
+          "startedOrFinalInWindow": 4,
+          "gamesWithOdds": 9,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 3,
+          "existingPicks": 24,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "NHL": {
+          "status": "in-season",
+          "gamesInWindow": 18,
+          "upcomingInWindow": 11,
+          "startedOrFinalInWindow": 7,
+          "gamesWithOdds": 11,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 33,
+          "recommendedNew": 0,
+          "error": null
+        },
+        "MLB": {
+          "status": "offseason",
+          "gamesInWindow": 0,
+          "upcomingInWindow": 0,
+          "startedOrFinalInWindow": 0,
+          "gamesWithOdds": 0,
+          "gamesMissingOdds": [],
+          "partialMarkets": [],
+          "newPicks": 0,
+          "existingPicks": 0,
+          "recommendedNew": 0,
+          "error": null
+        }
+      },
+      "totalNew": 3,
+      "totalExisting": 57,
+      "totalRecommendedNew": 0,
+      "lockBackfill": {
+        "checked": 0,
+        "flagged": 0,
+        "locks": 0,
+        "skippedStarted": 0,
+        "skippedNoGameData": 0
+      }
     }
   ],
   "sourceMachine": "edgeline"
