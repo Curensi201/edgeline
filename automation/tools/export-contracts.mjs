@@ -29,6 +29,7 @@ export const PROP_MARKETS = {
   pts: "points", reb: "rebounds", ast: "assists", pra: "points_rebounds_assists", threes: "threes_made",
   passYds: "passing_yards", passTD: "passing_touchdowns", carries: "rush_attempts", rushYds: "rushing_yards",
   recYds: "receiving_yards", rec: "receptions",
+  sog: "shots_on_goal", g: "goals", // NHL
 };
 
 const readJson = (f) => JSON.parse(readFileSync(f, "utf8"));

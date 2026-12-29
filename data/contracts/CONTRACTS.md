@@ -62,6 +62,8 @@ Exports carry both `status` (shared) and `statusRaw` (EdgeLine's `pre`/`in`/`pos
 | `rushYds` | `rushing_yards` |
 | `recYds` | `receiving_yards` |
 | `rec` | `receptions` |
+| `sog` | `shots_on_goal` |
+| `g` | `goals` |
 
 **Confidence and probability.** Two different numbers, never mixed:
 - `confidence`: EdgeLine's confidence, an integer from 50 to 100 (`conf` in EdgeLine data; `js/model.js` computes 50 + 50 × strength). Star ratings are derived from it. Example: `confidence: 54`.

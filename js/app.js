@@ -148,9 +148,31 @@
       p.official = { savedAt: r.savedAt, recommended: false, isLock: false, starsBeforeValueCap: null };
     }
   }
-  const pulledWord = (p) => p.pulled.inj ? "Pulled · injury" : "Pulled · line moved";
-  const pulledTag = (p) => p && p.pulled ? '<span class="pulltag">' + pulledWord(p) + "</span>" : "";
-  const pulledNote = (p) => p && p.pulled ? '<div class="pullnote"><b>' + pulledWord(p) + ".</b> " + esc(String(p.pulled.reason || "").replace(/^Pulled · /, "").replace(/([^.])$/, "$1.")) + (p.pulled.recommended ? " This pick is no longer recommended and won't count in the record." : " This pick won't count in the record.") + "</div>" : "";
+  // v25.3.1: why a pick was pulled. Injury first, then a 2+ point line move against us, otherwise the re-check dropped it below recommended.
+  function pulledInfo(p) {
+    const u = p.pulled && typeof p.pulled === "object" ? p.pulled : {};
+    const reason = String(u.reason || p.pulledReason || "");
+    const inj = !!u.inj || !!p.pulledByInjury || /ruled out|injur|injured reserve/i.test(reason);
+    const line = p.line != null ? Number(p.line) : null, to = u.line != null ? Number(u.line) : p.pulledLine != null ? Number(p.pulledLine) : null;
+    const moved = line != null && to != null && isFinite(line) && isFinite(to) ? Math.abs(to - line) : 0;
+    const at = u.at || p.pulledAt || null;
+    if (inj) {
+      let d = reason.replace(/Pulled\s*·\s*/g, "").replace(/^Pulled,\s*key injury:\s*/i, "").replace(/\s*Now \d+ stars?, no longer a recommended pick with good value\.?/i, "").trim();
+      d = d.split(/\s*Pulled,\s*key injury:\s*/i)[0].trim();
+      d = d.replace(/^./, (c) => c.toUpperCase()).replace(/([^.])$/, "$1.");
+      return { tag: "Pulled · Key injury", detail: d, at };
+    }
+    if (moved >= 2 || (moved === 0 && /line moved/i.test(reason) && p.market !== "moneyline")) {
+      const n = moved ? tpFmt(moved) : "";
+      return { tag: "Pulled · Line moved" + (n ? " " + n + (n === "1" ? " pt" : " pts") : "") + " against us", detail: to != null && line != null ? "Line moved from " + p.line + " to " + to + " against us." : reason, at };
+    }
+    if (/price moved/i.test(reason)) return { tag: "Pulled · Price moved against us", detail: reason.replace(/([^.])$/, "$1."), at };
+    return { tag: "Pulled · Dropped below recommended", detail: "Pre-game re-check: no longer 4★+ with Good value.", at };
+  }
+  const pulledWhen = (at) => { if (!at) return ""; const d = new Date(at); if (isNaN(d)) return ""; return " Pulled " + d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" }) + ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }) + " PT."; };
+  const pulledWord = (p) => pulledInfo(p).tag;
+  const pulledTag = (p) => p && p.pulled ? '<span class="pulltag">' + esc(pulledWord(p)) + "</span>" : "";
+  const pulledNote = (p) => p && p.pulled ? '<div class="pullnote">' + esc(pulledInfo(p).detail) + '<span class="pn-when">' + esc(pulledWhen(pulledInfo(p).at)) + " Not graded.</span></div>" : "";
   // Headline pick for a game: picks with value at the price first, then more stars, then bet score.
   const bestPick = (a) => a.picks.slice().sort((x, y) => (x.noEdge - y.noEdge) || (y.stars - x.stars) || (y.score - x.score))[0];
   function pickLabel(L, g, p, a) {
@@ -2247,6 +2269,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         }
       }
       out[side] = tpRank(L, Object.values(P));
+      const all = out.all || (out.all = {}); for (const p of Object.values(P)) all[p.id] = { id: p.id, name: p.name, team: t.abbr, stats: p.stats }; // v25.3.1: full box score for prop progress
     }
     return out.away || out.home ? out : null;
   }
@@ -2296,21 +2319,81 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return rows.sort((a, b) => b.score - a.score).slice(0, 3);
   }
   // Saved recommended props for this game (live record export), progress from the real box score.
-  const TP_PK = { pts: ["pts", "PTS"], reb: ["reb", "REB"], ast: ["ast", "AST"], pra: ["pra", "PRA"], threes: ["threes", "3PM"], passYds: ["passYds", "YDS"], rushYds: ["rushYds", "YDS"], recYds: ["recYds", "YDS"], rec: ["rec", "REC"], carries: ["carries", "CAR"], passTD: ["passTD", "TD"], sog: ["sog", "SOG"], g: ["g", "G"] };
-  function tpPropLines(L, g, p) {
-    const R = window.EDGELINE_LIVE_RECORD, picks = (R && R.props && R.props.picks) || [];
-    const mine = picks.filter((x) => x.L === L && String(x.gid) === String(g.id) && !x.pulled && x.recommended !== false && (String(x.pid) === String(p.id) || ppNorm(x.player) === ppNorm(p.name))).sort((a, b) => (b.stars || 0) - (a.stars || 0));
-    const s = p.stats, out = [];
-    for (const x of mine.slice(0, 2)) {
-      const m = TP_PK[x.key]; if (!m || x.line == null) continue;
-      let v = m[0] === "pra" ? (s.pts != null && s.reb != null && s.ast != null ? s.pts + s.reb + s.ast : null) : s[m[0]];
-      if (v == null) continue;
-      const lab = (x.side === "under" ? "Under " : "Over ") + x.line + " " + tpAb(m[1], TPW[m[1]] || m[1]);
-      let tail = "has " + v;
-      if (g.state === "post") { const hit = x.side === "under" ? v < x.line : v > x.line; tail += v === x.line ? " · Push" : hit ? " · Hit" : ' · <span class="tp-miss">Missed</span>'; }
-      out.push('<span class="tp-prop">' + lab + " · " + tail + "</span>");
+  // v25.3.1: prop market -> box-score stat, all four leagues. A prop whose stat is not in the box score shows no bar.
+  const TP_PK = {
+    NBA: { pts: ["pts", "PTS"], reb: ["reb", "REB"], ast: ["ast", "AST"], pra: ["pra", "PRA"], threes: ["threes", "3PM"] },
+    NHL: { pts: ["pts", "PTS"], g: ["g", "G"], ast: ["ast", "A"], sog: ["sog", "SOG"], sv: ["sv", "SV"], saves: ["sv", "SV"] },
+    NFL: { passYds: ["passYds", "YDS"], rushYds: ["rushYds", "YDS"], recYds: ["recYds", "YDS"], rec: ["rec", "REC"], carries: ["carries", "CAR"], passTD: ["passTD", "TD"] },
+    MLB: { hits: ["h", "H"], h: ["h", "H"], hr: ["hr", "HR"], homeRuns: ["hr", "HR"], rbi: ["rbi", "RBI"], runs: ["r", "R"], strikeouts: ["k", "K"], k: ["k", "K"], pitcherStrikeouts: ["k", "K"] },
+  };
+  const tpPropsFor = (L, g) => { const R = window.EDGELINE_LIVE_RECORD; return ((R && R.props && R.props.picks) || []).filter((x) => x.L === L && String(x.gid) === String(g.id) && !x.pulled && x.recommended !== false && x.result !== "V"); };
+  function tpFindPlayer(data, x) {
+    const all = (data && data.all) || {}; if (all[String(x.pid)]) return all[String(x.pid)];
+    return Object.values(all).find((p) => ppNorm(p.name) === ppNorm(x.player)) || null;
+  }
+  function tpPropValue(L, key, st) {
+    const m = TP_PK[L] && TP_PK[L][key]; if (!m || !st) return null;
+    if (m[0] === "pra") return st.pts != null && st.reb != null && st.ast != null ? st.pts + st.reb + st.ast : null;
+    if (L === "NHL" && m[0] === "pts") return st.pts != null ? st.pts : st.g != null && st.ast != null ? st.g + st.ast : null;
+    const v = st[m[0]]; return v == null || !isFinite(Number(v)) ? null : Number(v);
+  }
+  // Share of the game played so far, from the live clock. Null when it cannot be read.
+  function tpGameFrac(L, g) {
+    const t = String(g.srcStatusText || g.statusText || "");
+    if (/half\s*time/i.test(t)) return 0.5;
+    if (L === "MLB") { const m = t.match(/(\d+)(st|nd|rd|th)/i); return m ? Math.min(1, (Number(m[1]) - (/top/i.test(t) ? 0.5 : 0)) / 9) : null; }
+    let per = null, left = null;
+    const e = t.match(/end of\s+(?:the\s+)?(\d+|ot|overtime)/i);
+    if (e) { per = /^\d+$/.test(e[1]) ? Number(e[1]) : 99; left = 0; }
+    else { const m = t.match(/(\d+)(?:st|nd|rd|th)|(?:^|\s)(OT)\b/i); if (!m) return null; per = m[2] ? 99 : Number(m[1]); const c = t.match(/(\d+):(\d\d)/); if (!c) return null; left = Number(c[1]) + Number(c[2]) / 60; }
+    const n = L === "NHL" ? 3 : 4, len = L === "NBA" ? 12 : L === "NHL" ? 20 : 15;
+    if (per === 99) return 1;
+    return Math.max(0, Math.min(1, ((per - 1) * len + (len - left)) / (n * len)));
+  }
+  const tpFmt = (n) => { const r = Math.round(n * 10) / 10; return String(r); };
+  // One prop: label + count, bar, result tag, and room / margin note.
+  function tpPropBar(L, g, x, data, wide) {
+    const m = TP_PK[L] && TP_PK[L][x.key]; if (!m || x.line == null) return "";
+    const pl = tpFindPlayer(data, x); const v = pl ? tpPropValue(L, x.key, pl.stats) : null;
+    if (v == null) return "";
+    const line = Number(x.line), under = x.side === "under", fin = g.state === "post";
+    const won = under ? v < line : v > line, push = v === line;
+    const pct = line > 0 ? Math.max(0, Math.min(100, (v / line) * 100)) : v > 0 ? 100 : 0;
+    const diff = tpFmt(Math.abs(line - v));
+    let cls = "", tag = "", note = "";
+    if (fin) {
+      if (push) { cls = "push"; tag = "Push"; }
+      else if (won) { cls = "ok"; tag = "✓ Hit"; if (under) note = "Hit by " + diff; }
+      else { cls = under ? "bad" : "miss"; tag = "Miss"; note = under ? "Over by " + diff : diff + " short"; }
+    } else if (under) {
+      if (v > line) { cls = "bad"; tag = "Busted"; note = "Over by " + diff; }
+      else { cls = "ok"; note = "Room left: " + diff; }
+    } else if (v > line) { cls = "ok"; tag = "✓ Hit"; }
+    else {
+      const f = tpGameFrac(L, g);
+      cls = f != null && f > 0.05 && v / f >= line ? "ok" : "wait";
     }
-    return out.join("");
+    const lab = (under ? "Under " : "Over ") + x.line + " " + tpAb(m[1], TPW[m[1]] || m[1]);
+    return '<span class="ppb ' + cls + (wide ? " wide" : "") + '"><span class="ppb-l">' + lab + ' <span class="ppb-c">· ' + tpFmt(v) + "/" + x.line + '</span></span>'
+      + '<span class="ppb-t"><i style="width:' + pct.toFixed(1) + '%"></i></span>'
+      + '<span class="ppb-n">' + note + '</span>'
+      + (tag ? '<span class="ppb-tag">' + tag + "</span>" : '<span class="ppb-tag none"></span>') + "</span>";
+  }
+  function tpPropLines(L, g, p, data) {
+    const mine = tpPropsFor(L, g).filter((x) => String(x.pid) === String(p.id) || ppNorm(x.player) === ppNorm(p.name)).sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    const bars = mine.map((x) => tpPropBar(L, g, x, data, false)).filter(Boolean);
+    return bars.length ? '<span class="ppb-list">' + bars.join("") + "</span>" : "";
+  }
+  function tpPropsStrip(L, g, data) {
+    const list = tpPropsFor(L, g).map((x) => ({ x, h: tpPropBar(L, g, x, data, true) })).filter((r) => r.h);
+    if (!list.length) return "";
+    const order = (x) => (x.team === g.away.abbr ? 0 : 1);
+    list.sort((p, q) => order(p.x) - order(q.x) || String(p.x.player).localeCompare(String(q.x.player)) || (q.x.stars || 0) - (p.x.stars || 0));
+    const graded = list.filter((r) => r.x.result === "W" || r.x.result === "L");
+    const meta = g.state === "post" && graded.length === list.length ? graded.filter((r) => r.x.result === "W").length + "-" + graded.filter((r) => r.x.result === "L").length + " · " : "";
+    return '<div class="ppb-strip"><div class="ppb-sh"><h4>Our props</h4><span>' + meta + list.length + ' recommended</span></div><div class="ppb-rows">'
+      + list.map(({ x, h }) => '<div class="ppb-row"><span class="ppb-who"><b>' + esc(x.player) + "</b><small>" + esc(x.team || "") + (x.stars != null ? " · " + x.stars + "★" : "") + "</small></span>" + h + "</div>").join("")
+      + "</div></div>";
   }
   function tpHtml(L, g, a, data) {
     const sides = ["away", "home"].filter((sd) => data[sd] && data[sd].length);
@@ -2323,11 +2406,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       return '<div class="tp-col ' + sd + '"><div class="tp-team">' + logo(t) + "<b>" + esc(t.abbr) + "</b></div>" + rows.map((p) => {
         window.__tpPlayers[L + "|" + p.id] = { name: p.name, pos: p.pos, abbr: t.abbr };
         const face = '<span class="ppf-ph tp-face"><span class="ppf-in">' + esc(ppInitials(p.name)) + '</span>' + (HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + "/players/full/" + esc(p.id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>";
-        const props = tpPropLines(L, g, p);
+        const props = tpPropLines(L, g, p, data);
         return '<a class="tp-p' + (p === best ? " best" : "") + '" href="' + playerHref(L, p.name, p.id) + '">' + face + '<span class="tp-txt"><b class="tp-n">' + esc(p.name) + "</b>" + (p.pos ? '<small class="tp-pos">' + esc(p.pos) + "</small>" : "") + '<span class="tp-s">' + p.line.map((x) => '<span class="tp-u">' + x + "</span>").join('<i class="tp-dot">·</i>') + "</span>" + props + "</span></a>";
       }).join("") + "</div>";
     };
-    return '<section class="panel tp-card"><h3 class="tp-h">' + (live ? '<i class="livedot"></i>' : "") + "Top performers" + (g.state === "post" ? ' <small class="tp-final">· Final</small>' : "") + '</h3><div class="tp-cols' + (sides.length === 1 ? " one" : "") + '">' + (sides.length === 1 ? col(sides[0]) : col("away") + col("home")) + "</div></section>";
+    return '<section class="panel tp-card"><h3 class="tp-h">' + (live ? '<i class="livedot"></i>' : "") + "Top performers" + (g.state === "post" ? ' <small class="tp-final">· Final</small>' : "") + '</h3><div class="tp-cols' + (sides.length === 1 ? " one" : "") + '">' + (sides.length === 1 ? col(sides[0]) : col("away") + col("home")) + "</div>" + tpPropsStrip(L, g, data) + "</section>";
   }
   async function tpFetch(L, id) {
     // same free ESPN summary on its two public hosts; the second is tried when the first fails or answers with an error
@@ -2365,7 +2448,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (g.state !== "pre") {
       const hs = +g.home.score, as = +g.away.score, lead = hs === as ? null : hs > as ? a.th : a.ta, sv = savedPicksFor(L, g.id);
       return '<section class="mx-answer"><div class="mx-k">' + (g.state === "in" ? '<i class="livedot"></i>Live · ' + esc(g.statusText) : "Final") + '</div><div class="mx-big">' + (lead ? esc(lead.abbr) + (g.state === "in" ? " leads " : " won ") + Math.max(hs, as) + "-" + Math.min(hs, as) : "Tied " + hs + "-" + as) + "</div>" +
-(g.state === "post" ? "" : sv.length ? '<div class="mx-saved"><span class="mx-k">Our saved pick' + (sv.length > 1 ? "s" : "") + "</span>" + sv.map((r) => "<div><b>" + esc(r.label) + "</b> " + odds(r.odds) + " " + (r.pulled ? '<span class="pulltag">Pulled · line moved</span>' : r.result ? '<span class="res ' + r.result + '">' + (r.result === "P" ? "Push" : r.result) + "</span>" : '<span class="muted">' + (g.state === "in" ? "in play" : "grading…") + "</span>") + (r.pulled ? '<div class="pullnote">' + esc(r.pulledReason || "") + " Not counted in the record.</div>" : "") + "</div>").join("") + '<a href="#/' + L + '/proof">Track record ›</a></div>' : '<p class="muted">No pick was saved for this game (only picks rated Solid or Strong with a good price are saved before start).</p>') +
+(g.state === "post" ? "" : sv.length ? '<div class="mx-saved"><span class="mx-k">Our saved pick' + (sv.length > 1 ? "s" : "") + "</span>" + sv.map((r) => "<div><b>" + esc(r.label) + "</b> " + odds(r.odds) + " " + (r.pulled ? '<span class="pulltag">' + esc(pulledInfo(r).tag) + '</span>' : r.result ? '<span class="res ' + r.result + '">' + (r.result === "P" ? "Push" : r.result) + "</span>" : '<span class="muted">' + (g.state === "in" ? "in play" : "grading…") + "</span>") + (r.pulled ? pulledNote(Object.assign({}, r, { pulled: { reason: r.pulledReason || "", line: r.pulledLine, at: r.pulledAt, inj: !!r.pulledByInjury } })) : "") + "</div>").join("") + '<a href="#/' + L + '/proof">Track record ›</a></div>' : '<p class="muted">No pick was saved for this game (only picks rated Solid or Strong with a good price are saved before start).</p>') +
         (g.state === "post" ? finalPicksHtml(L, g) + lineScoreHtml(L, g, a) : "") +
         '<div class="mx-links"><a class="btn sm" href="#/' + L + "/game/" + g.id + '/plays">Play-by-play ›</a></div></section>';
     }
@@ -2602,10 +2685,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const list = finalAllPicks(L, g.id);
     if (!list.length) return "";
     return '<div class="fr-blk"><div class="mx-k">Our picks</div><div class="fr-chips">' + list.map((r) => {
-      const res = r.wasPulled ? "Pulled" : r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "";
+      const pi = r.wasPulled ? pulledInfo(r) : null;
+      const res = r.wasPulled ? pi.tag : r.result === "W" ? "Win" : r.result === "L" ? "Loss" : r.result === "P" ? "Push" : "";
       const cls = r.wasPulled ? "V" : r.result || "";
-      return '<span class="fr-chip"><b>' + esc(r.label || "") + "</b>" + starTxt(r.stars) + (res ? '<em class="' + cls + '">' + res + "</em>" : "") + "</span>";
-    }).join("") + "</div>" + (list.some((r) => r.wasPulled && r.pulledReason) ? '<div class="fr-sub">' + esc([...new Set(list.filter((r) => r.wasPulled).map((r) => String(r.pulledReason || "").replace(/^Pulled\s*·\s*/, ""))).values()].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>";
+      return '<span class="fr-chip' + (r.wasPulled ? " pulled" : "") + '"><b>' + esc(r.label || "") + "</b>" + starTxt(r.stars) + (res ? (r.wasPulled ? '<span class="pulltag">' + esc(res) + "</span>" : '<em class="' + cls + '">' + res + "</em>") : "") + "</span>";
+    }).join("") + "</div>" + list.filter((r) => r.wasPulled).map((r) => { const pi = pulledInfo(r); return '<div class="pullnote fr-pull"><b>' + esc(r.label || "") + ":</b> " + esc(pi.detail) + '<span class="pn-when">' + esc(pulledWhen(pi.at)) + " Not graded.</span></div>"; }).join("") + "</div>";
   }
   function finalPropsHtml(L, g) {
     const R = window.EDGELINE_LIVE_RECORD || {};
@@ -3424,7 +3508,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function listPickHtml(L, g, a, p, kind) {
     if (!p) return "";
     const txt = esc(listPickText(L, g, a, p));
-    if (p.pulled) return '<span class="glt-p1 pulled">' + txt + ' · Pulled</span>';
+    if (p.pulled) return '<span class="glt-p1 pulled">' + txt + '</span><span class="pulltag glt-pull">' + esc(pulledWord(p)) + "</span>";
     const st = Number(p.stars) || 0;
     const star = '<span class="glt-st">' + st + "★</span>";
     if (st <= 2) return '<span class="glt-p1 pass">' + txt + " " + star + '</span><span class="glt-pass">Pass</span>';

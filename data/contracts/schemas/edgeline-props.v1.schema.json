@@ -93,7 +93,9 @@
               "rush_attempts",
               "rushing_yards",
               "receiving_yards",
-              "receptions"
+              "receptions",
+                    "shots_on_goal",
+                    "goals"
             ]
           },
           "confidence": {
@@ -167,7 +169,9 @@
               "rush_attempts",
               "rushing_yards",
               "receiving_yards",
-              "receptions"
+              "receptions",
+                    "shots_on_goal",
+                    "goals"
             ]
           },
           "confidence": {
