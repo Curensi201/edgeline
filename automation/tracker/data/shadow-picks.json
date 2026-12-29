@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "note": "Shadow-mode candidate picks only. Never displayed on the live site or mixed into the official record.",
   "createdAt": "2026-12-29T05:18:23.658Z",
-  "lastSnapshotAt": "2026-12-29T06:51:34.255Z",
-  "lastGradeAt": "2026-12-29T06:51:35.860Z",
+  "lastSnapshotAt": "2026-12-29T07:39:35.287Z",
+  "lastGradeAt": "2026-12-29T07:39:33.693Z",
   "candidates": [
     {
       "id": "nba-ml-net4",
