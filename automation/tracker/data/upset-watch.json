@@ -208,6 +208,29 @@
    "final": "NO 95 - TOR 108",
    "spreadLine": 5.5,
    "gradedAt": "2026-12-29T03:29:03.958Z"
+  },
+  {
+   "key": "NBA|401910215|home",
+   "L": "NBA",
+   "gid": "401910215",
+   "date": "2026-12-30T01:00Z",
+   "away": "SA",
+   "home": "MEM",
+   "team": "MEM",
+   "flaggedAt": "2026-12-29T13:19:45.934Z",
+   "lastSeenAt": "2026-12-29T13:19:45.934Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "home",
+   "betsPct": 10,
+   "moneyPct": 3,
+   "movedBy": "spread",
+   "openSpreadHome": 5.5,
+   "spreadHome": 4.5,
+   "openMlAway": -197,
+   "openMlHome": 165,
+   "mlAway": -184,
+   "mlHome": 154
   }
  ]
 }

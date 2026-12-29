@@ -3650,7 +3650,10 @@
    "awayTeamId": "NBA:20",
    "homeTeamId": "NBA:23",
    "teamId": "NBA:20",
-   "oppTeamId": "NBA:23"
+   "oppTeamId": "NBA:23",
+   "pulled": true,
+   "pulledAt": "2026-12-29T13:19:45.871Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NHL|401893024|3899937|sog": {
    "id": "NHL|401893024|3899937|sog",
@@ -3789,9 +3792,55 @@
    "homeTeamId": "NHL:124292",
    "teamId": "NHL:124292",
    "oppTeamId": "NHL:15"
+  },
+  "NBA|401910217|4431736|threes": {
+   "id": "NBA|401910217|4431736|threes",
+   "L": "NBA",
+   "gid": "401910217",
+   "date": "2026-12-30T03:00Z",
+   "localDate": "2026-12-29",
+   "away": "BKN",
+   "home": "POR",
+   "pid": "4431736",
+   "player": "Toumani Camara",
+   "pos": "F",
+   "team": "POR",
+   "opp": "BKN",
+   "key": "threes",
+   "stat": "3-Pointers Made",
+   "side": "over",
+   "line": 2.5,
+   "odds": -135,
+   "stars": 4,
+   "prob": 0.604,
+   "implied": 0.574,
+   "proj": 3.767,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    19,
+    32
+   ],
+   "dvp": {
+    "avg": 4.7,
+    "rank": 15,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-29T13:19:45.872Z",
+   "result": null,
+   "units": null,
+   "label": "Over 2.5 3-Pointers Made",
+   "awayTeamId": "NBA:17",
+   "homeTeamId": "NBA:22",
+   "teamId": "NBA:22",
+   "oppTeamId": "NBA:17"
   }
  },
- "lastSnapshotAt": "2026-12-29T12:17:21.379Z",
- "lastGradeAt": "2026-12-29T12:17:21.708Z",
+ "lastSnapshotAt": "2026-12-29T13:19:45.908Z",
+ "lastGradeAt": "2026-12-29T13:19:42.864Z",
  "sourceMachine": "edgeline"
 }
