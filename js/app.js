@@ -1445,8 +1445,17 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function viewPicks() {
     const L = route.L; if (!D.getLeague(L).games.length) return offseason(L);
     let list = allPicks(L).filter((x) => (ui.pickMarket === "all" || x.p.market === ui.pickMarket) && x.p.stars >= ui.minStars);
-    const sorter = { score: (x) => x.p.score, ev: (x) => x.p.ev ?? -9, confidence: (x) => x.p.confidence }[ui.pickSort];
-    list.sort((x, y) => sorter(y) - sorter(x));
+    // v25.3.2: Best bet first uses the final displayed stars, after every adjustment.
+    if (ui.pickSort === "score") {
+      const tiers = { "Good price": 3, "Fair price": 2, "Short price": 1 };
+      const tier = (p) => oddsShown(p) ? (tiers[ODDSW[VERDICT(p)]] || 0) : 0;
+      const edge = (p) => p.prob != null && p.implied != null ? gapNum(p) : -Infinity;
+      const cmp = (x, y) => x === y ? 0 : y > x ? 1 : -1;
+      list.sort((x, y) => cmp(Number(x.p.stars) || 0, Number(y.p.stars) || 0) || cmp(tier(x.p), tier(y.p)) || cmp(edge(x.p), edge(y.p)) || cmp(Number(x.p.prob) || 0, Number(y.p.prob) || 0));
+    } else {
+      const sorter = { ev: (x) => x.p.ev ?? -9, confidence: (x) => x.p.confidence }[ui.pickSort];
+      list.sort((x, y) => sorter(y) - sorter(x));
+    }
     const tr = D.getTrackRecord();
     const shown = list.slice(0, ui.pickLimit);
     let h = `<div class="pagehead"><div><h1>Best bets · ${L}</h1><p class="sub">${list.length} pick${list.length === 1 ? "" : "s"}, strongest first</p></div></div>
@@ -2374,15 +2383,17 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       cls = f != null && f > 0.05 && v / f >= line ? "ok" : "wait";
     }
     const lab = (under ? "Under " : "Over ") + x.line + " " + tpAb(m[1], TPW[m[1]] || m[1]);
-    return '<span class="ppb ' + cls + (wide ? " wide" : "") + '"><span class="ppb-l">' + lab + ' <span class="ppb-c">· ' + tpFmt(v) + "/" + x.line + '</span></span>'
+    const shortLab = (under ? "U" : "O") + " " + x.line + " " + tpAb(m[1], TPW[m[1]] || m[1]);
+    const full = (under ? "Under " : "Over ") + x.line + " " + (TPW[m[1]] || m[1]) + " · " + tpFmt(v) + "/" + x.line + (note ? " · " + note : "") + (tag ? " · " + tag : "");
+    return '<span class="ppb ' + cls + (wide ? " wide" : "") + '" title="' + esc(full) + '"><span class="ppb-l"><span class="ppb-full">' + lab + '</span><span class="ppb-short">' + shortLab + '</span><span class="ppb-c">' + tpFmt(v) + "/" + x.line + '</span></span>'
+      + '<span class="ppb-stars">' + (x.stars != null ? esc(String(x.stars)) + "★" : "") + '</span>'
       + '<span class="ppb-t"><i style="width:' + pct.toFixed(1) + '%"></i></span>'
       + '<span class="ppb-n">' + note + '</span>'
       + (tag ? '<span class="ppb-tag">' + tag + "</span>" : '<span class="ppb-tag none"></span>') + "</span>";
   }
   function tpPropLines(L, g, p, data) {
-    const mine = tpPropsFor(L, g).filter((x) => String(x.pid) === String(p.id) || ppNorm(x.player) === ppNorm(p.name)).sort((a, b) => (b.stars || 0) - (a.stars || 0));
-    const bars = mine.map((x) => tpPropBar(L, g, x, data, false)).filter(Boolean);
-    return bars.length ? '<span class="ppb-list">' + bars.join("") + "</span>" : "";
+    const n = tpPropsFor(L, g).filter((x) => String(x.pid) === String(p.id) || ppNorm(x.player) === ppNorm(p.name)).filter((x) => tpPropBar(L, g, x, data, true)).length;
+    return n ? '<span class="tp-ptag">' + n + (n === 1 ? " prop" : " props") + "</span>" : "";
   }
   function tpPropsStrip(L, g, data) {
     const list = tpPropsFor(L, g).map((x) => ({ x, h: tpPropBar(L, g, x, data, true) })).filter((r) => r.h);
@@ -2391,8 +2402,15 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     list.sort((p, q) => order(p.x) - order(q.x) || String(p.x.player).localeCompare(String(q.x.player)) || (q.x.stars || 0) - (p.x.stars || 0));
     const graded = list.filter((r) => r.x.result === "W" || r.x.result === "L");
     const meta = g.state === "post" && graded.length === list.length ? graded.filter((r) => r.x.result === "W").length + "-" + graded.filter((r) => r.x.result === "L").length + " · " : "";
+    const groups = new Map();
+    for (const r of list) {
+      const pl = tpFindPlayer(data, r.x);
+      const k = pl ? String(pl.id) : String(r.x.pid || ppNorm(r.x.player));
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(r);
+    }
     return '<div class="ppb-strip"><div class="ppb-sh"><h4>Our props</h4><span>' + meta + list.length + ' recommended</span></div><div class="ppb-rows">'
-      + list.map(({ x, h }) => '<div class="ppb-row"><span class="ppb-who"><b>' + esc(x.player) + "</b><small>" + esc(x.team || "") + (x.stars != null ? " · " + x.stars + "★" : "") + "</small></span>" + h + "</div>").join("")
+      + [...groups.values()].map((rs) => { const x = rs[0].x; return '<div class="ppb-row"><div class="ppb-who"><b>' + esc(x.player) + "</b><small>" + esc(x.team || "") + "</small></div>" + rs.map((r) => r.h).join("") + "</div>"; }).join("")
       + "</div></div>";
   }
   function tpHtml(L, g, a, data) {
@@ -2407,7 +2425,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         window.__tpPlayers[L + "|" + p.id] = { name: p.name, pos: p.pos, abbr: t.abbr };
         const face = '<span class="ppf-ph tp-face"><span class="ppf-in">' + esc(ppInitials(p.name)) + '</span>' + (HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + "/players/full/" + esc(p.id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>";
         const props = tpPropLines(L, g, p, data);
-        return '<a class="tp-p' + (p === best ? " best" : "") + '" href="' + playerHref(L, p.name, p.id) + '">' + face + '<span class="tp-txt"><b class="tp-n">' + esc(p.name) + "</b>" + (p.pos ? '<small class="tp-pos">' + esc(p.pos) + "</small>" : "") + '<span class="tp-s">' + p.line.map((x) => '<span class="tp-u">' + x + "</span>").join('<i class="tp-dot">·</i>') + "</span>" + props + "</span></a>";
+        return '<a class="tp-p' + (p === best ? " best" : "") + '" href="' + playerHref(L, p.name, p.id) + '">' + face + '<span class="tp-txt"><b class="tp-n">' + esc(p.name) + "</b>" + '<span class="tp-meta">' + (p.pos ? '<small class="tp-pos">' + esc(p.pos) + "</small>" : "") + props + "</span></span>"  + '<span class="tp-s">' + p.line.map((x) => '<span class="tp-u">' + x + "</span>").join('<i class="tp-dot">·</i>') + "</span>" + "</a>";
       }).join("") + "</div>";
     };
     return '<section class="panel tp-card"><h3 class="tp-h">' + (live ? '<i class="livedot"></i>' : "") + "Top performers" + (g.state === "post" ? ' <small class="tp-final">· Final</small>' : "") + '</h3><div class="tp-cols' + (sides.length === 1 ? " one" : "") + '">' + (sides.length === 1 ? col(sides[0]) : col("away") + col("home")) + "</div>" + tpPropsStrip(L, g, data) + "</section>";
