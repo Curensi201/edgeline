@@ -114,7 +114,7 @@ function round2(n) {
 // from live ESPN team schedules, using the same Eastern game-day convention (UTC-5) as the
 // Lock backtest in /workspace/edgeline-locks. If rest can't be determined, isLock = false.
 // ---------------------------------------------------------------------------
-const LOCK_RULE = "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.";
+const LOCK_RULE = "v25.3.0: Totals capped at 3★ while the totals model is reworked; totals are never recommended or Locks. R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.";
 const PUBLIC_BETS_RULE = "Public betting (js/public-bets.js) is info only since v24.2: its direction (plus / minus / neutral) is still recorded for tracking, but it never changes stars and never helps or blocks a Lock.";
 const PUBLIC_SPLITS_FILE = path.join(DATA_DIR, "public-splits.json");
 
@@ -232,6 +232,35 @@ function enforceValueCap(store, app) {
     changed.push(r.id + " (" + before.stars + "* -> 3*, recommended " + before.recommended + " -> " + r.recommended + ", Lock " + before.isLock + " -> " + !!r.isLock + ")");
   }
   if (changed.length) console.log("  [stars] Value cap applied to " + changed.length + " ungraded pick(s): " + changed.join("; "));
+  return changed;
+}
+
+// v25.3.0: totals for games that have not started are capped at 3 stars. Started and graded picks,
+// pulled picks, and the official record stay exactly as saved.
+const TOTALS_CAP_NOTE = "Totals capped at 3★ while the totals model is reworked";
+function enforceTotalsCap(store, app) {
+  const changed = [];
+  const now = Date.now();
+  for (const r of Object.values(store.picks || {})) {
+    if (r.market !== "total" || r.result || r.pulled) continue;
+    if (!(new Date(r.date).getTime() > now)) continue;
+    if (!((r.stars != null && r.stars > 3) || r.recommended || r.isLock)) continue;
+    r.starsBeforeTotalsCap = r.stars;
+    if (r.stars != null && r.stars > 3) r.stars = 3;
+    if (r.recommended) r.recommendedBeforeTotalsCap = true;
+    r.recommended = false;
+    if (r.isLock) {
+      r.isLock = false;
+      r.lockReason = "Not a Lock: " + TOTALS_CAP_NOTE;
+      r.lockRemovedAt = new Date().toISOString();
+    }
+    r.totalsCapNote = TOTALS_CAP_NOTE;
+    r.totalsCapAppliedAt = new Date().toISOString();
+    r.rating = app.RATING(r);
+    if (r.lockInputs) r.lockInputs.recommended = false;
+    changed.push(r.id);
+  }
+  if (changed.length) console.log("  [stars] Totals cap applied to " + changed.length + " upcoming pick(s): " + changed.join("; "));
   return changed;
 }
 
@@ -476,7 +505,7 @@ function buildExports(store, app) {
     notes: {
       lockRule: LOCK_RULE,
       publicBetsRule: PUBLIC_BETS_RULE,
-      recommendedRule: "4+ stars with positive expected value from v22 on (matches the web app Proof page). Picks saved before v22 used 3+ stars and keep their original Recommended flag.",
+      recommendedRule: "From v25.3.0 (Dec 28, 2026): Totals capped at 3★ while the totals model is reworked; only spreads and moneylines can be recommended. 4+ stars with positive expected value from v22 on (matches the web app Proof page). Picks saved before v22 used 3+ stars and keep their original Recommended flag.",
       allPicksRule: "Every pre-game spread, moneyline, and total pick produced by EdgeLine's model at snapshot time, never overwritten.",
     },
     recommended: buildBreakdowns(recommended, app),
@@ -962,6 +991,7 @@ async function runSnapshot(app, opts) {
     console.log(`  [public bets] fetch failed (${e.message}); using the last saved splits file if it is fresh enough`);
   }
   const store = loadStore();
+  const totalsCapFixed = enforceTotalsCap(store, app);
   const valueCapFixed = enforceValueCap(store, app);
   const lockRuleFixed = enforceLockRule(store);
 
@@ -1059,7 +1089,8 @@ async function runSnapshot(app, opts) {
           const rating = app.RATING(p);
           const verdict = app.VERDICT(p);
           // v22: Recommended = 4+ stars with positive value (was 3+). Only new picks; saved picks keep their flag.
-          const recommended = p.stars >= 4 && !p.noEdge;
+          if (p.market === "total") app.M.capTotal(p);
+          const recommended = p.market !== "total" && p.stars >= 4 && !p.noEdge;
           
           const isBestPick = !!(best && best.market === p.market && best.side === p.side);
           const reasons = (p.pros || []).slice(0, 6).map((f) => ({ k: f.key, l: f.label }));
@@ -1091,6 +1122,7 @@ async function runSnapshot(app, opts) {
             rating,
             verdict,
             recommended,
+            ...(p.market === "total" ? { totalsCapNote: TOTALS_CAP_NOTE, ...(p.starsBeforeTotalsCap != null ? { starsBeforeTotalsCap: p.starsBeforeTotalsCap } : {}) } : {}),
             isBestPick,
             noEdge: !!p.noEdge,
             conf: p.confidence,
@@ -1203,6 +1235,7 @@ async function runGrade(app) {
   const now = new Date();
   console.log(`[grade] Starting at ${now.toISOString()}`);
   const store = loadStore();
+  const totalsCapFixed = enforceTotalsCap(store, app);
   const valueCapFixed = enforceValueCap(store, app);
   const lockRuleFixed = enforceLockRule(store);
   const picks = Object.values(store.picks);
@@ -1355,9 +1388,10 @@ function printSection(title, blk) {
 
 function runSummary(app) {
   const store = loadStore();
+  const totalsCapFixed = enforceTotalsCap(store, app);
   const valueCapFixed = enforceValueCap(store, app);
   const lockRuleFixed = enforceLockRule(store);
-  if (lockRuleFixed.length || valueCapFixed.length) saveStore(store);
+  if (lockRuleFixed.length || valueCapFixed.length || totalsCapFixed.length) saveStore(store);
   const record = buildExports(store, app);
   try { upsetSummary(); } catch (e) { console.log("  [upset watch] summary failed: " + e.message); }
 

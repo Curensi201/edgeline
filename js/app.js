@@ -101,6 +101,11 @@
     if (pb && picks.length) window.PublicBets.applyToPicks(picks, pb, g);
     if (picks.length && M.capStarsByValue) M.capStarsByValue(picks); // v23.7: 4-5 stars need Good value
     if (picks.length) useOfficialPicks(L, g, picks); // v23.7: the tracker's saved pick is the official one
+    if (g.state === "pre") for (const p of picks) {
+      if (p.market !== "total" || p.pulled) continue;
+      M.capTotal(p);
+      if (p.official) { p.official.recommended = false; p.official.isLock = false; }
+    }
     return (acache[g.id] = { th, ta, tbH, tbA, mk, inp, pr, picks, depth, wx, pb });
   }
   // v23.7: once the tracker has saved a game's picks before tip-off, those saved picks (side, line, price,
@@ -620,6 +625,11 @@
   let _lab0 = "";
   const lab0 = () => _lab0;
   function ratingWhy(p, lab, a) {
+    const why = ratingWhyBase(p, lab, a);
+    if (p && p.totalsCapNote && !p.pulled) return p.totalsCapNote + "." + (why ? " " + why : "");
+    return why;
+  }
+  function ratingWhyBase(p, lab, a) {
     if (p.prob == null || p.implied == null) return "";
     _lab0 = lab;
     const pd = p.playerDepth || {}, qb = p.publicBets || {};
@@ -1434,7 +1444,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   // ============ v7: PRICE NOTE — the line or price where a pick turns into value, from our own model ============
   // Re-runs EdgeLine's model with only the line (or price) changed; nothing else is invented.
   const AMER = (() => { const x = []; for (let v = -1000; v <= -105; v += 5) x.push(v); x.push(100); for (let v = 105; v <= 1000; v += 5) x.push(v); return x; })(); // worst → best payout
-  function rescore(a, p, mk) { const inp = Object.assign({}, a.inp, { market: Object.assign({}, a.inp.market, mk) }); const pr = M.predict(inp); return pr ? (M.scorePicks(inp, pr) || []).find((x) => x.market === p.market) : null; }
+  function rescore(a, p, mk) { const inp = Object.assign({}, a.inp, { market: Object.assign({}, a.inp.market, mk) }); const pr = M.predict(inp); return pr ? (M.scorePicks(inp, pr) || []).map((x) => M.capTotal(x)).find((x) => x.market === p.market) : null; }
   function priceNote(L, g, a, p) {
     if (!a || !a.inp || !a.inp.market || p.prob == null || g.state !== "pre") return null;
     const key = "pn|" + p.market; a.notes = a.notes || {}; if (key in a.notes) return a.notes[key];
@@ -2869,7 +2879,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   const ptClock = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: PTZ });
   const nick = (t) => (t && (t.short || (t.name || "").split(" ").pop())) || "";
   const starsT = (n) => '<span class="conf-k">Confidence</span>' + "★".repeat(Math.max(0, n)) + '<span class="off">' + "★".repeat(Math.max(0, 5 - n)) + "</span>";
-  const isRec = (p) => !!p && p.stars >= 4 && !p.noEdge && p.prob != null && p.implied != null && gapNum(p) > 0;
+  const isRec = (p) => !!p && !p.totalsCapNote && p.stars >= 4 && !p.noEdge && p.prob != null && p.implied != null && gapNum(p) > 0;
   const trackerPick = (L, gid, p) => { const R = window.ProofUI ? window.ProofUI.getRecord() : null; if (!R || !R.picks) return null; return R.picks.find((r) => r.L === L && String(r.gid) === String(gid) && r.market === p.market && r.side === p.side) || null; };
   const isLockPick = (L, g, p) => { const r = trackerPick(L, g.id, p); return !!(r && r.isLock); };
   const gHref = (L, g, tab) => "#/" + L + "/game/" + g.id + "/" + (tab || "matchup");

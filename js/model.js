@@ -226,8 +226,18 @@
       p.stars = 3;
       p.valueCapped = true;
     }
+    // v25.3.0: after the stacking layers, game totals stay at 3 stars or less.
+    for (const p of picks) capTotal(p);
     return picks;
   }
+  function capTotal(p) {
+    if (!p || p.market !== "total") return p;
+    if (p.stars != null && p.stars > 3) { p.starsBeforeTotalsCap = p.stars; p.stars = 3; }
+    p.recommended = false;
+    p.isLock = false;
+    p.totalsCapNote = "Totals capped at 3★ while the totals model is reworked";
+    return p;
+  }
 
-  global.Model = { CFG, WEIGHTS, LABELS, SRC, PROP_WEIGHTS, PROP_LABELS, PROP_SRC, predict, scorePicks, scoreProp, implied, noVig, ev, payout, phi, starsFor, valueCap, capStarsByValue, priceVerdict };
+  global.Model = { CFG, WEIGHTS, LABELS, SRC, PROP_WEIGHTS, PROP_LABELS, PROP_SRC, predict, scorePicks, scoreProp, implied, noVig, ev, payout, phi, starsFor, valueCap, capStarsByValue, priceVerdict, capTotal };
 })(typeof window !== "undefined" ? window : globalThis);
