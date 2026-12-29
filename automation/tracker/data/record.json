@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "sourceMachine": "edgeline",
-  "generatedAt": "2026-12-29T02:05:54.192Z",
+  "generatedAt": "2026-12-29T02:24:54.157Z",
   "firstSavedAt": "2026-12-17T23:04:21.411Z",
-  "lastSnapshotAt": "2026-12-29T02:05:53.990Z",
-  "lastGradeAt": "2026-12-29T02:05:51.303Z",
+  "lastSnapshotAt": "2026-12-29T02:24:53.899Z",
+  "lastGradeAt": "2026-12-29T02:24:51.113Z",
   "source": "EdgeLine Sports headless tracker (ESPN public site API + DraftKings lines)",
   "notes": {
-    "lockRule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
+    "lockRule": "v25.3.0: Totals capped at 3★ while the totals model is reworked; totals are never recommended or Locks. R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
     "publicBetsRule": "Public betting (js/public-bets.js) is info only since v24.2: its direction (plus / minus / neutral) is still recorded for tracking, but it never changes stars and never helps or blocks a Lock.",
-    "recommendedRule": "4+ stars with positive expected value from v22 on (matches the web app Proof page). Picks saved before v22 used 3+ stars and keep their original Recommended flag.",
+    "recommendedRule": "From v25.3.0 (Dec 28, 2026): Totals capped at 3★ while the totals model is reworked; only spreads and moneylines can be recommended. 4+ stars with positive expected value from v22 on (matches the web app Proof page). Picks saved before v22 used 3+ stars and keep their original Recommended flag.",
     "allPicksRule": "Every pre-game spread, moneyline, and total pick produced by EdgeLine's model at snapshot time, never overwritten."
   },
   "recommended": {
     "overall": {
-      "total": 56,
+      "total": 55,
       "graded": 55,
-      "pending": 1,
+      "pending": 0,
       "voided": 0,
       "w": 28,
       "l": 25,
@@ -53,9 +53,9 @@
         }
       },
       "NBA": {
-        "total": 30,
+        "total": 29,
         "graded": 29,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 14,
         "l": 15,
@@ -150,9 +150,9 @@
         }
       },
       "total": {
-        "total": 40,
+        "total": 39,
         "graded": 39,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 18,
         "l": 21,
@@ -190,9 +190,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 20,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 9,
         "l": 10,
@@ -268,9 +268,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 29,
+        "total": 28,
         "graded": 28,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 13,
         "l": 13,
@@ -346,9 +346,9 @@
     },
     "byVerdict": {
       "Good value": {
-        "total": 42,
+        "total": 41,
         "graded": 41,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 22,
         "l": 18,
@@ -462,9 +462,9 @@
         }
       },
       "minus": {
-        "total": 10,
+        "total": 9,
         "graded": 9,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 3,
         "l": 6,
@@ -540,9 +540,9 @@
         }
       },
       "noData": {
-        "total": 11,
+        "total": 10,
         "graded": 10,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 5,
         "l": 5,
@@ -739,9 +739,9 @@
         }
       },
       "4★": {
-        "total": 21,
+        "total": 20,
         "graded": 20,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 9,
         "l": 10,
@@ -758,9 +758,9 @@
         }
       },
       "3★": {
-        "total": 57,
+        "total": 58,
         "graded": 51,
-        "pending": 6,
+        "pending": 7,
         "voided": 0,
         "w": 31,
         "l": 20,
@@ -817,9 +817,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 29,
+        "total": 28,
         "graded": 28,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 13,
         "l": 13,
@@ -836,9 +836,9 @@
         }
       },
       "Solid": {
-        "total": 57,
+        "total": 58,
         "graded": 51,
-        "pending": 6,
+        "pending": 7,
         "voided": 0,
         "w": 31,
         "l": 20,
@@ -1111,7 +1111,7 @@
     }
   },
   "locks": {
-    "rule": "R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
+    "rule": "v25.3.0: Totals capped at 3★ while the totals model is reworked; totals are never recommended or Locks. R5+PD + v24.2: 5 stars, or 4 stars with a player-depth plus + recommended (4+ stars, positive value) + spread or moneyline (never totals) + modelEdge > 0 + picked team has at least 1 more day of rest than opponent + player depth not negative. Public betting is info only: it does not move stars and is not a Lock requirement or blocker. 3 stars or lower can never be a Lock.",
     "flagged": 607,
     "notFlagged": 0,
     "overall": {
@@ -1485,9 +1485,9 @@
         }
       },
       "4★": {
-        "total": 20,
+        "total": 19,
         "graded": 19,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 9,
         "l": 9,
@@ -1504,9 +1504,9 @@
         }
       },
       "3★": {
-        "total": 49,
+        "total": 50,
         "graded": 43,
-        "pending": 6,
+        "pending": 7,
         "voided": 0,
         "w": 27,
         "l": 16,
@@ -1563,9 +1563,9 @@
     },
     "byRating": {
       "Strong": {
-        "total": 27,
+        "total": 26,
         "graded": 26,
-        "pending": 1,
+        "pending": 0,
         "voided": 0,
         "w": 13,
         "l": 11,
@@ -1582,9 +1582,9 @@
         }
       },
       "Solid": {
-        "total": 49,
+        "total": 50,
         "graded": 43,
-        "pending": 6,
+        "pending": 7,
         "voided": 0,
         "w": 27,
         "l": 16,
@@ -6313,7 +6313,7 @@
       "provider": "Draft Kings",
       "label": "Over 206.5",
       "baseStars": 5,
-      "stars": 4,
+      "stars": 3,
       "starsBeforeValueCap": null,
       "playerDepth": {
         "direction": "minus",
@@ -6353,9 +6353,9 @@
       },
       "leanStars": 5,
       "valueCap": 5,
-      "rating": "Strong",
+      "rating": "Solid",
       "verdict": "Good value",
-      "recommended": true,
+      "recommended": false,
       "isBestPick": true,
       "noEdge": false,
       "conf": 76,
@@ -6405,7 +6405,7 @@
       "lockReason": "4-star pick without a player-depth plus; player depth works against this pick (Key offensive absences or strong starters lean toward fewer points/goals (favors Under, works against Over).); totals are never Locks",
       "lockInputs": {
         "rule": "R5",
-        "recommended": true,
+        "recommended": false,
         "market": "total",
         "side": "over",
         "modelEdge": 0.861,
@@ -6420,7 +6420,11 @@
         "restSrc": "ESPN team schedule, calendar days between games (Eastern game day)"
       },
       "awayTeamId": "NBA:19",
-      "homeTeamId": "NBA:30"
+      "homeTeamId": "NBA:30",
+      "starsBeforeTotalsCap": 4,
+      "recommendedBeforeTotalsCap": true,
+      "totalsCapNote": "Totals capped at 3★ while the totals model is reworked",
+      "totalsCapAppliedAt": "2026-12-29T02:24:48.661Z"
     },
     {
       "id": "NBA|401910213|moneyline",
@@ -80241,46 +80245,6 @@
     }
   ],
   "proofPicksMap": {
-    "NBA|401910212|total": {
-      "id": "NBA|401910212|total",
-      "L": "NBA",
-      "gid": "401910212",
-      "date": "2026-12-30T00:00Z",
-      "away": "ORL",
-      "home": "CHA",
-      "market": "total",
-      "side": "over",
-      "line": 206.5,
-      "odds": -105,
-      "conf": 76,
-      "stars": 4,
-      "label": "Over 206.5",
-      "prob": 0.6381,
-      "implied": 0.5122,
-      "reasons": [
-        {
-          "k": "modelEdge",
-          "l": "Our projected score"
-        },
-        {
-          "k": "scoringEnv",
-          "l": "Scoring environment"
-        },
-        {
-          "k": "lineMovement",
-          "l": "Line movement"
-        }
-      ],
-      "first": {
-        "line": 206.5,
-        "odds": -105,
-        "at": "2026-12-29T02:04:37.676Z"
-      },
-      "savedAt": "2026-12-29T02:04:37.676Z",
-      "updatedAt": "2026-12-29T02:04:37.676Z",
-      "awayTeamId": "NBA:19",
-      "homeTeamId": "NBA:30"
-    },
     "NBA|401910200|total": {
       "id": "NBA|401910200|total",
       "L": "NBA",
