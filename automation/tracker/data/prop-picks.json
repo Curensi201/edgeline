@@ -3935,13 +3935,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-29T17:04:27.432Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.83,
    "label": "Over 2.5 Shots on Goal",
    "awayTeamId": "NHL:27",
    "homeTeamId": "NHL:20",
    "teamId": "NHL:27",
-   "oppTeamId": "NHL:20"
+   "oppTeamId": "NHL:20",
+   "actual": 3,
+   "gradedAt": "2026-12-30T03:05:17.906Z"
   },
   "NBA|401910213|5254165|ast": {
    "id": "NBA|401910213|5254165|ast",
@@ -4454,7 +4456,7 @@
    "oppTeamId": "NBA:29"
   }
  },
- "lastSnapshotAt": "2026-12-30T02:50:32.502Z",
- "lastGradeAt": "2026-12-30T02:50:33.306Z",
+ "lastSnapshotAt": "2026-12-30T03:05:21.368Z",
+ "lastGradeAt": "2026-12-30T03:05:18.025Z",
  "sourceMachine": "edgeline"
 }
