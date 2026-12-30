@@ -2819,7 +2819,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (!sides.length) continue;
       const sv = saved.find((r) => r.market === m.key) || null;
       const pl = pulled.find((r) => r.market === m.key) || null;
-      const hi = sv && (sv === main || sv.stars >= 3);
+      const hi = !!sv && Number(sv.stars) >= 3; // v25.3.5: 1–2★ picks are never highlighted
       let inner = "";
       for (const s of sides) {
         const chosen = !!sv && sv.side === s.side;
@@ -2835,11 +2835,14 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
           const cp = curPrice(sv), cl = curLine(sv);
           const priceDiff = sv.odds != null && cp != null && sv.odds !== cp;
           const lineDiff = m.key !== "moneyline" && sv.line != null && cl != null && Number(sv.line) !== Number(cl);
-          const tag = sv.verdict ? ODDSW[sv.verdict] : null;
+          const low = Number(sv.stars) <= 2;
+          let tag = sv.verdict ? ODDSW[sv.verdict] : null;
+          if (low && tag === "Good price") tag = null;
           if (priceDiff || lineDiff) bottom += '<span class="om-note">Saved at ' + (lineDiff ? (m.key === "total" ? (sv.side === "over" ? "Over " : "Under ") + sv.line : odds(sv.line)) + (priceDiff ? " (" + odds(sv.odds) + ")" : "") : odds(sv.odds)) + (tag ? " · " + tag : "") + "</span>";
           else if (tag && cp != null) bottom += '<span class="om-tag ' + (tag === "Good price" ? "good" : "") + '">' + tag + "</span>";
         }
-        const pick = sel ? '<span class="om-pick"><span class="om-fullpick">' + (sv === main ? "Our pick" : "Saved pick") + " · </span>" + sv.stars + "★" + (sv.stars <= 2 ? '<span class="om-fullpick"> · Pass</span>' : "") + "</span>" : "";
+        const pick = sel ? '<span class="om-pick"><span class="om-fullpick">' + (sv === main ? "Our pick" : "Saved pick") + " · </span>" + sv.stars + "★</span>"
+          : chosen && Number(sv.stars) >= 1 && Number(sv.stars) <= 2 ? '<span class="om-pass">' + sv.stars + "★ · Pass</span>" : "";
         const ip = imp(s.odd);
         inner += '<div class="om-side' + (sel ? " sel" : "") + '">'
           + '<div class="om-team"><span class="om-name">' + (s.t ? logo(s.t) + esc(nick(s.t)) : esc(s.name)) + "</span>" + pick + "</div>"

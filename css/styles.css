@@ -2822,3 +2822,10 @@ a.plink:hover{color:var(--accent)}
  .today .buzz.m-all .bz.m-extra{display:flex}
  .today .buzz .m-more{display:block;width:100%;border:0;background:none;padding:7px 0;text-align:center;color:#c9f562;font:inherit;font-size:12px;font-weight:700;line-height:16px;cursor:pointer}
 }
+
+/* v25.3.5: low-rated Odds tab picks stay neutral at every width */
+.om-pass{margin-left:auto;flex:none;background:#2a2e35;color:#9aa3ad;font-size:11px;font-weight:600;border-radius:5px;padding:3px 7px;white-space:nowrap;line-height:1.2}
+@media(max-width:700px){
+ .om-side .om-team{flex-wrap:wrap}
+ .om-pass{font-size:10.5px;padding:2px 4px}
+}
