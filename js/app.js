@@ -2491,7 +2491,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     }
     if (pr) {
       const mkt = pr.market ? pr.market.a : null;
-      rows.push('<div class="mx-wc"><div class="mx-k">Our chance to win</div>' + probBar("Our chance", pr.homeWinProb, a, "model") + oddsLine(a, pr) + "</div>");
+      rows.push('<div class="mx-wc"><div class="mx-k">Our chance to win</div>' + probBar("Our chance", modelChance(a.pr, "moneyline", "home"), a, "model") + oddsLine(a, pr) + "</div>");
     }
     const st = [];
     if (pr) st.push(["Our projected score", '<span class="mx-pl">' + esc(a.ta.abbr) + " " + f1(pr.projAway) + '</span><span class="mx-pl">' + esc(a.th.abbr) + " " + f1(pr.projHome) + "</span>", seeLine(a, pr)]); // v23.3: one team per line so the score never gets cut off
@@ -2753,6 +2753,113 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return h + "</aside>";
   }
 
+
+  // v25.3.4: upgraded Odds tab (approved mockup). Chances come from the same model output as the Overview.
+  const bookName = (p) => { const s = String(p || "").trim(); if (!s || /^unknown$/i.test(s)) return ""; return /^draft ?kings( - live odds)?$/i.test(s) ? "DraftKings" : s; };
+  const BOOK_PAGES = {
+    DraftKings: { NFL: "https://sportsbook.draftkings.com/leagues/football/nfl", NBA: "https://sportsbook.draftkings.com/leagues/basketball/nba", MLB: "https://sportsbook.draftkings.com/leagues/baseball/mlb", NHL: "https://sportsbook.draftkings.com/leagues/hockey/nhl" },
+    "ESPN BET": { NFL: "https://sportsbook.thescore.bet/", NBA: "https://sportsbook.thescore.bet/sport/basketball/organization/united-states/competition/nba", MLB: "https://sportsbook.thescore.bet/", NHL: "https://sportsbook.thescore.bet/" },
+    "theScore Bet": { NFL: "https://sportsbook.thescore.bet/", NBA: "https://sportsbook.thescore.bet/sport/basketball/organization/united-states/competition/nba", MLB: "https://sportsbook.thescore.bet/", NHL: "https://sportsbook.thescore.bet/" },
+    Caesars: { NFL: "https://sportsbook.caesars.com/us/nv/bet/football", NBA: "https://sportsbook.caesars.com/us/nv/bet/basketball", MLB: "https://sportsbook.caesars.com/us/nv/bet/baseball", NHL: "https://sportsbook.caesars.com/us/nv/bet/hockey" },
+  };
+  const dkLinks = {};
+  function dkGameLink(pc) {
+    const p = (pc || []).find((x) => /draftkings/i.test((x.provider && x.provider.name) || "")) || null; if (!p) return "";
+    const l = (p.links || []).find((x) => (x.rel || []).includes("game")) || (p.links || [])[0]; if (!l || !l.href) return "";
+    try { const u = new URL(l.href); const pre = u.searchParams.get("preurl"); if (pre && /^https:\/\/sportsbook\.draftkings\.com\/event\//.test(pre)) return pre; if (u.hostname === "sportsbook.draftkings.com" && /^\/event\//.test(u.pathname)) return l.href; } catch (e) {}
+    return "";
+  }
+  function oddsLinkMount() {
+    const el = document.querySelector("#app a.om-bet[data-dk]"); if (!el) return;
+    const L = el.dataset.l, id = el.dataset.dk, key = L + "|" + id;
+    const apply = (u) => { const a = document.querySelector("#app a.om-bet[data-dk='" + id + "']"); if (a && u) a.href = u; };
+    if (dkLinks[key] != null) { apply(dkLinks[key]); return; }
+    if (!TP_PATH[L]) return;
+    const hosts = ["https://site.api.espn.com/apis/site/v2/sports/", "https://site.web.api.espn.com/apis/site/v2/sports/"];
+    (async () => {
+      for (let i = 0; i < 2; i++) {
+        try { const r = await fetch(hosts[i] + TP_PATH[L] + "/summary?event=" + encodeURIComponent(id), { cache: "no-store" }); if (!r.ok) continue; const j = await r.json(); dkLinks[key] = dkGameLink(j && j.pickcenter); apply(dkLinks[key]); return; } catch (e) {}
+      }
+    })();
+  }
+  // Shared with the Overview "Our chance to win" bar: one model output for both tabs.
+  function modelChance(pr, market, side) {
+    if (!pr) return null;
+    if (market === "moneyline") return pr.homeWinProb == null ? null : side === "home" ? pr.homeWinProb : 1 - pr.homeWinProb;
+    if (market === "spread") return pr.homeCoverProb == null ? null : side === "home" ? pr.homeCoverProb : 1 - pr.homeCoverProb;
+    if (market === "total") return pr.overProb == null ? null : side === "over" ? pr.overProb : 1 - pr.overProb;
+    return null;
+  }
+  function oddsTab(L, g, a, o) {
+    const R = window.EDGELINE_LIVE_RECORD || {};
+    const saved = (Array.isArray(R.picks) ? R.picks : []).filter((r) => r.L === L && String(r.gid) === String(g.id) && r.result !== "V" && !r.pulled);
+    const pulled = pulledFor(L, g.id);
+    const book = bookName(o.provider);
+    const op = o.open || {};
+    const imp = (n) => n == null ? null : n < 0 ? -n / (-n + 100) : 100 / (n + 100);
+    const rank = (x, y) => (y.stars - x.stars) || ((y.score || 0) - (x.score || 0));
+    const main = saved.length ? saved.slice().sort((x, y) => (Number(!!y.recommended) - Number(!!x.recommended)) || rank(x, y))[0] : null;
+    const curPrice = (r) => { const sd = r.side; if (r.market === "spread") return sd === "away" ? (o.spreadOddsAway ?? o.spreadOdds) : (o.spreadOddsHome ?? o.spreadOdds); if (r.market === "moneyline") return sd === "away" ? o.mlAway : o.mlHome; return sd === "over" ? (o.overOdds ?? o.totalOdds) : (o.underOdds ?? o.totalOdds); };
+    const curLine = (r) => { if (r.market === "spread") return o.spreadHome == null ? null : r.side === "away" ? -o.spreadHome : o.spreadHome; if (r.market === "total") return o.total; return null; };
+    const markets = [
+      { key: "spread", title: spreadName(L), sub: "Chance to cover", sides: [
+        { side: "away", t: a.ta, line: o.spreadHome == null ? null : -o.spreadHome, odd: o.spreadOddsAway ?? o.spreadOdds, open: op.spreadHome == null ? null : -op.spreadHome },
+        { side: "home", t: a.th, line: o.spreadHome, odd: o.spreadOddsHome ?? o.spreadOdds, open: op.spreadHome }] },
+      { key: "moneyline", title: "Moneyline", sub: "Chance to win", sides: [
+        { side: "away", t: a.ta, line: o.mlAway, odd: o.mlAway, open: op.mlAway },
+        { side: "home", t: a.th, line: o.mlHome, odd: o.mlHome, open: op.mlHome }] },
+      { key: "total", title: "Total", sub: "Chance to hit", sides: [
+        { side: "over", name: "Over", line: o.total, odd: o.overOdds ?? o.totalOdds, open: op.total },
+        { side: "under", name: "Under", line: o.total, odd: o.underOdds ?? o.totalOdds, open: op.total }] },
+    ];
+    const fmt = (m, n) => m === "total" ? String(n) : m === "spread" && n === 0 ? "PK" : odds(n);
+    let cards = "";
+    for (const m of markets) {
+      const sides = m.sides.filter((s) => s.line != null);
+      if (!sides.length) continue;
+      const sv = saved.find((r) => r.market === m.key) || null;
+      const pl = pulled.find((r) => r.market === m.key) || null;
+      const hi = sv && (sv === main || sv.stars >= 3);
+      let inner = "";
+      for (const s of sides) {
+        const chosen = !!sv && sv.side === s.side;
+        const sel = !!(hi && chosen);
+        const prob = modelChance(a.pr, m.key, s.side);
+        let move = "";
+        if (s.open != null) {
+          if (Number(s.line) === Number(s.open)) move = '<span class="om-move om-none">No move</span>';
+          else { const up = m.key === "moneyline" ? imp(s.line) < imp(s.open) : Number(s.line) > Number(s.open); move = '<span class="om-move ' + (up ? "om-up" : "om-down") + '">' + (up ? "↑" : "↓") + " from " + fmt(m.key, s.open) + "</span>"; }
+        }
+        let bottom = "";
+        if (chosen) {
+          const cp = curPrice(sv), cl = curLine(sv);
+          const priceDiff = sv.odds != null && cp != null && sv.odds !== cp;
+          const lineDiff = m.key !== "moneyline" && sv.line != null && cl != null && Number(sv.line) !== Number(cl);
+          const tag = sv.verdict ? ODDSW[sv.verdict] : null;
+          if (priceDiff || lineDiff) bottom += '<span class="om-note">Saved at ' + (lineDiff ? (m.key === "total" ? (sv.side === "over" ? "Over " : "Under ") + sv.line : odds(sv.line)) + (priceDiff ? " (" + odds(sv.odds) + ")" : "") : odds(sv.odds)) + (tag ? " · " + tag : "") + "</span>";
+          else if (tag && cp != null) bottom += '<span class="om-tag ' + (tag === "Good price" ? "good" : "") + '">' + tag + "</span>";
+        }
+        const pick = sel ? '<span class="om-pick"><span class="om-fullpick">' + (sv === main ? "Our pick" : "Saved pick") + " · </span>" + sv.stars + "★" + (sv.stars <= 2 ? '<span class="om-fullpick"> · Pass</span>' : "") + "</span>" : "";
+        const ip = imp(s.odd);
+        inner += '<div class="om-side' + (sel ? " sel" : "") + '">'
+          + '<div class="om-team"><span class="om-name">' + (s.t ? logo(s.t) + esc(nick(s.t)) : esc(s.name)) + "</span>" + pick + "</div>"
+          + '<div class="om-price"><span class="om-value"><b>' + fmt(m.key, s.line) + "</b>" + (m.key !== "moneyline" && s.odd != null ? '<span class="om-odds">(' + odds(s.odd) + ")</span>" : "") + "</span>" + move + "</div>"
+          + (prob != null ? '<div class="om-ch om-ours"><span>Our chance</span><b>' + pct(prob) + "</b></div>" : "")
+          + (ip != null ? '<div class="om-ch' + (prob == null ? " om-firstch" : "") + '"><span>Book’s chance</span><b>' + pct(ip) + "</b></div>" : "")
+          + '<div class="om-bottom">' + bottom + "</div></div>";
+      }
+      const note = pl ? '<div class="om-cardnote">Saved pick ' + esc(pl.label || "") + " was pulled" + (pl.pulledReason ? ": " + esc(String(pl.pulledReason).replace(/^Pulled\s*·\s*/, "").replace(/\.$/, "")) : "") + ".</div>" : "";
+      cards += '<section class="om-card"><div class="om-h"><h3>' + esc(m.title) + "</h3><small>" + m.sub + "</small>" + (book ? '<span class="om-book">' + esc(book) + "</span>" : "") + "</div>"
+        + '<div class="om-sides' + (hi ? " hastag" : "") + '">' + inner + "</div>" + note + "</section>";
+    }
+    if (!cards) return "<div class='empty'>No odds posted yet for this game.</div>";
+    const sportUrl = book && BOOK_PAGES[book] ? BOOK_PAGES[book][L] : "";
+    const gameUrl = book === "DraftKings" ? (o.link || dkLinks[L + "|" + g.id] || "") : "";
+    const href = gameUrl || sportUrl;
+    const btn = book && href ? '<a class="om-bet" target="_blank" rel="noopener nofollow" href="' + esc(href) + '"' + (book === "DraftKings" && !gameUrl ? ' data-dk="' + esc(String(g.id)) + '" data-l="' + L + '"' : "") + ">Bet at " + esc(book) + " ›</a>" : "";
+    return '<div class="om"><div class="om-top"><h2>Lines and prices</h2>' + btn + '</div><div class="om-grid">' + cards + '</div><div class="om-foot"><span>Book’s chance comes from the current price.</span><span>21+ · Gambling problem? Call 1-800-GAMBLER</span></div></div>';
+  }
+
   function viewGame() {
     const L = route.L; let g = D.getGame(L, route.id); if (!g) g = savedGameFromRecord(L, route.id); // v23.4: Proof picks for games no longer in the schedule still open a Matchup page
     if (!g) return "<div class='empty'>Game not found in snapshot.</div>";
@@ -2817,32 +2924,12 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (!pr) h += "<div class='empty'>Not enough data to project.</div>";
       else {
         const mkt = pr.market ? pr.market.a : null;
-        h += '<section class="panel pred-strip"><div class="ps-cell"><div class="mx-k">Our projected score ' + B("model") + '</div><div class="mx-v"><span class="mx-pl">' + esc(a.ta.abbr) + " " + f1(pr.projAway) + '</span> <span class="mx-pl">' + esc(a.th.abbr) + " " + f1(pr.projHome) + '</span></div><div class="muted">' + seeLine(a, pr) + '</div></div><div class="ps-cell ps-wide"><div class="mx-k">Our chance to win</div>' + probBar("Our chance", pr.homeWinProb, a, "model") + oddsLine(a, pr) + '</div><details class="ps-how"><summary>How we made this</summary><p>We project each team\'s score from its real points scored and allowed per game, home field and recent form, then compare our chances with the betting price. The price is never used to make the pick.</p></details></section>';
+        h += '<section class="panel pred-strip"><div class="ps-cell"><div class="mx-k">Our projected score ' + B("model") + '</div><div class="mx-v"><span class="mx-pl">' + esc(a.ta.abbr) + " " + f1(pr.projAway) + '</span> <span class="mx-pl">' + esc(a.th.abbr) + " " + f1(pr.projHome) + '</span></div><div class="muted">' + seeLine(a, pr) + '</div></div><div class="ps-cell ps-wide"><div class="mx-k">Our chance to win</div>' + probBar("Our chance", modelChance(a.pr, "moneyline", "home"), a, "model") + oddsLine(a, pr) + '</div><details class="ps-how"><summary>How we made this</summary><p>We project each team\'s score from its real points scored and allowed per game, home field and recent form, then compare our chances with the betting price. The price is never used to make the pick.</p></details></section>';
         h += '<div class="cards p3">' + (a.picks.map((p) => pickCard(L, g, p, a, false)).join("") || "<div class='empty'>No posted lines to evaluate.</div>") + "</div>";
       }
     }
     if (tab === "odds") {
-      if (!o) h += "<div class='empty'>No odds posted yet for this game.</div>";
-      else {
-        // v25.0: simplified Lines and prices panel (approved mockup): who is favored once in the header, date on its own line, Opened under each price.
-        const op = o.open || {};
-        const px = (v) => v == null ? "" : ' <span class="lp-px">(' + odds(v) + ')</span>';
-        const opened = (txt) => txt == null || txt === "" ? "" : '<span class="lp-op">Opened ' + txt + '</span>';
-        let favTxt = "";
-        if (o.spreadHome != null && o.spreadHome !== 0) favTxt = nick(o.spreadHome < 0 ? a.th : a.ta) + " favored";
-        else if (o.mlHome != null && o.mlAway != null && o.mlHome !== o.mlAway) favTxt = nick(o.mlHome < o.mlAway ? a.th : a.ta) + " favored";
-        else if (o.spreadHome === 0) favTxt = "Pick'em";
-        const day = new Date(g.date);
-        const dateTxt = day.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }) + " " + day.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" }) + " " + tlabel(g.date) + " PT";
-        const sp = (side) => { if (o.spreadHome == null) return ""; const v = side === "away" ? -o.spreadHome : o.spreadHome; const od = side === "away" ? (o.spreadOddsAway ?? o.spreadOdds) : (o.spreadOddsHome ?? o.spreadOdds); const ov = op.spreadHome == null ? null : (side === "away" ? -op.spreadHome : op.spreadHome); return '<span class="lp-line">' + (v === 0 ? "PK" : ln(v)) + '</span>' + px(od) + opened(ov == null ? null : ov === 0 ? "PK" : ln(ov)); };
-        const ml = (side) => { const v = side === "away" ? o.mlAway : o.mlHome; if (v == null) return ""; const ov = side === "away" ? op.mlAway : op.mlHome; return '<span class="lp-line">' + odds(v) + '</span>' + opened(ov == null ? null : odds(ov)); };
-        const tt = (side) => { if (o.total == null) return ""; const od = side === "over" ? (o.overOdds ?? o.totalOdds) : (o.underOdds ?? o.totalOdds); return '<span class="lp-line">' + o.total + '</span>' + px(od) + opened(op.total == null ? null : String(op.total)); };
-        const row = (k, x, y) => (!x && !y) ? "" : '<tr><td class="lp-mk">' + k + '</td><td>' + x + '</td><td>' + y + '</td></tr>';
-        const spRow = row(spreadName(L), sp("away"), sp("home")), mlRow = row("Moneyline", ml("away"), ml("home")), ttRow = row("Total", tt("over"), tt("under"));
-        h += '<div class="panel lp"><h3>Lines and prices</h3><div class="lp-match"><b>' + esc(nick(a.ta)) + '</b> (away) at <b>' + esc(nick(a.th)) + '</b> (home)' + (favTxt ? ' · ' + esc(favTxt) : "") + '<br>' + esc(dateTxt) + '</div>'
-          + '<table class="lp-t"><thead><tr><th></th><th>' + esc(nick(a.ta)) + '</th><th>' + esc(nick(a.th)) + '</th></tr></thead><tbody>' + spRow + mlRow
-          + (ttRow ? '<tr class="lp-sub"><th></th><th>Over</th><th>Under</th></tr>' + ttRow : "") + '</tbody></table></div>';
-      }
+      h += oddsTab(L, g, a, o);
     }
     if (tab === "movement") {
       if (!o) h += "<div class='empty'>No odds posted yet.</div>";
@@ -3459,12 +3546,38 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   }
   function todayThink(tw) {
     if (!tw.length) return "";
-    return '<div class="sec tt"><h2>Think Twice</h2><span>Big line moves worth a second look</span></div><div class="trap">' + tw.map((t) => '<div class="tr"><div class="ic">?</div><div class="tb"><a class="g" href="' + gHref(t.L, t.g, t.href || "matchup") + '">' + esc(t.a.ta.abbr) + " @ " + esc(t.a.th.abbr) + " · " + t.L + " · " + ptDay(t.g.date) + " · " + ptTime(t.g.date) + '</a><div class="th">' + esc(t.lead) + (t.pulled ? ' <span class="twpull">Pulled</span>' : "") + '</div><p class="twm">' + (t.pulled && t.labels.length ? "Pulled before the game: " + esc(t.labels.join(", ")) + ". Not counted in the record. " : "") + esc(t.model) + "</p>"
+    const game = (t) => esc(t.a.ta.abbr) + " @ " + esc(t.a.th.abbr) + " · " + t.L + " · " + ptDay(t.g.date) + " · " + ptTime(t.g.date);
+    const desk = '<div class="trap tt-desk">' + tw.map((t) => '<div class="tr"><div class="ic">?</div><div class="tb"><a class="g" href="' + gHref(t.L, t.g, t.href || "matchup") + '">' + game(t) + '</a><div class="th">' + esc(t.lead) + (t.pulled ? ' <span class="twpull">Pulled</span>' : "") + '</div><p class="twm">' + (t.pulled && t.labels.length ? "Pulled before the game: " + esc(t.labels.join(", ")) + ". Not counted in the record. " : "") + esc(t.model) + "</p>"
       + (t.why && t.why.length ? '<details class="twmore"><summary>See why</summary><ul>' + t.why.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul></details>" : "") + "</div></div>").join("") + "</div>";
+    // v25.3.4: phones get a compact swipe row (approved mockup). Desktop keeps the stacked cards.
+    const mob = '<div class="m-track" tabindex="0" aria-label="Think Twice">' + tw.map((t) => '<div class="m-card"><div class="m-top"><span class="m-q">?</span><a href="' + gHref(t.L, t.g, t.href || "matchup") + '">' + game(t) + '</a></div>'
+      + '<div class="m-head">' + esc(t.lead) + (t.pulled ? ' <span class="twpull">Pulled</span>' : "") + '</div>'
+      + '<div class="m-bottom">' + (t.model ? '<span class="m-model">' + esc(String(t.model).replace(/^Our model has /, "Our model: ").replace(/\.$/, "")) + "</span>" : "")
+      + (t.why && t.why.length ? '<details><summary>See why</summary></details>' : "") + "</div>"
+      + (t.why && t.why.length ? '<ul class="m-why">' + t.why.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul>" : "") + "</div>").join("") + "</div>"
+      + (tw.length > 1 ? '<div class="m-dots" aria-hidden="true">' + tw.map((_, i) => '<i' + (i ? "" : ' class="on"') + "></i>").join("") + "</div>" : "");
+    return '<div class="sec tt"><h2>Think Twice</h2><span>Big line moves worth a second look</span></div>' + desk + mob;
+  }
+  // v25.3.4: a Buzz injury already shown in Think Twice for the same player and game is left out (all widths).
+  function buzzDedup(bz, tw) {
+    return bz.filter((b) => {
+      if (b.kind === "story" || !b.player) return true;
+      return !tw.some((t) => t.L === b.L && String(t.g.id) === String(b.g.id) && [t.lead].concat(t.why || [], t.labels || []).some((x) => String(x || "").includes(b.player)));
+    });
   }
   function todayBuzz(bz) {
     if (!bz.length) return "";
-    return '<div class="sec"><h2>The Buzz</h2><span>Injury news and storylines</span></div><div class="buzz">' + bz.map((b) => '<a class="bz" href="' + gHref(b.L, b.g, b.href || "matchup") + '"><span class="bzk ' + b.kind + '">' + (b.kind === "story" ? "Storyline" : "Injury") + '</span><p><b>' + esc(b.head) + '</b><span class="bzl">' + esc(b.line) + '</span></p><span class="lk" aria-hidden="true">›</span></a>').join("") + "</div>";
+    const row = (b, i) => '<a class="bz' + (i >= 4 ? " m-extra" : "") + '" href="' + gHref(b.L, b.g, b.href || "matchup") + '"><span class="bzk ' + b.kind + '">' + (b.kind === "story" ? "Storyline" : "Injury") + '</span><p><b>' + esc(b.head) + '</b><span class="bzl">' + esc(b.line) + '</span></p><span class="lk" aria-hidden="true">›</span></a>';
+    return '<div class="sec"><h2>The Buzz</h2><span>Injury news and storylines</span></div><div class="buzz">' + bz.map(row).join("")
+      + (bz.length > 4 ? '<button type="button" class="m-more">See more (' + (bz.length - 4) + ")</button>" : "") + "</div>";
+  }
+  function todayMobileMount() {
+    document.querySelectorAll("#app .m-track").forEach((track) => {
+      const dots = track.nextElementSibling && track.nextElementSibling.classList.contains("m-dots") ? [...track.nextElementSibling.children] : [];
+      track.addEventListener("scroll", () => { const c = track.firstElementChild; if (!c) return; const i = Math.round(track.scrollLeft / (c.getBoundingClientRect().width + 10)); dots.forEach((d, j) => d.classList.toggle("on", i === j)); }, { passive: true });
+      track.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => d.closest(".m-card").classList.toggle("open", d.open)));
+    });
+    document.querySelectorAll("#app .buzz .m-more").forEach((btn) => btn.addEventListener("click", () => { btn.closest(".buzz").classList.add("m-all"); btn.remove(); }));
   }
   const GVKEY = "edgeline.gamesView.v1";
   function gamesView() {
@@ -3859,7 +3972,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         const tk = r.L + "|" + k.t.abbr + "|" + k.name; if (teamSeen.has(tk)) continue;
         teamSeen.add(tk);
         const others = keys.filter((q) => q !== k && q.t.abbr === k.t.abbr).map((q) => q.name + " is " + statusWord(q.status));
-        out.push({ L: r.L, g: r.g, a: r.a, href: "injuries", kind: k.out ? "out" : "q", rank: k.out ? 3 : 2, at: k.date || "", head: injFact(k), line: (others.length ? "Also for " + nick(k.t) + ": " + others.join(", ") + ". " : "") + r.a.ta.abbr + " @ " + r.a.th.abbr + " · " + r.L + " · " + ptDay(r.g.date) + " · " + ptTime(r.g.date) });
+        out.push({ player: k.name, L: r.L, g: r.g, a: r.a, href: "injuries", kind: k.out ? "out" : "q", rank: k.out ? 3 : 2, at: k.date || "", head: injFact(k), line: (others.length ? "Also for " + nick(k.t) + ": " + others.join(", ") + ". " : "") + r.a.ta.abbr + " @ " + r.a.th.abbr + " · " + r.L + " · " + ptDay(r.g.date) + " · " + ptTime(r.g.date) });
         for (const q of keys) if (q.t.abbr === k.t.abbr) teamSeen.add(r.L + "|" + q.t.abbr + "|" + q.name);
       }
     }
@@ -3951,7 +4064,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     // v25.2.2: Think Twice = recommended picks pulled for a key injury or a 2+ point move, plus big line moves (2+) on major-attention games or with recent key injury news.
     const tw = thinkTwicePulled(dayK).concat(thinkTwiceMoves(upcomingRows())).slice(0, 5);
     // v25.2.2: The Buzz = key injury news and notable storylines, no line moves.
-    const bz = newsBuzz(dayK);
+    const bz = buzzDedup(newsBuzz(dayK), tw); // v25.3.4
     const view = gamesView();
     const lgs = [...new Set(rows.map((r) => r.L))];
     // v25.2.5: filter chips. All by default; Live only while games are live; a league chip only if it has games today.
@@ -4035,6 +4148,8 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     if (window.Glossary) { window.Glossary.setTeams(route.L, teamsOf(route.L)); window.Glossary.apply($("#app")); window.Glossary.apply($("#scoreStrip")); window.Glossary.apply(document.querySelector(".foot")); }
     if (window.AutoUpdate && window.AutoUpdate.paint) window.AutoUpdate.paint();
     try { tpMount(); } catch (e) { console.error(e); } // v25.2
+    try { oddsLinkMount(); } catch (e) { console.error(e); } // v25.3.4
+    try { todayMobileMount(); } catch (e) { console.error(e); } // v25.3.4
     try { todayLayout(); } catch (e) { console.error(e); } // v25.2.5
     try { stripFit(); } catch (e) { console.error(e); } // v25.2.8
     try { ppFitRows(); } catch (e) { console.error(e); } // v25.2.6
