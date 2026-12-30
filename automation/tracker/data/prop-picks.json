@@ -4561,7 +4561,10 @@
    "awayTeamId": "NBA:3",
    "homeTeamId": "NBA:8",
    "teamId": "NBA:8",
-   "oppTeamId": "NBA:3"
+   "oppTeamId": "NBA:3",
+   "pulled": true,
+   "pulledAt": "2026-12-30T10:59:48.505Z",
+   "pulledReason": "Line moved from 8.5 to 7.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910220|4278562|pra": {
    "id": "NBA|401910220|4278562|pra",
@@ -4784,9 +4787,193 @@
    "homeTeamId": "NHL:22",
    "teamId": "NHL:124292",
    "oppTeamId": "NHL:22"
+  },
+  "NBA|401910224|3914044|threes": {
+   "id": "NBA|401910224|3914044|threes",
+   "L": "NBA",
+   "gid": "401910224",
+   "date": "2026-12-31T02:00Z",
+   "localDate": "2026-12-30",
+   "away": "NY",
+   "home": "UTAH",
+   "pid": "3914044",
+   "player": "Landry Shamet",
+   "pos": "G",
+   "team": "NY",
+   "opp": "UTAH",
+   "key": "threes",
+   "stat": "3-Pointers Made",
+   "side": "over",
+   "line": 1.5,
+   "odds": -166,
+   "stars": 4,
+   "prob": 0.659,
+   "implied": 0.624,
+   "proj": 2.688,
+   "status": "Day-To-Day",
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    22,
+    28
+   ],
+   "dvp": {
+    "avg": 7.6,
+    "rank": 15,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T10:59:48.506Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 3-Pointers Made",
+   "awayTeamId": "NBA:18",
+   "homeTeamId": "NBA:26",
+   "teamId": "NBA:18",
+   "oppTeamId": "NBA:26"
+  },
+  "NHL|401893031|4294163|pts": {
+   "id": "NHL|401893031|4294163|pts",
+   "L": "NHL",
+   "gid": "401893031",
+   "date": "2026-12-31T00:00Z",
+   "localDate": "2026-12-30",
+   "away": "BUF",
+   "home": "FLA",
+   "pid": "4294163",
+   "player": "Rasmus Dahlin",
+   "pos": "D",
+   "team": "BUF",
+   "opp": "FLA",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 0.5,
+   "odds": -145,
+   "stars": 4,
+   "prob": 0.623,
+   "implied": 0.592,
+   "proj": 1.142,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    24,
+    36
+   ],
+   "dvp": {
+    "avg": 1.9,
+    "rank": 5,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T10:59:48.522Z",
+   "result": null,
+   "units": null,
+   "label": "Over 0.5 Points",
+   "awayTeamId": "NHL:2",
+   "homeTeamId": "NHL:26",
+   "teamId": "NHL:2",
+   "oppTeamId": "NHL:26"
+  },
+  "NHL|401893031|5149186|pts": {
+   "id": "NHL|401893031|5149186|pts",
+   "L": "NHL",
+   "gid": "401893031",
+   "date": "2026-12-31T00:00Z",
+   "localDate": "2026-12-30",
+   "away": "BUF",
+   "home": "FLA",
+   "pid": "5149186",
+   "player": "Zach Benson",
+   "pos": "LW",
+   "team": "BUF",
+   "opp": "FLA",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 0.5,
+   "odds": -145,
+   "stars": 4,
+   "prob": 0.627,
+   "implied": 0.592,
+   "proj": 1.264,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    26,
+    37
+   ],
+   "dvp": {
+    "avg": 5.6,
+    "rank": 8,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T10:59:48.522Z",
+   "result": null,
+   "units": null,
+   "label": "Over 0.5 Points",
+   "awayTeamId": "NHL:2",
+   "homeTeamId": "NHL:26",
+   "teamId": "NHL:2",
+   "oppTeamId": "NHL:26"
+  },
+  "NHL|401893031|4697395|sog": {
+   "id": "NHL|401893031|4697395|sog",
+   "L": "NHL",
+   "gid": "401893031",
+   "date": "2026-12-31T00:00Z",
+   "localDate": "2026-12-30",
+   "away": "BUF",
+   "home": "FLA",
+   "pid": "4697395",
+   "player": "Anton Lundell",
+   "pos": "C",
+   "team": "FLA",
+   "opp": "BUF",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "over",
+   "line": 1.5,
+   "odds": -135,
+   "stars": 4,
+   "prob": 0.608,
+   "implied": 0.574,
+   "proj": 2.681,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    24,
+    38
+   ],
+   "dvp": {
+    "avg": 21,
+    "rank": 25,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T10:59:48.522Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 Shots on Goal",
+   "awayTeamId": "NHL:2",
+   "homeTeamId": "NHL:26",
+   "teamId": "NHL:26",
+   "oppTeamId": "NHL:2"
   }
  },
- "lastSnapshotAt": "2026-12-30T10:31:34.538Z",
- "lastGradeAt": "2026-12-30T10:31:34.783Z",
+ "lastSnapshotAt": "2026-12-30T10:59:48.522Z",
+ "lastGradeAt": "2026-12-30T10:59:45.740Z",
  "sourceMachine": "edgeline"
 }
