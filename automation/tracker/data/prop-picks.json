@@ -4515,7 +4515,10 @@
    "awayTeamId": "NBA:20",
    "homeTeamId": "NBA:21",
    "teamId": "NBA:21",
-   "oppTeamId": "NBA:20"
+   "oppTeamId": "NBA:20",
+   "pulled": true,
+   "pulledAt": "2026-12-30T15:04:54.987Z",
+   "pulledReason": "Line moved from 9.5 to 8.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910220|4278562|reb": {
    "id": "NBA|401910220|4278562|reb",
@@ -4652,7 +4655,10 @@
    "awayTeamId": "NBA:27",
    "homeTeamId": "NBA:28",
    "teamId": "NBA:28",
-   "oppTeamId": "NBA:27"
+   "oppTeamId": "NBA:27",
+   "pulled": true,
+   "pulledAt": "2026-12-30T15:04:54.987Z",
+   "pulledReason": "Line moved from 23.5 to 22.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910223|5203685|pra": {
    "id": "NBA|401910223|5203685|pra",
@@ -5017,9 +5023,55 @@
    "homeTeamId": "NBA:9",
    "teamId": "NBA:10",
    "oppTeamId": "NBA:9"
+  },
+  "NBA|401910222|4593841|reb": {
+   "id": "NBA|401910222|4593841|reb",
+   "L": "NBA",
+   "gid": "401910222",
+   "date": "2026-12-31T01:00Z",
+   "localDate": "2026-12-30",
+   "away": "BOS",
+   "home": "CHI",
+   "pid": "4593841",
+   "player": "Baylor Scheierman",
+   "pos": "G",
+   "team": "BOS",
+   "opp": "CHI",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "over",
+   "line": 3.5,
+   "odds": -126,
+   "stars": 4,
+   "prob": 0.591,
+   "implied": 0.558,
+   "proj": 5.29,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    18,
+    32
+   ],
+   "dvp": {
+    "avg": 15,
+    "rank": 16,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T15:04:54.987Z",
+   "result": null,
+   "units": null,
+   "label": "Over 3.5 Rebounds",
+   "awayTeamId": "NBA:2",
+   "homeTeamId": "NBA:4",
+   "teamId": "NBA:2",
+   "oppTeamId": "NBA:4"
   }
  },
- "lastSnapshotAt": "2026-12-30T14:37:38.976Z",
- "lastGradeAt": "2026-12-30T14:37:39.338Z",
+ "lastSnapshotAt": "2026-12-30T15:04:54.996Z",
+ "lastGradeAt": "2026-12-30T15:04:48.380Z",
  "sourceMachine": "edgeline"
 }
