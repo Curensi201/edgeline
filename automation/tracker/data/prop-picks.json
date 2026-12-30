@@ -4470,9 +4470,55 @@
    "oppTeamId": "NBA:29",
    "actual": 18,
    "gradedAt": "2026-12-30T03:38:21.581Z"
+  },
+  "NBA|401910223|5203685|pts": {
+   "id": "NBA|401910223|5203685|pts",
+   "L": "NBA",
+   "gid": "401910223",
+   "date": "2026-12-31T02:00Z",
+   "localDate": "2026-12-30",
+   "away": "PHI",
+   "home": "PHX",
+   "pid": "5203685",
+   "player": "Khaman Maluach",
+   "pos": "C",
+   "team": "PHX",
+   "opp": "PHI",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 9.5,
+   "odds": -120,
+   "stars": 4,
+   "prob": 0.619,
+   "implied": 0.545,
+   "proj": 6.656,
+   "status": null,
+   "l10": [
+    4,
+    10
+   ],
+   "season": [
+    11,
+    32
+   ],
+   "dvp": {
+    "avg": 15.6,
+    "rank": 21,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T07:29:28.844Z",
+   "result": null,
+   "units": null,
+   "label": "Under 9.5 Points",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:21",
+   "teamId": "NBA:21",
+   "oppTeamId": "NBA:20"
   }
  },
- "lastSnapshotAt": "2026-12-30T06:39:17.747Z",
- "lastGradeAt": "2026-12-30T06:39:17.938Z",
+ "lastSnapshotAt": "2026-12-30T07:29:28.844Z",
+ "lastGradeAt": "2026-12-30T07:29:24.813Z",
  "sourceMachine": "edgeline"
 }
