@@ -254,6 +254,29 @@
    "openMlHome": 154,
    "mlAway": -180,
    "mlHome": 150
+  },
+  {
+   "key": "NBA|401910220|away",
+   "L": "NBA",
+   "gid": "401910220",
+   "date": "2026-12-31T00:00Z",
+   "away": "NO",
+   "home": "DET",
+   "team": "NO",
+   "flaggedAt": "2026-12-30T02:50:32.526Z",
+   "lastSeenAt": "2026-12-30T02:50:32.526Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "away",
+   "betsPct": 9,
+   "moneyPct": 5,
+   "movedBy": "moneyline",
+   "openSpreadHome": -9.5,
+   "spreadHome": -9.5,
+   "openMlAway": 295,
+   "openMlHome": -371,
+   "mlAway": 294,
+   "mlHome": -369
   }
  ]
 }
