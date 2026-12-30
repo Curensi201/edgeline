@@ -1033,11 +1033,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   function playersPropsSection(L, g, a) {
     const depth = playerDepthPanel(L, g, a, true);
     const strips = [ppStrip(L, g, a, "away"), ppStrip(L, g, a, "home")].filter(Boolean).join("");
-    return '<div class="ovsh" id="ov-players"><span class="ovn">03</span><h2>Players &amp; props</h2><span class="ovsub">Tap a face for the full player page</span></div>' +
+    return '<div class="ovsh" id="ov-players"><h2>Players &amp; props</h2><span class="ovsub">Tap a face for the full player page</span></div>' +
       '<section class="panel mxp ppsec">' + depth + (strips ? '<div class="ppstrips">' + strips + '</div>' : "") + ppPropsGrid(L, g, a) + '</section>';
   }
-  const ovJump = () => '<nav class="ovjump"><a href="javascript:void 0" data-ov="ov-pick"><i>01</i>Pick</a><a href="javascript:void 0" data-ov="ov-teams"><i>02</i>Teams</a><a href="javascript:void 0" data-ov="ov-players"><i>03</i>Players &amp; props</a></nav>';
-  const ovHead = (id, n, title, sub) => '<div class="ovsh" id="' + id + '"><span class="ovn">' + n + '</span><h2>' + title + '</h2>' + (sub ? '<span class="ovsub">' + sub + '</span>' : "") + '</div>';
+  const ovJump = () => '<nav class="ovjump" aria-label="Overview sections"><a href="javascript:void 0" class="on" data-ov="ov-pick"><span>Pick</span></a><a href="javascript:void 0" data-ov="ov-teams"><span>Teams</span></a><a href="javascript:void 0" data-ov="ov-players"><span>Players &amp; props</span></a></nav>';
+  const ovHead = (id, n, title, sub) => '<div class="ovsh" id="' + id + '"><h2>' + title + '</h2>' + (sub ? '<span class="ovsub">' + sub + '</span>' : "") + '</div>';
   // v24.2: Player depth & lineups, styled as one set with Public betting and Trends.
   const pdRole = (r) => r && r.roleNote ? String(r.roleNote).replace(/^starting QB$/, "team's passing leader").replace(/^backup QB$/, "").replace(/^team leader \(.*\)$/, "team leader") : "";
   function pdTopLine(L, g, a, best) {
@@ -2888,7 +2888,22 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return `<div class="subnav">${main.concat(more).map(link).join("")}</div>`; // v23.1: every game tab in one sideways-scrolling row (no "More" menu)
   }
   function bind() {
-    document.querySelectorAll("#app .ovjump a[data-ov]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); const t = document.getElementById(el.dataset.ov); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    document.querySelectorAll("#app .ovjump a[data-ov]").forEach((el) => el.addEventListener("click", (e) => {
+      e.preventDefault();
+      const t = document.getElementById(el.dataset.ov);
+      if (!t) return;
+      el.parentElement.querySelectorAll("a").forEach((x) => x.classList.toggle("on", x === el));
+      let off = 0;
+      document.querySelectorAll("header.top, #scoreStrip, #app .subnav").forEach((bar) => {
+        const cs = getComputedStyle(bar);
+        if ((cs.position !== "sticky" && cs.position !== "fixed") || cs.display === "none" || bar.hidden) return;
+        const top = parseFloat(cs.top) || 0;
+        if (top < 0) return;
+        off = Math.max(off, top + bar.getBoundingClientRect().height);
+      });
+      t.style.scrollMarginTop = off + "px";
+      t.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
     document.querySelectorAll("#app button.ppmore").forEach((b) => b.addEventListener("click", () => { const box = b.closest(".ppmore-row") ? b.closest(".ppmore-row").previousElementSibling : b.previousElementSibling; if (!box || !box.classList.contains("ppx")) return; const open = !box.classList.contains("open"); box.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "Show less" : b.dataset.more; }));
     const segBind = (id, key) => { const el = document.getElementById(id); if (el) el.querySelectorAll("button").forEach((b) => b.onclick = () => { ui[key] = b.dataset.k; render(); }); };
     segBind("mktSeg", "market"); segBind("gvSeg", "gview");

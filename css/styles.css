@@ -2140,12 +2140,12 @@ a.plink:hover{color:var(--accent)}
 .today .tp .g .tpd{display:block}
 
 /* v24.7: overview jump row + Players & props (face strips and dense props grid) */
-.ovjump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 12px}
-.ovjump a{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:12.5px;color:var(--ink);text-align:center;line-height:1.2}
-.ovjump a:hover{text-decoration:none;border-color:var(--accent)}
-.ovjump i{font-style:normal;color:var(--accent);font-size:11px;font-weight:900}
+.ovjump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 10px}
+.ovjump a{display:flex;align-items:center;justify-content:center;min-width:0;padding:1px 0;border:0;border-radius:0;background:none;box-shadow:none;font-weight:700;font-size:14px;color:var(--muted);text-align:center;line-height:1.3;white-space:nowrap}
+.ovjump a span{padding:2px 0;border-bottom:2px solid transparent}
+.ovjump a:hover,.ovjump a:focus-visible,.ovjump a.on{color:var(--accent);text-decoration:none}
+.ovjump a:hover span,.ovjump a:focus-visible span,.ovjump a.on span{border-bottom-color:var(--accent)}
 .ovsh{display:flex;align-items:baseline;gap:8px;margin:18px 2px 8px;scroll-margin-top:70px}
-.ovsh .ovn{font-size:12px;font-weight:900;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:1px 6px}
 .ovsh h2{margin:0;font-size:19px;letter-spacing:-.2px}
 .ovsh .ovsub{margin-left:auto;font-size:11.5px;color:var(--muted);text-align:right}
 #ov-pick{scroll-margin-top:70px}
