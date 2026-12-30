@@ -3744,13 +3744,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-29T11:05:31.493Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.77,
    "label": "Over 0.5 Points",
    "awayTeamId": "NHL:15",
    "homeTeamId": "NHL:124292",
    "teamId": "NHL:124292",
-   "oppTeamId": "NHL:15"
+   "oppTeamId": "NHL:15",
+   "actual": 1,
+   "gradedAt": "2026-12-30T05:38:47.776Z"
   },
   "NHL|401893028|3067858|sog": {
    "id": "NHL|401893028|3067858|sog",
@@ -4078,13 +4080,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-29T19:13:48.610Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Over 12.5 Points",
    "awayTeamId": "NBA:17",
    "homeTeamId": "NBA:22",
    "teamId": "NBA:22",
-   "oppTeamId": "NBA:17"
+   "oppTeamId": "NBA:17",
+   "actual": 8,
+   "gradedAt": "2026-12-30T05:38:47.801Z"
   },
   "NHL|401893029|4565262|sog": {
    "id": "NHL|401893029|4565262|sog",
@@ -4124,13 +4128,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-29T19:13:48.659Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Under 1.5 Shots on Goal",
    "awayTeamId": "NHL:21",
    "homeTeamId": "NHL:25",
    "teamId": "NHL:25",
-   "oppTeamId": "NHL:21"
+   "oppTeamId": "NHL:21",
+   "actual": 3,
+   "gradedAt": "2026-12-30T05:38:47.826Z"
   },
   "NBA|401910213|3064290|threes": {
    "id": "NBA|401910213|3064290|threes",
@@ -4315,13 +4321,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-29T21:25:09.953Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.97,
    "label": "Over 16.5 Points",
    "awayTeamId": "NBA:17",
    "homeTeamId": "NBA:22",
    "teamId": "NBA:22",
-   "oppTeamId": "NBA:17"
+   "oppTeamId": "NBA:17",
+   "actual": 24,
+   "gradedAt": "2026-12-30T05:38:47.801Z"
   },
   "NBA|401910217|6606|pra": {
    "id": "NBA|401910217|6606|pra",
@@ -4357,13 +4365,15 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-29T21:25:09.953Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.93,
    "label": "Over 22.5 Pts + Reb + Ast",
    "awayTeamId": "NBA:17",
    "homeTeamId": "NBA:22",
    "teamId": "NBA:22",
-   "oppTeamId": "NBA:17"
+   "oppTeamId": "NBA:17",
+   "actual": 29,
+   "gradedAt": "2026-12-30T05:38:47.801Z"
   },
   "NHL|401893025|5206628|ast": {
    "id": "NHL|401893025|5206628|ast",
@@ -4462,7 +4472,7 @@
    "gradedAt": "2026-12-30T03:38:21.581Z"
   }
  },
- "lastSnapshotAt": "2026-12-30T05:13:28.115Z",
- "lastGradeAt": "2026-12-30T05:13:25.347Z",
+ "lastSnapshotAt": "2026-12-30T05:38:47.356Z",
+ "lastGradeAt": "2026-12-30T05:38:47.826Z",
  "sourceMachine": "edgeline"
 }
