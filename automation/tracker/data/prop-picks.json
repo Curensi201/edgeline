@@ -4971,9 +4971,55 @@
    "homeTeamId": "NHL:26",
    "teamId": "NHL:26",
    "oppTeamId": "NHL:2"
+  },
+  "NBA|401910225|2990992|ast": {
+   "id": "NBA|401910225|2990992|ast",
+   "L": "NBA",
+   "gid": "401910225",
+   "date": "2026-12-31T03:00Z",
+   "localDate": "2026-12-30",
+   "away": "HOU",
+   "home": "GS",
+   "pid": "2990992",
+   "player": "Marcus Smart",
+   "pos": "G",
+   "team": "HOU",
+   "opp": "GS",
+   "key": "ast",
+   "stat": "Assists",
+   "side": "under",
+   "line": 3.5,
+   "odds": 119,
+   "stars": 4,
+   "prob": 0.607,
+   "implied": 0.457,
+   "proj": 2.773,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    8,
+    26
+   ],
+   "dvp": {
+    "avg": 15.5,
+    "rank": 20,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T13:16:52.730Z",
+   "result": null,
+   "units": null,
+   "label": "Under 3.5 Assists",
+   "awayTeamId": "NBA:10",
+   "homeTeamId": "NBA:9",
+   "teamId": "NBA:10",
+   "oppTeamId": "NBA:9"
   }
  },
- "lastSnapshotAt": "2026-12-30T12:52:17.455Z",
- "lastGradeAt": "2026-12-30T12:52:17.755Z",
+ "lastSnapshotAt": "2026-12-30T13:16:52.742Z",
+ "lastGradeAt": "2026-12-30T13:16:47.757Z",
  "sourceMachine": "edgeline"
 }
