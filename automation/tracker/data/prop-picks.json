@@ -4403,13 +4403,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-29T22:52:32.268Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.71,
    "label": "Over 0.5 Assists",
    "awayTeamId": "NHL:18",
    "homeTeamId": "NHL:3",
    "teamId": "NHL:18",
-   "oppTeamId": "NHL:3"
+   "oppTeamId": "NHL:3",
+   "actual": 1,
+   "gradedAt": "2026-12-30T04:40:46.273Z"
   },
   "NBA|401910215|5061568|pts": {
    "id": "NBA|401910215|5061568|pts",
@@ -4460,7 +4462,7 @@
    "gradedAt": "2026-12-30T03:38:21.581Z"
   }
  },
- "lastSnapshotAt": "2026-12-30T03:38:20.898Z",
- "lastGradeAt": "2026-12-30T03:38:21.581Z",
+ "lastSnapshotAt": "2026-12-30T04:40:45.744Z",
+ "lastGradeAt": "2026-12-30T04:40:46.273Z",
  "sourceMachine": "edgeline"
 }
