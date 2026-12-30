@@ -4609,7 +4609,10 @@
    "awayTeamId": "NBA:3",
    "homeTeamId": "NBA:8",
    "teamId": "NBA:8",
-   "oppTeamId": "NBA:3"
+   "oppTeamId": "NBA:3",
+   "pulled": true,
+   "pulledAt": "2026-12-30T19:11:24.392Z",
+   "pulledReason": "Line moved from 23.5 to 21.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910221|4395625|pts": {
    "id": "NBA|401910221|4395625|pts",
@@ -4887,7 +4890,10 @@
    "awayTeamId": "NHL:2",
    "homeTeamId": "NHL:26",
    "teamId": "NHL:2",
-   "oppTeamId": "NHL:26"
+   "oppTeamId": "NHL:26",
+   "pulled": true,
+   "pulledAt": "2026-12-30T19:11:24.410Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NHL|401893031|5149186|pts": {
    "id": "NHL|401893031|5149186|pts",
@@ -4933,7 +4939,10 @@
    "awayTeamId": "NHL:2",
    "homeTeamId": "NHL:26",
    "teamId": "NHL:2",
-   "oppTeamId": "NHL:26"
+   "oppTeamId": "NHL:26",
+   "pulled": true,
+   "pulledAt": "2026-12-30T19:11:24.410Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NHL|401893031|4697395|sog": {
    "id": "NHL|401893031|4697395|sog",
@@ -5075,9 +5084,147 @@
    "homeTeamId": "NBA:4",
    "teamId": "NBA:2",
    "oppTeamId": "NBA:4"
+  },
+  "NBA|401910221|5104155|pts": {
+   "id": "NBA|401910221|5104155|pts",
+   "L": "NBA",
+   "gid": "401910221",
+   "date": "2026-12-31T00:30Z",
+   "localDate": "2026-12-30",
+   "away": "WSH",
+   "home": "TOR",
+   "pid": "5104155",
+   "player": "Bilal Coulibaly",
+   "pos": "G",
+   "team": "WSH",
+   "opp": "TOR",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 8.5,
+   "odds": 101,
+   "stars": 4,
+   "prob": 0.611,
+   "implied": 0.498,
+   "proj": 5.751,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    10,
+    32
+   ],
+   "dvp": {
+    "avg": 55.8,
+    "rank": 16,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T19:11:24.392Z",
+   "result": null,
+   "units": null,
+   "label": "Under 8.5 Points",
+   "awayTeamId": "NBA:27",
+   "homeTeamId": "NBA:28",
+   "teamId": "NBA:27",
+   "oppTeamId": "NBA:28"
+  },
+  "NBA|401910221|5104155|reb": {
+   "id": "NBA|401910221|5104155|reb",
+   "L": "NBA",
+   "gid": "401910221",
+   "date": "2026-12-31T00:30Z",
+   "localDate": "2026-12-30",
+   "away": "WSH",
+   "home": "TOR",
+   "pid": "5104155",
+   "player": "Bilal Coulibaly",
+   "pos": "G",
+   "team": "WSH",
+   "opp": "TOR",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 4.5,
+   "odds": -145,
+   "stars": 4,
+   "prob": 0.625,
+   "implied": 0.592,
+   "proj": 2.934,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    11,
+    32
+   ],
+   "dvp": {
+    "avg": 14.4,
+    "rank": 12,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T19:11:24.393Z",
+   "result": null,
+   "units": null,
+   "label": "Under 4.5 Rebounds",
+   "awayTeamId": "NBA:27",
+   "homeTeamId": "NBA:28",
+   "teamId": "NBA:27",
+   "oppTeamId": "NBA:28"
+  },
+  "NBA|401910222|4395626|pts": {
+   "id": "NBA|401910222|4395626|pts",
+   "L": "NBA",
+   "gid": "401910222",
+   "date": "2026-12-31T01:00Z",
+   "localDate": "2026-12-30",
+   "away": "BOS",
+   "home": "CHI",
+   "pid": "4395626",
+   "player": "Tre Jones",
+   "pos": "G",
+   "team": "CHI",
+   "opp": "BOS",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 10.5,
+   "odds": -127,
+   "stars": 4,
+   "prob": 0.645,
+   "implied": 0.559,
+   "proj": 13.843,
+   "status": null,
+   "l10": [
+    10,
+    10
+   ],
+   "season": [
+    23,
+    32
+   ],
+   "dvp": {
+    "avg": 47.2,
+    "rank": 1,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T19:11:24.393Z",
+   "result": null,
+   "units": null,
+   "label": "Over 10.5 Points",
+   "awayTeamId": "NBA:2",
+   "homeTeamId": "NBA:4",
+   "teamId": "NBA:4",
+   "oppTeamId": "NBA:2"
   }
  },
- "lastSnapshotAt": "2026-12-30T18:48:00.736Z",
- "lastGradeAt": "2026-12-30T18:48:01.112Z",
+ "lastSnapshotAt": "2026-12-30T19:11:24.410Z",
+ "lastGradeAt": "2026-12-30T19:11:18.210Z",
  "sourceMachine": "edgeline"
 }
