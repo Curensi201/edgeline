@@ -5175,7 +5175,10 @@
    "awayTeamId": "NBA:27",
    "homeTeamId": "NBA:28",
    "teamId": "NBA:27",
-   "oppTeamId": "NBA:28"
+   "oppTeamId": "NBA:28",
+   "pulled": true,
+   "pulledAt": "2026-12-30T20:58:07.603Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910222|4395626|pts": {
    "id": "NBA|401910222|4395626|pts",
@@ -5222,9 +5225,147 @@
    "homeTeamId": "NBA:4",
    "teamId": "NBA:4",
    "oppTeamId": "NBA:2"
+  },
+  "NBA|401910221|5238230|pts": {
+   "id": "NBA|401910221|5238230|pts",
+   "L": "NBA",
+   "gid": "401910221",
+   "date": "2026-12-31T00:30Z",
+   "localDate": "2026-12-30",
+   "away": "WSH",
+   "home": "TOR",
+   "pid": "5238230",
+   "player": "Tre Johnson",
+   "pos": "G",
+   "team": "WSH",
+   "opp": "TOR",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 12.5,
+   "odds": -127,
+   "stars": 4,
+   "prob": 0.623,
+   "implied": 0.559,
+   "proj": 8.31,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    8,
+    30
+   ],
+   "dvp": {
+    "avg": 55.8,
+    "rank": 16,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T20:58:07.603Z",
+   "result": null,
+   "units": null,
+   "label": "Under 12.5 Points",
+   "awayTeamId": "NBA:27",
+   "homeTeamId": "NBA:28",
+   "teamId": "NBA:27",
+   "oppTeamId": "NBA:28"
+  },
+  "NBA|401910221|4845374|ast": {
+   "id": "NBA|401910221|4845374|ast",
+   "L": "NBA",
+   "gid": "401910221",
+   "date": "2026-12-31T00:30Z",
+   "localDate": "2026-12-30",
+   "away": "WSH",
+   "home": "TOR",
+   "pid": "4845374",
+   "player": "Bub Carrington",
+   "pos": "G",
+   "team": "WSH",
+   "opp": "TOR",
+   "key": "ast",
+   "stat": "Assists",
+   "side": "under",
+   "line": 2.5,
+   "odds": 132,
+   "stars": 4,
+   "prob": 0.634,
+   "implied": 0.431,
+   "proj": 1.369,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    7,
+    27
+   ],
+   "dvp": {
+    "avg": 14.7,
+    "rank": 10,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T20:58:07.603Z",
+   "result": null,
+   "units": null,
+   "label": "Under 2.5 Assists",
+   "awayTeamId": "NBA:27",
+   "homeTeamId": "NBA:28",
+   "teamId": "NBA:27",
+   "oppTeamId": "NBA:28"
+  },
+  "NHL|401893032|3114727|ast": {
+   "id": "NHL|401893032|3114727|ast",
+   "L": "NHL",
+   "gid": "401893032",
+   "date": "2026-12-31T00:30Z",
+   "localDate": "2026-12-30",
+   "away": "EDM",
+   "home": "BOS",
+   "pid": "3114727",
+   "player": "Leon Draisaitl",
+   "pos": "C",
+   "team": "EDM",
+   "opp": "BOS",
+   "key": "ast",
+   "stat": "Assists",
+   "side": "over",
+   "line": 0.5,
+   "odds": -155,
+   "stars": 4,
+   "prob": 0.641,
+   "implied": 0.608,
+   "proj": 1.35,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    27,
+    41
+   ],
+   "dvp": {
+    "avg": 3.5,
+    "rank": 13,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T20:58:07.615Z",
+   "result": null,
+   "units": null,
+   "label": "Over 0.5 Assists",
+   "awayTeamId": "NHL:6",
+   "homeTeamId": "NHL:1",
+   "teamId": "NHL:6",
+   "oppTeamId": "NHL:1"
   }
  },
- "lastSnapshotAt": "2026-12-30T20:21:06.112Z",
- "lastGradeAt": "2026-12-30T20:21:06.361Z",
+ "lastSnapshotAt": "2026-12-30T20:58:07.615Z",
+ "lastGradeAt": "2026-12-30T20:58:01.832Z",
  "sourceMachine": "edgeline"
 }
