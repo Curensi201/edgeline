@@ -38,6 +38,16 @@ export const SHADOW_CANDIDATES = [
     league: "NHL",
     market: "spread",
   },
+  // Backtest: 57-23, +8.37u, 2024-25 through 12/28/26 (NHL home team returning from 4+ road games, equal rest, visitor +1.5).
+  {
+    id: "nhl-pl-homecoming-eqrest",
+    name: "NHL Visitor +1.5 vs Home Team Returning from 4+ Road Games",
+    description: "NHL visitor +1.5 puckline at the actual available price when the home team plays its first home game after 4+ consecutive road games and both teams have equal rest.",
+    startDate: "2026-12-29",
+    active: true,
+    league: "NHL",
+    market: "spread",
+  },
 ];
 
 function loadGlobal(filePath, globalName) {
@@ -122,13 +132,143 @@ export function saveShadowStore(shadowFile, store) {
   renameSync(tmp, shadowFile);
 }
 
+// Same definitions as the travel backtest: regular-season games only, reset each season;
+// a designated away game adds to the road trip and a designated home game resets it.
+// Game days follow the backtest's fixed UTC-5 convention; rest counts calendar days since each team's previous game.
+const HOMECOMING_ID = "nhl-pl-homecoming-eqrest";
+const NHL_ALIASES = { LAK: "LA", NJD: "NJ", SJS: "SJ", TBL: "TB", WAS: "WSH", UTAH: "UTA", ARI: "UTA", PHX: "UTA", UTH: "UTA" };
+const nhlTeam = (t) => { const s = String(t || "").toUpperCase(); return NHL_ALIASES[s] || s; };
+const nhlDay = (ts) => new Date(new Date(ts).getTime() - 5 * 3600e3).toISOString().slice(0, 10);
+const nhlSeason = (ts) => { const d = nhlDay(ts); return Number(d.slice(0, 4)) + (Number(d.slice(5, 7)) >= 8 ? 1 : 0); };
+const canceled = (s) => /cancel|postpon|suspend|forfeit/i.test(String(s || ""));
+const hasScore = (v) => v != null && Number.isFinite(Number(v));
+const compareNhl = (a, b) => (Date.parse(a.ts) - Date.parse(b.ts)) || String(a.id).localeCompare(String(b.id));
+
+function readJsonSafe(file) {
+  try { return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null; } catch { return null; }
+}
+
+export function nhlHomecomingInfo(g, history) {
+  if (g.neutral || g.neutralSite || (g.seasonType && g.seasonType !== 2) || canceled(g.statusText)) return null;
+  const season = nhlSeason(g.date);
+  const home = nhlTeam(g.home.abbr), away = nhlTeam(g.away.abbr);
+  const current = { id: String(g.id), ts: g.date };
+  const prior = [...history.values()]
+    .filter((x) => String(x.id) !== current.id && x.season === season && compareNhl(x, current) < 0)
+    .sort(compareNhl);
+  let hPrev = null, aPrev = null, road = 0;
+  for (const x of prior) {
+    if (x.away === home) { hPrev = x; road++; }
+    else if (x.home === home) { hPrev = x; road = 0; }
+    if (x.away === away || x.home === away) aPrev = x;
+  }
+  if (!hPrev || !aPrev || road < 4) return null;
+  const today = Date.parse(nhlDay(g.date) + "T00:00:00Z");
+  const gap = (x) => Math.round((today - Date.parse(x.date + "T00:00:00Z")) / 86400000);
+  const homeRest = gap(hPrev), awayRest = gap(aPrev);
+  if (homeRest !== awayRest) return null;
+  return { homeRoadGames: road, homeRest, awayRest, prevGameHome: hPrev.date, prevGameAway: aPrev.date };
+}
+
+function visitorPlusPrice(g) {
+  const o = g.odds;
+  if (!o) return null;
+  const line = o.spreadAway != null ? Number(o.spreadAway) : o.spreadHome != null ? -Number(o.spreadHome) : null;
+  if (line !== 1.5 || (o.spreadHome != null && Number(o.spreadHome) !== -1.5)) return null;
+  const v = o.spreadOddsAway;
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) && Math.abs(n) >= 100 ? n : null;
+}
+
+function loadNhlHistory(lg, appDir, season, now) {
+  const history = new Map();
+  const addCached = (x) => {
+    if (!x || x.season !== season || x.hs == null || x.as == null) return;
+    const ts = x.ts || x.date;
+    if (!ts || !Number.isFinite(Date.parse(ts))) return;
+    history.set(String(x.id), { id: String(x.id), season, ts, date: x.ts ? nhlDay(ts) : x.date, home: nhlTeam(x.home), away: nhlTeam(x.away), completed: true });
+  };
+  for (const x of readJsonSafe(path.join(appDir, "automation/trends/cache/nhl-" + season + ".json"))?.games || []) addCached(x);
+  for (const x of readJsonSafe(path.join(appDir, "automation/tracker/data/shadow-nhl-schedule.json"))?.games || []) {
+    if (!history.has(String(x.id))) addCached(x);
+  }
+  for (const x of lg.games || []) {
+    if (!x.home || !x.away || nhlSeason(x.date) !== season) continue;
+    if (x.seasonType && x.seasonType !== 2) continue;
+    if (canceled(x.statusText)) { if (!history.has(String(x.id))) continue; }
+    const completed = x.state === "post" && !canceled(x.statusText) && hasScore(x.home.score) && hasScore(x.away.score);
+    // Earlier games still to be played (e.g. tonight's game before tomorrow's) affect the later game's rest and road trip.
+    const upcoming = !canceled(x.statusText) && (x.state === "in" || (x.state === "pre" && Date.parse(x.date) > now.getTime()));
+    if (!completed && !upcoming) continue;
+    if (history.has(String(x.id)) && history.get(String(x.id)).completed) continue;
+    history.set(String(x.id), { id: String(x.id), season, ts: x.date, date: nhlDay(x.date), home: nhlTeam(x.home.abbr), away: nhlTeam(x.away.abbr), completed });
+  }
+  return history;
+}
+
+function nhlHistoryMissing(lg, g, side, history) {
+  const t = g[side], team = nhlTeam(t.abbr);
+  const completed = [...history.values()].filter((x) => x.completed && (x.home === team || x.away === team));
+  const gp = lg.teams?.[t.id]?.rec?.gp;
+  if (Number.isFinite(gp) && completed.length < gp) return true;
+  const season = nhlSeason(g.date);
+  return (g.last5?.[side] || []).some((x) => x.date && Date.parse(x.date) < Date.parse(g.date) && nhlSeason(x.date) === season
+    && !completed.some((c) => c.date === nhlDay(x.date)));
+}
+
+// Fallback only when existing cached and live data are incomplete. Prefer the tracker's existing schedule cache.
+const nhlFallbackMemory = new Map();
+async function fetchNhlFallback(lg, g, side, appDir, getSchedule) {
+  const season = nhlSeason(g.date), t = g[side];
+  if (t?.id == null) return null;
+  const key = season + "|" + t.id;
+  if (!nhlFallbackMemory.has(key)) {
+    nhlFallbackMemory.set(key, (async () => {
+      try {
+        let j = getSchedule ? await getSchedule(t.id) : null;
+        if (!j || !Array.isArray(j.events)) {
+          const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/" + t.id + "/schedule?season=" + season + "&seasontype=2", { signal: AbortSignal.timeout(15000) });
+          j = res.ok ? await res.json() : null;
+        }
+        if (!j || !Array.isArray(j.events) || (j.season?.year && Number(j.season.year) !== season)) return null;
+        const out = [];
+        for (const e of j.events) {
+          const c = e.competitions?.[0], st = c?.status?.type || {};
+          if (!c || Number(e.season?.year || season) !== season || Number(e.seasonType?.type || e.seasonType || 2) !== 2) continue;
+          if (canceled([st.name, st.description, st.detail].join(" "))) continue;
+          const h = c.competitors?.find((x) => x.homeAway === "home"), a = c.competitors?.find((x) => x.homeAway === "away");
+          const hs = h?.score?.value ?? h?.score, as = a?.score?.value ?? a?.score;
+          if (!h || !a || !st.completed || typeof hs === "object" || typeof as === "object" || !hasScore(hs) || !hasScore(as)) continue;
+          out.push({ id: String(e.id), season, date: nhlDay(e.date), ts: e.date, home: nhlTeam(h.team?.abbreviation), away: nhlTeam(a.team?.abbreviation), hs: Number(hs), as: Number(as), neutral: !!c.neutralSite });
+        }
+        if (out.length) {
+          const file = path.join(appDir, "automation/tracker/data/shadow-nhl-schedule.json");
+          const old = readJsonSafe(file);
+          const merged = new Map((old?.season === season ? old.games || [] : []).map((x) => [String(x.id), x]));
+          for (const x of out) merged.set(x.id, x);
+          mkdirSync(path.dirname(file), { recursive: true });
+          writeFileSync(file + ".tmp", JSON.stringify({ season, fetchedAt: new Date().toISOString(), games: [...merged.values()] }) + "\n", "utf8");
+          renameSync(file + ".tmp", file);
+        }
+        return out;
+      } catch (e) {
+        console.log("  [shadow] NHL schedule fallback failed: " + e.message);
+        return null;
+      }
+    })());
+  }
+  return nhlFallbackMemory.get(key);
+}
+
 // Run all active shadow candidates on the current snapshot's upcoming games
-export function snapshotShadow(shadowFile, app, appDir, targetDates, localDateKey) {
+export async function snapshotShadow(shadowFile, app, appDir, targetDates, localDateKey, getNhlSchedule) {
   const store = loadShadowStore(shadowFile);
   const nbaPace = loadGlobal(path.join(appDir, "data/real/nba-pace-history.js"), "EDGELINE_NBA_PACE");
   const now = new Date();
   const nowIso = now.toISOString();
   let added = 0;
+  const nhlHistories = new Map();
 
   for (const L of ["NBA", "NHL"]) {
     let lg;
@@ -138,6 +278,65 @@ export function snapshotShadow(shadowFile, app, appDir, targetDates, localDateKe
       if (new Date(g.date).getTime() <= now.getTime()) continue;
       if (!targetDates.has(localDateKey(g.date))) continue;
       if (!g.odds) continue;
+
+      if (L === "NHL" && localDateKey(g.date) >= "2026-12-29") {
+        try {
+          const pid = HOMECOMING_ID + "|NHL|" + g.id + "|spread";
+          const price = visitorPlusPrice(g);
+          if (!store.picks[pid] && price != null && !g.neutral && !g.neutralSite && (!g.seasonType || g.seasonType === 2)) {
+            const season = nhlSeason(g.date);
+            if (!nhlHistories.has(season)) nhlHistories.set(season, loadNhlHistory(lg, appDir, season, now));
+            const history = nhlHistories.get(season);
+            for (const side of ["home", "away"]) {
+              if (!nhlHistoryMissing(lg, g, side, history)) continue;
+              const fetched = await fetchNhlFallback(lg, g, side, appDir, getNhlSchedule);
+              if (!fetched) continue;
+              // Use the complete regular-season schedule for this team, retaining only scheduled future games.
+              const team = nhlTeam(g[side].abbr);
+              for (const [id, x] of history) if (x.completed && (x.home === team || x.away === team)) history.delete(id);
+              for (const x of fetched) history.set(x.id, { id: x.id, season, ts: x.ts, date: x.date, home: x.home, away: x.away, completed: true });
+            }
+            if (!nhlHistoryMissing(lg, g, "home", history) && !nhlHistoryMissing(lg, g, "away", history)) {
+              const meta = nhlHomecomingInfo(g, history);
+              if (meta) {
+                const analysis = app.analyze(L, g);
+                const modelPick = (analysis?.picks || []).find((x) => x.market === "spread" && x.side === "away" && x.line === 1.5);
+                store.picks[pid] = {
+                  id: pid,
+                  candidateId: HOMECOMING_ID,
+                  L,
+                  gid: g.id,
+                  date: g.date,
+                  localDate: localDateKey(g.date),
+                  away: g.away.abbr,
+                  home: g.home.abbr,
+                  market: "spread",
+                  side: "away",
+                  line: 1.5,
+                  odds: price,
+                  label: analysis ? app.pickLabel(L, g, { market: "spread", side: "away", line: 1.5 }, analysis) : g.away.abbr + " +1.5",
+                  stars: modelPick?.stars ?? null,
+                  ev: modelPick?.ev != null ? Math.round(modelPick.ev * 10000) / 10000 : null,
+                  meta,
+                  first: { line: 1.5, odds: price, at: nowIso },
+                  savedAt: nowIso,
+                  result: null,
+                  units: null,
+                  final: null,
+                  gradedAt: null,
+                  close: null,
+                  closeChecked: false,
+                  closeAt: null,
+                  clv: null,
+                };
+                added++;
+              }
+            }
+          }
+        } catch (e) {
+          console.log("  [shadow] " + HOMECOMING_ID + " skipped for " + g.id + ": " + e.message);
+        }
+      }
 
       const a = app.analyze(L, g);
       if (!a || !a.pr) continue;

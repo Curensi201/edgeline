@@ -72,6 +72,10 @@
       home: side.home, away: side.away, broadcast: c.broadcast || ((c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names) || []).join(", ") || null,
       weather: e.weather ? { text: e.weather.displayValue || null, temp: e.weather.temperature ?? null } : null, odds: scoreboardOdds(c) };
     if (probables) out.probables = probables;
+    if (league === "NHL") {
+      if (c.neutralSite) out.neutral = true;
+      if (e.season?.type && e.season.type !== 2) out.seasonType = e.season.type;
+    }
     return out;
   }
   function parseGoalies(s, g) {

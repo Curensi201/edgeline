@@ -1190,7 +1190,7 @@ async function runSnapshot(app, opts) {
   try { recordInjuryHistory(app); } catch (e) { console.log("  [injuries] history failed: " + e.message); }
   try { snapshotProps(app, (g) => targetDates.has(localDateKey(g.date)), localDateKey); } catch (e) { console.log("  [props] snapshot failed: " + e.message); }
   try { recordUpsetWatch(app); } catch (e) { console.log("  [upset watch] failed: " + e.message); }
-  try { const sh = snapshotShadow(SHADOW_FILE, app, DEFAULT_APP_DIR, targetDates, localDateKey); console.log(`  [shadow] ${sh.added} new shadow pick(s) (${sh.total} total in shadow-picks.json)`); } catch (e) { console.log("  [shadow] snapshot failed: " + e.message); }
+  try { const sh = await snapshotShadow(SHADOW_FILE, app, DEFAULT_APP_DIR, targetDates, localDateKey, (tid) => teamSchedule("NHL", app, tid)); console.log(`  [shadow] ${sh.added} new shadow pick(s) (${sh.total} total in shadow-picks.json)`); } catch (e) { console.log("  [shadow] snapshot failed: " + e.message); }
 
   // Backfill the Lock flag onto picks recorded before the Lock tier existed.
   // Only games that have not started; only Lock fields are added; nothing else changes.
