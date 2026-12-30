@@ -4400,9 +4400,55 @@
    "homeTeamId": "NHL:3",
    "teamId": "NHL:18",
    "oppTeamId": "NHL:3"
+  },
+  "NBA|401910215|5061568|pts": {
+   "id": "NBA|401910215|5061568|pts",
+   "L": "NBA",
+   "gid": "401910215",
+   "date": "2026-12-30T01:00Z",
+   "localDate": "2026-12-29",
+   "away": "SA",
+   "home": "MEM",
+   "pid": "5061568",
+   "player": "Carter Bryant",
+   "pos": "F",
+   "team": "SA",
+   "opp": "MEM",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 4.5,
+   "odds": -121,
+   "stars": 4,
+   "prob": 0.59,
+   "implied": 0.548,
+   "proj": 7.637,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    18,
+    34
+   ],
+   "dvp": {
+    "avg": 39.8,
+    "rank": 8,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-30T00:25:58.689Z",
+   "result": null,
+   "units": null,
+   "label": "Over 4.5 Points",
+   "awayTeamId": "NBA:24",
+   "homeTeamId": "NBA:29",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:29"
   }
  },
- "lastSnapshotAt": "2026-12-29T23:54:19.830Z",
- "lastGradeAt": "2026-12-29T23:54:20.148Z",
+ "lastSnapshotAt": "2026-12-30T00:25:58.703Z",
+ "lastGradeAt": "2026-12-30T00:25:54.013Z",
  "sourceMachine": "edgeline"
 }
