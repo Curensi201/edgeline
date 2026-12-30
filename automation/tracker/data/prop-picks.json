@@ -4746,7 +4746,10 @@
    "awayTeamId": "NHL:6",
    "homeTeamId": "NHL:1",
    "teamId": "NHL:6",
-   "oppTeamId": "NHL:1"
+   "oppTeamId": "NHL:1",
+   "pulled": true,
+   "pulledAt": "2026-12-30T17:00:49.651Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NHL|401893033|5032|pts": {
    "id": "NHL|401893033|5032|pts",
@@ -4976,7 +4979,10 @@
    "awayTeamId": "NHL:2",
    "homeTeamId": "NHL:26",
    "teamId": "NHL:26",
-   "oppTeamId": "NHL:2"
+   "oppTeamId": "NHL:2",
+   "pulled": true,
+   "pulledAt": "2026-12-30T17:00:49.651Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910225|2990992|ast": {
    "id": "NBA|401910225|2990992|ast",
@@ -5071,7 +5077,7 @@
    "oppTeamId": "NBA:4"
   }
  },
- "lastSnapshotAt": "2026-12-30T16:22:42.196Z",
- "lastGradeAt": "2026-12-30T16:22:42.505Z",
+ "lastSnapshotAt": "2026-12-30T17:00:49.652Z",
+ "lastGradeAt": "2026-12-30T17:00:44.867Z",
  "sourceMachine": "edgeline"
 }
