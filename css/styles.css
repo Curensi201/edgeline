@@ -2830,30 +2830,6 @@ a.plink:hover{color:var(--accent)}
  .om-pass{font-size:10.5px;padding:2px 4px}
 }
 
-/* ===== v25.3.6: section box titles stand out (one shared look) ===== */
-:root{--lime:#b8f23a}
-.panel>h3:not(:has(img)),
-.panel.fold>summary,
-.panel>.pbx-h,
-.panel>.tg-h,
-.panel>.ppg-h,
-.panel>h3.tp-h{
-  color:var(--lime);
-  font-weight:800;
-  letter-spacing:1.1px;
-  border-left:3px solid var(--lime);
-  background-color:#1b1f26;
-  background-image:linear-gradient(180deg,rgba(184,242,58,.10),rgba(184,242,58,0) 85%);
-  box-shadow:inset 0 -12px 16px -14px rgba(184,242,58,.75),0 6px 14px -10px rgba(184,242,58,.55);
-}
-.panel>h3:not(:has(img)),.panel.fold>summary,.panel>h3.tp-h{font-size:17px;padding-left:13px}
-.panel.fold>summary h3{color:var(--lime);font-weight:800;letter-spacing:1.1px}
-.panel>.pbx-h,.panel>.tg-h,.panel>.ppg-h{margin:-10px -12px 10px;padding:9px 12px 9px 11px;border-bottom:1px solid var(--line);align-items:center}
-.panel>.pbx-h h3,.panel>.tg-h h3,.panel>.ppg-h h3{color:var(--lime);font-weight:800;letter-spacing:1.1px;font-size:16px;text-transform:uppercase;font-family:var(--head)}
-.panel h3 .h3s,.panel h3 .h3x,.panel>.pbx-h span,.panel>.tg-h span,.panel>.ppg-h span,.panel>h3.tp-h small{color:var(--muted);letter-spacing:0;font-weight:600}
-.panel.fold>summary::after{color:var(--muted)}
-@media (max-width:520px){.panel>h3:not(:has(img)),.panel.fold>summary,.panel>h3.tp-h{font-size:16px}}
-
 /* ===== v25.3.6: Best bets filter row stays one tidy row ===== */
 .toolbar:has(#pmSeg){align-items:center}
 .toolbar:has(#pmSeg)>details.opts{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;min-height:42px}
@@ -2870,3 +2846,79 @@ a.plink:hover{color:var(--accent)}
   .toolbar:has(#pmSeg) .optbody label{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px}
   .toolbar:has(#pmSeg) .optbody select{width:100%;min-width:0}
 }
+
+/* ===== v25.3.7: off-white titles on raised charcoal strips (titles v2) ===== */
+:root{--lime:#b8f23a;--title-ink:#f4f2ec}
+.panel.mxp{border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 24px -14px rgba(0,0,0,.85)}
+.panel>h3,
+.panel.fold>summary,
+.panel>.pbx-h,
+.panel>.tg-h,
+.panel>.ppg-h{
+  margin:0;
+  color:var(--title-ink);
+  font-family:var(--head);
+  font-size:20px;
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-shadow:none;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  min-height:50px;
+  padding:10px 16px 10px 13px;
+  background-color:var(--card2);
+  background-image:linear-gradient(180deg,#2d323a 0%,#252a31 48%,#1e2228 100%);
+  border:0;
+  border-left:3px solid var(--lime);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 2px 4px rgba(0,0,0,.18);
+}
+.panel.fold>summary{justify-content:flex-start}
+.panel.fold>summary h3,.panel>.pbx-h h3,.panel>.tg-h h3,.panel>.ppg-h h3{margin:0;color:var(--title-ink);font-family:var(--head);font-size:inherit;font-weight:800;line-height:1.15;letter-spacing:inherit;text-transform:uppercase;text-shadow:none}
+.panel>.pbx-h,.panel>.tg-h,.panel>.ppg-h{justify-content:space-between;margin:-10px -12px 10px}
+.panel.team-card>h3{border-left:3px solid var(--tc,var(--line2));background-image:linear-gradient(90deg,color-mix(in srgb,var(--team1,var(--tc,transparent)) 30%,transparent) 0%,color-mix(in srgb,var(--team2,var(--tc,transparent)) 8%,transparent) 38%,transparent 80%),linear-gradient(180deg,#2d323a 0%,#252a31 48%,#1e2228 100%)}
+.panel.team-card>h3 img{width:25px;height:25px;flex:none;object-fit:contain}
+.panel h3 .h3s,.panel>h3 .h3s{color:var(--muted);font-family:"Inter","Segoe UI",system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.3}
+.panel h3 .h3s:not(:first-child){margin-left:auto}
+.panel h3 .h3x,.panel>.pbx-h span,.panel>.tg-h span,.panel>.ppg-h span,.panel>h3.tp-h small{color:var(--muted);font-family:"Inter","Segoe UI",system-ui,sans-serif;letter-spacing:0;font-weight:500;text-transform:none}
+.panel.fold>summary::after{color:var(--muted);font-family:"Inter","Segoe UI",system-ui,sans-serif;letter-spacing:0}
+.h2h-sum{margin:0;padding:11px 16px 9px;text-align:left;color:var(--ink);font-size:13.5px;line-height:1.4}
+.h2h-sum b{font-weight:650}
+@media(max-width:720px){
+ .panel>h3,.panel.fold>summary,.panel>.pbx-h,.panel>.tg-h,.panel>.ppg-h{font-size:18px;letter-spacing:.7px;padding:10px 11px;gap:4px 8px;min-height:44px;flex-wrap:wrap}
+ .panel.team-card>h3{padding-left:11px}
+ .panel>h3 .h3s{margin-left:0;width:100%}
+ .panel.team-card.mxp>h3 .h3s{flex-basis:100%;width:100%;margin-left:33px}
+ .h2h-sum{padding:10px 12px 8px;font-size:13px}
+ .panel>table.grid.mxl5{width:100%;table-layout:auto}
+ .panel>table.grid.mxl5 th,.panel>table.grid.mxl5 td,.two .panel>table.grid.mxl5 th,.two .panel>table.grid.mxl5 td{padding:8px 2px;font-size:11px;white-space:nowrap;line-height:1.25}
+ .panel>table.grid.mxl5 th,.two .panel>table.grid.mxl5 th{font-size:9px;letter-spacing:0}
+ .panel>table.grid.mxl5 th:first-child,.panel>table.grid.mxl5 td:first-child,.two .panel>table.grid.mxl5 th:first-child,.two .panel>table.grid.mxl5 td:first-child{padding-left:6px}
+ .panel>table.grid.mxl5 th:last-child,.panel>table.grid.mxl5 td:last-child,.two .panel>table.grid.mxl5 th:last-child,.two .panel>table.grid.mxl5 td:last-child{padding-right:6px}
+ .mxl5 .res{display:inline-block;width:15px;height:16px;min-width:15px;line-height:16px;padding:0;text-align:center;border-radius:3px;font-size:10px}
+ .mxl5 .cov{font-size:10.5px;padding:1px 3px}
+}
+
+/* ===== v25.3.7: subtle team accents in two-sided sections ===== */
+.tp-team.team-subh,.tcol h4.team-subh,th.team-subh,.pd-team .pd-th,.ppstrip-t .ppstrip-h,.fr-teams .team-subh{
+ position:relative;
+ background-color:transparent;
+ background-image:linear-gradient(90deg,color-mix(in srgb,var(--tc,transparent) 13%,transparent),color-mix(in srgb,var(--tc,transparent) 3%,transparent));
+ border-radius:6px;
+ padding:4px 8px;
+}
+.tcol h4.team-subh{margin:0 0 6px}
+.tp-col.home .tp-team.team-subh{background-image:linear-gradient(270deg,color-mix(in srgb,var(--tc,transparent) 13%,transparent),color-mix(in srgb,var(--tc,transparent) 3%,transparent))}
+.tp-team.team-subh::after,.tcol h4.team-subh::after,.pd-team .pd-th::after,.ppstrip-t .ppstrip-h::after{
+ content:"";position:absolute;left:8px;bottom:0;width:28px;height:2px;border-radius:2px;background:var(--tc,var(--line2));
+}
+.tp-col.home .tp-team.team-subh::after{left:auto;right:8px}
+th.team-subh,.fr-teams .team-subh{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--tc,var(--line2)) 85%,transparent)}
+.ppstrip-t{border-top:1px solid var(--line)}
+
+/* These panels have no padding of their own, so their title strips need no negative margin. */
+.panel.pbx-panel>.pbx-h,.panel.pdx-panel>.pbx-h,.panel.tg-panel>.tg-h{margin:0 0 10px}

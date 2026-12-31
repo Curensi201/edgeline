@@ -428,9 +428,21 @@
     const c = window.TEAM_COLORS && window.TEAM_COLORS[L] && window.TEAM_COLORS[L][id]; if (!c) return "";
     const [p, s] = c, lp = lum(p), ls = lum(s);
     const ok = (l) => l > .05 && l < .85;
-    return ok(lp) ? "#" + p : ok(ls) ? "#" + s : lp >= 0 ? "#" + p : "";
+    if (ok(lp)) return "#" + p;
+    if (ok(ls)) return "#" + s;
+    if (lp < 0) return "";
+    // Neither team color stands out on charcoal: use the alternate if it is white, otherwise lighten the better of the two.
+    if (ls >= .85) return "#" + s;
+    const base = ls > lp ? s : p;
+    return "#" + [0, 2, 4].map((i) => { const v = parseInt(base.substr(i, 2), 16); return Math.round(v + (255 - v) * .5).toString(16).padStart(2, "0"); }).join("");
   }
   const tcStyle = (L, t) => { const c = t && teamColor(L, t.id); return c ? ' style="--tc:' + c + '"' : ""; };
+  // Team header cards: readable accent plus the primary and secondary colors for the faint tint.
+  const teamHeadStyle = (L, t) => {
+    const c = t && teamColor(L, t.id); if (!c) return "";
+    const pair = window.TEAM_COLORS[L][t.id], hex = (x) => /^[0-9a-f]{6}$/i.test(x || "") ? "#" + x : c;
+    return ' style="--tc:' + c + ";--team1:" + hex(pair[0]) + ";--team2:" + hex(pair[1]) + '"';
+  };
   // v8 home rail: top picks for the games in view, a short proof summary, and My teams.
   function railPicks(L, games) {
     const rows = [];
@@ -2196,7 +2208,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const cell = (r, k) => r.lineState === "loading" ? '<span class="muted">…</span>' : k === "spread" ? (r.spread ? esc(r.spread) : '<span class="muted">—</span>') : k === "cover" ? covTag(r.cover, r.us) : ouTag(r.tl, r.ou);
     const body = rows.length ? '<table class="grid l5 mxl5"><thead><tr><th></th><th>Opp</th><th>Result</th><th>Spread</th><th>Covered</th><th>Total</th></tr></thead><tbody>' + rows.map((r) => '<tr><td class="muted nowrap">' + esc(r.when) + '</td><td class="nowrap">' + esc(r.opp) + '</td><td class="nowrap"><span class="res ' + r.res + '">' + r.res + "</span> " + esc(r.score || "") + "</td><td class=\"nowrap\">" + cell(r, "spread") + "</td><td>" + cell(r, "cover") + '</td><td class="nowrap">' + cell(r, "total") + "</td></tr>").join("") + "</tbody></table>"
       : '<div class="empty sm">' + (fr.loading ? "Loading recent games…" : "No recent games found.") + "</div>";
-    return '<section class="panel mxp"' + tcStyle(L, t) + '><h3>' + logo(t) + esc(t.name) + ' <span class="h3s">Own last 5 games' + (sum ? " · " + sum : "") + "</span></h3>" + body + "</section>";
+    return '<section class="panel mxp team-card"' + teamHeadStyle(L, t) + '><h3>' + logo(t) + esc(t.name) + ' <span class="h3s">Own last 5 games' + (sum ? " · " + sum : "") + "</span></h3>" + body + "</section>";
   }
   // Head-to-head: real completed meetings (NFL: nflverse; others: ESPN schedules + ESPN closing lines) and the next meeting.
   function h2hData(L, g, a) {
@@ -2217,8 +2229,15 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const wins = {}; rows.forEach((r) => { const w0 = winner(r); if (w0) wins[w0] = (wins[w0] || 0) + 1; });
     const covs = {}; let pushes = 0, graded = 0; rows.forEach((r) => { if (r.cover && r.sh != null) { graded++; if (r.cover === "Push") pushes++; else covs[r.cover] = (covs[r.cover] || 0) + 1; } });
     const ab = [a.ta.abbr, a.th.abbr];
-    // v20: summary in plain words: "Won NE 2, KC 4 · Covered NE 1, KC 4, Push 1"
-    let sum = rows.length ? "Last " + rows.length + " meeting" + (rows.length === 1 ? "" : "s") + " vs each other: Won " + ab.map((x) => x + " " + (wins[x] || 0)).join(", ") + (graded ? " · Covered " + ab.map((x) => x + " " + (covs[x] || 0)).join(", ") + (pushes ? ", Push " + pushes : "") : "") : "";
+    const ties = rows.filter((r) => !winner(r)).length;
+    const record = (w, l, x) => w + "-" + l + (x ? "-" + x : "");
+    let sum = "";
+    if (rows.length) {
+      const [A, Hm] = ab, wa = wins[A] || 0, wh = wins[Hm] || 0, ca = covs[A] || 0, ch = covs[Hm] || 0;
+      const series = wa === wh ? "Series tied " + record(wa, wh, ties) : wa > wh ? A + " leads " + record(wa, wh, ties) : Hm + " leads " + record(wh, wa, ties);
+      const ats = ca === ch ? "ATS tied " + record(ca, ch, pushes) : ca > ch ? A + " " + record(ca, ch, pushes) + " ATS" : Hm + " " + record(ch, ca, pushes) + " ATS";
+      sum = '<p class="h2h-sum"><span class="muted">' + (rows.length === 1 ? "Last meeting" : "Last " + rows.length) + ' vs each other:</span> <b>' + esc(series) + "</b>" + (graded ? ' <span class="muted">·</span> <b>' + esc(ats) + "</b>" : "") + "</p>";
+    }
     const num = (v) => String(Math.round(Math.abs(v) * 10) / 10);
     // v20: COVERED badge = the team that covered with its own closing line ("KC -10", "NE +3", "Push · KC -10"). Empty when there is no line.
     const covCell = (r) => {
@@ -2236,7 +2255,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const body = rows.length ? '<table class="grid mxl5 h2h"><thead><tr><th>Date</th><th>Result</th><th>Covered</th><th>Won</th><th>Total</th></tr></thead><tbody>' + rows.map((r) => { const w0 = winner(r), ws = w0 === r.home ? r.hs : r.as, ls = w0 === r.home ? r.as : r.hs; return '<tr><td class="muted nowrap">' + mdy(r.date) + (r.tag ? " <small>" + esc(r.tag) + "</small>" : "") + '</td><td class="nowrap">' + (w0 ? "<b>" + esc(w0) + "</b> " + ws + "-" + ls + ' <span class="muted">' + (w0 === r.home ? "vs " + esc(r.away) : "@ " + esc(r.home)) + "</span>" : "Tie " + r.hs + "-" + r.as) + '</td><td class="nowrap">' + covCell(r) + '</td><td class="nowrap">' + wonCell(r) + '</td><td class="nowrap">' + totCell(r) + "</td></tr>"; }).join("") + "</tbody></table>"
       : '<div class="empty sm">' + (d.loading ? "Loading past meetings…" : "These teams have not met in the last two seasons.") + "</div>";
     const src = d.src === "nflverse" ? "Scores and closing lines: free public NFL data." : "Scores, spreads and totals: real results and closing lines.";
-    return '<section class="panel mxp"><h3>Head-to-head <small class="h3x">vs each other</small>' + (sum ? ' <span class="h3s">' + esc(sum) + "</span>" : "") + "</h3>" + body + nextTxt + "</section>";
+    return '<section class="panel mxp"><h3>Head-to-head</h3>' + sum + body + nextTxt + "</section>";
   }
 
   // ===== v25.2: Top performers (live/final games, Overview tab, under the result card) =====
@@ -2430,7 +2449,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const col = (sd) => {
       const t = sd === "home" ? a.th : a.ta, rows = data[sd] || [];
       if (!rows.length) return '<div class="tp-col ' + sd + '"></div>';
-      return '<div class="tp-col ' + sd + '"><div class="tp-team">' + logo(t) + "<b>" + esc(t.abbr) + "</b></div>" + rows.map((p) => {
+      return '<div class="tp-col ' + sd + '"><div class="tp-team team-subh"' + tcStyle(L, t) + '>' + logo(t) + "<b>" + esc(t.abbr) + "</b></div>" + rows.map((p) => {
         window.__tpPlayers[L + "|" + p.id] = { name: p.name, pos: p.pos, abbr: t.abbr };
         const face = '<span class="ppf-ph tp-face"><span class="ppf-in">' + esc(ppInitials(p.name)) + '</span>' + (HS_SPORT[L] ? '<img src="https://a.espncdn.com/i/headshots/' + HS_SPORT[L] + "/players/full/" + esc(p.id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>";
         const props = tpPropLines(L, g, p, data);
@@ -2519,11 +2538,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         rows = log.slice(-5).reverse().map((x) => `<tr><td>${x.wk}</td><td>${x.opp.startsWith("@") ? "@ " + esc(x.opp.slice(1)) : "vs " + esc(x.opp)}</td><td><span class="res ${x.su}">${x.su}</span> ${esc(x.score)}</td><td class="c">${x.line == null ? "—" : ln(x.line)}</td><td class="c">${x.ats ? `<span class="res ${x.ats}">${x.ats === "P" ? "Push" : x.ats}</span>` : "—"}</td><td class="c">${x.tl ?? "—"}</td><td class="c">${x.ou ? `<span class="ou ${x.ou}">${x.ou === "O" ? "Over" : x.ou === "U" ? "Under" : "Push"}</span>` : "—"}</td></tr>`).join("");
       } else {
         const l5 = g.last5 && g.last5[s];
-        if (!l5 || !l5.length) return `<div class="panel"><h3>${logo(t)} ${esc(t.name)} · last 5</h3><div class="empty sm">Last 5 games are stored only for games within about two days.</div></div>`;
+        if (!l5 || !l5.length) return `<div class="panel team-card"${teamHeadStyle(L, t)}><h3>${logo(t)} ${esc(t.name)} · last 5</h3><div class="empty sm">Last 5 games are stored only for games within about two days.</div></div>`;
         head = `<th>Date</th><th>Opponent</th><th>Result</th><th class="c">ATS</th><th class="c">O/U</th>`;
         rows = l5.map((x) => `<tr><td>${x.date ? new Date(x.date).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "—"}</td><td>${x.atVs === "@" ? "@" : "vs"} ${esc(x.opp || "")}</td><td><span class="res ${x.result}">${esc(x.result || "")}</span> ${esc(scoreFor(x) || "")}</td><td class="c">${NA("No free source for " + L + " closing lines")}</td><td class="c">${NA("No free source for " + L + " closing totals")}</td></tr>`).join("");
       }
-      return `<div class="panel"><h3>${logo(t)} ${esc(t.name)} · last 5</h3><div class="scroll"><table class="grid l5"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      return `<div class="panel team-card"${teamHeadStyle(L, t)}><h3>${logo(t)} ${esc(t.name)} · last 5</h3><div class="scroll"><table class="grid l5"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
     };
     return `<div class="two l5wrap">${side("away")}${side("home")}</div><p class="note l5note">${L === "NFL" ? "Scores and lines are real (closing lines). Line = that team's closing spread. ATS = covered the spread; O/U = the game went over or under the closing total." : "Scores are real. ATS and O/U show n/a: no free source has " + L + " closing lines."}</p>`;
   }
@@ -2552,7 +2571,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       if (t.rec.pfpg != null && t.rec.papg != null) out.push(`Score <b>${f1(t.rec.pfpg)}</b> and allow <b>${f1(t.rec.papg)}</b> ${u} per game.`);
       const r = D.getRest(L, g, s); if (r && r.b2b) out.push(`Playing the <b>second game in two days</b>.`);
       cols.push(out.length);
-      return out.length ? `<div class="tcol"><h4>${logo(t)} ${esc(t.abbr)}</h4><ul class="tsent">${out.map((x) => "<li>" + x + "</li>").join("")}</ul></div>` : "";
+      return out.length ? `<div class="tcol"><h4 class="team-subh"${tcStyle(L, t)}>${logo(t)} ${esc(t.abbr)}</h4><ul class="tsent">${out.map((x) => "<li>" + x + "</li>").join("")}</ul></div>` : "";
     };
     const cols = [];
     const body = one("away") + one("home");
@@ -2746,7 +2765,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       rows.push('<div class="fr-sr"><div class="fr-sv' + (!lowerBetter && na > nh || lowerBetter && na < nh ? " lead" : "") + '">' + esc(String(va)) + (kind === "pct" ? "%" : "") + '</div><div class="fr-sb"><i class="a" style="width:' + wa + '%"></i><i class="h" style="width:' + (100 - wa) + '%"></i></div><div class="fr-sv r' + (!lowerBetter && nh > na || lowerBetter && nh < na ? " lead" : "") + '">' + esc(String(vh)) + (kind === "pct" ? "%" : "") + '</div><div class="fr-sl">' + lab + "</div></div>");
     }
     if (!rows.length) return "";
-    return '<div class="fr-blk"><div class="fr-sh"><span class="mx-k">Team stats</span><span class="fr-teams"><b>' + esc(a.ta.abbr) + "</b><b>" + esc(a.th.abbr) + "</b></span></div>" + rows.join("") + "</div>";
+    return '<div class="fr-blk"><div class="fr-sh"><span class="mx-k">Team stats</span><span class="fr-teams"><b class="team-subh"' + tcStyle(L, a.ta) + '>' + esc(a.ta.abbr) + "</b><b class=\"team-subh\"" + tcStyle(L, a.th) + ">" + esc(a.th.abbr) + "</b></span></div>" + rows.join("") + "</div>";
   }
   const num2 = (v) => { const n = Number(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : null; };
   function finalRecap(L, g, a) {
@@ -2923,7 +2942,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
         h += '<div class="two mx-two">' + trendSentences(L, g, a) + '<div class="mx-col">' + h2hPanel(L, g, a);
         h += '</div></div>';
       }
-      const mxHead = '<thead><tr><th></th><th class="c">' + logo(a.ta) + esc(a.ta.abbr) + '</th><th class="c">' + logo(a.th) + esc(a.th.abbr) + '</th></tr></thead>';
+      const mxHead = '<thead><tr><th></th><th class="c team-subh"' + tcStyle(L, a.ta) + '>' + logo(a.ta) + esc(a.ta.abbr) + '</th><th class="c team-subh"' + tcStyle(L, a.th) + '>' + logo(a.th) + esc(a.th.abbr) + '</th></tr></thead>';
       const mxGrp = (title, rows) => rows ? '<div class="mxrg"><div class="mxrg-t">' + title + '</div><div class="scroll"><table class="grid mxrec">' + mxHead + '<tbody>' + rows + '</tbody></table></div></div>' : '';
       h += '<details class="panel fold mxrecs"><summary><h3>Records, splits & team stats</h3></summary><div class="mxrgs">' +
         '<div class="mxrg-stack">' + mxGrp('Records & splits',         pair("Overall", esc(recWL(a.ta.rec.overall) || "—"), esc(recWL(a.th.rec.overall) || "—")) + pair("Home", esc(a.ta.rec.home || "—"), esc(a.th.rec.home || "—")) + pair("Road", esc(a.ta.rec.road || "—"), esc(a.th.rec.road || "—")) + (a.ta.rec.l10 || a.th.rec.l10 ? pair("Last 10", esc(recWL(a.ta.rec.l10) || "—"), esc(recWL(a.th.rec.l10) || "—")) : "") + pair("Streak", esc(a.ta.rec.streak || "—"), esc(a.th.rec.streak || "—")) + atsRows) +
@@ -2955,7 +2974,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       h += pk.length ? `<div class="secthead"><h2>Prop picks for this game</h2></div><div class="cards">${pk.map((r) => propPickCard(L, r, false)).join("")}</div>` : "<div class='empty'>No player prop lines are posted yet for this game. Sportsbooks usually post props a day or two before each game.</div>"; }
     if (tab === "injuries") {
       if (!g.injuries) h += "<div class='empty'>Injury report not stored for this game.</div>";
-      else h += `<div class="two">${["away", "home"].map((s) => { const t = s === "home" ? a.th : a.ta; const list = g.injuries[s]; return `<div class="panel"><h3>${logo(t)} ${esc(t.name)} — ${list.length} listed (real)</h3><table class="grid"><thead><tr><th>Player</th><th>Pos</th><th>Status</th><th>Detail</th></tr></thead><tbody>${list.map((i) => `<tr><td>${esc(i.name)}</td><td>${POS(i.pos)}</td><td>${esc(i.status || "")}${i.date ? '<div class="note">' + esc(injUpd(i.date)) + '</div>' : ""}</td><td class="note">${esc(i.detail || "")}</td></tr>`).join("") || "<tr><td colspan=4 class='note'>No injuries listed.</td></tr>"}</tbody></table></div>`; }).join("")}</div>`;
+      else h += `<div class="two">${["away", "home"].map((s) => { const t = s === "home" ? a.th : a.ta; const list = g.injuries[s]; return `<div class="panel team-card"${teamHeadStyle(L, t)}><h3>${logo(t)} ${esc(t.name)} — ${list.length} listed (real)</h3><table class="grid"><thead><tr><th>Player</th><th>Pos</th><th>Status</th><th>Detail</th></tr></thead><tbody>${list.map((i) => `<tr><td>${esc(i.name)}</td><td>${POS(i.pos)}</td><td>${esc(i.status || "")}${i.date ? '<div class="note">' + esc(injUpd(i.date)) + '</div>' : ""}</td><td class="note">${esc(i.detail || "")}</td></tr>`).join("") || "<tr><td colspan=4 class='note'>No injuries listed.</td></tr>"}</tbody></table></div>`; }).join("")}</div>`;
     }
     if (tab === "trends") {
       if (window.TrendsUI) h += window.TrendsUI.renderGamePanel(L, g, a, 6);
