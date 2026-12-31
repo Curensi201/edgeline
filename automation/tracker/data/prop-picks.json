@@ -6389,13 +6389,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-31T09:04:10.987Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Over 0.5 Points",
    "awayTeamId": "NHL:7",
    "homeTeamId": "NHL:5",
    "teamId": "NHL:7",
-   "oppTeamId": "NHL:5"
+   "oppTeamId": "NHL:5",
+   "actual": 0,
+   "gradedAt": "2026-12-31T22:14:36.803Z"
   },
   "NHL|401893037|4697470|pts": {
    "id": "NHL|401893037|4697470|pts",
@@ -6435,13 +6437,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-31T09:04:10.987Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.71,
    "label": "Under 0.5 Points",
    "awayTeamId": "NHL:10",
    "homeTeamId": "NHL:20",
    "teamId": "NHL:20",
-   "oppTeamId": "NHL:10"
+   "oppTeamId": "NHL:10",
+   "actual": 0,
+   "gradedAt": "2026-12-31T22:14:36.827Z"
   },
   "NBA|401910227|5164559|reb": {
    "id": "NBA|401910227|5164559|reb",
@@ -6629,7 +6633,7 @@
    "pulledReason": "Re-check no longer rates it a recommended pick."
   }
  },
- "lastSnapshotAt": "2026-12-31T21:36:49.858Z",
- "lastGradeAt": "2026-12-31T21:36:50.638Z",
+ "lastSnapshotAt": "2026-12-31T22:14:36.416Z",
+ "lastGradeAt": "2026-12-31T22:14:36.846Z",
  "sourceMachine": "edgeline"
 }
