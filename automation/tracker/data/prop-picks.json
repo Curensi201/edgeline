@@ -6171,7 +6171,10 @@
    "awayTeamId": "NBA:15",
    "homeTeamId": "NBA:1",
    "teamId": "NBA:15",
-   "oppTeamId": "NBA:1"
+   "oppTeamId": "NBA:1",
+   "pulled": true,
+   "pulledAt": "2026-12-31T19:02:10.741Z",
+   "pulledReason": "Line moved from 4.5 to 3.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910230|4895758|reb": {
    "id": "NBA|401910230|4895758|reb",
@@ -6531,9 +6534,97 @@
    "homeTeamId": "NHL:29",
    "teamId": "NHL:23",
    "oppTeamId": "NHL:29"
+  },
+  "NBA|401910227|5082206|pra": {
+   "id": "NBA|401910227|5082206|pra",
+   "L": "NBA",
+   "gid": "401910227",
+   "date": "2026-12-31T20:00Z",
+   "localDate": "2026-12-31",
+   "away": "MIL",
+   "home": "ATL",
+   "pid": "5082206",
+   "player": "Brayden Burries",
+   "pos": "G",
+   "team": "MIL",
+   "opp": "ATL",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 28.5,
+   "odds": -117,
+   "stars": 4,
+   "prob": 0.644,
+   "implied": 0.539,
+   "proj": 22.364,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    6,
+    34
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2026-12-31T19:02:10.742Z",
+   "result": null,
+   "units": null,
+   "label": "Under 28.5 Pts + Reb + Ast",
+   "awayTeamId": "NBA:15",
+   "homeTeamId": "NBA:1",
+   "teamId": "NBA:15",
+   "oppTeamId": "NBA:1"
+  },
+  "NHL|401891812|3042050|sog": {
+   "id": "NHL|401891812|3042050|sog",
+   "L": "NHL",
+   "gid": "401891812",
+   "date": "2026-12-31T23:00Z",
+   "localDate": "2026-12-31",
+   "away": "COL",
+   "home": "UTA",
+   "pid": "3042050",
+   "player": "Artturi Lehkonen",
+   "pos": "LW",
+   "team": "COL",
+   "opp": "UTA",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "over",
+   "line": 1.5,
+   "odds": -155,
+   "stars": 4,
+   "prob": 0.638,
+   "implied": 0.608,
+   "proj": 2.674,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    29,
+    38
+   ],
+   "dvp": {
+    "avg": 18.5,
+    "rank": 7,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-31T19:02:10.762Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 Shots on Goal",
+   "awayTeamId": "NHL:17",
+   "homeTeamId": "NHL:129764",
+   "teamId": "NHL:17",
+   "oppTeamId": "NHL:129764"
   }
  },
- "lastSnapshotAt": "2026-12-31T18:44:39.072Z",
- "lastGradeAt": "2026-12-31T18:44:39.352Z",
+ "lastSnapshotAt": "2026-12-31T19:02:10.762Z",
+ "lastGradeAt": "2026-12-31T19:02:06.376Z",
  "sourceMachine": "edgeline"
 }
