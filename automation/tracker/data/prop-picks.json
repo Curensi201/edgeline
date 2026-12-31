@@ -6433,9 +6433,55 @@
    "homeTeamId": "NHL:20",
    "teamId": "NHL:20",
    "oppTeamId": "NHL:10"
+  },
+  "NBA|401910227|5164559|reb": {
+   "id": "NBA|401910227|5164559|reb",
+   "L": "NBA",
+   "gid": "401910227",
+   "date": "2026-12-31T20:00Z",
+   "localDate": "2026-12-31",
+   "away": "MIL",
+   "home": "ATL",
+   "pid": "5164559",
+   "player": "Nate Ament",
+   "pos": "F",
+   "team": "MIL",
+   "opp": "ATL",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 4.5,
+   "odds": -154,
+   "stars": 4,
+   "prob": 0.637,
+   "implied": 0.606,
+   "proj": 3.211,
+   "status": null,
+   "l10": [
+    3,
+    10
+   ],
+   "season": [
+    5,
+    28
+   ],
+   "dvp": {
+    "avg": 17.2,
+    "rank": 11,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2026-12-31T15:05:40.735Z",
+   "result": null,
+   "units": null,
+   "label": "Under 4.5 Rebounds",
+   "awayTeamId": "NBA:15",
+   "homeTeamId": "NBA:1",
+   "teamId": "NBA:15",
+   "oppTeamId": "NBA:1"
   }
  },
- "lastSnapshotAt": "2026-12-31T14:37:14.495Z",
- "lastGradeAt": "2026-12-31T14:37:14.869Z",
+ "lastSnapshotAt": "2026-12-31T15:05:40.751Z",
+ "lastGradeAt": "2026-12-31T15:05:37.022Z",
  "sourceMachine": "edgeline"
 }
