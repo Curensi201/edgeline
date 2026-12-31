@@ -6076,7 +6076,10 @@
    "awayTeamId": "NBA:7",
    "homeTeamId": "NBA:16",
    "teamId": "NBA:7",
-   "oppTeamId": "NBA:16"
+   "oppTeamId": "NBA:16",
+   "pulled": true,
+   "pulledAt": "2026-12-31T17:03:23.229Z",
+   "pulledReason": "Line moved from 7.5 to 6.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910230|4895758|pts": {
    "id": "NBA|401910230|4895758|pts",
@@ -6256,7 +6259,10 @@
    "awayTeamId": "NBA:7",
    "homeTeamId": "NBA:16",
    "teamId": "NBA:7",
-   "oppTeamId": "NBA:16"
+   "oppTeamId": "NBA:16",
+   "pulled": true,
+   "pulledAt": "2026-12-31T17:03:23.229Z",
+   "pulledReason": "Line moved from 15.5 to 14.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910230|3112335|pra": {
    "id": "NBA|401910230|3112335|pra",
@@ -6479,9 +6485,55 @@
    "homeTeamId": "NBA:1",
    "teamId": "NBA:15",
    "oppTeamId": "NBA:1"
+  },
+  "NHL|401893038|4587943|sog": {
+   "id": "NHL|401893038|4587943|sog",
+   "L": "NHL",
+   "gid": "401893038",
+   "date": "2026-12-31T19:00Z",
+   "localDate": "2026-12-31",
+   "away": "WSH",
+   "home": "CBJ",
+   "pid": "4587943",
+   "player": "Aliaksei Protas",
+   "pos": "C",
+   "team": "WSH",
+   "opp": "CBJ",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "over",
+   "line": 1.5,
+   "odds": -135,
+   "stars": 4,
+   "prob": 0.608,
+   "implied": 0.574,
+   "proj": 2.544,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    21,
+    37
+   ],
+   "dvp": {
+    "avg": 19.6,
+    "rank": 15,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-31T17:03:23.261Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 Shots on Goal",
+   "awayTeamId": "NHL:23",
+   "homeTeamId": "NHL:29",
+   "teamId": "NHL:23",
+   "oppTeamId": "NHL:29"
   }
  },
- "lastSnapshotAt": "2026-12-31T16:20:35.653Z",
- "lastGradeAt": "2026-12-31T16:20:35.938Z",
+ "lastSnapshotAt": "2026-12-31T17:03:23.262Z",
+ "lastGradeAt": "2026-12-31T17:03:15.160Z",
  "sourceMachine": "edgeline"
 }
