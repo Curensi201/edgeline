@@ -346,8 +346,8 @@
    "team": "STL",
    "flaggedAt": "2026-12-31T01:37:19.389Z",
    "lastSeenAt": "2026-12-31T18:44:39.097Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "W",
+   "atsResult": "W",
    "side": "away",
    "betsPct": 8,
    "moneyPct": 6,
@@ -357,7 +357,10 @@
    "openMlAway": 140,
    "openMlHome": -166,
    "mlAway": 130,
-   "mlHome": -155
+   "mlHome": -155,
+   "final": "STL 4 - VGK 2",
+   "spreadLine": 1.5,
+   "gradedAt": "2026-12-31T22:53:10.065Z"
   },
   {
    "key": "NBA|401910227|away",
@@ -369,8 +372,8 @@
    "team": "MIL",
    "flaggedAt": "2026-12-31T05:13:07.623Z",
    "lastSeenAt": "2026-12-31T07:47:16.339Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "L",
    "side": "away",
    "betsPct": 3,
    "moneyPct": 7,
@@ -380,7 +383,10 @@
    "openMlAway": 333,
    "openMlHome": -426,
    "mlAway": 320,
-   "mlHome": -407
+   "mlHome": -407,
+   "final": "MIL 111 - ATL 128",
+   "spreadLine": 10.5,
+   "gradedAt": "2026-12-31T22:53:10.094Z"
   },
   {
    "key": "NBA|401910228|away",
@@ -392,8 +398,8 @@
    "team": "LAC",
    "flaggedAt": "2026-12-31T12:52:26.399Z",
    "lastSeenAt": "2026-12-31T15:26:01.979Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "L",
    "side": "away",
    "betsPct": 4,
    "moneyPct": 3,
@@ -403,7 +409,33 @@
    "openMlAway": 407,
    "openMlHome": -539,
    "mlAway": 395,
-   "mlHome": -520
+   "mlHome": -520,
+   "final": "LAC 123 - CLE 135",
+   "spreadLine": 11.5,
+   "gradedAt": "2026-12-31T22:53:10.114Z"
+  },
+  {
+   "key": "NHL|401893043|home",
+   "L": "NHL",
+   "gid": "401893043",
+   "date": "2027-01-01T20:00Z",
+   "away": "BOS",
+   "home": "CHI",
+   "team": "CHI",
+   "flaggedAt": "2026-12-31T22:53:15.266Z",
+   "lastSeenAt": "2026-12-31T22:53:15.266Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "home",
+   "betsPct": 5,
+   "moneyPct": 4,
+   "movedBy": "moneyline",
+   "openSpreadHome": 1.5,
+   "spreadHome": 1.5,
+   "openMlAway": -162,
+   "openMlHome": 136,
+   "mlAway": -155,
+   "mlHome": 130
   }
  ]
 }
