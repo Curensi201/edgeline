@@ -5929,7 +5929,10 @@
    "awayTeamId": "NHL:17",
    "homeTeamId": "NHL:129764",
    "teamId": "NHL:17",
-   "oppTeamId": "NHL:129764"
+   "oppTeamId": "NHL:129764",
+   "pulled": true,
+   "pulledAt": "2026-12-31T13:15:11.210Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910227|4397475|pts": {
    "id": "NBA|401910227|4397475|pts",
@@ -6432,7 +6435,7 @@
    "oppTeamId": "NHL:10"
   }
  },
- "lastSnapshotAt": "2026-12-31T12:52:26.357Z",
- "lastGradeAt": "2026-12-31T12:52:26.757Z",
+ "lastSnapshotAt": "2026-12-31T13:15:11.210Z",
+ "lastGradeAt": "2026-12-31T13:15:07.850Z",
  "sourceMachine": "edgeline"
 }
