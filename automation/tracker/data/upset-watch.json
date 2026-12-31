@@ -297,8 +297,8 @@
    "team": "CHA",
    "flaggedAt": "2026-12-31T00:22:59.275Z",
    "lastSeenAt": "2026-12-31T11:57:49.300Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "L",
    "side": "home",
    "betsPct": 10,
    "moneyPct": 4,
@@ -308,7 +308,10 @@
    "openMlAway": -364,
    "openMlHome": 290,
    "mlAway": -363,
-   "mlHome": 289
+   "mlHome": 289,
+   "final": "SA 115 - CHA 93",
+   "spreadLine": 9.5,
+   "gradedAt": "2026-12-31T20:55:22.970Z"
   },
   {
    "key": "NHL|401893040|home",
