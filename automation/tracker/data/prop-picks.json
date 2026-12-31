@@ -5037,13 +5037,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-30T13:16:52.730Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 1.19,
    "label": "Under 3.5 Assists",
    "awayTeamId": "NBA:10",
    "homeTeamId": "NBA:9",
    "teamId": "NBA:10",
-   "oppTeamId": "NBA:9"
+   "oppTeamId": "NBA:9",
+   "actual": 2,
+   "gradedAt": "2026-12-31T06:25:28.507Z"
   },
   "NBA|401910222|4593841|reb": {
    "id": "NBA|401910222|4593841|reb",
@@ -5873,13 +5875,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-30T22:56:05.644Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.83,
    "label": "Under 2.5 Rebounds",
    "awayTeamId": "NBA:10",
    "homeTeamId": "NBA:9",
    "teamId": "NBA:10",
-   "oppTeamId": "NBA:9"
+   "oppTeamId": "NBA:9",
+   "actual": 2,
+   "gradedAt": "2026-12-31T06:25:28.507Z"
   },
   "NHL|401891812|5349|sog": {
    "id": "NHL|401891812|5349|sog",
@@ -5928,7 +5932,7 @@
    "oppTeamId": "NHL:129764"
   }
  },
- "lastSnapshotAt": "2026-12-31T05:28:33.632Z",
- "lastGradeAt": "2026-12-31T05:28:34.036Z",
+ "lastSnapshotAt": "2026-12-31T06:25:28.014Z",
+ "lastGradeAt": "2026-12-31T06:25:28.507Z",
  "sourceMachine": "edgeline"
 }
