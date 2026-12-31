@@ -5794,7 +5794,10 @@
    "awayTeamId": "NBA:20",
    "homeTeamId": "NBA:21",
    "teamId": "NBA:20",
-   "oppTeamId": "NBA:21"
+   "oppTeamId": "NBA:21",
+   "pulled": true,
+   "pulledAt": "2026-12-31T01:19:58.361Z",
+   "pulledReason": "Line moved from 37.5 to 36.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910225|4711272|reb": {
    "id": "NBA|401910225|4711272|reb",
@@ -5841,9 +5844,55 @@
    "homeTeamId": "NBA:9",
    "teamId": "NBA:10",
    "oppTeamId": "NBA:9"
+  },
+  "NHL|401891812|5349|sog": {
+   "id": "NHL|401891812|5349|sog",
+   "L": "NHL",
+   "gid": "401891812",
+   "date": "2026-12-31T23:00Z",
+   "localDate": "2026-12-31",
+   "away": "COL",
+   "home": "UTA",
+   "pid": "5349",
+   "player": "Nazem Kadri",
+   "pos": "C",
+   "team": "COL",
+   "opp": "UTA",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "over",
+   "line": 1.5,
+   "odds": -145,
+   "stars": 4,
+   "prob": 0.647,
+   "implied": 0.592,
+   "proj": 2.559,
+   "status": null,
+   "l10": [
+    7,
+    10
+   ],
+   "season": [
+    29,
+    38
+   ],
+   "dvp": {
+    "avg": 18.5,
+    "rank": 8,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2026-12-31T01:19:58.369Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 Shots on Goal",
+   "awayTeamId": "NHL:17",
+   "homeTeamId": "NHL:129764",
+   "teamId": "NHL:17",
+   "oppTeamId": "NHL:129764"
   }
  },
- "lastSnapshotAt": "2026-12-31T00:22:59.252Z",
- "lastGradeAt": "2026-12-31T00:22:59.639Z",
+ "lastSnapshotAt": "2026-12-31T01:19:58.369Z",
+ "lastGradeAt": "2026-12-31T01:19:48.720Z",
  "sourceMachine": "edgeline"
 }

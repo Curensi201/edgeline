@@ -293,7 +293,7 @@
    "home": "CHA",
    "team": "CHA",
    "flaggedAt": "2026-12-31T00:22:59.275Z",
-   "lastSeenAt": "2026-12-31T00:22:59.275Z",
+   "lastSeenAt": "2026-12-31T01:19:58.383Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -306,6 +306,29 @@
    "openMlHome": 290,
    "mlAway": -363,
    "mlHome": 289
+  },
+  {
+   "key": "NHL|401893040|home",
+   "L": "NHL",
+   "gid": "401893040",
+   "date": "2027-01-01T01:00Z",
+   "away": "WPG",
+   "home": "CGY",
+   "team": "CGY",
+   "flaggedAt": "2026-12-31T01:19:58.385Z",
+   "lastSeenAt": "2026-12-31T01:19:58.385Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "home",
+   "betsPct": 8,
+   "moneyPct": 0,
+   "movedBy": "moneyline",
+   "openSpreadHome": 1.5,
+   "spreadHome": 1.5,
+   "openMlAway": -142,
+   "openMlHome": 120,
+   "mlAway": -135,
+   "mlHome": 114
   }
  ]
 }
