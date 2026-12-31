@@ -283,6 +283,29 @@
    "openMlHome": -371,
    "mlAway": 294,
    "mlHome": -369
+  },
+  {
+   "key": "NBA|401910226|home",
+   "L": "NBA",
+   "gid": "401910226",
+   "date": "2026-12-31T18:00Z",
+   "away": "SA",
+   "home": "CHA",
+   "team": "CHA",
+   "flaggedAt": "2026-12-31T00:22:59.275Z",
+   "lastSeenAt": "2026-12-31T00:22:59.275Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "home",
+   "betsPct": 10,
+   "moneyPct": 4,
+   "movedBy": "moneyline",
+   "openSpreadHome": 9.5,
+   "spreadHome": 9.5,
+   "openMlAway": -364,
+   "openMlHome": 290,
+   "mlAway": -363,
+   "mlHome": 289
   }
  ]
 }
