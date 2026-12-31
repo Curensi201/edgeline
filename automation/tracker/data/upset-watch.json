@@ -342,7 +342,7 @@
    "home": "VGK",
    "team": "STL",
    "flaggedAt": "2026-12-31T01:37:19.389Z",
-   "lastSeenAt": "2026-12-31T11:57:49.306Z",
+   "lastSeenAt": "2026-12-31T12:52:26.403Z",
    "mlResult": null,
    "atsResult": null,
    "side": "away",
@@ -378,6 +378,29 @@
    "openMlHome": -426,
    "mlAway": 320,
    "mlHome": -407
+  },
+  {
+   "key": "NBA|401910228|away",
+   "L": "NBA",
+   "gid": "401910228",
+   "date": "2026-12-31T20:00Z",
+   "away": "LAC",
+   "home": "CLE",
+   "team": "LAC",
+   "flaggedAt": "2026-12-31T12:52:26.399Z",
+   "lastSeenAt": "2026-12-31T12:52:26.399Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "away",
+   "betsPct": 4,
+   "moneyPct": 3,
+   "movedBy": "moneyline",
+   "openSpreadHome": -11.5,
+   "spreadHome": -11.5,
+   "openMlAway": 407,
+   "openMlHome": -539,
+   "mlAway": 395,
+   "mlHome": -520
   }
  ]
 }
