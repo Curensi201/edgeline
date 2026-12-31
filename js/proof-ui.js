@@ -72,8 +72,8 @@
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
     try {
-      const wd = d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" });
-      const md = d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" });
+      const wd = d.toLocaleDateString("en-US", { weekday: "short" });
+      const md = d.toLocaleDateString("en-US", { month: "numeric", day: "numeric" });
       return wd + " " + md;
     } catch {
       return d.toLocaleDateString();
@@ -86,10 +86,10 @@
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
     try {
-      const wd = d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" });
-      const md = d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" });
-      const tm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" });
-      return wd + " " + md + " " + tm + " PT";
+      const wd = d.toLocaleDateString("en-US", { weekday: "short" });
+      const md = d.toLocaleDateString("en-US", { month: "numeric", day: "numeric" });
+      const tm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      return wd + " " + md + " " + tm + (function(){ try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; var m = { "America/New_York": "ET", "America/Detroit": "ET", "America/Indiana/Indianapolis": "ET", "America/Chicago": "CT", "America/Denver": "MT", "America/Phoenix": "MT", "America/Los_Angeles": "PT", "America/Anchorage": "AKT", "Pacific/Honolulu": "HT" }; if (m[z]) return " " + m[z]; var p = new Intl.DateTimeFormat("en-US", { hour: "numeric", timeZoneName: "short" }).formatToParts(d).find(function (x) { return x.type === "timeZoneName"; }); return p ? " " + p.value : ""; } catch (e) { return ""; } })();
     } catch {
       return d.toLocaleString();
     }

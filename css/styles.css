@@ -2829,3 +2829,44 @@ a.plink:hover{color:var(--accent)}
  .om-side .om-team{flex-wrap:wrap}
  .om-pass{font-size:10.5px;padding:2px 4px}
 }
+
+/* ===== v25.3.6: section box titles stand out (one shared look) ===== */
+:root{--lime:#b8f23a}
+.panel>h3:not(:has(img)),
+.panel.fold>summary,
+.panel>.pbx-h,
+.panel>.tg-h,
+.panel>.ppg-h,
+.panel>h3.tp-h{
+  color:var(--lime);
+  font-weight:800;
+  letter-spacing:1.1px;
+  border-left:3px solid var(--lime);
+  background-color:#1b1f26;
+  background-image:linear-gradient(180deg,rgba(184,242,58,.10),rgba(184,242,58,0) 85%);
+  box-shadow:inset 0 -12px 16px -14px rgba(184,242,58,.75),0 6px 14px -10px rgba(184,242,58,.55);
+}
+.panel>h3:not(:has(img)),.panel.fold>summary,.panel>h3.tp-h{font-size:17px;padding-left:13px}
+.panel.fold>summary h3{color:var(--lime);font-weight:800;letter-spacing:1.1px}
+.panel>.pbx-h,.panel>.tg-h,.panel>.ppg-h{margin:-10px -12px 10px;padding:9px 12px 9px 11px;border-bottom:1px solid var(--line);align-items:center}
+.panel>.pbx-h h3,.panel>.tg-h h3,.panel>.ppg-h h3{color:var(--lime);font-weight:800;letter-spacing:1.1px;font-size:16px;text-transform:uppercase;font-family:var(--head)}
+.panel h3 .h3s,.panel h3 .h3x,.panel>.pbx-h span,.panel>.tg-h span,.panel>.ppg-h span,.panel>h3.tp-h small{color:var(--muted);letter-spacing:0;font-weight:600}
+.panel.fold>summary::after{color:var(--muted)}
+@media (max-width:520px){.panel>h3:not(:has(img)),.panel.fold>summary,.panel>h3.tp-h{font-size:16px}}
+
+/* ===== v25.3.6: Best bets filter row stays one tidy row ===== */
+.toolbar:has(#pmSeg){align-items:center}
+.toolbar:has(#pmSeg)>details.opts{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;min-height:42px}
+.toolbar:has(#pmSeg)>details.opts>summary{display:flex;align-items:center;min-height:42px;padding:0 6px;white-space:nowrap}
+.toolbar:has(#pmSeg) .optbody{display:flex;align-items:center;gap:12px;padding:0;flex-wrap:nowrap}
+.toolbar:has(#pmSeg) .optbody label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.toolbar:has(#pmSeg) .optbody select{min-height:42px;height:42px}
+.toolbar:has(#pmSeg) .seg{min-height:42px;align-items:center}
+@media (max-width:700px){
+  .toolbar:has(#pmSeg)>details.opts{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px}
+  .toolbar:has(#pmSeg)>details.opts>summary{align-self:flex-start}
+  .toolbar:has(#pmSeg) .optbody{width:100%}
+  .toolbar:has(#pmSeg) .optbody{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px}
+  .toolbar:has(#pmSeg) .optbody label{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  .toolbar:has(#pmSeg) .optbody select{width:100%;min-width:0}
+}

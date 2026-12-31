@@ -26,7 +26,7 @@
   // v7: the team's win-loss record for a game row. ESPN game records use "total" (NFL/NBA/MLB) or "ytd" (NHL).
   // Always the W-L (or W-L-OTL) record, never a score or standings points.
   const gRec = (g, side, t) => recWL((g[side].records && (g[side].records.total || g[side].records.ytd)) || (t && t.rec.overall) || "—");
-  const f1 = (x) => x == null || isNaN(x) ? "—" : Number(x).toFixed(1);
+  const f1 = (x) => x == null || isNaN(x) ? "—" : (Math.round(Number(x) * 10) / 10).toFixed(1); // v25.3.6: round to 1 decimal
   const rec = (a) => a ? a[0] + "-" + a[1] + (a[2] ? "-" + a[2] : "") : "—";
   const rpct = (a) => a && a[0] + a[1] ? a[0] / (a[0] + a[1]) : null;
   const stars = (n) => `<span class="stars conf" data-tip="Confidence: how strongly our model's reasons agree on this pick, from 1 to 5 stars." tabindex="0"><span class="conf-k">Confidence</span>${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
@@ -169,7 +169,13 @@
     if (/price moved/i.test(reason)) return { tag: "Pulled · Price moved against us", detail: reason.replace(/([^.])$/, "$1."), at };
     return { tag: "Pulled · Dropped below recommended", detail: "Pre-game re-check: no longer 4★+ with Good value.", at };
   }
-  const pulledWhen = (at) => { if (!at) return ""; const d = new Date(at); if (isNaN(d)) return ""; return " Pulled " + d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" }) + ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }) + " PT."; };
+  // v25.3.6: display times in the viewer's own time zone (browser local), not Pacific.
+  const LZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined; } catch (e) { return undefined; } })();
+  const ZMAP = { "America/New_York": "ET", "America/Detroit": "ET", "America/Indiana/Indianapolis": "ET", "America/Kentucky/Louisville": "ET", "America/Toronto": "ET", "America/Chicago": "CT", "America/Indiana/Knox": "CT", "America/Menominee": "CT", "America/Winnipeg": "CT", "America/Denver": "MT", "America/Boise": "MT", "America/Phoenix": "MT", "America/Edmonton": "MT", "America/Los_Angeles": "PT", "America/Vancouver": "PT", "America/Anchorage": "AKT", "America/Juneau": "AKT", "Pacific/Honolulu": "HT" };
+  const zAbbr = (d) => { if (LZ && ZMAP[LZ]) return ZMAP[LZ]; try { const p = new Intl.DateTimeFormat("en-US", { hour: "numeric", timeZoneName: "short" }).formatToParts(d || new Date()).find((x) => x.type === "timeZoneName"); return p ? p.value : ""; } catch (e) { return ""; } };
+  const lDay = (d) => d.toLocaleDateString("en-US", { weekday: "short" }) + " " + (d.getMonth() + 1) + "/" + d.getDate();
+  const lStamp = (d) => lDay(d) + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + (zAbbr(d) ? " " + zAbbr(d) : "");
+  const pulledWhen = (at) => { if (!at) return ""; const d = new Date(at); if (isNaN(d)) return ""; return " Pulled " + lStamp(d) + "."; };
   const pulledWord = (p) => pulledInfo(p).tag;
   const pulledTag = (p) => p && p.pulled ? '<span class="pulltag">' + esc(pulledWord(p)) + "</span>" : "";
   const pulledNote = (p) => p && p.pulled ? '<div class="pullnote">' + esc(pulledInfo(p).detail) + '<span class="pn-when">' + esc(pulledWhen(pulledInfo(p).at)) + " Not graded.</span></div>" : "";
@@ -744,7 +750,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   }
   function pbChip(p) { return ""; } // v24.2: public betting is info only and no longer moves stars
 
-  const pbTime = (iso) => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/Los_Angeles" }) + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }) + " PT"; };
+  const pbTime = (iso) => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; return lStamp(d); };
   const pbLine = (x) => x == null ? "" : (+x > 0 ? "+" + (+x) : +x === 0 ? "PK" : String(+x));
   function pbMarketText(L, g, a, mk, m) {
     const sides = mk === "total" ? ["over", "under"] : ["away", "home"];
@@ -1085,7 +1091,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     return head + (why ? ": " + why : "") + ".";
   }
   // v24.3: "updated Wed 12/23 9:47 PM PT" from the source's injury timestamp
-  const injUpd = (iso) => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; const tz = "America/Los_Angeles"; return "updated " + d.toLocaleDateString("en-US", { weekday: "short", timeZone: tz }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: tz }) + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }) + " PT"; };
+  const injUpd = (iso) => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; return "updated " + lStamp(d); };
   function playerDepthPanel(L, g, a, compact) {
     const d = a && a.depth;
     if (!d || !d.available) return "";
@@ -1446,12 +1452,15 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     const L = route.L; if (!D.getLeague(L).games.length) return offseason(L);
     let list = allPicks(L).filter((x) => (ui.pickMarket === "all" || x.p.market === ui.pickMarket) && x.p.stars >= ui.minStars);
     // v25.3.2: Best bet first uses the final displayed stars, after every adjustment.
-    if (ui.pickSort === "score") {
-      const tiers = { "Good price": 3, "Fair price": 2, "Short price": 1 };
+    const tiers = { "Good price": 3, "Fair price": 2, "Short price": 1 };
       const tier = (p) => oddsShown(p) ? (tiers[ODDSW[VERDICT(p)]] || 0) : 0;
       const edge = (p) => p.prob != null && p.implied != null ? gapNum(p) : -Infinity;
       const cmp = (x, y) => x === y ? 0 : y > x ? 1 : -1;
-      list.sort((x, y) => cmp(Number(x.p.stars) || 0, Number(y.p.stars) || 0) || cmp(tier(x.p), tier(y.p)) || cmp(edge(x.p), edge(y.p)) || cmp(Number(x.p.prob) || 0, Number(y.p.prob) || 0));
+      const best = (x, y) => cmp(Number(x.p.stars) || 0, Number(y.p.stars) || 0) || cmp(tier(x.p), tier(y.p)) || cmp(edge(x.p), edge(y.p)) || cmp(Number(x.p.prob) || 0, Number(y.p.prob) || 0);
+    if (ui.pickSort === "score") {
+      list.sort(best);
+    } else if (ui.pickSort === "date") { // v25.3.6: soonest game start first, ties keep Best bet order
+      list.sort((x, y) => (new Date(x.g.date) - new Date(y.g.date)) || best(x, y));
     } else {
       const sorter = { ev: (x) => x.p.ev ?? -9, confidence: (x) => x.p.confidence }[ui.pickSort];
       list.sort((x, y) => sorter(y) - sorter(x));
@@ -1462,7 +1471,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       <details class="demo"><summary><span class="pill">Our model</span> Picks come from our own model. No pick is guaranteed. Tap to read more.</summary><p>Picks are ranked by a transparent weighted-factor model that uses real data and values derived from it (weights are in each pick's breakdown). The Proof page shows our live track record across all four sports.</p></details>
       ${trackRecordPanel(L)}
       <div class="toolbar"><div class="seg" id="pmSeg">${[["all", "All"], ["spread", spreadName(L)], ["moneyline", "Moneyline"], ["total", "Total"]].map(([k, n]) => `<button data-k="${k}" class="${ui.pickMarket === k ? "on" : ""}">${n}</button>`).join("")}</div>
-      <details class="opts"><summary>More filters</summary><div class="optbody"><label>Sort by <select id="pSort">${[["score", "Best bet first"], ["ev", "Expected value"], ["confidence", "Agreement score"]].map(([k, n]) => `<option value="${k}" ${ui.pickSort === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+      <details class="opts"><summary>More filters</summary><div class="optbody"><label>Sort by <select id="pSort">${[["score", "Best bet first"], ["date", "By date"], ["ev", "Expected value"], ["confidence", "Agreement score"]].map(([k, n]) => `<option value="${k}" ${ui.pickSort === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <label>Minimum rating <select id="pStars">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${ui.minStars === n ? "selected" : ""}>${"★".repeat(n)} and up</option>`).join("")}</select></label></div></details></div>`;
     if (!list.length) h += `<div class="empty">No picks match. Upcoming games need posted odds (lines are posted closer to game day).</div>`;
     h += `<div class="cards">${shown.map((x, i) => pickCard(L, x.g, x.p, x.a, false)).join("")}</div>`;
@@ -2155,7 +2164,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   const covTag = (c, us) => c == null ? '<span class="muted">—</span>' : c === "Push" ? '<span class="cov push">Push</span>' : '<span class="cov' + (us && c === us ? " us" : "") + '">' + esc(c) + "</span>";
   const ouTag = (tl, ou) => tl == null ? '<span class="muted">—</span>' : tl + ' <span class="ou ' + (ou || "")[0] + '">' + (ou || "") + "</span>";
   // A team's recent completed games with the real closing line, written with team names.
-  // v24.1: NFL "Own last 5" shows each game's real date (Pacific) instead of the week number, matched from the team's real schedule by opponent and final score.
+  // v24.1: NFL "Own last 5" shows each game's real date (viewer's local date) instead of the week number, matched from the team's real schedule by opponent and final score.
   function nflDateFor(g, t, x) {
     if (x.day && x.time) { const dt = new Date(x.day + "T" + x.time + ":00-05:00"); if (!isNaN(dt)) return ptDay(dt.toISOString()); }
     const sch = H() ? H().schedule("NFL", t.id) : null; if (!sch) return "";
@@ -3051,7 +3060,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
 
   // v14: one Sources page lists every real source. Other pages no longer name sources.
   function viewSources() {
-    const when = (iso) => { if (!iso) return ""; const d = new Date(iso), o = { timeZone: "America/Los_Angeles" }; return d.toLocaleDateString("en-US", { weekday: "short", timeZone: o.timeZone }) + " " + d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: o.timeZone }) + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: o.timeZone }) + " PT"; };
+    const when = (iso) => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; return lStamp(d); };
     const snapAt = D.state.fetchedAt;
     const pb = window.PUBLIC_BETS;
     const pbAt = pb && pb.leagues ? Object.values(pb.leagues).map((l) => l.sourceUpdatedAt).filter(Boolean).sort().pop() || pb.fetchedAt : null;
@@ -3079,11 +3088,11 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   // ======================= v23.4: TODAY HUB (homepage) =======================
   // Cross-sport front page built from the approved v4 mockup. Real data only; a section with nothing
   // real to show is left out. Picks come from the same analyze()/bestPick() the rest of the app uses.
-  const PTZ = "America/Los_Angeles";
-  const ptKey = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: PTZ });
-  const ptDay = (iso) => new Date(iso).toLocaleDateString("en-US", { weekday: "short", timeZone: PTZ }) + " " + new Date(iso).toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: PTZ });
-  const ptTime = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: PTZ }) + " PT";
-  const ptClock = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: PTZ });
+  // v25.3.6: local calendar day of the viewer
+  const ptKey = (iso) => { const d = new Date(iso); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const ptDay = (iso) => lDay(new Date(iso));
+  const ptTime = (iso) => { const d = new Date(iso), z = zAbbr(d); return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + (z ? " " + z : ""); };
+  const ptClock = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
   const nick = (t) => (t && (t.short || (t.name || "").split(" ").pop())) || "";
   const starsT = (n) => '<span class="conf-k">Confidence</span>' + "★".repeat(Math.max(0, n)) + '<span class="off">' + "★".repeat(Math.max(0, 5 - n)) + "</span>";
   const isRec = (p) => !!p && !p.totalsCapNote && p.stars >= 4 && !p.noEdge && p.prob != null && p.implied != null && gapNum(p) > 0;
@@ -3093,7 +3102,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
   const teamLogoT = (t) => t && t.logo ? '<img src="' + esc(t.logo) + '" alt="" onerror="this.style.display=\'none\'">' : "";
   // Think Twice: flag when the spread and our projected margin differ by at least this many points.
   const TW_GAP = { NFL: 3, NBA: 3.5, NHL: 1, MLB: 1.5 };
-  function slateDay() { // today's Pacific date if any game is today, else the next date with games
+  function slateDay() { // today's local date if any game is today, else the next date with games
     const todayK = ptKey(new Date().toISOString()); const keys = new Set();
     for (const L of LEAGUES) for (const g of ((D.getLeague(L) || {}).games || [])) if (!isPast(L, g)) keys.add(ptKey(g.date));
     if (keys.has(todayK)) return todayK;
@@ -3373,7 +3382,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
       const tm = (s) => '<div class="r">' + teamLogoT(g[s]) + "<b>" + esc(g[s].abbr) + "</b>" + (lv && g[s].score != null ? "<em>" + esc(String(g[s].score)) + "</em>" : "") + "</div>";
       return '<a class="sc" href="#' + gid(L, g) + '" data-gjump="' + gid(L, g) + '" title="Jump to this game below"><div class="d' + (lv ? " f" : "") + '">' + (lv ? '<i class="livedot"></i>LIVE · ' : "") + L + " · " + ptTime(g.date) + "</div>" + tm("away") + tm("home") + "</a>";
     };
-    return '<div class="stripwrap"><div class="sl"><span>' + (live.length ? "Live & upcoming" : "Upcoming") + " · " + ptDay(dayK + "T20:00:00Z") + "</span><b>" + all.length + " game" + (all.length === 1 ? "" : "s") + (lgs.length === 1 ? " · " + lgs[0] : "") + " · times PT</b></div><div class=\"striprow\"><button type=\"button\" class=\"snav snav-l\" aria-label=\"Previous games\" hidden>‹</button><div class=\"strip\">" + all.map(card).join("") + "</div><button type=\"button\" class=\"snav snav-r\" aria-label=\"Next games\" hidden>›</button></div></div>";
+    return '<div class="stripwrap"><div class="sl"><span>' + (live.length ? "Live & upcoming" : "Upcoming") + " · " + ptDay(dayK + "T12:00:00") + "</span><b>" + all.length + " game" + (all.length === 1 ? "" : "s") + (lgs.length === 1 ? " · " + lgs[0] : "") + " · times " + zAbbr() + "</b></div><div class=\"striprow\"><button type=\"button\" class=\"snav snav-l\" aria-label=\"Previous games\" hidden>‹</button><div class=\"strip\">" + all.map(card).join("") + "</div><button type=\"button\" class=\"snav snav-r\" aria-label=\"Next games\" hidden>›</button></div></div>";
   }
   // v25.2.8: homepage Upcoming strip shows only whole cards. Cards share one equal width sized so a whole
   // number of them fills the row; arrows page by that number. Arrows hide when every card fits.
@@ -4092,7 +4101,7 @@ const pull = "then pulled 60% of the way back toward 50/50, because a simple sea
     h += "</div>";
     h += '<div class="tbelow">'; // v25.2.4: Games and Final games sit in the main column, beside the sidebar
     if (rows.length) {
-      h += '<div class="sec"><h2>Games</h2><span>' + (lgs.length === 1 ? lgs[0] + " · " : "") + ptDay(dayK + "T20:00:00Z") + " · " + rows.length + " game" + (rows.length === 1 ? "" : "s") + "</span></div>";
+      h += '<div class="sec"><h2>Games</h2><span>' + (lgs.length === 1 ? lgs[0] + " · " : "") + ptDay(dayK + "T12:00:00") + " · " + rows.length + " game" + (rows.length === 1 ? "" : "s") + "</span></div>";
       h += '<div class="gtools">' + chips + '<div class="seg" id="tgSeg" role="group" aria-label="Games layout">' + [["cards", "Cards"], ["list", "List"], ["signals", "Signals"]].map(([k, n]) => '<button type="button" data-k="' + k + '" class="' + (view === k ? "on" : "") + '">' + n + "</button>").join("") + "</div></div>";
       h += view === "list" ? todayList(shown, dayK, filt) : view === "signals" ? signalsList(shown) : todayCards(shown);
     }
