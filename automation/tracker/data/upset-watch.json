@@ -293,7 +293,7 @@
    "home": "CHA",
    "team": "CHA",
    "flaggedAt": "2026-12-31T00:22:59.275Z",
-   "lastSeenAt": "2026-12-31T01:19:58.383Z",
+   "lastSeenAt": "2026-12-31T01:37:19.386Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -316,7 +316,7 @@
    "home": "CGY",
    "team": "CGY",
    "flaggedAt": "2026-12-31T01:19:58.385Z",
-   "lastSeenAt": "2026-12-31T01:19:58.385Z",
+   "lastSeenAt": "2026-12-31T01:37:19.389Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -329,6 +329,29 @@
    "openMlHome": 120,
    "mlAway": -135,
    "mlHome": 114
+  },
+  {
+   "key": "NHL|401893039|away",
+   "L": "NHL",
+   "gid": "401893039",
+   "date": "2026-12-31T20:00Z",
+   "away": "STL",
+   "home": "VGK",
+   "team": "STL",
+   "flaggedAt": "2026-12-31T01:37:19.389Z",
+   "lastSeenAt": "2026-12-31T01:37:19.389Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "away",
+   "betsPct": 8,
+   "moneyPct": 6,
+   "movedBy": "moneyline",
+   "openSpreadHome": -1.5,
+   "spreadHome": -1.5,
+   "openMlAway": 140,
+   "openMlHome": -166,
+   "mlAway": 130,
+   "mlHome": -155
   }
  ]
 }
