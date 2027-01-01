@@ -7296,7 +7296,10 @@
    "awayTeamId": "NBA:6",
    "homeTeamId": "NBA:10",
    "teamId": "NBA:6",
-   "oppTeamId": "NBA:10"
+   "oppTeamId": "NBA:10",
+   "pulled": true,
+   "pulledAt": "2027-01-01T19:05:16.010Z",
+   "pulledReason": "Line moved from 6.5 to 5.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910239|4278594|pra": {
    "id": "NBA|401910239|4278594|pra",
@@ -7795,9 +7798,97 @@
    "pulled": true,
    "pulledAt": "2027-01-01T15:03:02.018Z",
    "pulledReason": "Line moved from 3.5 to 4.5. Re-check no longer rates it a recommended pick."
+  },
+  "NBA|401910235|5061568|reb": {
+   "id": "NBA|401910235|5061568|reb",
+   "L": "NBA",
+   "gid": "401910235",
+   "date": "2027-01-01T22:00Z",
+   "localDate": "2027-01-01",
+   "away": "SA",
+   "home": "WSH",
+   "pid": "5061568",
+   "player": "Carter Bryant",
+   "pos": "F",
+   "team": "SA",
+   "opp": "WSH",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 5.5,
+   "odds": -134,
+   "stars": 4,
+   "prob": 0.674,
+   "implied": 0.573,
+   "proj": 2.942,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    6,
+    36
+   ],
+   "dvp": {
+    "avg": 16,
+    "rank": 3,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-01T19:05:16.011Z",
+   "result": null,
+   "units": null,
+   "label": "Under 5.5 Rebounds",
+   "awayTeamId": "NBA:24",
+   "homeTeamId": "NBA:27",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:27"
+  },
+  "NBA|401910235|5037871|pra": {
+   "id": "NBA|401910235|5037871|pra",
+   "L": "NBA",
+   "gid": "401910235",
+   "date": "2027-01-01T22:00Z",
+   "localDate": "2027-01-01",
+   "away": "SA",
+   "home": "WSH",
+   "pid": "5037871",
+   "player": "Dylan Harper",
+   "pos": "G",
+   "team": "SA",
+   "opp": "WSH",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 34.5,
+   "odds": -125,
+   "stars": 4,
+   "prob": 0.641,
+   "implied": 0.556,
+   "proj": 28.183,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    6,
+    30
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2027-01-01T19:05:16.011Z",
+   "result": null,
+   "units": null,
+   "label": "Under 34.5 Pts + Reb + Ast",
+   "awayTeamId": "NBA:24",
+   "homeTeamId": "NBA:27",
+   "teamId": "NBA:24",
+   "oppTeamId": "NBA:27"
   }
  },
- "lastSnapshotAt": "2027-01-01T18:19:53.265Z",
- "lastGradeAt": "2027-01-01T18:19:53.655Z",
+ "lastSnapshotAt": "2027-01-01T19:05:16.023Z",
+ "lastGradeAt": "2027-01-01T19:05:11.523Z",
  "sourceMachine": "edgeline"
 }
