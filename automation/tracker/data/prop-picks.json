@@ -7600,7 +7600,10 @@
    "awayTeamId": "NBA:2",
    "homeTeamId": "NBA:26",
    "teamId": "NBA:26",
-   "oppTeamId": "NBA:2"
+   "oppTeamId": "NBA:2",
+   "pulled": true,
+   "pulledAt": "2027-01-01T09:04:41.700Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   },
   "NBA|401910240|3078576|pra": {
    "id": "NBA|401910240|3078576|pra",
@@ -7685,9 +7688,55 @@
    "homeTeamId": "NBA:26",
    "teamId": "NBA:26",
    "oppTeamId": "NBA:2"
+  },
+  "NBA|401910238|1966|threes": {
+   "id": "NBA|401910238|1966|threes",
+   "L": "NBA",
+   "gid": "401910238",
+   "date": "2027-01-02T01:00Z",
+   "localDate": "2027-01-01",
+   "away": "PHI",
+   "home": "MIL",
+   "pid": "1966",
+   "player": "LeBron James",
+   "pos": "F",
+   "team": "PHI",
+   "opp": "MIL",
+   "key": "threes",
+   "stat": "3-Pointers Made",
+   "side": "over",
+   "line": 1.5,
+   "odds": -108,
+   "stars": 4,
+   "prob": 0.595,
+   "implied": 0.519,
+   "proj": 2.41,
+   "status": null,
+   "l10": [
+    9,
+    10
+   ],
+   "season": [
+    14,
+    25
+   ],
+   "dvp": {
+    "avg": 5.3,
+    "rank": 24,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-01T09:04:41.700Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 3-Pointers Made",
+   "awayTeamId": "NBA:20",
+   "homeTeamId": "NBA:15",
+   "teamId": "NBA:20",
+   "oppTeamId": "NBA:15"
   }
  },
- "lastSnapshotAt": "2027-01-01T08:21:29.503Z",
- "lastGradeAt": "2027-01-01T08:21:29.844Z",
+ "lastSnapshotAt": "2027-01-01T09:04:41.702Z",
+ "lastGradeAt": "2027-01-01T09:04:36.358Z",
  "sourceMachine": "edgeline"
 }
