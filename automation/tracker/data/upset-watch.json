@@ -426,7 +426,7 @@
    "home": "CHI",
    "team": "CHI",
    "flaggedAt": "2026-12-31T22:53:15.266Z",
-   "lastSeenAt": "2027-01-01T04:58:25.324Z",
+   "lastSeenAt": "2027-01-01T05:16:43.903Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -462,6 +462,29 @@
    "openMlHome": 447,
    "mlAway": -610,
    "mlHome": 446
+  },
+  {
+   "key": "NBA|401910237|away",
+   "L": "NBA",
+   "gid": "401910237",
+   "date": "2027-01-02T00:30Z",
+   "away": "LAC",
+   "home": "TOR",
+   "team": "LAC",
+   "flaggedAt": "2027-01-01T05:16:43.901Z",
+   "lastSeenAt": "2027-01-01T05:16:43.901Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "away",
+   "betsPct": 9,
+   "moneyPct": 2,
+   "movedBy": "moneyline",
+   "openSpreadHome": -7.5,
+   "spreadHome": -8.5,
+   "openMlAway": 270,
+   "openMlHome": -336,
+   "mlAway": 262,
+   "mlHome": -326
   }
  ]
 }
