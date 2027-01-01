@@ -7886,9 +7886,55 @@
    "homeTeamId": "NBA:27",
    "teamId": "NBA:24",
    "oppTeamId": "NBA:27"
+  },
+  "NBA|401910240|4065804|reb": {
+   "id": "NBA|401910240|4065804|reb",
+   "L": "NBA",
+   "gid": "401910240",
+   "date": "2027-01-02T02:30Z",
+   "localDate": "2027-01-01",
+   "away": "BOS",
+   "home": "UTAH",
+   "pid": "4065804",
+   "player": "Sam Hauser",
+   "pos": "F",
+   "team": "BOS",
+   "opp": "UTAH",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 3.5,
+   "odds": -113,
+   "stars": 4,
+   "prob": 0.634,
+   "implied": 0.531,
+   "proj": 2.348,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    8,
+    34
+   ],
+   "dvp": {
+    "avg": 18,
+    "rank": 15,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-01T20:55:24.478Z",
+   "result": null,
+   "units": null,
+   "label": "Under 3.5 Rebounds",
+   "awayTeamId": "NBA:2",
+   "homeTeamId": "NBA:26",
+   "teamId": "NBA:2",
+   "oppTeamId": "NBA:26"
   }
  },
- "lastSnapshotAt": "2027-01-01T20:37:18.824Z",
- "lastGradeAt": "2027-01-01T20:37:19.279Z",
+ "lastSnapshotAt": "2027-01-01T20:55:24.486Z",
+ "lastGradeAt": "2027-01-01T20:55:19.646Z",
  "sourceMachine": "edgeline"
 }
