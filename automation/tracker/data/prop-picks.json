@@ -6119,13 +6119,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-31T07:31:32.765Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Under 6.5 Points",
    "awayTeamId": "NBA:7",
    "homeTeamId": "NBA:16",
    "teamId": "NBA:16",
-   "oppTeamId": "NBA:7"
+   "oppTeamId": "NBA:7",
+   "actual": 19,
+   "gradedAt": "2027-01-01T00:06:07.526Z"
   },
   "NBA|401910227|5082206|ast": {
    "id": "NBA|401910227|5082206|ast",
@@ -6214,13 +6216,15 @@
    },
    "recommended": true,
    "savedAt": "2026-12-31T09:04:10.978Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Under 2.5 Rebounds",
    "awayTeamId": "NBA:7",
    "homeTeamId": "NBA:16",
    "teamId": "NBA:16",
-   "oppTeamId": "NBA:7"
+   "oppTeamId": "NBA:7",
+   "actual": 3,
+   "gradedAt": "2027-01-01T00:06:07.527Z"
   },
   "NBA|401910230|2991139|pra": {
    "id": "NBA|401910230|2991139|pra",
@@ -6301,13 +6305,15 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-31T09:04:10.978Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.83,
    "label": "Under 46.5 Pts + Reb + Ast",
    "awayTeamId": "NBA:7",
    "homeTeamId": "NBA:16",
    "teamId": "NBA:7",
-   "oppTeamId": "NBA:16"
+   "oppTeamId": "NBA:16",
+   "actual": 32,
+   "gradedAt": "2027-01-01T00:06:07.527Z"
   },
   "NBA|401910230|4895758|pra": {
    "id": "NBA|401910230|4895758|pra",
@@ -6343,13 +6349,15 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2026-12-31T09:04:10.978Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Under 10.5 Pts + Reb + Ast",
    "awayTeamId": "NBA:7",
    "homeTeamId": "NBA:16",
    "teamId": "NBA:16",
-   "oppTeamId": "NBA:7"
+   "oppTeamId": "NBA:7",
+   "actual": 27,
+   "gradedAt": "2027-01-01T00:06:07.527Z"
   },
   "NHL|401893036|4697396|pts": {
    "id": "NHL|401893036|4697396|pts",
@@ -6683,7 +6691,7 @@
    "oppTeamId": "NBA:17"
   }
  },
- "lastSnapshotAt": "2026-12-31T23:34:53.819Z",
- "lastGradeAt": "2026-12-31T23:34:54.257Z",
+ "lastSnapshotAt": "2027-01-01T00:06:06.993Z",
+ "lastGradeAt": "2027-01-01T00:06:07.572Z",
  "sourceMachine": "edgeline"
 }
