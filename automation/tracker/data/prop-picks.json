@@ -7554,7 +7554,10 @@
    "awayTeamId": "NBA:2",
    "homeTeamId": "NBA:26",
    "teamId": "NBA:26",
-   "oppTeamId": "NBA:2"
+   "oppTeamId": "NBA:2",
+   "pulled": true,
+   "pulledAt": "2027-01-01T13:14:57.541Z",
+   "pulledReason": "Line moved from 4.5 to 3.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910240|4065663|threes": {
    "id": "NBA|401910240|4065663|threes",
@@ -7737,9 +7740,55 @@
    "homeTeamId": "NBA:15",
    "teamId": "NBA:20",
    "oppTeamId": "NBA:15"
+  },
+  "NBA|401910236|4712849|reb": {
+   "id": "NBA|401910236|4712849|reb",
+   "L": "NBA",
+   "gid": "401910236",
+   "date": "2027-01-02T00:30Z",
+   "localDate": "2027-01-01",
+   "away": "ORL",
+   "home": "DET",
+   "pid": "4712849",
+   "player": "Anthony Black",
+   "pos": "G",
+   "team": "ORL",
+   "opp": "DET",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "over",
+   "line": 3.5,
+   "odds": -145,
+   "stars": 4,
+   "prob": 0.629,
+   "implied": 0.592,
+   "proj": 5.246,
+   "status": null,
+   "l10": [
+    7,
+    10
+   ],
+   "season": [
+    20,
+    29
+   ],
+   "dvp": {
+    "avg": 13.9,
+    "rank": 9,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-01T13:14:57.542Z",
+   "result": null,
+   "units": null,
+   "label": "Over 3.5 Rebounds",
+   "awayTeamId": "NBA:19",
+   "homeTeamId": "NBA:8",
+   "teamId": "NBA:19",
+   "oppTeamId": "NBA:8"
   }
  },
- "lastSnapshotAt": "2027-01-01T12:13:53.897Z",
- "lastGradeAt": "2027-01-01T12:13:54.131Z",
+ "lastSnapshotAt": "2027-01-01T13:14:57.557Z",
+ "lastGradeAt": "2027-01-01T13:14:53.751Z",
  "sourceMachine": "edgeline"
 }
