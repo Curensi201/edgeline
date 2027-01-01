@@ -427,8 +427,8 @@
    "team": "CHI",
    "flaggedAt": "2026-12-31T22:53:15.266Z",
    "lastSeenAt": "2027-01-01T13:15:48.716Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "W",
+   "atsResult": "W",
    "side": "home",
    "betsPct": 5,
    "moneyPct": 4,
@@ -438,7 +438,10 @@
    "openMlAway": -162,
    "openMlHome": 136,
    "mlAway": -155,
-   "mlHome": 130
+   "mlHome": 130,
+   "final": "BOS 2 - CHI 3",
+   "spreadLine": 1.5,
+   "gradedAt": "2027-01-01T22:51:26.738Z"
   },
   {
    "key": "NBA|401910238|home",

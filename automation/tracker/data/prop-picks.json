@@ -6968,7 +6968,10 @@
    "awayTeamId": "NBA:6",
    "homeTeamId": "NBA:10",
    "teamId": "NBA:10",
-   "oppTeamId": "NBA:6"
+   "oppTeamId": "NBA:6",
+   "pulled": true,
+   "pulledAt": "2027-01-01T22:51:31.670Z",
+   "pulledReason": "Line moved from 8.5 to 9.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910239|4593125|pts": {
    "id": "NBA|401910239|4593125|pts",
@@ -7932,9 +7935,51 @@
    "homeTeamId": "NBA:26",
    "teamId": "NBA:2",
    "oppTeamId": "NBA:26"
+  },
+  "NBA|401910239|4432582|pra": {
+   "id": "NBA|401910239|4432582|pra",
+   "L": "NBA",
+   "gid": "401910239",
+   "date": "2027-01-02T01:30Z",
+   "localDate": "2027-01-01",
+   "away": "DAL",
+   "home": "HOU",
+   "pid": "4432582",
+   "player": "Max Christie",
+   "pos": "G",
+   "team": "DAL",
+   "opp": "HOU",
+   "key": "pra",
+   "stat": "Pts + Reb + Ast",
+   "side": "under",
+   "line": 16.5,
+   "odds": -121,
+   "stars": 4,
+   "prob": 0.647,
+   "implied": 0.548,
+   "proj": 10.085,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    7,
+    28
+   ],
+   "dvp": null,
+   "recommended": true,
+   "savedAt": "2027-01-01T22:51:31.671Z",
+   "result": null,
+   "units": null,
+   "label": "Under 16.5 Pts + Reb + Ast",
+   "awayTeamId": "NBA:6",
+   "homeTeamId": "NBA:10",
+   "teamId": "NBA:6",
+   "oppTeamId": "NBA:10"
   }
  },
- "lastSnapshotAt": "2027-01-01T22:21:41.875Z",
- "lastGradeAt": "2027-01-01T22:21:42.323Z",
+ "lastSnapshotAt": "2027-01-01T22:51:31.675Z",
+ "lastGradeAt": "2027-01-01T22:51:26.689Z",
  "sourceMachine": "edgeline"
 }
