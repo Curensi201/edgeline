@@ -323,8 +323,8 @@
    "team": "CGY",
    "flaggedAt": "2026-12-31T01:19:58.385Z",
    "lastSeenAt": "2026-12-31T02:26:13.964Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "W",
+   "atsResult": "W",
    "side": "home",
    "betsPct": 8,
    "moneyPct": 0,
@@ -334,7 +334,10 @@
    "openMlAway": -142,
    "openMlHome": 120,
    "mlAway": -135,
-   "mlHome": 114
+   "mlHome": 114,
+   "final": "WPG 2 - CGY 5",
+   "spreadLine": 1.5,
+   "gradedAt": "2027-01-01T03:54:13.776Z"
   },
   {
    "key": "NHL|401893039|away",
@@ -423,7 +426,7 @@
    "home": "CHI",
    "team": "CHI",
    "flaggedAt": "2026-12-31T22:53:15.266Z",
-   "lastSeenAt": "2027-01-01T03:04:09.212Z",
+   "lastSeenAt": "2027-01-01T03:54:13.245Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
