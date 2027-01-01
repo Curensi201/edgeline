@@ -7247,7 +7247,10 @@
    "awayTeamId": "NBA:6",
    "homeTeamId": "NBA:10",
    "teamId": "NBA:6",
-   "oppTeamId": "NBA:10"
+   "oppTeamId": "NBA:10",
+   "pulled": true,
+   "pulledAt": "2027-01-01T16:59:46.571Z",
+   "pulledReason": "Line moved from 3.5 to 2.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910239|4593125|reb": {
    "id": "NBA|401910239|4593125|reb",
@@ -7794,7 +7797,7 @@
    "pulledReason": "Line moved from 3.5 to 4.5. Re-check no longer rates it a recommended pick."
   }
  },
- "lastSnapshotAt": "2027-01-01T16:31:41.564Z",
- "lastGradeAt": "2027-01-01T16:31:41.944Z",
+ "lastSnapshotAt": "2027-01-01T16:59:46.586Z",
+ "lastGradeAt": "2027-01-01T16:59:38.024Z",
  "sourceMachine": "edgeline"
 }
