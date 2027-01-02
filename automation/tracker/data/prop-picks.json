@@ -7757,13 +7757,15 @@
    },
    "recommended": true,
    "savedAt": "2027-01-01T09:04:41.700Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Over 1.5 3-Pointers Made",
    "awayTeamId": "NBA:20",
    "homeTeamId": "NBA:15",
    "teamId": "NBA:20",
-   "oppTeamId": "NBA:15"
+   "oppTeamId": "NBA:15",
+   "actual": 1,
+   "gradedAt": "2027-01-02T03:26:54.577Z"
   },
   "NBA|401910236|4712849|reb": {
    "id": "NBA|401910236|4712849|reb",
@@ -7995,7 +7997,7 @@
    "oppTeamId": "NBA:10"
   }
  },
- "lastSnapshotAt": "2027-01-02T03:00:36.948Z",
- "lastGradeAt": "2027-01-02T03:00:30.231Z",
+ "lastSnapshotAt": "2027-01-02T03:26:54.156Z",
+ "lastGradeAt": "2027-01-02T03:26:54.577Z",
  "sourceMachine": "edgeline"
 }

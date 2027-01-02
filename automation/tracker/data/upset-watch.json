@@ -453,8 +453,8 @@
    "team": "MIL",
    "flaggedAt": "2027-01-01T04:58:25.323Z",
    "lastSeenAt": "2027-01-02T00:56:43.312Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "L",
    "side": "home",
    "betsPct": 10,
    "moneyPct": 7,
@@ -464,7 +464,10 @@
    "openMlAway": -610,
    "openMlHome": 447,
    "mlAway": -610,
-   "mlHome": 446
+   "mlHome": 446,
+   "final": "PHI 113 - MIL 101",
+   "spreadLine": 11.5,
+   "gradedAt": "2027-01-02T03:26:54.616Z"
   },
   {
    "key": "NBA|401910237|away",
@@ -476,8 +479,8 @@
    "team": "LAC",
    "flaggedAt": "2027-01-01T05:16:43.901Z",
    "lastSeenAt": "2027-01-01T11:29:00.461Z",
-   "mlResult": null,
-   "atsResult": null,
+   "mlResult": "L",
+   "atsResult": "L",
    "side": "away",
    "betsPct": 9,
    "moneyPct": 2,
@@ -487,7 +490,10 @@
    "openMlAway": 270,
    "openMlHome": -336,
    "mlAway": 262,
-   "mlHome": -326
+   "mlHome": -326,
+   "final": "LAC 95 - TOR 130",
+   "spreadLine": 8.5,
+   "gradedAt": "2027-01-02T03:26:54.654Z"
   }
  ]
 }
