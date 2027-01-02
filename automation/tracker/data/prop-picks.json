@@ -7840,13 +7840,15 @@
    },
    "recommended": true,
    "savedAt": "2027-01-01T19:05:16.011Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.75,
    "label": "Under 5.5 Rebounds",
    "awayTeamId": "NBA:24",
    "homeTeamId": "NBA:27",
    "teamId": "NBA:24",
-   "oppTeamId": "NBA:27"
+   "oppTeamId": "NBA:27",
+   "actual": 5,
+   "gradedAt": "2027-01-02T00:56:43.786Z"
   },
   "NBA|401910235|5037871|pra": {
    "id": "NBA|401910235|5037871|pra",
@@ -7882,13 +7884,15 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2027-01-01T19:05:16.011Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Under 34.5 Pts + Reb + Ast",
    "awayTeamId": "NBA:24",
    "homeTeamId": "NBA:27",
    "teamId": "NBA:24",
-   "oppTeamId": "NBA:27"
+   "oppTeamId": "NBA:27",
+   "actual": 42,
+   "gradedAt": "2027-01-02T00:56:43.786Z"
   },
   "NBA|401910240|4065804|reb": {
    "id": "NBA|401910240|4065804|reb",
@@ -7979,7 +7983,7 @@
    "oppTeamId": "NBA:10"
   }
  },
- "lastSnapshotAt": "2027-01-02T00:04:49.679Z",
- "lastGradeAt": "2027-01-02T00:04:50.076Z",
+ "lastSnapshotAt": "2027-01-02T00:56:43.294Z",
+ "lastGradeAt": "2027-01-02T00:56:43.786Z",
  "sourceMachine": "edgeline"
 }
