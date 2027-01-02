@@ -8609,10 +8609,13 @@
    "awayTeamId": "NHL:2",
    "homeTeamId": "NHL:20",
    "teamId": "NHL:2",
-   "oppTeamId": "NHL:20"
+   "oppTeamId": "NHL:20",
+   "pulled": true,
+   "pulledAt": "2027-01-02T14:51:48.370Z",
+   "pulledReason": "Re-check no longer rates it a recommended pick."
   }
  },
- "lastSnapshotAt": "2027-01-02T14:10:39.845Z",
- "lastGradeAt": "2027-01-02T14:10:40.227Z",
+ "lastSnapshotAt": "2027-01-02T14:51:48.372Z",
+ "lastGradeAt": "2027-01-02T14:51:43.745Z",
  "sourceMachine": "edgeline"
 }
