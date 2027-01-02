@@ -8289,7 +8289,10 @@
    "awayTeamId": "NBA:13",
    "homeTeamId": "NBA:4",
    "teamId": "NBA:4",
-   "oppTeamId": "NBA:13"
+   "oppTeamId": "NBA:13",
+   "pulled": true,
+   "pulledAt": "2027-01-02T08:58:30.734Z",
+   "pulledReason": "Line moved from 6.5 to 5.5. Re-check no longer rates it a recommended pick."
   },
   "NBA|401910246|4395626|pra": {
    "id": "NBA|401910246|4395626|pra",
@@ -8331,10 +8334,151 @@
    "awayTeamId": "NBA:13",
    "homeTeamId": "NBA:4",
    "teamId": "NBA:4",
-   "oppTeamId": "NBA:13"
+   "oppTeamId": "NBA:13",
+   "pulled": true,
+   "pulledAt": "2027-01-02T08:58:30.734Z",
+   "pulledReason": "Line moved from 24.5 to 23.5. Re-check no longer rates it a recommended pick."
+  },
+  "NBA|401910245|4873153|pts": {
+   "id": "NBA|401910245|4873153|pts",
+   "L": "NBA",
+   "gid": "401910245",
+   "date": "2027-01-03T00:30Z",
+   "localDate": "2027-01-02",
+   "away": "DAL",
+   "home": "ATL",
+   "pid": "4873153",
+   "player": "Morez Johnson Jr.",
+   "pos": "F",
+   "team": "DAL",
+   "opp": "ATL",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 12.5,
+   "odds": -110,
+   "stars": 4,
+   "prob": 0.659,
+   "implied": 0.524,
+   "proj": 8.776,
+   "status": null,
+   "l10": [
+    3,
+    10
+   ],
+   "season": [
+    5,
+    31
+   ],
+   "dvp": {
+    "avg": 40,
+    "rank": 10,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-02T08:58:30.735Z",
+   "result": null,
+   "units": null,
+   "label": "Under 12.5 Points",
+   "awayTeamId": "NBA:6",
+   "homeTeamId": "NBA:1",
+   "teamId": "NBA:6",
+   "oppTeamId": "NBA:1"
+  },
+  "NBA|401910250|6606|pts": {
+   "id": "NBA|401910250|6606|pts",
+   "L": "NBA",
+   "gid": "401910250",
+   "date": "2027-01-03T03:00Z",
+   "localDate": "2027-01-02",
+   "away": "BOS",
+   "home": "POR",
+   "pid": "6606",
+   "player": "Damian Lillard",
+   "pos": "G",
+   "team": "POR",
+   "opp": "BOS",
+   "key": "pts",
+   "stat": "Points",
+   "side": "over",
+   "line": 17.5,
+   "odds": -112,
+   "stars": 4,
+   "prob": 0.634,
+   "implied": 0.528,
+   "proj": 22.036,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    15,
+    19
+   ],
+   "dvp": {
+    "avg": 47.2,
+    "rank": 1,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-02T08:58:30.735Z",
+   "result": null,
+   "units": null,
+   "label": "Over 17.5 Points",
+   "awayTeamId": "NBA:2",
+   "homeTeamId": "NBA:22",
+   "teamId": "NBA:22",
+   "oppTeamId": "NBA:2"
+  },
+  "NHL|401893048|3151784|sog": {
+   "id": "NHL|401893048|3151784|sog",
+   "L": "NHL",
+   "gid": "401893048",
+   "date": "2027-01-02T18:00Z",
+   "localDate": "2027-01-02",
+   "away": "MTL",
+   "home": "FLA",
+   "pid": "3151784",
+   "player": "Gustav Forsling",
+   "pos": "D",
+   "team": "FLA",
+   "opp": "MTL",
+   "key": "sog",
+   "stat": "Shots on Goal",
+   "side": "over",
+   "line": 1.5,
+   "odds": 100,
+   "stars": 4,
+   "prob": 0.596,
+   "implied": 0.5,
+   "proj": 2.15,
+   "status": null,
+   "l10": [
+    8,
+    10
+   ],
+   "season": [
+    23,
+    40
+   ],
+   "dvp": {
+    "avg": 7.1,
+    "rank": 6,
+    "of": 32
+   },
+   "recommended": true,
+   "savedAt": "2027-01-02T08:58:30.777Z",
+   "result": null,
+   "units": null,
+   "label": "Over 1.5 Shots on Goal",
+   "awayTeamId": "NHL:10",
+   "homeTeamId": "NHL:26",
+   "teamId": "NHL:26",
+   "oppTeamId": "NHL:10"
   }
  },
- "lastSnapshotAt": "2027-01-02T08:18:06.624Z",
- "lastGradeAt": "2027-01-02T08:18:07.625Z",
+ "lastSnapshotAt": "2027-01-02T08:58:30.778Z",
+ "lastGradeAt": "2027-01-02T08:58:27.022Z",
  "sourceMachine": "edgeline"
 }
