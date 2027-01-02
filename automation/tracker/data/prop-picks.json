@@ -7489,13 +7489,15 @@
    },
    "recommended": true,
    "savedAt": "2027-01-01T07:32:23.624Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Under 6.5 Points",
    "awayTeamId": "NBA:2",
    "homeTeamId": "NBA:26",
    "teamId": "NBA:26",
-   "oppTeamId": "NBA:2"
+   "oppTeamId": "NBA:2",
+   "actual": 8,
+   "gradedAt": "2027-01-02T05:00:28.034Z"
   },
   "NBA|401910240|4065663|ast": {
    "id": "NBA|401910240|4065663|ast",
@@ -7723,13 +7725,15 @@
    "dvp": null,
    "recommended": true,
    "savedAt": "2027-01-01T07:32:23.625Z",
-   "result": null,
-   "units": null,
+   "result": "L",
+   "units": -1,
    "label": "Under 12.5 Pts + Reb + Ast",
    "awayTeamId": "NBA:2",
    "homeTeamId": "NBA:26",
    "teamId": "NBA:26",
-   "oppTeamId": "NBA:2"
+   "oppTeamId": "NBA:2",
+   "actual": 15,
+   "gradedAt": "2027-01-02T05:00:28.034Z"
   },
   "NBA|401910238|1966|threes": {
    "id": "NBA|401910238|1966|threes",
@@ -7958,13 +7962,15 @@
    },
    "recommended": true,
    "savedAt": "2027-01-01T20:55:24.478Z",
-   "result": null,
-   "units": null,
+   "result": "W",
+   "units": 0.88,
    "label": "Under 3.5 Rebounds",
    "awayTeamId": "NBA:2",
    "homeTeamId": "NBA:26",
    "teamId": "NBA:2",
-   "oppTeamId": "NBA:26"
+   "oppTeamId": "NBA:26",
+   "actual": 1,
+   "gradedAt": "2027-01-02T05:00:28.034Z"
   },
   "NBA|401910239|4432582|pra": {
    "id": "NBA|401910239|4432582|pra",
@@ -8009,9 +8015,101 @@
    "oppTeamId": "NBA:10",
    "actual": 7,
    "gradedAt": "2027-01-02T04:21:23.075Z"
+  },
+  "NBA|401910242|4698719|reb": {
+   "id": "NBA|401910242|4698719|reb",
+   "L": "NBA",
+   "gid": "401910242",
+   "date": "2027-01-02T22:00Z",
+   "localDate": "2027-01-02",
+   "away": "NY",
+   "home": "DEN",
+   "pid": "4698719",
+   "player": "Trevon Brazile",
+   "pos": "F",
+   "team": "DEN",
+   "opp": "NY",
+   "key": "reb",
+   "stat": "Rebounds",
+   "side": "under",
+   "line": 6.5,
+   "odds": -146,
+   "stars": 4,
+   "prob": 0.63,
+   "implied": 0.593,
+   "proj": 4.35,
+   "status": null,
+   "l10": [
+    2,
+    10
+   ],
+   "season": [
+    6,
+    25
+   ],
+   "dvp": {
+    "avg": 18.8,
+    "rank": 24,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-02T05:00:34.153Z",
+   "result": null,
+   "units": null,
+   "label": "Under 6.5 Rebounds",
+   "awayTeamId": "NBA:18",
+   "homeTeamId": "NBA:7",
+   "teamId": "NBA:7",
+   "oppTeamId": "NBA:18"
+  },
+  "NBA|401910243|4395712|pts": {
+   "id": "NBA|401910243|4395712|pts",
+   "L": "NBA",
+   "gid": "401910243",
+   "date": "2027-01-03T00:00Z",
+   "localDate": "2027-01-02",
+   "away": "MIN",
+   "home": "IND",
+   "pid": "4395712",
+   "player": "Andrew Nembhard",
+   "pos": "G",
+   "team": "IND",
+   "opp": "MIN",
+   "key": "pts",
+   "stat": "Points",
+   "side": "under",
+   "line": 12.5,
+   "odds": -123,
+   "stars": 4,
+   "prob": 0.582,
+   "implied": 0.552,
+   "proj": 10.217,
+   "status": null,
+   "l10": [
+    1,
+    10
+   ],
+   "season": [
+    12,
+    30
+   ],
+   "dvp": {
+    "avg": 57.1,
+    "rank": 18,
+    "of": 30
+   },
+   "recommended": true,
+   "savedAt": "2027-01-02T05:00:34.153Z",
+   "result": null,
+   "units": null,
+   "label": "Under 12.5 Points",
+   "awayTeamId": "NBA:16",
+   "homeTeamId": "NBA:11",
+   "teamId": "NBA:11",
+   "oppTeamId": "NBA:16"
   }
  },
- "lastSnapshotAt": "2027-01-02T04:21:22.540Z",
- "lastGradeAt": "2027-01-02T04:21:23.116Z",
+ "lastSnapshotAt": "2027-01-02T05:00:34.153Z",
+ "lastGradeAt": "2027-01-02T05:00:28.034Z",
  "sourceMachine": "edgeline"
 }

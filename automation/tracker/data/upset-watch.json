@@ -527,7 +527,7 @@
    "home": "CHI",
    "team": "CHI",
    "flaggedAt": "2027-01-02T04:21:22.566Z",
-   "lastSeenAt": "2027-01-02T04:21:22.566Z",
+   "lastSeenAt": "2027-01-02T05:00:34.173Z",
    "mlResult": null,
    "atsResult": null,
    "side": "home",
@@ -563,6 +563,29 @@
    "openMlHome": -730,
    "mlAway": 483,
    "mlHome": -670
+  },
+  {
+   "key": "NHL|401893056|away",
+   "L": "NHL",
+   "gid": "401893056",
+   "date": "2027-01-03T01:00Z",
+   "away": "CHI",
+   "home": "DAL",
+   "team": "CHI",
+   "flaggedAt": "2027-01-02T05:00:34.177Z",
+   "lastSeenAt": "2027-01-02T05:00:34.177Z",
+   "mlResult": null,
+   "atsResult": null,
+   "side": "away",
+   "betsPct": 4,
+   "moneyPct": 1,
+   "movedBy": "moneyline",
+   "openSpreadHome": -1.5,
+   "spreadHome": -1.5,
+   "openMlAway": 270,
+   "openMlHome": -340,
+   "mlAway": 240,
+   "mlHome": -298
   }
  ]
 }
